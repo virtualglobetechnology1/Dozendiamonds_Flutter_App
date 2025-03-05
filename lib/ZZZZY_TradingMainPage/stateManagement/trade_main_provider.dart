@@ -228,6 +228,7 @@ class TradeMainProvider extends ChangeNotifier {
         print("below is i");
         print(fromSimulationButtonUPAndDown);
         print(i);
+        print(value.data);
 
         _firstLadderInitialBuyPrice =
             value.data![i == -1 ? 0 : i].ladInitialBuyPrice ?? 0.0;
@@ -319,6 +320,7 @@ class TradeMainProvider extends ChangeNotifier {
   }
 
   Future<void> getTradeMenuButtonsVisibilityStatus() async {
+    print("inside getTradeMenuButtonsVisibilityStatus");
     try {
       GetTradeMenuButtonVisibilityResponse? res =
           await TradeMainRestApiService().getTradeMenuButtonVisibility();

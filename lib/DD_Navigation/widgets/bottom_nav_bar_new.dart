@@ -26,7 +26,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
     return Container(
       width: screenWidth,
       height: 75,
-      color: (navigationProvider.selectedIndex == 3)
+      color: (navigationProvider.selectedIndex == 3 || navigationProvider.selectedIndex == 4)
           ?Color(0xff454545):Colors.transparent,
       child: Stack(
         children: [
@@ -103,7 +103,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                 },
                 height: 75,
                 width: 71,
-                backgroundColor: (navigationProvider.selectedIndex == 3 || navigationProvider.selectedIndex == 22)
+                backgroundColor: (navigationProvider.selectedIndex == 3 || navigationProvider.selectedIndex == 22 || navigationProvider.selectedIndex == 4)
                     ?Color(0xff2c2c31):Colors.transparent,
                 padding: 0,
                 borderRadius: 100,
@@ -117,7 +117,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                       "lib/DD_Navigation/assets/ladder_icon_image.png",
                       height: 24,
                       width: 24,
-                      color: (navigationProvider.selectedIndex == 3 || navigationProvider.selectedIndex == 22)
+                      color: (navigationProvider.selectedIndex == 3 || navigationProvider.selectedIndex == 22 || navigationProvider.selectedIndex == 4)
                           ?Color(0xff1a94f2):Colors.white,
                     ),
 
@@ -130,7 +130,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                       style: GoogleFonts.poppins(
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
-                        color: (navigationProvider.selectedIndex == 3)
+                        color: (navigationProvider.selectedIndex == 3 || navigationProvider.selectedIndex == 22 || navigationProvider.selectedIndex == 4)
                             ?Color(0xff1a94f2):Colors.white,
                       ),
                     )

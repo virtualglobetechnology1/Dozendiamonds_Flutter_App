@@ -16,7 +16,12 @@ import 'package:dozen_diamond/socket_manager/stateManagement/web_socket_service_
 import '../../ZI_Search/screens/ladder_intro_screen1.dart';
 import '../../ZI_Search/screens/search_page_new.dart';
 import '../../ZI_Search/screens/stock_by_sector_page_new.dart';
+import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../ZZZZ_main/stateManagement/notification_provider.dart';
+import '../../create_ladder_detailed/screens/createladderSelectStock_new.dart';
+import '../../depositories_verification/screens/in_progress_dialog.dart';
+import '../../depositories_verification/screens/not_authorized_dialog.dart';
+import '../../depositories_verification/stateManagement/depositories_verification_provider.dart';
 import '../../global/screens/no_internet_screen.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
 import '../../monitor/screens/monitor_screen.dart';
@@ -82,6 +87,8 @@ class _CommonScreenState extends State<CommonScreen> {
 
   late NotificationProvider notificationProvider = Provider.of<NotificationProvider>(context);
   late ConnectivityProvider connectivityProvider;
+  late TradeMainProvider tradeMainProvider;
+  late DepositoriesVerificationProvider depositoriesVerificationProvider;
 
   List get pages => [
         // AddFunds(
@@ -103,7 +110,8 @@ class _CommonScreenState extends State<CommonScreen> {
         SelectAnalysisType(),
         // SearchPage(updateIndex: () {}, refreshProviderState: true),
         SearchPageNew(updateIndex: () {}, refreshProviderState: true),
-        CreateLadderSelectStock(),
+        // CreateLadderSelectStock(),
+        CreateLadderSelectStockNew(),
         CreateLadder2(),
         CreateLadder3(),
         CreateLadder4(),
@@ -141,20 +149,56 @@ class _CommonScreenState extends State<CommonScreen> {
 
   @override
   void initState() {
+
     super.initState();
     _checkIfBlocked(); // Async check for block status
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<WebSocketServiceProvider>(context, listen: false)
           .startFetching();
+
       AppConfigProvider appConfigProvider =
           Provider.of<AppConfigProvider>(context, listen: false);
-      notificationProvider = Provider.of<NotificationProvider>(context, listen: false);
+
+      //
+
+
       appConfigProvider.getAppConfig().then((onValue){
         // if(Platform.isIOS || Platform.isAndroid) {
         //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
         //   appConfigProvider.handleAppUpdate(context);
         // }
       });
+
+      print("before calling getDes");
+
+      tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: true);
+      depositoriesVerificationProvider = Provider.of<DepositoriesVerificationProvider>(context, listen: false);
+      depositoriesVerificationProvider.getDepositoriesVerificationStatus().then((onValue){
+        // if(Platform.isIOS || Platform.isAndroid) {
+        //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+        //   appConfigProvider.handleAppUpdate(context);
+        // }
+
+        if(depositoriesVerificationProvider.depositoriesVerificationStatus != "authorized") {
+          tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
+
+          if(tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash) {
+
+            showDialog(
+                context: context,
+                builder: (ctx) => NotAuthorizedDialog(),
+                // builder: (ctx) => InProgressDialog(),
+                barrierDismissible: false);
+
+          }
+
+        }
+
+
+
+      });
+
+      notificationProvider = Provider.of<NotificationProvider>(context, listen: false);
     });
   }
 
@@ -173,6 +217,7 @@ class _CommonScreenState extends State<CommonScreen> {
         Provider.of<WebSocketServiceProvider>(context, listen: true);
 
     connectivityProvider = Provider.of<ConnectivityProvider>(context, listen: true);
+    depositoriesVerificationProvider = Provider.of<DepositoriesVerificationProvider>(context, listen: true);
 
     if (webSocketServiceProvider.isBlocked) {
       return Scaffold(body: AccountBlockedScreen()); // Blocked account screen

@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 
 import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
 
+import '../../depositories_verification/screens/depositories_verification_section.dart';
 import '../../formula_section/screens/formula_screen.dart';
 import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/stateManagement/app_config_provider.dart';
@@ -406,9 +407,16 @@ class _SettingPageState extends State<SettingPage> {
                             ?Container()
                             :themeChangeNew(),
 
+                        (false)
+                            ?Container()
+                            :DepositoriesVerificationSection(),
+
+
                         (appConfigProvider.appConfigData.tradingOptionEnable! == false)
                             ?Container()
                             :tradingOptionNew(),
+
+
 
                         (appConfigProvider.appConfigData.countryOptionEnable! == false)
                             ?Container()

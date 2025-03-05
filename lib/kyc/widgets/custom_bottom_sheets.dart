@@ -63,8 +63,8 @@ class CustomBottomSheets {
                           borderTopLeftRadius: 20,
                           borderTopRightRadius: 20,
                           borderBottomRightRadius: 0,
-                          backgroundColor: Color(0xFF15181F),
-                          borderColor: Color(0xFF15181F),
+                          backgroundColor: Colors.transparent, //Color(0xFF15181F),
+                          borderColor: Colors.transparent, // Color(0xFF15181F),
                           padding: 0,
                           margin: EdgeInsets.fromLTRB(0, 0, 0, 0),
                           child: Align(

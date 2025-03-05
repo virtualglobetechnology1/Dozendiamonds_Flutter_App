@@ -1,0 +1,1051 @@
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
+import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
+import 'package:dozen_diamond/create_ladder/screens/show_ladder_creation_option_dialog.dart';
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/ladder_creation_screen1.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/ladder_details_request.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/ladder_details_response.dart';
+import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/create_ladder_detailed/services/rest_api_service.dart';
+import 'package:dozen_diamond/create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:dozen_diamond/global/services/num_formatting.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/global/services/stock_price_listener.dart';
+import 'package:dozen_diamond/kyc/widgets/custom_bottom_sheets.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
+import '../../create_ladder/screens/show_ladder_creation_option_dialog_new.dart';
+import '../../global/stateManagement/progress_provider.dart';
+import '../../global/widgets/custom_container.dart';
+import '../../global/widgets/my_text_field.dart';
+import '../../global/widgets/progress_bar.dart';
+import '../../localization/translation_keys.dart';
+
+class CreateLadderSelectStockNew extends StatefulWidget {
+  const CreateLadderSelectStockNew({super.key});
+
+  @override
+  State<CreateLadderSelectStockNew> createState() => _CreateLadderSelectStockNewState();
+}
+
+class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew> {
+
+  double progressBarFillValue = 0;
+
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
+  CreateLadderProvider? stateProvider;
+  FundsProvider? _fundsProvider;
+  late NavigationProvider _navigationProvider;
+  late ThemeProvider themeProvider;
+  late ProgressProvider progressProvider;
+  late CurrencyConstants currencyConstants;
+
+  StockPriceListener? _stockPriceListener;
+  RestApiService restApiService = RestApiService();
+  bool isListReorderable = true;
+  TextStyle normalHead = TextStyle(
+    fontSize: 16,
+  );
+  bool _isBtnClicked = false;
+
+  LaddersDetail? ladderDetails;
+
+  double minFontSize = 14;
+
+  late CreateLadderEasyProvider createLadderEasyProvider;
+  late CreateLadderProvider createLadderProvider;
+
+  InputDecoration cashAllocatedTextFormFieldDecoration = InputDecoration(
+    prefixIcon: Padding(
+      padding: const EdgeInsets.only(left: 4.0, right: 0.0),
+      child: CurrencyIcon(
+        color: Colors.white,
+        size: 15,
+      ),
+    ), // White icon
+    hintText: 'Enter amount',
+
+    hintStyle: TextStyle(color: Colors.white), // White hint text
+    enabledBorder: OutlineInputBorder(
+      borderSide: BorderSide(color: Colors.white), // White border when enabled
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderSide: BorderSide(color: Colors.white), // White border when focused
+    ),
+    border: OutlineInputBorder(),
+  );
+  void initState() {
+    super.initState();
+    stateProvider = Provider.of(context, listen: false);
+    _fundsProvider = Provider.of(context, listen: false);
+    _navigationProvider =
+        Provider.of<NavigationProvider>(context, listen: false);
+    _stockPriceListener = Provider.of(context, listen: false);
+    stateProvider!.index = 0;
+    callInitialApi();
+    progressProvider = Provider.of(context, listen: false);
+    progressProvider.updateProgress(0.2);
+  }
+
+  void _triggerDrawer() {
+    _key.currentState!.openDrawer();
+  }
+
+  Future<void> callInitialApi() async {
+    try {
+
+      bool stockListEmpty = await stateProvider!.getUserStockAndLadder();
+      if (stockListEmpty) {
+        print("inside shtiss");
+
+        _navigationProvider.selectedIndex = 3;
+        Fluttertoast.showToast(msg: "Empty selected stock");
+        Navigator.canPop(context);
+
+      }
+    } on HttpApiException catch (err) {
+      print("something gone wrong");
+      print(err.errorTitle);
+    }
+  }
+
+  void updateState() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  Future<void> _getLadderDetails(
+      LadderDetailsRequest ladderDetailsRequest) async {
+    try {
+      LadderDetailsResponse value =
+      await RestApiService().getLadderDetails(ladderDetailsRequest);
+      ladderDetails = value!.laddersDetail;
+    } on HttpApiException catch (err) {
+      print(err.errorTitle);
+    }
+  }
+
+  Future<void> _deleteUserStockFromCreationStockList(int? userClipID) async {
+    restApiService
+        .deleteUserStockFromCreationStockList(userClipID)
+        .then((value) {
+      Fluttertoast.showToast(
+          msg: "Stock excluded from ladder creation process");
+      callInitialApi();
+    }).catchError((err) {
+      print(err);
+      if (kDebugMode || kIsWeb) {
+        print(userClipID);
+
+        stateProvider!.ladderCreationScreen1.removeWhere((value) {
+          return (value.clpStockId == userClipID);
+        });
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+
+    double screenWidth = screenWidthRecognizer(context);
+    stateProvider = Provider.of<CreateLadderProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    createLadderProvider =
+        Provider.of<CreateLadderProvider>(context, listen: true);
+    createLadderEasyProvider =
+        Provider.of<CreateLadderEasyProvider>(context, listen: true);
+    progressProvider = Provider.of<ProgressProvider>(context, listen: true);
+    currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
+
+    return PopScope(
+      onPopInvokedWithResult: ((value, result) {
+        _navigationProvider.selectedIndex =
+            _navigationProvider.previousSelectedIndex;
+        // return false;
+      }),
+      // onWillPop: () async {
+      //   _navigationProvider.selectedIndex =
+      //       _navigationProvider.previousSelectedIndex;
+      //   return false;
+      // },
+      child: SafeArea(
+          child: Center(
+              child: Stack(
+                children: [
+                  Center(
+                      child: Container(
+                        width: screenWidth,
+                        child: Scaffold(
+                          drawer: const NavigationDrawerWidget(),
+                          key: _key,
+                          // backgroundColor: Colors.red,
+                          backgroundColor: (themeProvider.defaultTheme)
+                              ? Color(0XFFF5F5F5)
+                              : Color(0xFF15181F),
+                          body: Stack(
+                            children: [
+                              SingleChildScrollView(
+                                child: Column(
+                                  children: [
+                                    SizedBox(
+                                      height: 45,
+                                    ),
+                                
+                                    SizedBox(
+                                      height: 20,
+                                    ),
+                                
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 16, right: 16.0),
+                                      child: ProgressBar(),
+                                    ),
+                                
+                                    SizedBox(height: 20),
+                                
+                                    buildTopHeadingSection(context, screenWidth),
+                                
+                                    SizedBox(height: 10),
+                                
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 16, right: 16.0),
+                                      child: Divider(
+                                        color: Color(0xffa2b0bc), // Color(0xff2c2c31),
+                                      ),
+                                    ),
+                                
+                                    SizedBox(height: 10),
+                                
+                                    buildCashValuesSection(context, screenWidth),
+                                
+                                    buildStockListSection(context, screenWidth),
+
+                                    SizedBox(height: 20),
+                                
+                                    InkWell(
+                                      onTap: () {
+                                        _navigationProvider.selectedIndex = _navigationProvider.previousSelectedIndex;
+                                      },
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        children: [
+                                
+                                          Icon(
+                                            Icons.add,
+                                            color: Color(0xff1a94f2),
+                                            size: 18,
+                                          ),
+                                          SizedBox(
+                                            width: 3,
+                                          ),
+                                
+                                          Text(
+                                            TranslationKeys.addMoreStocks,
+                                            style: GoogleFonts.poppins(
+                                              fontWeight: FontWeight.w500,
+                                              fontSize: 16.5,
+                                              color: Color(0xff1a94f2)
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    )
+                                
+                                
+                                  ],
+                                ),
+                              ),
+
+                              CustomHomeAppBarWithProviderNew(
+                                  backButton: false, leadingAction: _triggerDrawer),
+                            ],
+                          ),
+                          bottomNavigationBar: buildSelectModeBottomSection(context, screenWidth),
+                        ),
+                      )
+                  ),
+                ],
+              )
+          )
+      ),
+    );
+  }
+
+  Widget buildTopHeadingSection(BuildContext context, double screenWidth) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 16, right: 16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              InkWell(
+                onTap: () {
+                  _navigationProvider.selectedIndex = _navigationProvider.previousSelectedIndex;
+                },
+                child: Icon(
+                  Icons.arrow_back,
+                  color: Color(0xfff0f0f0),
+                  size: 20,
+                ),
+              ),
+
+              SizedBox(
+                width: 10,
+              ),
+
+              Text(
+                TranslationKeys.reviewAndCustomizeYourLadderSetup.tr,
+                style: TextStyle(
+                  fontFamily: 'Britanica',
+                  color: Color(0xfff0f0f0),
+                  fontWeight: FontWeight.w400,
+                  fontSize: 18,
+                ),
+              )
+            ],
+          ),
+
+          SizedBox(
+            height: 8,
+          ),
+
+          Text(
+            TranslationKeys.setYourStockOrderAndCashAllocationBeforeFinalizingYourLadder,
+            style: GoogleFonts.poppins(
+              fontWeight: FontWeight.w300,
+              fontSize: 14,
+              color: Color(0xffa2b0bc)
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget buildCashValuesSection(BuildContext context, double screenWidth) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 16, right: 16.0),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                TranslationKeys.unallocatedCashForNewLadders,
+                style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w400,
+                  fontSize: 14,
+                  color: Color(0xffa2b0bc),
+                ),
+              ),
+
+              Text(
+                  amountToInrFormat(
+                      context, stateProvider!.accountUnallocatedCash) ??
+                      "N/A",
+                style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 14,
+                  color: Color(0xffa2b0bc),
+                ),
+              ),
+            ],
+          ),
+
+          SizedBox(
+            height: 5
+          ),
+
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                TranslationKeys.extraCashGeneratedLeft.tr,
+                style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w400,
+                  fontSize: 14,
+                  color: Color(0xffa2b0bc),
+                ),
+              ),
+
+              Text(
+                "${amountToInrFormat(context, stateProvider?.accountExtraCashGenerated ?? 0.0)}/${amountToInrFormat(context, stateProvider?.accountExtraCashLeft ?? 0.0)}",
+                style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 14,
+                  color: Color(0xffa2b0bc),
+                ),
+              ),
+            ],
+          ),
+
+          SizedBox(
+            height: 8,
+          ),
+
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                TranslationKeys.unassignedCash.tr,
+                style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w400,
+                  fontSize: 14,
+                  color: Color(0xfff0f0f0),
+                ),
+              ),
+
+              Consumer<CreateLadderProvider>(builder: (context, value, child) {
+                double cashForNewLadders = value.accountCashForNewLadders ?? 0.0;
+                double assignedCash = value.sumOfAssignedCashForLadder ?? 0.0;
+
+                double result = cashForNewLadders - assignedCash;
+                  return Text(
+                    "${amountToInrFormat(context, result)}",
+                    style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 14,
+                      color: Color(0xfff0f0f0),
+                    ),
+                  );
+                }
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildSelectModeBottomSection(BuildContext context, double screenWidth) {
+    return Consumer<CreateLadderProvider>(
+        builder: (_, value, __) {
+          if (value.ladderCreationScreen1.isEmpty) {
+            return Center(child: Container());
+          }
+        return Container(
+          decoration: BoxDecoration(
+            color: Color(0xff454545),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(12), // Apply radius only to top-left
+              topRight: Radius.circular(12),
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.only(left: 16, right: 16.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 10, bottom: 13.0),
+                  child: CustomContainer(
+                    padding: 0,
+                    paddingEdge: EdgeInsets.zero,
+                    margin: EdgeInsets.zero,
+                    borderRadius: 12,
+                    backgroundColor: (false)
+                        ?Color(0xffa8a8a8):Color(0xfff0f0f0),
+                    onTap: () async {
+
+                      // ----------------------------
+                      // double sum = 0;
+                      // for (int i = 0;
+                      // i < stateProvider!.cashAllocatedControllerList.length;
+                      // i++) {
+                      //   String textValue =
+                      //       stateProvider?.cashAllocatedControllerList[i].text ??
+                      //           "0.0";
+                      //   print("Text value at index $i: ${textValue.runtimeType}");
+                      //
+                      //   double parsedValue =
+                      //       double.tryParse(textValue.replaceAll(",", "")) ?? 0.0;
+                      //
+                      //   sum += parsedValue;
+                      //   stateProvider?.updateSumOfAssignedCashForLadder = sum;
+                      //   print("Parsed value: $parsedValue");
+                      //   print(sum);
+                      //   print(stateProvider!.accountUnallocatedCash);
+                      //   if (sum >
+                      //       (stateProvider!.accountUnallocatedCash ?? 0.0)) {
+                      //     print("inside if");
+                      //     stateProvider!.insufficientCashAllocated = true;
+                      //   } else {
+                      //     print("inside else");
+                      //
+                      //     stateProvider!.insufficientCashAllocated = false;
+                      //   }
+                      // }
+                      //
+                      // // Check if the sum exceeds the limit
+                      // if (stateProvider!.sumOfAssignedCashForLadder! >
+                      //     (stateProvider?.accountCashForNewLadders ?? 0.0)) {
+                      //   stateProvider!.isLimitExceeding = true;
+                      // } else {
+                      //   stateProvider!.isLimitExceeding = false;
+                      // }
+
+                      // -------------------------------------------
+
+                      double cashForNewLadders =
+                          stateProvider!.accountCashForNewLadders ?? 0.0;
+                      double assignedCash =
+                          stateProvider!.sumOfAssignedCashForLadder ?? 0.0;
+
+                      double unAssignedCash = cashForNewLadders - assignedCash;
+                      if (stateProvider!.insufficientCashAllocated) {
+                        showDialog(
+                          context: context,
+                          barrierDismissible: false,
+                          builder: (context) {
+                            return warningMessageDialog(
+                                "You have allocated more cash than available. Please adjust the allocation to fit within your available cash",
+                                context);
+                          },
+                        );
+                      } else if (unAssignedCash < 0) {
+                        showDialog(
+                          context: context,
+                          barrierDismissible: false,
+                          builder: (context) {
+                            return warningMessageDialog(
+                                "In Sufficient Cash", context);
+                          },
+                        );
+                      } else {
+                        print("help is here ${value.ladderCreationScreen1.length}");
+                        await stateProvider!.changeCashAllocated();
+
+                      // String ladderCreationType =
+                      //     await SharedPreferenceManager.getLadderCreationType() ??
+                      //         "";
+
+                      // if (ladderCreationType == 'beginner') {
+                      //   createLadderEasyProvider.ladderDetailsList.clear();
+
+                      //   for (int i = 0;
+                      //       i < value.ladderCreationScreen1.length;
+                      //       i++) {
+                      //     createLadderEasyProvider.ladderDetailsList
+                      //         .add(LadderDetails(
+                      //       ladTickerId: value.ladderCreationScreen1[i].clpTickerId,
+                      //       ladTicker: value.ladderCreationScreen1[i].clpTicker,
+                      //       ladInitialBuyPrice: value.ladderCreationScreen1[i]
+                      //           .clpInitialPurchasePrice!.text,
+                      //       ladCashAllocated:
+                      //           value.cashAllocatedControllerList[i].text,
+                      //     ));
+                      //   }
+
+                      //   _navigationProvider.previousSelectedIndex =
+                      //       _navigationProvider.selectedIndex;
+                      //   _navigationProvider.selectedIndex = 8;
+                      // } else if (ladderCreationType == 'custom') {
+
+                        // below is code that i commented
+
+                      // Navigator.push(
+                      //   context,
+                      //   MaterialPageRoute(
+                      //     builder: (context) => LadderCreationOptionScreen(
+                      //       indexOfLadder: value.index,
+                      //       message: "Choose your ladder creation option",
+                      //       navigationProvider: _navigationProvider,
+                      //       createLadderEasyProvider: createLadderEasyProvider,
+                      //       value: value, // Replace with the correct value object
+                      //     ),
+                      //   ),
+                      // );
+
+                        CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                            LadderCreationOptionScreenNew(
+                              indexOfLadder: value.index,
+                              message: "Choose your ladder creation option",
+                              navigationProvider: _navigationProvider,
+                              createLadderEasyProvider: createLadderEasyProvider,
+                              value: value, // Replace with the correct value object
+                            ),
+                            context,
+                            height: 500
+                        );
+
+                      // above is the code that i commented
+                      // } else {
+                      //   _navigationProvider.previousSelectedIndex =
+                      //       _navigationProvider.selectedIndex;
+                      //   _navigationProvider.selectedIndex = 5;
+                      // }
+                    }
+
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
+                      child: Text(
+                          TranslationKeys.selectMode,
+                          style: GoogleFonts.poppins(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w500,
+                            color: (false)
+                                ?Color(0xfff0f0f0)
+                                :Color(0xff000000),
+                          )
+                      ),
+                    ),
+                  ),
+                )
+              ],
+            ),
+          ),
+        );
+      }
+    );
+  }
+
+  List<bool> showEditPriceField = List<bool>.generate(12, (index) => false);
+
+  Widget itemIsBeingDraggedStyle(
+      Widget child, int index, Animation<double> animation) {
+    return Material(
+      color: Color(0xFF0099CC).withOpacity(0.25),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: Container(
+        margin: EdgeInsets.symmetric(horizontal: 7),
+        color: Colors.transparent,
+        child: child,
+      ),
+      elevation: 0, // Elevation for shadow effect
+    );
+  }
+
+  Widget buildStockListSection(BuildContext context, double screenWidth) {
+    return Container(
+      height: MediaQuery.of(context).size.height * 0.4,
+      child: Consumer<CreateLadderProvider>(
+        builder: (context, value, child) {
+          if (value.ladderCreationScreen1.isEmpty) {
+            return Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Center(child: CircularProgressIndicator()),
+              ],
+            );
+          }
+          return isListReorderable
+              ? Container(
+            height: MediaQuery.of(context).size.height * 0.45,
+            margin: EdgeInsets.all(18),
+            child: ReorderableListView(
+              onReorder: value.reorderStocksInList,
+              proxyDecorator: itemIsBeingDraggedStyle,
+
+              children: [
+                for (int stockListIndex = 0;
+                stockListIndex < value.ladderCreationScreen1.length;
+                stockListIndex++)
+                  buildCashAllocationCard(
+                    context,
+                    screenWidth,
+                    value.ladderCreationScreen1,
+                    value.ladderCreationScreen1[stockListIndex],
+                    value.index,
+                    stockListIndex,
+                  ),
+              ],
+            ),
+          )
+              : Container(
+            // height: MediaQuery.of(context).size.height * 0.6,
+            margin: EdgeInsets.all(18),
+            child: ListView(
+              children: [
+                for (int stockListIndex = 0;
+                stockListIndex < value.ladderCreationScreen1.length;
+                stockListIndex++)
+                  buildCashAllocationCard(
+                      context,
+                      screenWidth,
+                      value.ladderCreationScreen1,
+                      value.ladderCreationScreen1[stockListIndex],
+                      value.index,
+                      stockListIndex),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget buildCashAllocationCard(
+      BuildContext context,
+      double screenWidth,
+      List<LadderCreationScreen1> listofData,
+      LadderCreationScreen1 stockLadderProvData,
+      int valueIndex,
+      int stockListIndex) {
+    return Padding(
+      key: Key("$stockListIndex"),
+      padding: const EdgeInsets.only(top: 10.0),
+      child: CustomContainer(
+        paddingEdge: EdgeInsets.zero,
+        margin: EdgeInsets.zero,
+        padding: 0,
+        backgroundColor: Color(0xff1d1d1f),
+        borderColor: Color(0xff2c2c31),
+        borderRadius: 10,
+        child: Padding(
+          padding: const EdgeInsets.all(12.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                children: [
+                  Container(
+                    width: screenWidth * 0.7,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          stockLadderProvData.clpTicker ?? "Stock name NA",
+                          style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w400,
+                            fontSize: 14,
+                            color: Color(0xfff0f0f0),
+                          ),
+                        ),
+
+                        (showEditPriceField[stockListIndex])
+                            ? Row(
+                            children: [
+                              Container(
+                                height: 30,
+                                width:
+                                130, // Adjust the width of the TextFormField here
+                                child: TextFormField(
+                                  controller:
+                                  stockLadderProvData.clpInitialPurchasePrice,
+                                  inputFormatters: <TextInputFormatter>[
+                                    FilteringTextInputFormatter.allow(
+                                      // RegExp(r'^[0-9,\.]+$'),
+                                      RegExp(r'^\d{1,9}(,\d{9})*(\.\d*)?$'),
+                                    ),
+                                    // NumberToCurrencyFormatter()
+                                  ],
+                                  keyboardType: TextInputType.number,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                      color: (themeProvider.defaultTheme)
+                                          ? Colors.black
+                                          : Colors.white), // Text color is white
+                                  decoration:
+                                  cashAllocatedTextFormFieldDecoration.copyWith(
+                                    fillColor: (themeProvider.defaultTheme)
+                                        ? Colors.white
+                                        : Colors.transparent,
+                                    filled: true,
+                                    prefixIcon: Padding(
+                                      padding: const EdgeInsets.only(
+                                          left: 4.0, right: 0.0),
+                                      child: CurrencyIcon(
+                                        color: (themeProvider.defaultTheme)
+                                            ? Colors.black
+                                            : Colors.white,
+                                        size: 15,
+                                      ),
+                                    ), // White icon
+                                    hintText: 'Enter price',
+
+                                    hintStyle: TextStyle(
+                                        color: (themeProvider.defaultTheme)
+                                            ? Colors.black
+                                            : Colors.white), // White hint text
+                                    enabledBorder: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                          color: (themeProvider.defaultTheme)
+                                              ? Colors.white
+                                              : Colors
+                                              .white), // White border when enabled
+                                    ),
+
+                                    border: OutlineInputBorder(),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                          color: (themeProvider.defaultTheme)
+                                              ? Colors.white
+                                              : Colors
+                                              .white), // White border when focused
+                                    ),
+                                    contentPadding: EdgeInsets
+                                        .zero, // Remove padding inside the TextFormField
+                                  ),
+                                  onChanged: (value) {},
+                                  onFieldSubmitted: (value) {},
+                                ),
+                              ),
+                              SizedBox(width: 5),
+                              InkWell(
+                                  onTap: () {
+                                    setState(() {
+                                      showEditPriceField[stockListIndex] = false;
+                                    });
+                                  },
+                                  child: Icon(
+                                    Icons.close,
+                                    size: 20,
+                                  ))
+                            ])
+                            : Row(
+                          children: [
+                            Text(
+                              stockLadderProvData.clpInitialPurchasePrice!.text,
+                              style: GoogleFonts.poppins(
+                                fontWeight: FontWeight.w400,
+                                fontSize: 14,
+                                color: Color(0xfff0f0f0),
+                              ),
+                            ),
+                            SizedBox(width: 5),
+                            InkWell(
+                                onTap: () {
+                                  setState(() {
+                                    showEditPriceField[stockListIndex] = true;
+                                  });
+                                },
+                                child: Icon(
+                                    Icons.edit,
+                                    size: 16,
+                                  color: Color(0xffa2b0bc),
+                                ))
+                          ],
+                        )
+                      ]
+                    ),
+                  ),
+
+                  SizedBox(
+                    height: 10,
+                  ),
+
+                  Container(
+                    width: screenWidth * 0.7,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          "${TranslationKeys.cashAllocated}:",
+                          style: GoogleFonts.poppins(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w300,
+                            color: Color(0xfff0f0f0)
+                          )
+                        ),
+
+                        SizedBox(
+                          height: 30,
+                          width: screenWidth * 0.3,
+                          child: MyTextField(
+                            labelText: "",
+                            maxLength: 14,
+                            elevation: 0,
+                            controller: stateProvider
+                                ?.cashAllocatedControllerList[listofData[stockListIndex].clpTickerId],
+                            textInputFormatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.allow(
+                                RegExp(r'^[0-9,\.]+$'),
+                              ),
+                              NumberToCurrencyFormatter()
+                            ],
+                            keyboardType: TextInputType.number,
+                            textStyle: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 14,
+                              color: Color(0xfff0f0f0),
+                            ),
+                            borderColor: Color(0xff2c2c31),
+                            margin: EdgeInsets.zero,
+                            contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                            focusedBorderColor: Color(0xff5cbbff),
+                            showLeadingWidget: false  ,
+                            showTrailingWidget: false,
+
+                            prefixText: currencyConstants.currency,
+
+                            counterText: "",
+                            borderRadius: 8,
+                            hintText: '',
+                            onChanged: (value) {
+                              double sum = 0;
+
+                              // Loop through all the controllers and sum the values
+                              for (int i = 0;
+                              i < stateProvider!.cashAllocatedControllerList.length;
+                              i++) {
+                                String textValue =
+                                    stateProvider?.cashAllocatedControllerList[listofData[i].clpTickerId]!.text ??
+                                        "0.0";
+                                print("Text value at index $i: ${textValue.runtimeType}");
+
+                                double parsedValue =
+                                    double.tryParse(textValue.replaceAll(",", "")) ?? 0.0;
+
+                                sum += parsedValue;
+                                stateProvider?.updateSumOfAssignedCashForLadder = sum;
+                                print("Parsed value: $parsedValue");
+                                if (sum >
+                                    (stateProvider!.accountCashForNewLadders ?? 0.0)) {
+                                  stateProvider!.insufficientCashAllocated = true;
+                                } else {
+                                  stateProvider!.insufficientCashAllocated = false;
+                                }
+                              }
+
+                              // Check if the sum exceeds the limit
+                              if (stateProvider!.sumOfAssignedCashForLadder! >
+                                  (stateProvider?.accountCashForNewLadders ?? 0.0)) {
+                                stateProvider!.isLimitExceeding = true;
+                              } else {
+                                stateProvider!.isLimitExceeding = false;
+                              }
+                            },
+                            onFieldSubmitted: (value) {
+                              if (!value.contains('.')) {
+                                // Add .00 if the number doesn't have decimal points
+                                stateProvider?.cashAllocatedControllerList[stockLadderProvData.clpTickerId]!
+                                    .text = value + ".00";
+                              } else if (RegExp(r'^\d+(\.\d{1})$').hasMatch(value)) {
+                                // Add one zero if the number has only one decimal digit
+                                stateProvider?.cashAllocatedControllerList[stockLadderProvData.clpTickerId]!
+                                    .text = value + "0";
+                              }
+                            },
+                          ),
+                        )
+                      ],
+                    ),
+                  )
+                ] // Icon(
+                //   Icons.drag_indicator,
+                //   size: 18,
+                //   color: Color(0xffa2b0bc),
+                // ),
+              ),
+
+              (kIsWeb == false)?Icon(
+                Icons.drag_indicator,
+                size: 18,
+                color: Color(0xffa2b0bc),
+              ):Container(),
+
+
+
+              InkWell(
+                onTap: () {
+                  if (listofData.length == 1) {
+                    stateProvider!
+                        .removeSingleStockAndLadders(stockListIndex);
+                    _navigationProvider.selectedIndex = 3;
+                  } else {
+                    stateProvider!
+                        .removeSingleStockAndLadders(stockListIndex);
+                  }
+                },
+                child: Icon(
+                  Icons.close,
+                  size: 18,
+                  color: Color(0xffa2b0bc),
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget warningMessageDialog(String msg, BuildContext context) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                10,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Warning",
+                  style: const TextStyle(
+                    fontSize: 18,
+                    color: Colors.yellow,
+                  ),
+                ),
+                SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 30,
+                      width: 80,
+                      child: ElevatedButton(
+                        onPressed: () async {
+                          Navigator.of(context).pop();
+                        },
+                        child: const Text(
+                          "Ok",
+                          style: TextStyle(
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
