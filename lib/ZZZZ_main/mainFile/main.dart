@@ -33,12 +33,14 @@ import 'package:provider/provider.dart';
 import '../../authentication/stateManagement/authenticationProvider.dart';
 import '../../broker_info/stateManagement/broker_info_provider.dart';
 import '../../create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
+import '../../depositories_verification/stateManagement/depositories_verification_provider.dart';
 import '../../global/services/stock_price_listener.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'dart:io';
 
 import '../../global/stateManagement/app_config_provider.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
+import '../../global/stateManagement/progress_provider.dart';
 import '../../kyc/provider/kyc_provider.dart';
 import '../../manage_brokers/5paisa/stateManagement/5paisa_broker_provider.dart';
 import '../../manage_brokers/ICICISecurities/stateManagement/icici_security_provider.dart';
@@ -195,6 +197,8 @@ class _MyAppState extends State<MyApp> {
 
         ChangeNotifierProvider(create: (_) => NotificationProvider()),
         ChangeNotifierProvider(create: (_) => ConnectivityProvider()),
+        ChangeNotifierProvider(create: (_) => ProgressProvider()),
+        ChangeNotifierProvider(create: (_) => DepositoriesVerificationProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

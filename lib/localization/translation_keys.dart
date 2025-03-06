@@ -6,4 +6,31 @@ class TranslationKeys {
   static const noInternetConnection = "No Internet Connection";
   static const pleaseCheckYourConnectionAndTryAgain = "Please check your connection and try again.";
   static const retry = "Retry";
+
+  static const reviewAndCustomizeYourLadderSetup = "Review & Customize Your Ladder Setup";
+  static const setYourStockOrderAndCashAllocationBeforeFinalizingYourLadder = "Set your stock order and cash allocation before finalizing your ladder.";
+  static const unallocatedCashForNewLadders = "Unallocated cash for new ladders";
+  static const extraCashGeneratedLeft = "Extra cash generated/left";
+  static const unassignedCash = "Unassigned cash";
+  static const cashAllocated = "Cash allocated";
+  static const addMoreStocks = "add more stocks";
+  static const selectMode = "Select Mode";
+
+  static const chooseYourLadderMode = "Choose your ladder mode";
+  static const selectTheTradingModeThatSuitsYouBestStartSimpleOrGoInDepthWithAdvancedSettings = "Select the trading mode that suits you best--start simple or go in-depth with advanced settings.";
+  static const easy = "Easy";
+  static const recommended = "Recommended";
+  static const noFormulasSimpleAutomation = "No formulas, simple automation.";
+  static const detailed = "Detailed";
+  static const fullControlWithAdvancedSettings = "Full control with advanced settings.";
+  static const useTheSameModeForAllSelectedStocks = "Use the same mode for all selected stocks";
+  static const cancel = "Cancel";
+  static const continuee = "Continue";
+
+  static const authorize = "Authorize";
+  static const ok = "Ok";
+
+  static const cdslAndNsdlDepositoriesAuthenticationStatus = "CDSL & NSDL Depositories Authentication Status";
+  static const checkStatus = "Check Status";
+
 }

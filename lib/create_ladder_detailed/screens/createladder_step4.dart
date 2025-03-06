@@ -21,7 +21,9 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
+import '../../create_ladder/screens/show_ladder_creation_option_dialog_new.dart';
 import '../../global/widgets/custom_container.dart';
+import '../../kyc/widgets/custom_bottom_sheets.dart';
 
 class CreateLadder4 extends StatefulWidget {
   const CreateLadder4({super.key});
@@ -995,18 +997,31 @@ class _CreateLadder4State extends State<CreateLadder4> {
                     //   Navigator.pop(context);
                     // }
                     _stateProvider!.index = _stateProvider!.index + 1;
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => LadderCreationOptionScreen(
+                    // Navigator.push(
+                    //   context,
+                    //   MaterialPageRoute(
+                    //     builder: (context) => LadderCreationOptionScreen(
+                    //       indexOfLadder: _stateProvider!.index,
+                    //       message: "Choose your ladder creation option",
+                    //       navigationProvider: _navigationProvider,
+                    //       createLadderEasyProvider: createLadderEasyProvider,
+                    //       value:
+                    //           _stateProvider, // Replace with the correct value object
+                    //     ),
+                    //   ),
+                    // );
+
+                    CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                        LadderCreationOptionScreenNew(
                           indexOfLadder: _stateProvider!.index,
                           message: "Choose your ladder creation option",
                           navigationProvider: _navigationProvider,
                           createLadderEasyProvider: createLadderEasyProvider,
                           value:
-                              _stateProvider, // Replace with the correct value object
+                          _stateProvider, // Replace with the correct value object
                         ),
-                      ),
+                        context,
+                        height: 500
                     );
 
                     _navigationProvider.selectedIndex = 5;

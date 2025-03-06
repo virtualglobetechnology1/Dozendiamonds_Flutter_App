@@ -12,7 +12,9 @@ import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import '../../create_ladder/screens/show_ladder_creation_option_dialog_new.dart';
 import '../../global/constants/currency_constants.dart';
+import '../../kyc/widgets/custom_bottom_sheets.dart';
 import '../stateManagement/create_ladder_easy_provider.dart';
 import '../utils/utility.dart';
 
@@ -247,17 +249,29 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
       onPressed: () async {
         await stateProvider.changeCashAllocated();
 
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => LadderCreationOptionScreen(
+        // Navigator.push(
+        //   context,
+        //   MaterialPageRoute(
+        //     builder: (context) => LadderCreationOptionScreen(
+        //       indexOfLadder: stateProvider.index,
+        //       message: "Choose your ladder creation option",
+        //       navigationProvider: navigationProvider,
+        //       createLadderEasyProvider: createLadderEasyProvider,
+        //       value: stateProvider, // Replace with the correct value object
+        //     ),
+        //   ),
+        // );
+
+        CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+            LadderCreationOptionScreenNew(
               indexOfLadder: stateProvider.index,
               message: "Choose your ladder creation option",
               navigationProvider: navigationProvider,
               createLadderEasyProvider: createLadderEasyProvider,
               value: stateProvider, // Replace with the correct value object
             ),
-          ),
+            context,
+            height: 500
         );
 
         navigationProvider.selectedIndex =
@@ -799,19 +813,33 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                           .ladderDetailsList.isNotEmpty) {
                         // Navigator.pop(context);
                         print("here is the result 1");
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => LadderCreationOptionScreen(
+                        // Navigator.push(
+                        //   context,
+                        //   MaterialPageRoute(
+                        //     builder: (context) => LadderCreationOptionScreen(
+                        //       indexOfLadder: stateProvider.index,
+                        //       message: "Choose your ladder creation option",
+                        //       navigationProvider: navigationProvider,
+                        //       createLadderEasyProvider:
+                        //           createLadderEasyProvider,
+                        //       value:
+                        //           stateProvider, // Replace with the correct value object
+                        //     ),
+                        //   ),
+                        // );
+
+                        CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                            LadderCreationOptionScreenNew(
                               indexOfLadder: stateProvider.index,
                               message: "Choose your ladder creation option",
                               navigationProvider: navigationProvider,
                               createLadderEasyProvider:
-                                  createLadderEasyProvider,
+                              createLadderEasyProvider,
                               value:
-                                  stateProvider, // Replace with the correct value object
+                              stateProvider, // Replace with the correct value object
                             ),
-                          ),
+                            context,
+                            height: 500
                         );
                       }
 

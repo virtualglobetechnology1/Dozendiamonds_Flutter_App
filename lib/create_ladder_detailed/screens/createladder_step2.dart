@@ -17,8 +17,10 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../create_ladder/screens/show_ladder_creation_option_dialog_new.dart';
 import '../../create_ladder_easy/utils/utility.dart';
 import '../../global/widgets/custom_container.dart';
+import '../../kyc/widgets/custom_bottom_sheets.dart';
 
 class CreateLadder2 extends StatefulWidget {
   const CreateLadder2({super.key});
@@ -468,17 +470,29 @@ class _CreateLadder2State extends State<CreateLadder2> {
       onPressed: () async {
         await _stateProvider!.changeCashAllocated();
 
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => LadderCreationOptionScreen(
+        // Navigator.push(
+        //   context,
+        //   MaterialPageRoute(
+        //     builder: (context) => LadderCreationOptionScreen(
+        //       indexOfLadder: _stateProvider!.index,
+        //       message: "Choose your ladder creation option",
+        //       navigationProvider: _navigationProvider,
+        //       createLadderEasyProvider: createLadderEasyProvider,
+        //       value: _stateProvider, // Replace with the correct value object
+        //     ),
+        //   ),
+        // );
+
+        CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+            LadderCreationOptionScreenNew(
               indexOfLadder: _stateProvider!.index,
               message: "Choose your ladder creation option",
               navigationProvider: _navigationProvider,
               createLadderEasyProvider: createLadderEasyProvider,
               value: _stateProvider, // Replace with the correct value object
             ),
-          ),
+            context,
+            height: 500
         );
 
         _navigationProvider.selectedIndex = 4;

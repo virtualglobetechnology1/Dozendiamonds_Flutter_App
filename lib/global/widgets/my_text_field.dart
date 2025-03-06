@@ -58,6 +58,7 @@ class MyTextField extends StatefulWidget {
   final AutovalidateMode autovalidateMode;
 
   final MobileNumberCodeModel selectedCountryCode;
+  final prefixText;
 
   MyTextField({
     required this.labelText,
@@ -112,6 +113,7 @@ class MyTextField extends StatefulWidget {
     this.textInputFormatters,
     this.currencyFormat = false,
     this.autovalidateMode = AutovalidateMode.disabled,
+    this.prefixText = "",
   });
 
   @override
@@ -205,6 +207,8 @@ class _MyTextFieldState extends State<MyTextField> {
                       ? this.widget.textStyle
                       : TextStyle(color: Colors.white),
               contentPadding: this.widget.contentPadding,
+              prefixText: this.widget.prefixText,
+              prefixStyle: this.widget.textStyle,
               prefixIcon: widget.isForPhoneNumber
                   ? Padding(
                       padding: const EdgeInsets.symmetric(

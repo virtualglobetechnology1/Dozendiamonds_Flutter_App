@@ -108,7 +108,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
 
   Future<void> prepareScreen() async {
     searchProvider = Provider.of<SearchProvider>(context, listen: false);
-    await searchProvider.fetchWatchList();
+    searchProvider.fetchWatchList();
     await searchProvider.getSelectedStockList(_currencyConstantsProvider!);
     searchProvider.searchingStockByNameNew(searchProvider.currentPage);
     searchProvider.getSectorList();
@@ -1630,6 +1630,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
 
   Widget buildFilterBottomSheet(BuildContext context, double screenWidth) {
     return Container(
+      width: screenWidth,
       decoration: BoxDecoration(
         color: Color(0xff2c2c31),
         borderRadius: BorderRadius.only(

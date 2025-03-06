@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+// Import necessary files
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/global/constants/data_string.dart';
 import 'package:dozen_diamond/generic_socket/screens/blockScreen.dart';
@@ -15,7 +16,12 @@ import 'package:dozen_diamond/socket_manager/stateManagement/web_socket_service_
 import '../../ZI_Search/screens/ladder_intro_screen1.dart';
 import '../../ZI_Search/screens/search_page_new.dart';
 import '../../ZI_Search/screens/stock_by_sector_page_new.dart';
+import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../ZZZZ_main/stateManagement/notification_provider.dart';
+import '../../create_ladder_detailed/screens/createladderSelectStock_new.dart';
+import '../../depositories_verification/screens/in_progress_dialog.dart';
+import '../../depositories_verification/screens/not_authorized_dialog.dart';
+import '../../depositories_verification/stateManagement/depositories_verification_provider.dart';
 import '../../global/screens/no_internet_screen.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
 import '../../monitor/screens/monitor_screen.dart';
@@ -73,14 +79,23 @@ class CommonScreen extends StatefulWidget {
 
 class _CommonScreenState extends State<CommonScreen> {
   int selectedIndex = 0;
+  bool isBlocked = false;
   String deviceUniqueId = "";
   late NavigationProvider navigationProvider;
   late WebSocketServiceProvider webSocketServiceProvider;
   final DataStrings dataStrings = DataStrings();
 
+  late NotificationProvider notificationProvider =
+      Provider.of<NotificationProvider>(context);
   late ConnectivityProvider connectivityProvider;
+  late TradeMainProvider tradeMainProvider;
+  late DepositoriesVerificationProvider depositoriesVerificationProvider;
 
   List get pages => [
+        // AddFunds(
+        //   updateIndex: navigationProvider.onItemTapped,
+        //   isAuthenticationPresent: true,
+        // ),
         AddFundsNew(
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
@@ -94,8 +109,10 @@ class _CommonScreenState extends State<CommonScreen> {
           selectedTicker: widget.selectedTicker,
         ),
         SelectAnalysisType(),
+        // SearchPage(updateIndex: () {}, refreshProviderState: true),
         SearchPageNew(updateIndex: () {}, refreshProviderState: true),
-        CreateLadderSelectStock(),
+        // CreateLadderSelectStock(),
+        CreateLadderSelectStockNew(),
         CreateLadder2(),
         CreateLadder3(),
         CreateLadder4(),
@@ -110,6 +127,10 @@ class _CommonScreenState extends State<CommonScreen> {
         AdjustStepSizeScreen(),
         AdjustOrderSizeScreen(),
         MoveFundsToLadderScreen(),
+        // WatchlistScreen(
+        //   updateIndex: navigationProvider.onItemTapped,
+        //   isAuthenticationPresent: true,
+        // ),
         WatchlistScreenNew(
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
@@ -118,27 +139,76 @@ class _CommonScreenState extends State<CommonScreen> {
         MonitorScreen(
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
-        ),
+        ), // 20
         StrategiesScreen(
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
-        ),
-        LadderIntroScreen1(updateIndex: () {}, refreshProviderState: true),
+        ), // 21
+
+        LadderIntroScreen1(updateIndex: () {}, refreshProviderState: true), //22
       ];
 
   @override
   void initState() {
     super.initState();
-
+    _checkIfBlocked(); // Async check for block status
     WidgetsBinding.instance.addPostFrameCallback((_) {
       webSocketServiceProvider =
           Provider.of<WebSocketServiceProvider>(context, listen: false);
       webSocketServiceProvider.startFetching();
       AppConfigProvider appConfigProvider =
           Provider.of<AppConfigProvider>(context, listen: false);
-      appConfigProvider.getAppConfig();
+
       webSocketServiceProvider.accountBlockage();
+
+      Provider.of<WebSocketServiceProvider>(context, listen: false)
+          .startFetching();
+      appConfigProvider.getAppConfig().then((onValue) {
+        // if(Platform.isIOS || Platform.isAndroid) {
+        //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+        //   appConfigProvider.handleAppUpdate(context);
+        // }
+      });
+
+      print("before calling getDes");
+
+      tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: true);
+      depositoriesVerificationProvider =
+          Provider.of<DepositoriesVerificationProvider>(context, listen: false);
+      depositoriesVerificationProvider
+          .getDepositoriesVerificationStatus()
+          .then((onValue) {
+        // if(Platform.isIOS || Platform.isAndroid) {
+        //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+        //   appConfigProvider.handleAppUpdate(context);
+        // }
+
+        if (depositoriesVerificationProvider.depositoriesVerificationStatus !=
+            "authorized") {
+          tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
+
+          if (tradeMainProvider.tradingOptions ==
+              TradingOptions.tradingWithRealCash) {
+            showDialog(
+                context: context,
+                builder: (ctx) => NotAuthorizedDialog(),
+                // builder: (ctx) => InProgressDialog(),
+                barrierDismissible: false);
+          }
+        }
+      });
+
+      notificationProvider =
+          Provider.of<NotificationProvider>(context, listen: false);
     });
+  }
+
+  Future<void> _checkIfBlocked() async {
+    deviceUniqueId = await GenericRestApiService().getPlatformUniqueId();
+    isBlocked =
+        await GenericRestApiService().genericSocketRestService(deviceUniqueId);
+    print("isBlocked is here $isBlocked");
+    setState(() {}); // Update UI based on block status
   }
 
   @override
@@ -149,6 +219,8 @@ class _CommonScreenState extends State<CommonScreen> {
 
     connectivityProvider =
         Provider.of<ConnectivityProvider>(context, listen: true);
+    depositoriesVerificationProvider =
+        Provider.of<DepositoriesVerificationProvider>(context, listen: true);
 
     print(
         "these is the socketProvider ${webSocketServiceProvider.isBlocked} and ${webSocketServiceProvider.showAnotherLoginButton}");
