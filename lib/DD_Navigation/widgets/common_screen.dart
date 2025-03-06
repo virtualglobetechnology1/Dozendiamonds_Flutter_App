@@ -149,19 +149,19 @@ class _CommonScreenState extends State<CommonScreen> {
 
   @override
   void initState() {
-
     super.initState();
     _checkIfBlocked(); // Async check for block status
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      webSocketServiceProvider =
+          Provider.of<WebSocketServiceProvider>(context, listen: false);
+      webSocketServiceProvider.startFetching();
+      AppConfigProvider appConfigProvider =
+      Provider.of<AppConfigProvider>(context, listen: false);
+
+      webSocketServiceProvider.accountBlockage();
+
       Provider.of<WebSocketServiceProvider>(context, listen: false)
           .startFetching();
-
-      AppConfigProvider appConfigProvider =
-          Provider.of<AppConfigProvider>(context, listen: false);
-
-      //
-
-
       appConfigProvider.getAppConfig().then((onValue){
         // if(Platform.isIOS || Platform.isAndroid) {
         //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
@@ -199,6 +199,7 @@ class _CommonScreenState extends State<CommonScreen> {
       });
 
       notificationProvider = Provider.of<NotificationProvider>(context, listen: false);
+
     });
   }
 
@@ -219,38 +220,42 @@ class _CommonScreenState extends State<CommonScreen> {
     connectivityProvider = Provider.of<ConnectivityProvider>(context, listen: true);
     depositoriesVerificationProvider = Provider.of<DepositoriesVerificationProvider>(context, listen: true);
 
-    if (webSocketServiceProvider.isBlocked) {
-      return Scaffold(body: AccountBlockedScreen()); // Blocked account screen
-    }
+    print(
+        "these is the socketProvider ${webSocketServiceProvider.isBlocked} and ${webSocketServiceProvider.showAnotherLoginButton}");
 
     return
-      // (connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||
-      //   connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
-      //   connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
-      //   connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn))?
-    (true)?Scaffold(
-      backgroundColor: const Color(0xFF15181F),
-      drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-      body: Stack(
-        children: [
-          Column(
-            children: [
-              Expanded(
-                child: pages[navigationProvider.selectedIndex], // Main content
-              ),
-              // const BottomNavigationbar(), // Bottom navigation bar
-              const BottomNavBarNew(), // Bottom navigation bar
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Text(
-              (kIsWeb == true) ? "${dataStrings.version}" : "",
-              style: const TextStyle(fontSize: 22, color: Colors.white),
-            ),
-          ),
-        ],
-      ),
-    ):NoInternetScreen();
+        // (connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||
+        //   connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
+        //   connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
+        //   connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn))?
+        (true)
+            ? (webSocketServiceProvider.isBlocked)
+                ? Scaffold(body: AccountBlockedScreen())
+                : Scaffold(
+                    backgroundColor: const Color(0xFF15181F),
+                    drawer:
+                        NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                    body: Stack(
+                      children: [
+                        Column(
+                          children: [
+                            Expanded(
+                              child: pages[navigationProvider.selectedIndex],
+                            ),
+                            const BottomNavBarNew(),
+                          ],
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Text(
+                            (kIsWeb == true) ? "${dataStrings.version}" : "",
+                            style: const TextStyle(
+                                fontSize: 22, color: Colors.white),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+            : NoInternetScreen();
   }
 }
