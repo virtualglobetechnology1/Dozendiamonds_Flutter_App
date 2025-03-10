@@ -4,6 +4,7 @@ import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/create_ladder/screens/show_ladder_creation_option_dialog.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/create_ladder_detailed/models/ladder_creation_screen1.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/ladder_creation_tickers_response.dart';
 import 'package:dozen_diamond/create_ladder_detailed/models/ladder_details_request.dart';
 import 'package:dozen_diamond/create_ladder_detailed/models/ladder_details_response.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
@@ -60,7 +61,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
   );
   bool _isBtnClicked = false;
 
-  LaddersDetail? ladderDetails;
+  Map<String, LaddersDetail>? ladderDetails = {};
 
   double minFontSize = 14;
 
@@ -127,14 +128,17 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
     }
   }
 
-  Future<void> _getLadderDetails(
+  Future<LadderDetailsResponse> _getLadderDetails(
       LadderDetailsRequest ladderDetailsRequest) async {
     try {
       LadderDetailsResponse value =
       await RestApiService().getLadderDetails(ladderDetailsRequest);
-      ladderDetails = value!.laddersDetail;
+      ladderDetails![ladderDetailsRequest.ladId!.toString()] = value!.laddersDetail!;
+      createLadderProvider.existingLadderExpandedBool[ladderDetailsRequest.ladId!.toString()] = false;
+      return value!; // ladderDetails = value!.laddersDetail;
     } on HttpApiException catch (err) {
       print(err.errorTitle);
+      return LadderDetailsResponse();
     }
   }
 
@@ -708,270 +712,327 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
         borderRadius: 10,
         child: Padding(
           padding: const EdgeInsets.all(12.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          child: Column(
             children: [
-              Column(
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    width: screenWidth * 0.7,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          stockLadderProvData.clpTicker ?? "Stock name NA",
-                          style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w400,
-                            fontSize: 14,
-                            color: Color(0xfff0f0f0),
-                          ),
-                        ),
-
-                        (showEditPriceField[stockListIndex])
-                            ? Row(
-                            children: [
-                              Container(
-                                height: 30,
-                                width:
-                                130, // Adjust the width of the TextFormField here
-                                child: TextFormField(
-                                  controller:
-                                  stockLadderProvData.clpInitialPurchasePrice,
-                                  inputFormatters: <TextInputFormatter>[
-                                    FilteringTextInputFormatter.allow(
-                                      // RegExp(r'^[0-9,\.]+$'),
-                                      RegExp(r'^\d{1,9}(,\d{9})*(\.\d*)?$'),
-                                    ),
-                                    // NumberToCurrencyFormatter()
-                                  ],
-                                  keyboardType: TextInputType.number,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                      color: (themeProvider.defaultTheme)
-                                          ? Colors.black
-                                          : Colors.white), // Text color is white
-                                  decoration:
-                                  cashAllocatedTextFormFieldDecoration.copyWith(
-                                    fillColor: (themeProvider.defaultTheme)
-                                        ? Colors.white
-                                        : Colors.transparent,
-                                    filled: true,
-                                    prefixIcon: Padding(
-                                      padding: const EdgeInsets.only(
-                                          left: 4.0, right: 0.0),
-                                      child: CurrencyIcon(
-                                        color: (themeProvider.defaultTheme)
-                                            ? Colors.black
-                                            : Colors.white,
-                                        size: 15,
-                                      ),
-                                    ), // White icon
-                                    hintText: 'Enter price',
-
-                                    hintStyle: TextStyle(
-                                        color: (themeProvider.defaultTheme)
-                                            ? Colors.black
-                                            : Colors.white), // White hint text
-                                    enabledBorder: OutlineInputBorder(
-                                      borderSide: BorderSide(
-                                          color: (themeProvider.defaultTheme)
-                                              ? Colors.white
-                                              : Colors
-                                              .white), // White border when enabled
-                                    ),
-
-                                    border: OutlineInputBorder(),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderSide: BorderSide(
-                                          color: (themeProvider.defaultTheme)
-                                              ? Colors.white
-                                              : Colors
-                                              .white), // White border when focused
-                                    ),
-                                    contentPadding: EdgeInsets
-                                        .zero, // Remove padding inside the TextFormField
-                                  ),
-                                  onChanged: (value) {},
-                                  onFieldSubmitted: (value) {},
-                                ),
-                              ),
-                              SizedBox(width: 5),
-                              InkWell(
-                                  onTap: () {
-                                    setState(() {
-                                      showEditPriceField[stockListIndex] = false;
-                                    });
-                                  },
-                                  child: Icon(
-                                    Icons.close,
-                                    size: 20,
-                                  ))
-                            ])
-                            : Row(
+                  Column(
+                    children: [
+                      Container(
+                        width: screenWidth * 0.7,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              stockLadderProvData.clpInitialPurchasePrice!.text,
+                              stockLadderProvData.clpTicker ?? "Stock name NA",
                               style: GoogleFonts.poppins(
                                 fontWeight: FontWeight.w400,
                                 fontSize: 14,
                                 color: Color(0xfff0f0f0),
                               ),
                             ),
-                            SizedBox(width: 5),
-                            InkWell(
-                                onTap: () {
-                                  setState(() {
-                                    showEditPriceField[stockListIndex] = true;
-                                  });
-                                },
-                                child: Icon(
-                                    Icons.edit,
-                                    size: 16,
-                                  color: Color(0xffa2b0bc),
-                                ))
-                          ],
-                        )
-                      ]
-                    ),
-                  ),
 
-                  SizedBox(
-                    height: 10,
-                  ),
+                            (showEditPriceField[stockListIndex])
+                                ? Row(
+                                children: [
+                                  Container(
+                                    height: 30,
+                                    width:
+                                    130, // Adjust the width of the TextFormField here
+                                    child: TextFormField(
+                                      controller:
+                                      stockLadderProvData.clpInitialPurchasePrice,
+                                      inputFormatters: <TextInputFormatter>[
+                                        FilteringTextInputFormatter.allow(
+                                          // RegExp(r'^[0-9,\.]+$'),
+                                          RegExp(r'^\d{1,9}(,\d{9})*(\.\d*)?$'),
+                                        ),
+                                        // NumberToCurrencyFormatter()
+                                      ],
+                                      keyboardType: TextInputType.number,
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                          color: (themeProvider.defaultTheme)
+                                              ? Colors.black
+                                              : Colors.white), // Text color is white
+                                      decoration:
+                                      cashAllocatedTextFormFieldDecoration.copyWith(
+                                        fillColor: (themeProvider.defaultTheme)
+                                            ? Colors.white
+                                            : Colors.transparent,
+                                        filled: true,
+                                        prefixIcon: Padding(
+                                          padding: const EdgeInsets.only(
+                                              left: 4.0, right: 0.0),
+                                          child: CurrencyIcon(
+                                            color: (themeProvider.defaultTheme)
+                                                ? Colors.black
+                                                : Colors.white,
+                                            size: 15,
+                                          ),
+                                        ), // White icon
+                                        hintText: 'Enter price',
 
-                  Container(
-                    width: screenWidth * 0.7,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "${TranslationKeys.cashAllocated}:",
-                          style: GoogleFonts.poppins(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w300,
-                            color: Color(0xfff0f0f0)
-                          )
+                                        hintStyle: TextStyle(
+                                            color: (themeProvider.defaultTheme)
+                                                ? Colors.black
+                                                : Colors.white), // White hint text
+                                        enabledBorder: OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                              color: (themeProvider.defaultTheme)
+                                                  ? Colors.white
+                                                  : Colors
+                                                  .white), // White border when enabled
+                                        ),
+
+                                        border: OutlineInputBorder(),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                              color: (themeProvider.defaultTheme)
+                                                  ? Colors.white
+                                                  : Colors
+                                                  .white), // White border when focused
+                                        ),
+                                        contentPadding: EdgeInsets
+                                            .zero, // Remove padding inside the TextFormField
+                                      ),
+                                      onChanged: (value) {},
+                                      onFieldSubmitted: (value) {},
+                                    ),
+                                  ),
+                                  SizedBox(width: 5),
+                                  InkWell(
+                                      onTap: () {
+                                        setState(() {
+                                          showEditPriceField[stockListIndex] = false;
+                                        });
+                                      },
+                                      child: Icon(
+                                        Icons.close,
+                                        size: 20,
+                                      ))
+                                ])
+                                : Row(
+                              children: [
+                                Text(
+                                  stockLadderProvData.clpInitialPurchasePrice!.text,
+                                  style: GoogleFonts.poppins(
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 14,
+                                    color: Color(0xfff0f0f0),
+                                  ),
+                                ),
+                                SizedBox(width: 5),
+                                InkWell(
+                                    onTap: () {
+                                      setState(() {
+                                        showEditPriceField[stockListIndex] = true;
+                                      });
+                                    },
+                                    child: Icon(
+                                        Icons.edit,
+                                        size: 16,
+                                      color: Color(0xffa2b0bc),
+                                    ))
+                              ],
+                            )
+                          ]
                         ),
+                      ),
 
-                        SizedBox(
-                          height: 30,
-                          width: screenWidth * 0.3,
-                          child: MyTextField(
-                            labelText: "",
-                            maxLength: 14,
-                            elevation: 0,
-                            controller: stateProvider
-                                ?.cashAllocatedControllerList[listofData[stockListIndex].clpTickerId],
-                            textInputFormatters: <TextInputFormatter>[
-                              FilteringTextInputFormatter.allow(
-                                RegExp(r'^[0-9,\.]+$'),
-                              ),
-                              NumberToCurrencyFormatter()
-                            ],
-                            keyboardType: TextInputType.number,
-                            textStyle: GoogleFonts.poppins(
-                              fontWeight: FontWeight.w400,
-                              fontSize: 14,
-                              color: Color(0xfff0f0f0),
+                      SizedBox(
+                        height: 10,
+                      ),
+
+                      Container(
+                        width: screenWidth * 0.7,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              "${TranslationKeys.cashAllocated}:",
+                              style: GoogleFonts.poppins(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w300,
+                                color: Color(0xfff0f0f0)
+                              )
                             ),
-                            borderColor: Color(0xff2c2c31),
-                            margin: EdgeInsets.zero,
-                            contentPadding: EdgeInsets.only(left: 12, bottom: 5),
-                            focusedBorderColor: Color(0xff5cbbff),
-                            showLeadingWidget: false  ,
-                            showTrailingWidget: false,
 
-                            prefixText: currencyConstants.currency,
+                            SizedBox(
+                              height: 30,
+                              width: screenWidth * 0.3,
+                              child: MyTextField(
+                                labelText: "",
+                                maxLength: 14,
+                                elevation: 0,
+                                controller: stateProvider
+                                    ?.cashAllocatedControllerList[listofData[stockListIndex].clpTickerId],
+                                textInputFormatters: <TextInputFormatter>[
+                                  FilteringTextInputFormatter.allow(
+                                    RegExp(r'^[0-9,\.]+$'),
+                                  ),
+                                  NumberToCurrencyFormatter()
+                                ],
+                                keyboardType: TextInputType.number,
+                                textStyle: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14,
+                                  color: Color(0xfff0f0f0),
+                                ),
+                                borderColor: Color(0xff2c2c31),
+                                margin: EdgeInsets.zero,
+                                contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                                focusedBorderColor: Color(0xff5cbbff),
+                                showLeadingWidget: false  ,
+                                showTrailingWidget: false,
 
-                            counterText: "",
-                            borderRadius: 8,
-                            hintText: '',
-                            onChanged: (value) {
-                              double sum = 0;
+                                prefixText: currencyConstants.currency,
 
-                              // Loop through all the controllers and sum the values
-                              for (int i = 0;
-                              i < stateProvider!.cashAllocatedControllerList.length;
-                              i++) {
-                                String textValue =
-                                    stateProvider?.cashAllocatedControllerList[listofData[i].clpTickerId]!.text ??
-                                        "0.0";
-                                print("Text value at index $i: ${textValue.runtimeType}");
+                                counterText: "",
+                                borderRadius: 8,
+                                hintText: '',
+                                onChanged: (value) {
+                                  double sum = 0;
 
-                                double parsedValue =
-                                    double.tryParse(textValue.replaceAll(",", "")) ?? 0.0;
+                                  // Loop through all the controllers and sum the values
+                                  for (int i = 0;
+                                  i < stateProvider!.cashAllocatedControllerList.length;
+                                  i++) {
+                                    String textValue =
+                                        stateProvider?.cashAllocatedControllerList[listofData[i].clpTickerId]!.text ??
+                                            "0.0";
+                                    print("Text value at index $i: ${textValue.runtimeType}");
 
-                                sum += parsedValue;
-                                stateProvider?.updateSumOfAssignedCashForLadder = sum;
-                                print("Parsed value: $parsedValue");
-                                if (sum >
-                                    (stateProvider!.accountCashForNewLadders ?? 0.0)) {
-                                  stateProvider!.insufficientCashAllocated = true;
-                                } else {
-                                  stateProvider!.insufficientCashAllocated = false;
-                                }
-                              }
+                                    double parsedValue =
+                                        double.tryParse(textValue.replaceAll(",", "")) ?? 0.0;
 
-                              // Check if the sum exceeds the limit
-                              if (stateProvider!.sumOfAssignedCashForLadder! >
-                                  (stateProvider?.accountCashForNewLadders ?? 0.0)) {
-                                stateProvider!.isLimitExceeding = true;
-                              } else {
-                                stateProvider!.isLimitExceeding = false;
-                              }
-                            },
-                            onFieldSubmitted: (value) {
-                              if (!value.contains('.')) {
-                                // Add .00 if the number doesn't have decimal points
-                                stateProvider?.cashAllocatedControllerList[stockLadderProvData.clpTickerId]!
-                                    .text = value + ".00";
-                              } else if (RegExp(r'^\d+(\.\d{1})$').hasMatch(value)) {
-                                // Add one zero if the number has only one decimal digit
-                                stateProvider?.cashAllocatedControllerList[stockLadderProvData.clpTickerId]!
-                                    .text = value + "0";
-                              }
-                            },
-                          ),
-                        )
-                      ],
+                                    sum += parsedValue;
+                                    stateProvider?.updateSumOfAssignedCashForLadder = sum;
+                                    print("Parsed value: $parsedValue");
+                                    if (sum >
+                                        (stateProvider!.accountCashForNewLadders ?? 0.0)) {
+                                      stateProvider!.insufficientCashAllocated = true;
+                                    } else {
+                                      stateProvider!.insufficientCashAllocated = false;
+                                    }
+                                  }
+
+                                  // Check if the sum exceeds the limit
+                                  if (stateProvider!.sumOfAssignedCashForLadder! >
+                                      (stateProvider?.accountCashForNewLadders ?? 0.0)) {
+                                    stateProvider!.isLimitExceeding = true;
+                                  } else {
+                                    stateProvider!.isLimitExceeding = false;
+                                  }
+                                },
+                                onFieldSubmitted: (value) {
+                                  if (!value.contains('.')) {
+                                    // Add .00 if the number doesn't have decimal points
+                                    stateProvider?.cashAllocatedControllerList[stockLadderProvData.clpTickerId]!
+                                        .text = value + ".00";
+                                  } else if (RegExp(r'^\d+(\.\d{1})$').hasMatch(value)) {
+                                    // Add one zero if the number has only one decimal digit
+                                    stateProvider?.cashAllocatedControllerList[stockLadderProvData.clpTickerId]!
+                                        .text = value + "0";
+                                  }
+                                },
+                              ),
+                            )
+                          ],
+                        ),
+                      )
+                    ] // Icon(
+                    //   Icons.drag_indicator,
+                    //   size: 18,
+                    //   color: Color(0xffa2b0bc),
+                    // ),
+                  ),
+
+                  (kIsWeb == false)?Icon(
+                    Icons.drag_indicator,
+                    size: 18,
+                    color: Color(0xffa2b0bc),
+                  ):Container(),
+
+
+
+                  InkWell(
+                    onTap: () {
+                      if (listofData.length == 1) {
+                        stateProvider!
+                            .removeSingleStockAndLadders(stockListIndex);
+                        _navigationProvider.selectedIndex = 3;
+                      } else {
+                        stateProvider!
+                            .removeSingleStockAndLadders(stockListIndex);
+                      }
+                    },
+                    child: Icon(
+                      Icons.close,
+                      size: 18,
+                      color: Color(0xffa2b0bc),
                     ),
                   )
-                ] // Icon(
-                //   Icons.drag_indicator,
-                //   size: 18,
-                //   color: Color(0xffa2b0bc),
-                // ),
+                ],
               ),
 
-              (kIsWeb == false)?Icon(
-                Icons.drag_indicator,
-                size: 18,
-                color: Color(0xffa2b0bc),
-              ):Container(),
-
-
-
-              InkWell(
-                onTap: () {
-                  if (listofData.length == 1) {
-                    stateProvider!
-                        .removeSingleStockAndLadders(stockListIndex);
-                    _navigationProvider.selectedIndex = 3;
-                  } else {
-                    stateProvider!
-                        .removeSingleStockAndLadders(stockListIndex);
-                  }
-                },
-                child: Icon(
-                  Icons.close,
-                  size: 18,
-                  color: Color(0xffa2b0bc),
-                ),
-              )
+              (stockLadderProvData.ladderDetails == null)
+                  ?Container()
+                  :(stockLadderProvData.ladderDetails!.length > 0)
+                  ?Padding(
+                    padding: const EdgeInsets.only(top: 10.0),
+                    child: buildReviewLadderTextSection(context, screenWidth, stockLadderProvData,),
+                  )
+                  :Container()
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget buildReviewLadderTextSection(BuildContext context, double screenWidth, LadderCreationScreen1 stockLadderProvData,) {
+    for(int i=0; i<stockLadderProvData.ladderDetails!.length; i++) {
+      ladderDetails!.clear();
+      _getLadderDetails(LadderDetailsRequest(
+          ladId: stockLadderProvData
+              .ladderDetails?[i].ladId));
+    }
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.max,
+      children: [
+        Text(
+          "${stockLadderProvData.ladderDetails!.length} ${TranslationKeys.laddersAlreadyCreated} ",
+          style: GoogleFonts.poppins(
+              fontWeight: FontWeight.w300,
+              fontSize: 12,
+              color: Color(0xffa2b0bc)
+          ),
+        ),
+
+        InkWell(
+          onTap: () {
+            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                buildReviewLadderBottomSheet(
+                  context, screenWidth, stockLadderProvData,
+                ),
+                context,
+                height: 400
+            );
+          },
+          child: Text(
+            " ${TranslationKeys.view}",
+            style: GoogleFonts.poppins(
+                fontWeight: FontWeight.w600,
+                fontSize: 12,
+                color: Color(0xff47b2ff)
+            ),
+          ),
+        )
+      ],
     );
   }
 
@@ -1046,6 +1107,497 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
           ),
         ],
       ),
+    );
+  }
+
+  Widget buildReviewLadderBottomSheet(BuildContext context, double screenWidth, LadderCreationScreen1 stockLadderProvData) {
+
+    return Container(
+      width: screenWidth,
+      decoration: BoxDecoration(
+        color: Color(0xff2c2c31),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      child: StatefulBuilder(
+          builder: (context, setState) {
+          return Column(
+            children: [
+
+              SizedBox(
+                height: 20,
+              ),
+
+              Padding(
+                padding: const EdgeInsets.only(left: 16, right: 16),
+                child: Row(
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Text(
+                      "${TranslationKeys.existingLadders} (${stockLadderProvData.ladderDetails!.length})",
+                      style: TextStyle(
+                        fontFamily: 'Britanica',
+                        fontSize: 18,
+                        fontWeight: FontWeight.w400,
+                        color: Color(0xfff0f0f0),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              SizedBox(
+                height: 5,
+              ),
+
+              Padding(
+                padding: const EdgeInsets.only(left: 10, right: 10.0),
+                child: Divider(
+                  thickness: 1,
+                  color: Color(0xff808083),
+                ),
+              ),
+
+              SizedBox(
+                height: 8,
+              ),
+
+              Padding(
+                padding: const EdgeInsets.only(left: 16.0, right: 16),
+                child: Row(
+                  mainAxisSize: MainAxisSize.max,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(left: 20.0),
+                      child: Text(
+                        "${TranslationKeys.stock}",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w400,
+                          fontSize: 14,
+                          color: Color(0xfff0f0f0),
+                        ),
+                      ),
+                    ),
+
+                    Padding(
+                      padding: const EdgeInsets.only(right: 20.0),
+                      child: Text(
+                        "${stockLadderProvData.clpTicker}-${stockLadderProvData.clpTickerId}",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w400,
+                          fontSize: 14,
+                          color: Color(0xfff0f0f0),
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+
+              SizedBox(
+                height: 15,
+              ),
+
+              Padding(
+                padding: const EdgeInsets.only(left: 16, right: 16.0),
+                child: Container(
+                  height: 200,
+                  width: screenWidth,
+                  child: ListView.separated(
+                    itemCount: stockLadderProvData.ladderDetails!.length, // Number of items in the list
+                    itemBuilder: (context, index) {
+
+                      // ladderDetails = value!.laddersDetail;
+                      // _getLadderDetails(LadderDetailsRequest(
+                      //     ladId: stockLadderProvData
+                      //         .ladderDetails?[index].ladId));
+
+                      return buildExistingLaddersCard(
+                          context,
+                          screenWidth,
+                          index,
+                          ladderDetails![stockLadderProvData.ladderDetails?[index].ladId!.toString()]!,
+                          stockLadderProvData.ladderDetails?[index].ladId!.toString() ?? ""
+                      ); //ladderDetails!);
+                    },
+                    separatorBuilder: (context, index) {
+                      return SizedBox(
+                        height: 10,
+                      );
+                    },
+                  ),
+                ),
+              ),
+
+              SizedBox(
+                height: 15,
+              ),
+
+              Padding(
+                padding: const EdgeInsets.only(left: 16, right: 16.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    CustomContainer(
+                      padding: 0,
+                      paddingEdge: EdgeInsets.zero,
+                      margin: EdgeInsets.zero,
+                      borderRadius: 12,
+                      backgroundColor: (false)
+                          ?Color(0xffa8a8a8):Color(0xfff0f0f0),
+                      onTap: () async {
+                        Navigator.pop(context);
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 18, right: 18, top: 8, bottom: 8.0),
+                        child: Text(
+                            TranslationKeys.okay,
+                            style: GoogleFonts.poppins(
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w500,
+                              color: (false)
+                                  ?Color(0xfff0f0f0)
+                                  :Color(0xff000000),
+                            )
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              )
+            ],
+          );
+        }
+      ),
+    );
+  }
+
+  Widget buildExistingLaddersCard(
+      BuildContext context,
+      double screenWidth,
+      int index,
+      LaddersDetail ladderDetailss,
+      String ladId
+      ) {
+    return Consumer<CreateLadderProvider>(
+        builder: (context, createLadderProviderConsumer, child) {
+        return CustomContainer(
+          paddingEdge: EdgeInsets.zero,
+          padding: 0,
+          margin: EdgeInsets.zero,
+          backgroundColor: Color(0xff1d1d1f),
+          borderRadius: 10,
+          borderWidth: 0,
+          onTap: () {
+            print("below is after on click");
+            print(ladId);
+            print(createLadderProviderConsumer.existingLadderExpandedBool[ladId]);
+
+            if(createLadderProviderConsumer.existingLadderExpandedBool[ladId] == false) {
+              print("inside if");
+              setState(() {
+                createLadderProviderConsumer.existingLadderExpandedBool[ladId] = true;
+              });
+
+            } else {
+              print("inside else");
+              setState(() {
+                createLadderProviderConsumer.existingLadderExpandedBool[ladId] = false;
+              });
+
+            }
+
+            print("after changing value");
+            print(createLadderProviderConsumer.existingLadderExpandedBool[ladId]);
+
+          },
+          child: Padding(
+            padding: const EdgeInsets.only(left: 16, right: 16, top: 12, bottom: 12.0),
+            child: Column(
+              children: [
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: screenWidth * 0.75,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    "${TranslationKeys.ladder} 00${index+1} ",
+                                    style: GoogleFonts.poppins(
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 14,
+                                      color: Color(0xfff0f0f0)
+                                    ),
+                                  ),
+                                  Text(
+                                    "(${ladderDetailss.ladStatus ?? ""})",
+                                    // " (${TranslationKeys.active})",
+                                    style: GoogleFonts.poppins(
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 12,
+                                        color: Color(0xffa2b0bc)
+                                    ),
+                                  )
+                                ],
+                              ),
+
+                              Text(
+                                "${TranslationKeys.currentPrice}: ${amountToInrFormat(context, double.parse(ladderDetailss.ladInitialPurchasePrice ?? "0.0"))}",
+                                style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 14,
+                                  color: Color(0xff47b2ff),
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+
+                        SizedBox(
+                          height: 10,
+                        ),
+
+                        Container(
+                          width: screenWidth * 0.75,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "${TranslationKeys.cashAllocated}",
+                                style: GoogleFonts.poppins(
+                                    fontWeight: FontWeight.w300,
+                                    fontSize: 14,
+                                    color: Color(0xffa2b0bc)
+                                ),
+                              ),
+
+                              Text(
+                                "${amountToInrFormat(context, double.parse(ladderDetailss.ladCashInitialAllocated ?? "0.0"))}",
+                                style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14,
+                                  color: Color(0xfff0f0f0),
+                                ),
+                              )
+                            ],
+                          ),
+                        )
+                      ],
+                    ),
+
+                    (createLadderProviderConsumer.existingLadderExpandedBool[ladId] == true)?Icon(
+                      Icons.keyboard_arrow_up_outlined
+                    ):Icon(
+                        Icons.keyboard_arrow_down_outlined
+                    )
+                  ],
+                ),
+
+                (createLadderProviderConsumer.existingLadderExpandedBool[ladId] == true)?SizedBox(
+                  height: 10,
+                ):Container(),
+
+                (createLadderProviderConsumer.existingLadderExpandedBool[ladId] == true)?Column(
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: screenWidth * 0.75,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "${TranslationKeys.initialBuyQuantity}",
+                                style: GoogleFonts.poppins(
+                                    fontWeight: FontWeight.w300,
+                                    fontSize: 14,
+                                    color: Color(0xffa2b0bc)
+                                ),
+                              ),
+
+                              Text(
+                                "${ladderDetailss.ladInitialBuyQuantity ?? "0.0"}",
+                                style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14,
+                                  color: Color(0xfff0f0f0),
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    SizedBox(
+                      height: 10,
+                    ),
+
+                    Row(
+                      children: [
+                        Container(
+                          width: screenWidth * 0.75,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "${TranslationKeys.targetPrice}",
+                                style: GoogleFonts.poppins(
+                                    fontWeight: FontWeight.w300,
+                                    fontSize: 14,
+                                    color: Color(0xffa2b0bc)
+                                ),
+                              ),
+
+                              Text(
+                                "${amountToInrFormat(context, double.parse(ladderDetailss.ladTargetPrice ?? "0.0"))}",
+                                style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14,
+                                  color: Color(0xfff0f0f0),
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+
+
+                      ],
+                    ),
+
+                    SizedBox(
+                      height: 10,
+                    ),
+
+                    Row(
+                      children: [
+                        Container(
+                          width: screenWidth * 0.75,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "${TranslationKeys.minimumPrice}",
+                                style: GoogleFonts.poppins(
+                                    fontWeight: FontWeight.w300,
+                                    fontSize: 14,
+                                    color: Color(0xffa2b0bc)
+                                ),
+                              ),
+
+                              Text(
+                                "${amountToInrFormat(context, double.parse(ladderDetailss.ladMinimumPrice ?? "0.0"))}",
+                                style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14,
+                                  color: Color(0xfff0f0f0),
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    SizedBox(
+                      height: 10,
+                    ),
+
+                    Row(
+                      children: [
+                        Container(
+                          width: screenWidth * 0.75,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "${TranslationKeys.stepSize}",
+                                style: GoogleFonts.poppins(
+                                    fontWeight: FontWeight.w300,
+                                    fontSize: 14,
+                                    color: Color(0xffa2b0bc)
+                                ),
+                              ),
+
+                              Text(
+                                "${amountToInrFormat(context, double.parse(ladderDetailss.ladStepSize ?? "0.0"))}",
+                                style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14,
+                                  color: Color(0xfff0f0f0),
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+
+
+                      ],
+                    ),
+
+                    SizedBox(
+                      height: 10,
+                    ),
+
+                    Row(
+                      children: [
+                        Container(
+                          width: screenWidth * 0.75,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "${TranslationKeys.defaultBuySellQuantity}",
+                                style: GoogleFonts.poppins(
+                                    fontWeight: FontWeight.w300,
+                                    fontSize: 14,
+                                    color: Color(0xffa2b0bc)
+                                ),
+                              ),
+
+                              Text(
+                                "${ladderDetailss.ladDefaultBuySellQuantity ?? "0"}",
+                                style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14,
+                                  color: Color(0xfff0f0f0),
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+
+
+                      ],
+                    ),
+
+                    SizedBox(
+                      height: 10,
+                    ),
+                  ],
+                ):Container(),
+
+
+
+
+              ],
+            ),
+          )
+        );
+      }
     );
   }
 }

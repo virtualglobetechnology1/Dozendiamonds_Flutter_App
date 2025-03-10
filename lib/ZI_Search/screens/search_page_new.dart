@@ -390,6 +390,13 @@ class _SearchPageNewState extends State<SearchPageNew> {
                       showSearchField = true;
                     });
 
+                    SharedPreferenceManager.saveIsFirstTimeOnLadderPage(false);
+
+                    setState(() {
+                      showStockListSection = true;
+                      showSelectedStockSection = true;
+                    });
+
                   },
                   child: Icon(
                     Icons.search,

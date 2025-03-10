@@ -41,6 +41,17 @@ class CreateLadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+
+  Map<String, bool>  _existingLadderExpandedBool = {};
+
+  Map<String, bool> get existingLadderExpandedBool =>
+      _existingLadderExpandedBool;
+
+  set existingLadderExpandedBool(Map<String, bool> value) {
+    _existingLadderExpandedBool = value;
+    notifyListeners();
+  }
+
   int? _stockSubscribedId;
   String? _subscribedStockPrice;
 
