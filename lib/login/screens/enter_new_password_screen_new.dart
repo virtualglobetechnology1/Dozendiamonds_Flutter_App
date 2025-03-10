@@ -17,7 +17,8 @@ class EnterNewPasswordScreenNew extends StatefulWidget {
   const EnterNewPasswordScreenNew({super.key});
 
   @override
-  State<EnterNewPasswordScreenNew> createState() => _EnterNewPasswordScreenNewState();
+  State<EnterNewPasswordScreenNew> createState() =>
+      _EnterNewPasswordScreenNewState();
 }
 
 class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
@@ -44,13 +45,11 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
   }
 
   Future<void> _submitPassword() async {
-
     // navigateAuthenticationProvider.previousIndex =
     //     navigateAuthenticationProvider.selectedIndex;
     // navigateAuthenticationProvider.selectedIndex = 9;
 
     try {
-
       Map<String, dynamic> request = {
         "otp": navigateAuthenticationProvider.forgotPasswordOtp,
         "new_password": passwordTextEditingController.text,
@@ -60,16 +59,12 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
       final value = await LoginRestApiService().resetPassword(request);
 
       if (value) {
-
         navigateAuthenticationProvider.previousIndex =
             navigateAuthenticationProvider.selectedIndex;
         navigateAuthenticationProvider.selectedIndex = 1;
       } else {
         Fluttertoast.showToast(
-            msg:
-            'Invalid Password',
-            backgroundColor: Colors.black38);
-
+            msg: 'Invalid Password', backgroundColor: Colors.black38);
       }
     } on HttpApiException catch (err) {
       // Fluttertoast.showToast(
@@ -169,14 +164,12 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
                         width: screenWidth - 34,
                         child: Text(
                             "Make sure your new password is unique an contains atleast 8 characters (including a combination of upper-case letters, numbers and special characters.",
-                            style: StringConstants().subtitleStyle
-                        ),
+                            style: StringConstants().subtitleStyle),
                       ),
                       SizedBox(
                         height: 15,
                       ),
                       buildPasswordField(context, screenWidth),
-
                       SizedBox(
                         height: 15,
                       ),
@@ -187,7 +180,7 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
               ),
 
               bottomNavigationBar:
-              buildBottomNavigationSection(context, screenWidth),
+                  buildBottomNavigationSection(context, screenWidth),
             ),
           ),
         ));
@@ -213,31 +206,30 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
             ),
             elevation: 0,
             margin: EdgeInsets.zero,
-            focusedBorderColor:
-            (showPasswordFieldError) ? Color(0xffd41f1f) : Color(0xff5cbbff),
+            focusedBorderColor: (showPasswordFieldError)
+                ? Color(0xffd41f1f)
+                : Color(0xff5cbbff),
             maxLine: 1,
             borderRadius: 8,
             controller: passwordTextEditingController,
             isPasswordField: true,
             labelText: '',
-            onChanged: (String) {
-
-            },
+            onChanged: (String) {},
           ),
         ),
         (showPasswordFieldError)
             ? SizedBox(
-          height: 3,
-        )
+                height: 3,
+              )
             : Container(),
         (showPasswordFieldError)
             ? Text(
-          passwordFieldError,
-          style: GoogleFonts.poppins(
-              fontSize: 13,
-              fontWeight: FontWeight.w400,
-              color: Color(0xffd41f1f)),
-        )
+                passwordFieldError,
+                style: GoogleFonts.poppins(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w400,
+                    color: Color(0xffd41f1f)),
+              )
             : Container(),
       ],
     );
@@ -263,15 +255,17 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
             ),
             elevation: 0,
             margin: EdgeInsets.zero,
-            focusedBorderColor:
-            (showConfirmPasswordFieldError) ? Color(0xffd41f1f) : Color(0xff5cbbff),
+            focusedBorderColor: (showConfirmPasswordFieldError)
+                ? Color(0xffd41f1f)
+                : Color(0xff5cbbff),
             maxLine: 1,
             borderRadius: 8,
             controller: confirmPasswordTextEditingController,
             isPasswordField: true,
             labelText: '',
             onChanged: (String) {
-              if(confirmPasswordTextEditingController.text != passwordTextEditingController.text) {
+              if (confirmPasswordTextEditingController.text !=
+                  passwordTextEditingController.text) {
                 showConfirmPasswordFieldError = true;
                 confirmPasswordFieldError = "Password Should match.";
               } else {
@@ -279,25 +273,23 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
                 confirmPasswordFieldError = "";
               }
 
-              setState(() {
-
-              });
+              setState(() {});
             },
           ),
         ),
         (showConfirmPasswordFieldError)
             ? SizedBox(
-          height: 3,
-        )
+                height: 3,
+              )
             : Container(),
         (showConfirmPasswordFieldError)
             ? Text(
-          confirmPasswordFieldError,
-          style: GoogleFonts.poppins(
-              fontSize: 13,
-              fontWeight: FontWeight.w400,
-              color: Color(0xffd41f1f)),
-        )
+                confirmPasswordFieldError,
+                style: GoogleFonts.poppins(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w400,
+                    color: Color(0xffd41f1f)),
+              )
             : Container(),
       ],
     );
@@ -318,53 +310,50 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
                     padding: const EdgeInsets.only(left: 16, right: 16.0),
                     child: CustomContainer(
                       onTap: () {
-
-                        if(passwordTextEditingController.text == "") {
+                        if (passwordTextEditingController.text == "") {
                           passwordFieldError = 'Enter New Password';
                           showPasswordFieldError = true;
-                        } else if(confirmPasswordTextEditingController.text == "") {
+                        } else if (confirmPasswordTextEditingController.text ==
+                            "") {
                           confirmPasswordFieldError = 'Enter Confirm Password';
                           showConfirmPasswordFieldError = true;
-                        } else if(passwordTextEditingController.text != confirmPasswordTextEditingController.text) {
+                        } else if (passwordTextEditingController.text !=
+                            confirmPasswordTextEditingController.text) {
                           passwordFieldError = 'Password does not match';
                           showPasswordFieldError = true;
 
                           confirmPasswordFieldError = 'Password does not match';
                           showConfirmPasswordFieldError = true;
                         } else {
+                          final passwordRegex = RegExp(
+                              r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$');
 
-                          final passwordRegex = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$');
-
-                          if(passwordRegex.hasMatch(passwordTextEditingController.text)) {
+                          if (passwordRegex
+                              .hasMatch(passwordTextEditingController.text)) {
                             passwordFieldError = '';
                             showPasswordFieldError = false;
 
                             confirmPasswordFieldError = '';
                             showConfirmPasswordFieldError = false;
                             _submitPassword();
-
                           } else {
-
-                            passwordFieldError = 'Password must container number, one capital and small latter and one special character';
+                            passwordFieldError =
+                                'Password must container number, one capital and small letter and one special character';
                             showPasswordFieldError = true;
 
-                            confirmPasswordFieldError = 'Password must container number, one capital and small latter and one special character';
+                            confirmPasswordFieldError =
+                                'Password must container number, one capital and small letter and one special character';
                             showConfirmPasswordFieldError = true;
-
                           }
-
                         }
 
-                        setState(() {
-
-                        });
-
+                        setState(() {});
                       },
                       backgroundColor:
-                      // !showEmailFieldError
-                      //     ?
-                      Color(0xfff0f0f0),
-                          // : Color.fromRGBO(168, 168, 168, 1),
+                          // !showEmailFieldError
+                          //     ?
+                          Color(0xfff0f0f0),
+                      // : Color.fromRGBO(168, 168, 168, 1),
                       borderRadius: 12,
                       height: 52,
                       width: screenWidth - 34,
@@ -372,7 +361,7 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
                         child: Text(
                           "Continue",
                           style: GoogleFonts.poppins(
-                            color: Colors.black,
+                              color: Colors.black,
                               // color: !showEmailFieldError
                               //     ? Colors.black
                               //     : Color.fromRGBO(242, 242, 242, 1),
