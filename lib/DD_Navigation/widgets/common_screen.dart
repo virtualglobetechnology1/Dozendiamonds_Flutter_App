@@ -172,7 +172,8 @@ class _CommonScreenState extends State<CommonScreen> {
 
       print("before calling getDes");
 
-      tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: true);
+      tradeMainProvider =
+          Provider.of<TradeMainProvider>(context, listen: false);
       depositoriesVerificationProvider =
           Provider.of<DepositoriesVerificationProvider>(context, listen: false);
       depositoriesVerificationProvider
