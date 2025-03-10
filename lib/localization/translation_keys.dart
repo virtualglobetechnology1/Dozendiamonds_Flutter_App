@@ -33,4 +33,21 @@ class TranslationKeys {
   static const cdslAndNsdlDepositoriesAuthenticationStatus = "CDSL & NSDL Depositories Authentication Status";
   static const checkStatus = "Check Status";
 
+  static const laddersAlreadyCreated = "ladders already created";
+  static const view = "View";
+
+  static const existingLadders = "Existing ladders";
+  static const currentPrice = "Current price";
+
+  static const stock = "Stock";
+  static const ladder = "Ladder";
+  static const active = "Active";
+  static const inactive = "Inactive";
+  static const okay = "Okay";
+  static const initialBuyQuantity = "Initial Buy Quantity";
+  static const targetPrice = "Target price";
+  static const minimumPrice = "Minimum price";
+  static const stepSize = "Step size";
+  static const defaultBuySellQuantity = "Default buy/sell quantity";
+
 }
