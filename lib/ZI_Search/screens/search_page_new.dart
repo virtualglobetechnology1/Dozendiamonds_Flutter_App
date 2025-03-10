@@ -1418,16 +1418,14 @@ class _SearchPageNewState extends State<SearchPageNew> {
                 SharedPreferenceManager.saveIsFirstTimeOnLadderPage(false);
                 _navigationProvider.selectedIndex = 1;
               },
-              child: Expanded(
-                child: Center(
-                  child: Text( 
-                      "Go to my ladders",
-                      style: GoogleFonts.poppins(
-                        fontSize: 16.5,
-                        fontWeight: FontWeight.w500,
-                        color: Color(0xfff0f0f0),
-                      )
-                  ),
+              child: Center(
+                child: Text(
+                    "Go to my ladders",
+                    style: GoogleFonts.poppins(
+                      fontSize: 16.5,
+                      fontWeight: FontWeight.w500,
+                      color: Color(0xfff0f0f0),
+                    )
                 ),
               ),
             ),

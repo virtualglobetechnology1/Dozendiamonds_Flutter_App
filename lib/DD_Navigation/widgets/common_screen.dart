@@ -152,6 +152,7 @@ class _CommonScreenState extends State<CommonScreen> {
   void initState() {
     super.initState();
     _checkIfBlocked(); // Async check for block status
+    _checkIfBlocked(); // Async check for block status
     WidgetsBinding.instance.addPostFrameCallback((_) {
       webSocketServiceProvider =
           Provider.of<WebSocketServiceProvider>(context, listen: false);
