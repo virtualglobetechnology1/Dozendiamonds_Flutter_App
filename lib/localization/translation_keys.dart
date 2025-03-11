@@ -50,4 +50,19 @@ class TranslationKeys {
   static const stepSize = "Step size";
   static const defaultBuySellQuantity = "Default buy/sell quantity";
 
+  static const createLadder = "Create Ladder";
+  static const mode = "Mode";
+  static const configurations = "Configurations";
+  static const target = "Target";
+  static const numberOfStepsAbove = "Number of Steps above";
+  static const updateValueByClickingOnTheCheckbox = "Update value by clicking on the checkbox";
+  static const breakdown = "Breakdown";
+  static const initialBuyCash = "Initial Buy Cash";
+  static const calculatedNumberOfStepsAbove = "Calculated number of steps above";
+  static const calculatedNumberOfStepsBelow = "Calculated number of steps below";
+  static const cashNeeded = "Cash needed";
+  static const finalCashAllocation = "Final cash allocation";
+  static const selectCheckboxBelow = "Select checkbox below";
+  static const warning = "Warning";
+
 }
