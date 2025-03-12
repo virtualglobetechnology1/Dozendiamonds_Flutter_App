@@ -64,5 +64,25 @@ class TranslationKeys {
   static const finalCashAllocation = "Final cash allocation";
   static const selectCheckboxBelow = "Select checkbox below";
   static const warning = "Warning";
+  static const showLadder = "Show ladder";
+
+  static const simulationReviewLadder = "Simulation/Review ladder";
+  static const tabularView = "Tabular view";
+  static const graphicalView = "Graphical view";
+  static const price = "Price";
+  static const initialPurchasePrice = "Initial purchase price";
+  static const orderSize = "Order size";
+  static const allocatedCash = "Allocated cash";
+  static const saveLadder = "Save ladder";
+  static const updateLadder = "Update ladder";
+  static const simulationDuration = "Simulation duration";
+  static const ordersBuySell = "Orders(Buys/Sells)";
+  static const stocksSold = "Stocks sold";
+  static const tradesCashGain = "Trades cash gain";
+  static const averageSellPrice = "Average sell price";
+  static const averageBuyPrice = "Average buy price";
+  static const extraCashPerOrder = "EXT. cash (per order)";
+  static const graphUnavailable = "Graph unavailable";
+  static const weCouldntFindHistoricalDataForThisStock = "We coundn't find historical data for this stock";
 
 }
