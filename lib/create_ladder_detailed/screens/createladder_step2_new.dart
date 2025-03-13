@@ -1,0 +1,1293 @@
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/create_ladder/screens/show_ladder_creation_option_dialog.dart';
+import 'package:dozen_diamond/create_ladder_detailed/constants/terms_info_contant.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/ladder_creation_parameter_values.dart';
+import 'package:dozen_diamond/create_ladder_detailed/services/rest_api_service.dart';
+import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/create_ladder_detailed/widgets/info_icon_display.dart';
+import 'package:dozen_diamond/create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:dozen_diamond/global/services/num_formatting.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
+import '../../create_ladder/screens/show_ladder_creation_option_dialog_new.dart';
+import '../../create_ladder_easy/utils/utility.dart';
+import '../../global/stateManagement/progress_provider.dart';
+import '../../global/widgets/custom_container.dart';
+import '../../global/widgets/my_text_field.dart';
+import '../../global/widgets/progress_bar.dart';
+import '../../kyc/widgets/custom_bottom_sheets.dart';
+import '../../localization/translation_keys.dart';
+
+class CreateLadder2New extends StatefulWidget {
+  const CreateLadder2New({super.key});
+
+  @override
+  State<CreateLadder2New> createState() => _CreateLadder2NewState();
+}
+
+class _CreateLadder2NewState extends State<CreateLadder2New> {
+
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
+  CreateLadderProvider? _stateProvider;
+  ThemeProvider? _themeProvider;
+  late NavigationProvider _navigationProvider;
+  late CreateLadderEasyProvider createLadderEasyProvider;
+  late CurrencyConstants currencyConstantsProvider;
+  RestApiService restApiService = RestApiService();
+  TermsInfoConstant termsInfoConstant = TermsInfoConstant();
+  bool properPricingCheck = false;
+  String warningMessage = "";
+  Data? ladderCreationParametersValues;
+  final FocusNode _focusNode = FocusNode();
+  bool minimumPriceCheck = true;
+  bool targetPriceCheck = true;
+  bool _isBtnClicked = false;
+  Color valueFieldColor = Color.fromARGB(255, 21, 24, 31);
+  Color textOfValueFieldColor = Colors.white;
+  late ProgressProvider progressProvider;
+
+  late ThemeProvider themeProvider;
+
+  bool showFormula = false;
+
+  void initState() {
+    super.initState();
+    _stateProvider = Provider.of(context, listen: false);
+    _themeProvider = Provider.of(context, listen: false);
+    _navigationProvider =
+        Provider.of<NavigationProvider>(context, listen: false);
+    // _stateProvider!.assignValueInRecommendedParameters();
+    // _stateProvider!.listenLtpOfStock(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+
+      progressProvider = Provider.of(context, listen: false);
+      progressProvider.updateProgress(0.4);
+
+    });
+  }
+
+  void _triggerDrawer() {
+    _key.currentState!.openDrawer();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
+    progressProvider = Provider.of<ProgressProvider>(context, listen: true);
+    currencyConstantsProvider = Provider.of(context);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    createLadderEasyProvider =
+        Provider.of<CreateLadderEasyProvider>(context, listen: true);
+
+    return PopScope(
+      onPopInvokedWithResult: ((value, result) async {
+
+        await _stateProvider!.changeCashAllocated();
+
+        CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+          LadderCreationOptionScreenNew(
+            indexOfLadder: _stateProvider!.index,
+            message: "Choose your ladder creation option",
+            navigationProvider: _navigationProvider,
+            createLadderEasyProvider: createLadderEasyProvider,
+            value: _stateProvider, // Replace with the correct value object
+          ),
+          context,
+          height: 500
+        );
+
+        _navigationProvider.selectedIndex = 4;
+        // return false;
+      }),
+      child: SafeArea(
+        child: Stack(
+          children: [
+            Center(
+              child: Container(
+                width: screenWidth,
+                child: Scaffold(
+                  drawer: const NavigationDrawerWidget(),
+                  key: _key,
+                  backgroundColor: (themeProvider.defaultTheme)
+                      ? Color(0XFFF5F5F5)
+                      : Color(0xFF15181F),
+                  body: Stack(
+                    children: [
+
+                      SingleChildScrollView(
+                        child: Column(
+                          children: [
+
+                            SizedBox(
+                              height: 45,
+                            ),
+
+                            SizedBox(
+                              height: 20,
+                            ),
+
+                            Padding(
+                              padding: const EdgeInsets.only(left: 16, right: 16.0),
+                              child: ProgressBar(),
+                            ),
+
+                            SizedBox(height: 20),
+
+                            buildBackButtonSection(context, screenWidth),
+
+                            SizedBox(
+                              height: 20,
+                            ),
+
+                            buildTopInitialBuyPriceAndMinimumPriceCard(context, screenWidth),
+
+                            SizedBox(
+                              height: 20,
+                            ),
+
+                            buildConfigurationSection(context, screenWidth),
+
+                            SizedBox(
+                              height: 20,
+                            ),
+
+                            targetPriceWarningUi(screenWidth),
+
+
+                          ],
+                        ),
+                      ),
+
+                      CustomHomeAppBarWithProviderNew(
+                          backButton: false, leadingAction: _triggerDrawer),
+                    ],
+                  ),
+                    bottomNavigationBar: buildCreateLadderStep2ButtonSection(context, screenWidth)
+                ),
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildBackButtonSection(BuildContext context, double screenWidth) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 16, right: 16.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              InkWell(
+                onTap: () async {
+
+                  await _stateProvider!.changeCashAllocated();
+
+                  CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                    LadderCreationOptionScreenNew(
+                      indexOfLadder: _stateProvider!.index,
+                      message: "Choose your ladder creation option",
+                      navigationProvider: _navigationProvider,
+                      createLadderEasyProvider: createLadderEasyProvider,
+                      value: _stateProvider, // Replace with the correct value object
+                    ),
+                    context,
+                    height: 500
+                  );
+
+                  _navigationProvider.selectedIndex = 4;
+
+                },
+                child: Icon(
+                  Icons.arrow_back,
+                  color: Color(0xfff0f0f0),
+                  size: 18,
+                ),
+              ),
+
+              SizedBox(
+                width: 8,
+              ),
+
+              Text(
+                "${TranslationKeys.selectPrice} (${_stateProvider!.ladderCreationParametersScreen1.clpTicker})",
+                style: TextStyle(
+                  fontFamily: "Britannica",
+                  fontWeight: FontWeight.w400,
+                  fontSize: 18,
+                  color: Color(0xfff0f0f0),
+                ),
+              )
+            ],
+          ),
+
+          Row(
+            children: [
+
+              (showFormula)?CustomContainer(
+                onTap: () {
+                  setState(() {
+                    showFormula = !showFormula;
+                  });
+                },
+                borderRadius: 50,
+                borderColor: Color(0xff1a94f2),
+                padding: 0,
+                paddingEdge: EdgeInsets.zero,
+                margin: EdgeInsets.zero,
+                backgroundColor: Colors.transparent,
+                borderWidth: 1,
+                child: Padding(
+                  padding: const EdgeInsets.all(3.0),
+                  child: Icon(
+                    Icons.circle,
+                    size: 8,
+                    color: Color(0xff1a94f2),
+                  ),
+                ),
+              ):CustomContainer(
+                onTap: () {
+                  setState(() {
+                    showFormula = !showFormula;
+                  });
+                },
+                borderRadius: 50,
+                borderColor: Color(0xfff0f0f0), // Color(0xff1a94f2),
+                padding: 0,
+                paddingEdge: EdgeInsets.zero,
+                margin: EdgeInsets.zero,
+                backgroundColor: Colors.transparent,
+                borderWidth: 1,
+                child: Padding(
+                  padding: const EdgeInsets.all(3.0),
+                  child: Icon(
+                    Icons.circle,
+                    size: 8,
+                    color: Colors.transparent, // Color(0xff1a94f2),
+                  ),
+                ),
+              ),
+
+              SizedBox(
+                width: 5,
+              ),
+
+              Text(
+                TranslationKeys.viewFormulas,
+                style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w300,
+                  fontSize: 14,
+                  color: Color(0xfff0f0f0),
+                ),
+              )
+            ],
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget buildTopInitialBuyPriceAndMinimumPriceCard(BuildContext context, double screenWidth) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 16, right: 16.0),
+      child: CustomContainer(
+        borderColor: Color(0xff2c2c31),
+        borderRadius: 10,
+        backgroundColor: Colors.transparent,
+        child: Padding(
+          padding: const EdgeInsets.only(left: 6, right: 6, top: 8, bottom: 8.0),
+          child: CustomContainer(
+            backgroundColor: Color(0xff1b1b1b),
+            borderRadius: 10,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 9, bottom: 9, right: 10, left: 10.0),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+
+                      Row(
+                        children: [
+                          Text(
+                            TranslationKeys.initialBuyPrice,
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w300,
+                              fontSize: 14,
+                              color: Color(0xffa2b0bc),
+                            ),
+                          ),
+
+                          SizedBox(
+                            width: 3,
+                          ),
+
+                          Tooltip(
+                            message: TranslationKeys.thePriceAtWhichTheStocksAreBoughtTheyAreSetToBeAsTheCurrentMarketPriceByDefault,
+                            margin: EdgeInsets.only(left: 20, right: 20),
+                            preferBelow: false,
+                            child: Icon(
+                              Icons.info_outline,
+                              size: 15,
+                              color: Color(0xffa2b0bc),
+                            ),
+                          )
+                        ],
+                      ),
+
+
+                      IgnorePointer(
+                        child: SizedBox(
+                          height: 30,
+                          width: screenWidth * 0.3,
+                          child: MyTextField(
+                            controller: TextEditingController(text: "${currencyConstantsProvider.currency}${_stateProvider!.initialBuyPrice}"),
+                            labelText: "",
+                            isEnabled: true,
+                            maxLength: 14,
+                            elevation: 0,
+                            textInputFormatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.allow(
+                                RegExp(r'^[0-9,\.]+$'),
+                              ),
+                              NumberToCurrencyFormatter()
+                            ],
+                            keyboardType: TextInputType.number,
+                            textStyle: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 14,
+                              color: Color(0xfff0f0f0),
+                            ),
+                            borderColor: Color(0xff2c2c31),
+                            margin: EdgeInsets.zero,
+                            contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                            focusedBorderColor: Color(0xff5cbbff),
+                            showLeadingWidget: false  ,
+                            showTrailingWidget: false,
+                            // prefixText: currencyConstantsProvider.currency,
+
+                            counterText: "",
+                            borderRadius: 8,
+                            hintText: '',
+                            onChanged: (value) {
+
+                            },
+                            onFieldSubmitted: (value) {
+
+                            },
+                          ),
+                        ),
+                      )
+
+                    ],
+                  ),
+
+                  SizedBox(
+                    height: 12,
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+
+                      Row(
+                        children: [
+                          Text(
+                            TranslationKeys.minimumPrice,
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w300,
+                              fontSize: 14,
+                              color: Color(0xffa2b0bc),
+                            ),
+                          ),
+
+                          SizedBox(
+                            width: 3,
+                          ),
+
+                          Tooltip(
+                            message: TranslationKeys.itIsTheLowestPriceAtWhichAStockCanBeBoughtInTheLadder,
+                            margin: EdgeInsets.only(left: 20, right: 20),
+                            preferBelow: false,
+                            child: Icon(
+                              Icons.info_outline,
+                              size: 15,
+                              color: Color(0xffa2b0bc),
+                            ),
+                          )
+                        ],
+                      ),
+
+
+                      IgnorePointer(
+                        child: SizedBox(
+                          height: 30,
+                          width: screenWidth * 0.3,
+                          child: MyTextField(
+                            controller: TextEditingController(text: "${currencyConstantsProvider.currency}${_stateProvider!.minimumPrice}"),
+                            labelText : "",
+                            isEnabled: true,
+                            maxLength: 14,
+                            elevation: 0,
+                            textInputFormatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.allow(
+                                RegExp(r'^[0-9,\.]+$'),
+                              ),
+                              NumberToCurrencyFormatter()
+                            ],
+                            keyboardType: TextInputType.number,
+                            textStyle: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 14,
+                              color: Color(0xfff0f0f0),
+                            ),
+                            borderColor: Color(0xff2c2c31),
+                            margin: EdgeInsets.zero,
+                            contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                            focusedBorderColor: Color(0xff5cbbff),
+                            showLeadingWidget: false  ,
+                            showTrailingWidget: false,
+                            // prefixText: currencyConstantsProvider.currency,
+
+                            counterText: "",
+                            borderRadius: 8,
+                            hintText: '',
+                            onChanged: (value) {
+
+                            },
+                            onFieldSubmitted: (value) {
+
+                            },
+                          ),
+                        ),
+                      )
+
+                    ],
+                  )
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget buildConfigurationSection(BuildContext context, double screenWidth) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 16, right: 16.0),
+          child: Row(
+            children: [
+              Text(
+                TranslationKeys.configurations,
+                style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16,
+                  color: Color(0xfff0f0f0),
+                ),
+              )
+            ],
+          ),
+        ),
+
+        SizedBox(
+          height: 12,
+        ),
+
+        buildTargetPriceMultiplierSection(context, screenWidth),
+
+        (showFormula)?SizedBox(
+          height: 15,
+        ):Container(),
+
+        (showFormula)
+            ?buildFormulaSection(context, screenWidth)
+            :Container(),
+
+        SizedBox(
+          height: 18,
+        ),
+
+        buildTargetPriceSection(context, screenWidth)
+      ],
+    );
+  }
+
+  Widget buildTargetPriceMultiplierSection(BuildContext context, double screenWidth) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 16, right: 16.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+
+              Row(
+                children: [
+                  Text(
+                    "${TranslationKeys.targetPriceMultiplier} (k)",
+                    style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w300,
+                      fontSize: 14,
+                      color: Color(0xffa2b0bc),
+                    ),
+                  ),
+
+                  SizedBox(
+                    width: 3,
+                  ),
+
+                  Tooltip(
+                    message: TranslationKeys.theMultiplierOfTheInitialPriceThatWillLeadToTargetPrice,
+                    margin: EdgeInsets.only(left: 20, right: 20),
+                    preferBelow: false,
+                    child: Icon(
+                      Icons.info_outline,
+                      size: 15,
+                      color: Color(0xffa2b0bc),
+                    ),
+                  )
+                ],
+              ),
+
+
+              SizedBox(
+                height: 30,
+                width: screenWidth * 0.3,
+                child: MyTextField(
+                  controller:
+                  _stateProvider!.targetPriceMultiplierController,labelText: "",
+                  isEnabled: true,
+                  maxLength: 6,
+                  elevation: 0,
+                  textInputFormatters: <TextInputFormatter>[
+                    FilteringTextInputFormatter.allow(
+                      RegExp(r'^[0-9,\.]+$'),
+                    ),
+                    NumberToCurrencyFormatter()
+                  ],
+                  keyboardType: TextInputType.number,
+                  textStyle: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                  borderColor: Color(0xff2c2c31),
+                  margin: EdgeInsets.zero,
+                  contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                  focusedBorderColor: Color(0xff5cbbff),
+                  showLeadingWidget: false  ,
+                  showTrailingWidget: false,
+                  prefixText: 'x',
+
+                  onTap: () {
+                    _stateProvider!.updateTargetPriceMultiplier(
+                      _stateProvider!.ladderCreationParametersScreen1
+                          .targetPriceMultiplier!.text,
+                      _stateProvider!.ladderCreationParametersScreen1
+                          .targetPriceMultiplier!.text.length,
+                    );
+                    setState((){
+
+                    });
+                  },
+                  counterText: "",
+                  borderRadius: 8,
+                  hintText: '',
+                  onChanged: (onChangeValue) {
+                    // _stateProvider!.targetPriceMultiplierController = onChangeValue;
+                    _stateProvider!.targetPriceMultiplierController.value =
+                        TextEditingValue(
+                          text: onChangeValue,
+                          selection: TextSelection.fromPosition(TextPosition(
+                              offset: _stateProvider!
+                                  .targetPriceMultiplierController
+                                  .selection
+                                  .baseOffset)),
+                        );
+                    _stateProvider!.updateTargetPriceMultiplier(
+                      onChangeValue,
+                      _stateProvider!.targetPriceMultiplierController
+                          .selection.baseOffset,
+                    );
+                    setState((){
+
+                    });
+                  },
+                  onFieldSubmitted: (value) {
+
+                  },
+                ),
+              )
+
+            ],
+          ),
+        ),
+
+        SizedBox(
+          height: 10,
+        ),
+
+        buildTargetPriceMultiplierSlider(context, screenWidth),
+
+        SizedBox(
+          height: 5,
+        ),
+
+        Padding(
+          padding: const EdgeInsets.only(left: 22, right: 22.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "1.2",
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xfff0f0f0),
+                ),
+              ),
+
+              Text(
+                "50",
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xfff0f0f0),
+                ),
+              )
+            ],
+          ),
+        )
+      ],
+    );
+  }
+
+  Widget buildTargetPriceMultiplierSlider(BuildContext context, double screenWidth) {
+    return SizedBox(
+      height: 15,
+      child: Slider(
+        inactiveColor: Color(0xff2c2c31),
+        activeColor: Color(0xff47b2ff),
+        value: (_stateProvider!.targetPriceMultiplierController.text == "")
+            ? 2
+            : (double.parse(
+            _stateProvider!.targetPriceMultiplierController.text) >
+            50)
+            ? 50
+            : (double.parse(_stateProvider!
+            .targetPriceMultiplierController.text) <
+            2)
+            ? 2
+            : double.parse(
+            _stateProvider!.targetPriceMultiplierController.text),
+        max: 50,
+        divisions: 50 - 2,
+        min: 2,
+        label: _stateProvider!.targetPriceMultiplierController.text,
+        onChanged: (double value) {
+          _stateProvider!.targetPriceMultiplierController.value =
+              TextEditingValue(
+                text: value.toString(),
+                selection: TextSelection.fromPosition(TextPosition(
+                    offset: _stateProvider!
+                        .targetPriceMultiplierController.selection.baseOffset)),
+              );
+          // _stateProvider!.targetPriceMultiplierController.text = value.toString();
+
+          _stateProvider!.updateTargetPriceMultiplier(
+            _stateProvider!.targetPriceMultiplierController.text,
+            _stateProvider!.targetPriceMultiplierController.selection.baseOffset,
+          );
+          setState((){
+
+          });
+        },
+      ),
+    );
+  }
+
+  Widget buildFormulaSection(BuildContext context, double screenWidth) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          TranslationKeys.formula,
+          style: GoogleFonts.poppins(
+            fontWeight: FontWeight.w600,
+            fontSize: 12,
+            color: Color(0xffa2b0bc),
+          ),
+        ),
+
+        SizedBox(
+          height: 5,
+        ),
+
+        Container(
+          width: screenWidth - 32,
+          height: 75,
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage(
+                  'lib/create_ladder_detailed/assets/images/formula_complete_bg_image_2.png'
+              ), // Local image
+              fit: BoxFit.fill, // Adjust the fit
+            ), // Optional: Add rounded corners
+            borderRadius: BorderRadius.circular(6.17),
+          ),
+          child: Center(
+            child: Container(
+              height: 50,
+              color: Colors.transparent,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    "K = ",
+                    style: GoogleFonts.poppins(
+                        fontSize: 16,
+                        color: Color(0xff484848),
+                        fontWeight: FontWeight.w500
+                    ),
+                  ),
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Target price',
+                        style: GoogleFonts.poppins(
+                            fontSize: 16,
+                            color: Color(0xff484848),
+                            fontWeight: FontWeight.w500
+                        ),
+                      ),
+                      SizedBox(
+                        height: 2,
+                      ),
+                      Container(
+                        width: 120,
+                        child: Divider(
+                          color: (themeProvider.defaultTheme)
+                              ? Color(0xff484848)
+                              : Color(0xff484848),
+                          indent: 10,
+                          thickness: 1,
+                          endIndent: 10,
+                          height: 1,
+                        ),
+                      ),
+                      SizedBox(
+                        height: 2,
+                      ),
+                      Expanded(
+                          flex: 3,
+                          child: Container(
+                              child: Text(
+                                'Initial buy price',
+                                style: GoogleFonts.poppins(
+                                    fontSize: 16,
+                                    color: Color(0xff484848),
+                                    fontWeight: FontWeight.w500
+                                ),)
+                          ))
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+    // return Container(
+    //   width: screenWidth - 32,
+    //   color: Colors.transparent,
+    //   child: Stack(
+    //     children: [
+    //       Container(
+    //         width: screenWidth - 32,
+    //         color: Colors.transparent,
+    //         child: Image.asset(
+    //           "lib/create_ladder_detailed/assets/images/formula_complete_bg_image_2.png",
+    //           fit: BoxFit.contain,
+    //         ),
+    //       ),
+    //
+    //       Column(
+    //         mainAxisAlignment: MainAxisAlignment.center,
+    //         mainAxisSize: MainAxisSize.max,
+    //         children: [
+    //           Center(
+    //             child: Container(
+    //               height: 50,
+    //               color: Colors.transparent,
+    //               child: Row(
+    //                 mainAxisAlignment: MainAxisAlignment.center,
+    //                 crossAxisAlignment: CrossAxisAlignment.center,
+    //                 children: [
+    //                   Text(
+    //                     "K = ",
+    //                     style: GoogleFonts.poppins(
+    //                         fontSize: 16,
+    //                       color: Color(0xff484848),
+    //                       fontWeight: FontWeight.w500
+    //                     ),
+    //                   ),
+    //                   Column(
+    //                     mainAxisSize: MainAxisSize.min,
+    //                     children: [
+    //                       Text(
+    //                           'Target price',
+    //                         style: GoogleFonts.poppins(
+    //                             fontSize: 16,
+    //                             color: Color(0xff484848),
+    //                             fontWeight: FontWeight.w500
+    //                         ),
+    //                       ),
+    //                       SizedBox(
+    //                         height: 2,
+    //                       ),
+    //                       Container(
+    //                         width: 120,
+    //                         child: Divider(
+    //                           color: (themeProvider.defaultTheme)
+    //                               ? Color(0xff484848)
+    //                               : Color(0xff484848),
+    //                           indent: 10,
+    //                           thickness: 1,
+    //                           endIndent: 10,
+    //                           height: 1,
+    //                         ),
+    //                       ),
+    //                       SizedBox(
+    //                         height: 2,
+    //                       ),
+    //                       Expanded(
+    //                           flex: 3,
+    //                           child: Container(
+    //                               child: Text(
+    //                                   'Initial buy price',
+    //                                 style: GoogleFonts.poppins(
+    //                                     fontSize: 16,
+    //                                     color: Color(0xff484848),
+    //                                     fontWeight: FontWeight.w500
+    //                                 ),)
+    //                           ))
+    //                     ],
+    //                   ),
+    //                 ],
+    //               ),
+    //             ),
+    //           ),
+    //         ],
+    //       )
+    //     ],
+    //   ),
+    // );
+  }
+
+  Widget buildTargetPriceSection(BuildContext context, double screenWidth) {
+
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 16, right: 16.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+
+              Row(
+                children: [
+                  Text(
+                    "${TranslationKeys.targetPrice}",
+                    style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w300,
+                      fontSize: 14,
+                      color: Color(0xffa2b0bc),
+                    ),
+                  ),
+
+                  SizedBox(
+                    width: 3,
+                  ),
+
+                  Tooltip(
+                    message: TranslationKeys.targetPriceDescription,
+                    margin: EdgeInsets.only(left: 20, right: 20),
+                    preferBelow: false,
+                    child: Icon(
+                      Icons.info_outline,
+                      size: 15,
+                      color: Color(0xffa2b0bc),
+                    ),
+                  )
+                ],
+              ),
+
+
+              SizedBox(
+                height: 30,
+                width: screenWidth * 0.3,
+                child: MyTextField(
+                  controller: _stateProvider!.targetPriceController,
+                  labelText: "",
+                  isEnabled: true,
+                  maxLength: 14,
+                  elevation: 0,
+                  textInputFormatters: <TextInputFormatter>[
+                    FilteringTextInputFormatter.allow(
+                      RegExp(r'^[0-9,\.]+$'),
+                    ),
+                    NumberToCurrencyFormatter()
+                  ],
+                  keyboardType: TextInputType.number,
+                  textStyle: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                  borderColor: Color(0xff2c2c31),
+                  margin: EdgeInsets.zero,
+                  contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                  focusedBorderColor: Color(0xff5cbbff),
+                  showLeadingWidget: false  ,
+                  showTrailingWidget: false,
+                  prefixText: 'x',
+
+                  onTap: () {
+                    List<String> splittedValues = doublValueSplitterBydot(
+                        _stateProvider!.ladderCreationParametersScreen1
+                            .clpTargetPrice!.text);
+                    _stateProvider!.updateTargetPrice(
+                      splittedValues[0],
+                      splittedValues[1],
+                      _stateProvider!.ladderCreationParametersScreen1
+                          .clpTargetPrice!.text.length,
+                    );
+                    setState((){
+
+                    });
+                  },
+                  counterText: "",
+                  borderRadius: 8,
+                  hintText: '',
+                  onChanged: (onChangeValue) {
+                    List<String> splittedValues =
+                    doublValueSplitterBydot(onChangeValue);
+                    _stateProvider!.updateTargetPrice(
+                      splittedValues[0],
+                      splittedValues[1],
+                      _stateProvider!
+                          .targetPriceController.selection.baseOffset,
+                    );
+                    setState((){
+
+                    });
+                  },
+                  onFieldSubmitted: (value) {
+
+                  },
+                ),
+              )
+
+            ],
+          ),
+        ),
+
+        SizedBox(
+          height: 10,
+        ),
+
+        buildTargetPriceSlider(context, screenWidth),
+
+        SizedBox(
+          height: 5,
+        ),
+
+        Padding(
+          padding: const EdgeInsets.only(left: 22, right: 22.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "${amountToInrFormat(context, _stateProvider!.initialBuyPrice * 1.2)}",
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xfff0f0f0),
+                ),
+              ),
+
+              Text(
+                "${amountToInrFormat(context, _stateProvider!.initialBuyPrice * 50)}",
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xfff0f0f0),
+                ),
+              )
+            ],
+          ),
+        )
+      ],
+    );
+  }
+
+  Widget buildTargetPriceSlider(BuildContext context, double screenWidth){
+    double min = _stateProvider!.initialBuyPrice * 1.2;
+    double max = _stateProvider!.initialBuyPrice * 50;
+    double targetPrice = double.parse(
+        _stateProvider!.targetPriceController.text.replaceAll(",", ""));
+
+    return SizedBox(
+      height: 15,
+      child: Slider(
+        inactiveColor: Color(0xff2c2c31),
+        activeColor: Color(0xff47b2ff),
+        value: (_stateProvider!.targetPriceController.text == "")
+            ? min
+            : (targetPrice > max)
+            ? max
+            : (targetPrice < min)
+            ? min
+            : targetPrice,
+        max: max,
+        divisions: int.parse((max - min).toStringAsFixed(0)),
+        min: min,
+        label: currencyConstantsProvider.currency +
+            _stateProvider!.targetPriceController.text,
+        onChanged: (double value) {
+          _stateProvider!.targetPriceController.value = TextEditingValue(
+            text: value.toString(),
+            selection: TextSelection.fromPosition(TextPosition(
+                offset:
+                _stateProvider!.targetPriceController.selection.baseOffset)),
+          );
+
+          List<String> splittedValues = doublValueSplitterBydot(value.toString());
+          _stateProvider!.updateTargetPrice(
+            splittedValues[0],
+            splittedValues[1],
+            _stateProvider!.targetPriceController.selection.baseOffset,
+          );
+          setState((){
+
+          });
+        },
+      ),
+    );
+  }
+
+  Widget buildCreateLadderStep2ButtonSection(BuildContext context, double screenWidth) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Color(0xff454545),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(12), // Apply radius only to top-left
+          topRight: Radius.circular(12),
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.only(left: 16, right: 16.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 10, bottom: 5.0),
+              child: CustomContainer(
+                padding: 0,
+                paddingEdge: EdgeInsets.zero,
+                margin: EdgeInsets.zero,
+                borderRadius: 12,
+                backgroundColor: (true)
+                    ?Color(0xfff0f0f0):Color(0xffa8a8a8),
+                onTap: () async {
+                  print(
+                      "here is the value of the following ${_stateProvider!.targetPriceController.text}");
+                  if (_stateProvider!.targetPrice <= 0 || _stateProvider!.k <= 0) {
+                    showDialog(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (context) {
+                        return warningMessageDialog(
+                            "Cash Allocated is not enough for creating a ladder please add more cash",
+                            context);
+                      },
+                    );
+                  } else {
+                    if (!_isBtnClicked) {
+                      if (_stateProvider!.minimumPriceWarning.length == 0 &&
+                          _stateProvider!.targetPriceWarning.length == 0) {
+                        _isBtnClicked = true;
+                        _navigationProvider.previousSelectedIndex =
+                            _navigationProvider.selectedIndex;
+                        _navigationProvider.selectedIndex = 6;
+                        // Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+                        //   _isBtnClicked = false;
+                        //   return CreateLadder3();
+                        // }));
+                      }
+                    }
+                  }
+                },
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
+                  child: Text(
+                    // TranslationKeys.createLadder,
+                      TranslationKeys.nextStep,
+                      style: GoogleFonts.poppins(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w500,
+                        color: (true)
+                            ?Color(0xff000000):Color(0xfff0f0f0),
+                      )
+                  ),
+                ),
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget targetPriceWarningUi(double screenWidth) {
+    return (_stateProvider!.targetPriceWarning != "")?Container(
+      margin: EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.warning,
+                color: Color(0xffffb300),
+                size: 15,
+              ),
+              SizedBox(
+                width: 5,
+              ),
+              Text(
+                TranslationKeys.warning,
+                style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 12,
+                  color: Color(0xffffb300),
+                ),
+              )
+            ],
+          ),
+
+          SizedBox(
+            height: 8,
+          ),
+
+          Container(
+            width: screenWidth - 32,
+            child: Text(
+              _stateProvider!.targetPriceWarning,
+              style: GoogleFonts.poppins(
+                fontWeight: FontWeight.w300,
+                fontSize: 12,
+                color: Color(0xffffb300),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ):Container();
+  }
+
+  Widget warningMessageDialog(String msg, BuildContext context) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                10,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Warning",
+                  style: const TextStyle(
+                    fontSize: 18,
+                    color: Colors.yellow,
+                  ),
+                ),
+                SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 30,
+                      width: 80,
+                      child: ElevatedButton(
+                        onPressed: () async {
+                          Navigator.of(context).pop();
+                        },
+                        child: const Text(
+                          "Ok",
+                          style: TextStyle(
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+}
