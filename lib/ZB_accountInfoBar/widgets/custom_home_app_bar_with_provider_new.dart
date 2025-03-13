@@ -259,7 +259,7 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
               _currencyFieldsWidget("Funds in play", customHomeAppBarProvider.getUserAccountDetails?.data?.accountFundsInPlay),
 
             SizedBox(
-              height: 8,
+              height: 5,
             ),
 
             Divider(
@@ -271,7 +271,7 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
             ),
 
             SizedBox(
-              height: 8,
+              height: 5,
             ),
 
             // Divider(
@@ -299,7 +299,7 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
 
   Widget _currencyFieldsWidget(String title, double? value) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 8),
+      margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -327,7 +327,7 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
     String extraCash =
         "${amountToInrFormat(context, extraCashGenerated)}/${amountToInrFormat(context, extraCashLeft)}";
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 8),
+      margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -360,7 +360,7 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
 
   Widget _unitsFieldWidget(String title, int? value) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 8),
+      margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

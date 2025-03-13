@@ -50,4 +50,49 @@ class TranslationKeys {
   static const stepSize = "Step size";
   static const defaultBuySellQuantity = "Default buy/sell quantity";
 
+  static const createLadder = "Create Ladder";
+  static const mode = "Mode";
+  static const configurations = "Configurations";
+  static const target = "Target";
+  static const numberOfStepsAbove = "Number of Steps above";
+  static const updateValueByClickingOnTheCheckbox = "Update value by clicking on the checkbox";
+  static const breakdown = "Breakdown";
+  static const initialBuyCash = "Initial Buy Cash";
+  static const calculatedNumberOfStepsAbove = "Calculated number of steps above";
+  static const calculatedNumberOfStepsBelow = "Calculated number of steps below";
+  static const cashNeeded = "Cash needed";
+  static const finalCashAllocation = "Final cash allocation";
+  static const selectCheckboxBelow = "Select checkbox below";
+  static const warning = "Warning";
+  static const showLadder = "Show ladder";
+
+  static const simulationReviewLadder = "Simulation/Review ladder";
+  static const tabularView = "Tabular view";
+  static const graphicalView = "Graphical view";
+  static const price = "Price";
+  static const initialPurchasePrice = "Initial purchase price";
+  static const orderSize = "Order size";
+  static const allocatedCash = "Allocated cash";
+  static const saveLadder = "Save ladder";
+  static const updateLadder = "Update ladder";
+  static const simulationDuration = "Simulation duration";
+  static const ordersBuySell = "Orders(Buys/Sells)";
+  static const stocksSold = "Stocks sold";
+  static const tradesCashGain = "Trades cash gain";
+  static const averageSellPrice = "Average sell price";
+  static const averageBuyPrice = "Average buy price";
+  static const extraCashPerOrder = "EXT. cash (per order)";
+  static const graphUnavailable = "Graph unavailable";
+  static const weCouldntFindHistoricalDataForThisStock = "We coundn't find historical data for this stock";
+
+  static const nextStep = "Next step";
+  static const selectPrice = "Select price";
+  static const viewFormulas = "View formulas";
+  static const initialBuyPrice = "Initial Buy Price";
+  static const thePriceAtWhichTheStocksAreBoughtTheyAreSetToBeAsTheCurrentMarketPriceByDefault = "The price at which the stocks are bought. (they are set to be as the current market price by default)";
+  static const itIsTheLowestPriceAtWhichAStockCanBeBoughtInTheLadder = "It is the lowest price at which a stock can be baught in the ladder.";
+  static const targetPriceMultiplier = "Target Price Multiplier";
+  static const theMultiplierOfTheInitialPriceThatWillLeadToTargetPrice = "The multiplier of the Initial Price that will lead to Target Price.";
+  static const targetPriceDescription = "STM Strategy will gradually sell portions of your holdings at each rising step of the ladder. For eg. if you own 1000 shares of a stock at price 50Rs, with step size of 1Rs and trade size of 10 shares each at prices 50, 51, 52... with the final sale at 150Rs. \n\nThus eventually all the stock will be sold out at target price of 150Rs.";
+  static const formula = "Formula";
 }

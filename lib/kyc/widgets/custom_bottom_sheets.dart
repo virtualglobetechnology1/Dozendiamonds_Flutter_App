@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
@@ -5,8 +7,10 @@ import 'custom_container_gradients.dart';
 
 class CustomBottomSheets {
 
-  static showBottomSheetWithHeightWithoutClose(
+  static Future<T?> showBottomSheetWithHeightWithoutClose<T>(
       Widget child, BuildContext context, {double? height, bool? isDismissible, bool? enableDrag}) {
+    Completer<T?> completer = Completer<T?>();
+
     showCustomModalBottomSheet(
       isDismissible: isDismissible ?? true,
       expand: false,
@@ -81,7 +85,11 @@ class CustomBottomSheets {
           ),
         );
       },
-    );
+    ).then((value) {
+      completer.complete(value);
+    });
+
+    return completer.future;
   }
 
 }

@@ -8,6 +8,7 @@ import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -585,12 +586,29 @@ class _LineChartSample4State extends State<LineChartSample4> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+
+          CircularProgressIndicator(
+            value: (_progress * 10) / 10, // Progress value (0.0 to 1.0)
+            strokeWidth: 4,
+            backgroundColor: Colors.transparent,
+            valueColor: AlwaysStoppedAnimation<Color>(Colors.grey),
+          ),
+
+          SizedBox(
+            height: 5,
+          ),
+
           Text(
-            'Graph will Appear within ${(10 - (_progress * 10)).toStringAsFixed(0)} seconds',
+            'Graph will Appear a ${(10 - (_progress * 10)).toStringAsFixed(0)}s',
+            style: GoogleFonts.poppins(
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+              color: Color(0xfff0f0f0)
+            ),
             // style: TextStyle(fontSize: 20),
           ),
           SizedBox(height: 20),
-          LinearProgressIndicator(value: _progress),
+          // LinearProgressIndicator(value: _progress),
         ],
       ),
     );
