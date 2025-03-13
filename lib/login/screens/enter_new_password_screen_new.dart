@@ -333,7 +333,7 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
                           showConfirmPasswordFieldError = true;
                         } else {
 
-                          final passwordRegex = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$');
+                          final passwordRegex = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]#{8,}$');
 
                           if(passwordRegex.hasMatch(passwordTextEditingController.text)) {
                             passwordFieldError = '';
