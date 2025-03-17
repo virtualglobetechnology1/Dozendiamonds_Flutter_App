@@ -29,6 +29,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
       color: (navigationProvider.selectedIndex == 3 ||
           navigationProvider.selectedIndex == 4 ||
           navigationProvider.selectedIndex == 5 ||
+          navigationProvider.selectedIndex == 6 ||
           navigationProvider.selectedIndex == 8)
           ?Color(0xff454545):Colors.transparent,
       child: Stack(

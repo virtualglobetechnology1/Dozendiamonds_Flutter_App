@@ -20,6 +20,7 @@ import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../ZZZZ_main/stateManagement/notification_provider.dart';
 import '../../create_ladder_detailed/screens/createladderSelectStock_new.dart';
 import '../../create_ladder_detailed/screens/createladder_step2_new.dart';
+import '../../create_ladder_detailed/screens/createladder_step3_new.dart';
 import '../../create_ladder_easy/screens/create_ladder_easy_screen_new.dart';
 import '../../depositories_verification/screens/in_progress_dialog.dart';
 import '../../depositories_verification/screens/not_authorized_dialog.dart';
@@ -116,7 +117,8 @@ class _CommonScreenState extends State<CommonScreen> {
         CreateLadderSelectStockNew(),
         // CreateLadder2(),
         CreateLadder2New(),
-        CreateLadder3(),
+        // CreateLadder3(),
+        CreateLadder3New(),
         CreateLadder4(),
         // CreateLadderEasyMain(),
         CreateLadderEasyScreenNew(),

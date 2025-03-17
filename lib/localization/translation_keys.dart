@@ -95,4 +95,15 @@ class TranslationKeys {
   static const theMultiplierOfTheInitialPriceThatWillLeadToTargetPrice = "The multiplier of the Initial Price that will lead to Target Price.";
   static const targetPriceDescription = "STM Strategy will gradually sell portions of your holdings at each rising step of the ladder. For eg. if you own 1000 shares of a stock at price 50Rs, with step size of 1Rs and trade size of 10 shares each at prices 50, 51, 52... with the final sale at 150Rs. \n\nThus eventually all the stock will be sold out at target price of 150Rs.";
   static const formula = "Formula";
+
+  static const selectInitialBuy = "Select Initial Buy";
+  static const cashAssigned = "Cash assigned";
+  static const cashAssignedDescription = "The amount of cash allocated for executed the ladder process at the beginning of the trade.";
+  static const estInitialBuyCash = "Est. initial buy cash";
+  static const estInitialBuyCashDescription = "It is the estimated price at which a stock can be bought in the ladder.";
+  static const actualInitialBuyCash = "Actual initial buy cash";
+  static const actualInitialBuyCashDescription = "It is the estimated price at which a stock can be bought in the ladder.";
+  static const buyQuantity = "Buy Quantity";
+  static const buyQuantityDescription = "It is the quantity of units that are bought at the beginning of the trade";
+
 }
