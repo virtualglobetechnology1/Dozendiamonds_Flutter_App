@@ -362,11 +362,12 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
     return ListView.separated(
       // physics: BouncingScrollPhysics(),
       // shrinkWrap: true,
-      itemCount: watchlistProvider.watchList.length,
+      // itemCount: watchlistProvider.watchList.length,
+      itemCount: webSocketServiceProvider.ddWatchlistStockList.length,
       itemBuilder: (context, index) {
-        WatchlistData stock =
-        watchlistProvider.watchList[index];
-        return buildStockCard(context, screenWidth, stock, index);
+        // WatchlistData stock =
+        // watchlistProvider.watchList[index];
+        return buildStockCardFromWebSocket(context, screenWidth, index);
       },
       separatorBuilder: (context, index) {
         return SizedBox(
@@ -440,6 +441,204 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
             ),
           )
         ],
+      ),
+    );
+  }
+
+  Widget buildStockCardFromWebSocket(BuildContext context, double screenWidth, int index) {
+    return CustomContainer(
+      backgroundColor: Color(0xff2c2c31).withOpacity(0.39),
+      borderRadius: 0,
+      padding: 0,
+      margin: EdgeInsets.zero,
+      paddingEdge: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.only(left: 16, right: 16, top: 9, bottom: 9.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      // "NTPC",
+                      webSocketServiceProvider.ddWatchlistStockList[index].tickerName ?? "",
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                        color: Color(0xfff0f0f0),
+                      ),
+                    ),
+
+                    CustomContainer(
+                      backgroundColor: Color(0xff3a2d7f),
+                      borderRadius: 20,
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 8, right: 8.0, top: 3, bottom: 3),
+                        child: Text(
+                          // "BSE",
+                            webSocketServiceProvider.ddWatchlistStockList[index].tickerExchange ?? "",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 12,
+                              color: Color(0xfff0f0f0),
+                            )
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+
+                SizedBox(
+                  height: 3,
+                ),
+
+                Container(
+                  width: screenWidth * 0.35,
+                  child: Text(
+                    // "NTPC Limited",
+                    '${webSocketServiceProvider.ddWatchlistStockList[index].issuerName ?? ""}',
+                    style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w400,
+                      fontSize: 14,
+                      color: Color(0xfff0f0f0),
+                    ),
+                  ),
+                )
+              ],
+            ),
+
+            Row(
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Row(
+                      children: [
+                        (webSocketServiceProvider.ddWatchlistStockList[index].updatedAt == null || webSocketServiceProvider.ddWatchlistStockList[index].updatedAt == "null")
+                            ?Container():Text(
+                          "Updated: ${DateFormat('hh:mm:ss a').format(DateTime.parse(webSocketServiceProvider.ddWatchlistStockList[index].updatedAt ?? DateTime.now().toString()))} ",
+                          style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w300,
+                            fontSize: 12,
+                            color: Color(0xfff0f0f0),
+                          ),
+                        ),
+
+                        Text(
+                          (webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice == null || webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice == "null")
+                              ?"-":"| ${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice ?? "0.0"))}",
+                          style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 16,
+                            color: Color(0xfff0f0f0),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    SizedBox(
+                      height: 3,
+                    ),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Text(
+                          // "+3.09 ",
+                          (webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice == null || webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice == "null")
+                              ?"-"
+                              :((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice ?? "0.0") ?? 0) == 0)
+                              ?"-"
+                              :"${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice ?? "0.0"))}",
+                          style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16,
+                            color: ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice ?? "0.0") ?? 0) < 0)
+                                ?Colors.redAccent //Color(0xffe21e00)
+                                :Color(0xff00ff89),
+                          ),
+                        ),
+
+                        SizedBox(
+                          width: 5,
+                        ),
+
+                        Text(
+                          // "(1.03%)",
+                          (webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage == null || webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage == "null")
+                              ?"-"
+                              :((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) == 0)
+                              ?"-"
+                              :"(${double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "")}%)",
+                          style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w300,
+                            fontSize: 16,
+                            color:
+                            ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) < 0)
+                                ?Colors.redAccent //Color(0xffe21e00)
+                                :Color(0xff00ff89),
+                          ),
+                        ),
+
+                        Icon(
+                          // stock
+                          //     .isPositive!
+                            ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) < 0)
+                                ?Icons.arrow_drop_down:Icons.arrow_drop_up,
+                            color:
+                            ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) < 0)
+                                ?Colors.redAccent //Color(0xffe21e00)
+                                :Color(0xff00ff89)
+                        )
+                      ],
+                    )
+                  ],
+                ),
+
+                SizedBox(
+                  width: 16,
+                ),
+
+                InkWell(
+                  onTap: () {
+                    Map<String, dynamic> messageData = {
+                      "add": false,
+                      "tickerIds": [webSocketServiceProvider.ddWatchlistStockList[index].tickerId]
+                    };
+
+                    webSocketServiceProvider.sendMessage(messageData);
+                    setState(() {
+                      // watchlistProvider
+                      //     .removeWatchList(
+                      //     stock
+                      //         .wlId!
+                      //         .toString(),
+                      //     stock
+                      //         .wlTickerId!
+                      //         .toString())
+                      //     .then(
+                      //         (onValue) {
+                      //       watchlistProvider
+                      //           .watchList
+                      //           .removeAt(
+                      //           index);
+                      //     });
+                    });
+                  },
+                  child: Icon(
+                    // Icons.add_circle_outline,
+                    Icons.remove_circle_outline,
+                    size: 18,
+                    color: Colors.grey, //Color(0xff1a94f2),
+                  ),
+                )
+              ],
+            )
+          ],
+        ),
       ),
     );
   }
