@@ -68,7 +68,7 @@ class ManageBrokersProvider extends ChangeNotifier {
       "is_login": false,
     },
     {
-      "broker_name" : "Sharkhan",
+      "broker_name" : "Sherkhan",
       "broker_image": "lib/manage_brokers/assets/sherkhan.jpg",
       "is_login": false,
     },
