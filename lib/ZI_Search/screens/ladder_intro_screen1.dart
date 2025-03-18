@@ -44,7 +44,7 @@ class _LadderIntroScreen1State extends State<LadderIntroScreen1> {
 
     {
       "title": "Automated Execution",
-      "message": "Set it up once, and let the market come too you."
+      "message": "Set it up once, and let the market come to you."
     },
 
     {
@@ -54,7 +54,7 @@ class _LadderIntroScreen1State extends State<LadderIntroScreen1> {
 
     {
       "title": "Save Time",
-      "message": "No need to watch the chars all day--your strategy run in the background."
+      "message": "No need to watch the charts all day--your strategy runs in the background."
     },
   ];
 
