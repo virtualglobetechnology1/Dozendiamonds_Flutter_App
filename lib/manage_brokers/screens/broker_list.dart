@@ -136,7 +136,7 @@ class BrokerList extends StatelessWidget {
                     builder: (context) => EnterPaachPaisaDetailsScreen(),
                   ),
                 );
-              }  else if (broker['broker_name'] == "Angle One") {
+              }  else if (broker['broker_name'] == "Angel One") {
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => EnterAngleOneDetailsScreen(),

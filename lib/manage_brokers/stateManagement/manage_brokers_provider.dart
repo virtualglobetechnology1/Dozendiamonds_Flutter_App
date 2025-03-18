@@ -53,7 +53,7 @@ class ManageBrokersProvider extends ChangeNotifier {
       "is_login": false,
     },
     {
-      "broker_name" : "Angle One",
+      "broker_name" : "Angel One",
       "broker_image": "lib/manage_brokers/assets/angel_one.png",
       "is_login": false,
     },
