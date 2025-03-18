@@ -7,6 +7,8 @@ class RegisterUserRequest implements ApiRequestResponse {
   String? confirmPassword;
   String? emailId;
   String? mobileNo;
+  String? fcmToken;
+
 
   RegisterUserRequest({
     this.firstName,
@@ -15,6 +17,7 @@ class RegisterUserRequest implements ApiRequestResponse {
     this.emailId,
     this.mobileNo,
     this.confirmPassword,
+    this.fcmToken,
   });
 
   @override
@@ -25,6 +28,7 @@ class RegisterUserRequest implements ApiRequestResponse {
     confirmPassword = json['confirmPassword'];
     emailId = json['emailId'];
     mobileNo = json['mobileNo'];
+    fcmToken = json['fcm_token'];
     return this;
   }
 
@@ -37,6 +41,7 @@ class RegisterUserRequest implements ApiRequestResponse {
     data['confirmPassword'] = confirmPassword;
     data['emailId'] = emailId;
     data['mobileNo'] = mobileNo;
+    data['fcm_token'] = fcmToken;
     return data;
   }
 }
