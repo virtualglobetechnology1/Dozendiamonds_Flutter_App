@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
+import '../../ZI_Search/stateManagement/search_provider.dart';
 import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/widgets/custom_container.dart';
 import '../stateManagement/navigation_provider.dart';
@@ -17,11 +18,13 @@ class BottomNavBarNew extends StatefulWidget {
 class _BottomNavBarNewState extends State<BottomNavBarNew> {
 
   late NavigationProvider navigationProvider;
+  late SearchProvider searchProvider;
 
   @override
   Widget build(BuildContext context) {
 
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
+    searchProvider = Provider.of<SearchProvider>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
     return Container(
       width: screenWidth,
@@ -30,6 +33,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
           navigationProvider.selectedIndex == 4 ||
           navigationProvider.selectedIndex == 5 ||
           navigationProvider.selectedIndex == 6 ||
+          navigationProvider.selectedIndex == 7 ||
           navigationProvider.selectedIndex == 8)
           ?Color(0xff454545):Colors.transparent,
       child: Stack(
@@ -100,6 +104,13 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
 
                   } else {
                     SharedPreferenceManager.saveIsLadderIntroDone(true);
+                    final value = (await SharedPreferenceManager.getIsFirstTimeOnLadderPage()) ?? true;
+
+                    if(value == false) {
+                      searchProvider.showStockListSection = true;
+                    } else {
+                      searchProvider.showStockListSection = false;
+                    }
                     navigationProvider.selectedIndex = 22;
                   }
                   // navigationProvider.selectedIndex = 3;
