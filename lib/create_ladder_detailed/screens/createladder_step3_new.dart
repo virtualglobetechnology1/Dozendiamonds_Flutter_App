@@ -196,6 +196,7 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
                 onTap: () {
                   setState(() {
                     showInitialBuyCashFormula = !showInitialBuyCashFormula;
+                    showBuyQtyFormula = !showBuyQtyFormula;
                   });
                 },
                 borderRadius: 50,
