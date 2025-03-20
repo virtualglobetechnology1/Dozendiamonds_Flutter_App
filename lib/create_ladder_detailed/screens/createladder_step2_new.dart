@@ -602,7 +602,6 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                     FilteringTextInputFormatter.allow(
                       RegExp(r'^[0-9,\.]+$'),
                     ),
-                    NumberToCurrencyFormatter()
                   ],
                   keyboardType: TextInputType.number,
                   textStyle: GoogleFonts.poppins(
@@ -985,7 +984,6 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                     FilteringTextInputFormatter.allow(
                       RegExp(r'^[0-9,\.]+$'),
                     ),
-                    NumberToCurrencyFormatter()
                   ],
                   keyboardType: TextInputType.number,
                   textStyle: GoogleFonts.poppins(

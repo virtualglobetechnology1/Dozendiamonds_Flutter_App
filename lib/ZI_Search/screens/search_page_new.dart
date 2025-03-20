@@ -397,6 +397,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                       showSelectedStockSection = true;
                     });
 
+                    searchProvider.searchBarFocus.requestFocus();
                   },
                   child: Icon(
                     Icons.search,
