@@ -1527,7 +1527,7 @@ class CreateLadderProvider extends ChangeNotifier {
 
       // Debugging buy/sell quantity calculations
       int buySellQty = (initialBuyQty /
-              (int.parse(_ladderCreationScreen3[i].numberOfStepsAbove!.text) ??
+              (double.parse(_ladderCreationScreen3[i].numberOfStepsAbove!.text) ??
                   0))
           .ceil();
       print("Buy/Sell Quantity for Index $i: $buySellQty");
