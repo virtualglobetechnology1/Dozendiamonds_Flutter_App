@@ -47,6 +47,11 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
   bool showInitialBuyCashFormula = false;
   bool showBuyQtyFormula = false;
 
+  final GlobalKey<TooltipState> cashAssignedTooltipKey = GlobalKey<TooltipState>();
+  final GlobalKey<TooltipState> estInitialBuyCashTooltipKey = GlobalKey<TooltipState>();
+  final GlobalKey<TooltipState> actualInitialBuyCashTooltipKey = GlobalKey<TooltipState>();
+  final GlobalKey<TooltipState> buyQuantityTooltipKey = GlobalKey<TooltipState>();
+
   @override
   void initState() {
     super.initState();
@@ -325,14 +330,20 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
                                 width: 3,
                               ),
 
-                              Tooltip(
-                                message: TranslationKeys.cashAssignedDescription,
-                                margin: EdgeInsets.only(left: 20, right: 20),
-                                preferBelow: false,
-                                child: Icon(
-                                  Icons.info_outline,
-                                  size: 15,
-                                  color: Color(0xffa2b0bc),
+                              InkWell(
+                                onTap: () {
+                                  cashAssignedTooltipKey.currentState?.ensureTooltipVisible();
+                                },
+                                child: Tooltip(
+                                  key: cashAssignedTooltipKey,
+                                  message: TranslationKeys.cashAssignedDescription,
+                                  margin: EdgeInsets.only(left: 20, right: 20),
+                                  preferBelow: false,
+                                  child: Icon(
+                                    Icons.info_outline,
+                                    size: 15,
+                                    color: Color(0xffa2b0bc),
+                                  ),
                                 ),
                               )
                             ],
@@ -408,14 +419,20 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
                                 width: 3,
                               ),
 
-                              Tooltip(
-                                message: TranslationKeys.estInitialBuyCashDescription,
-                                margin: EdgeInsets.only(left: 20, right: 20),
-                                preferBelow: false,
-                                child: Icon(
-                                  Icons.info_outline,
-                                  size: 15,
-                                  color: Color(0xffa2b0bc),
+                              InkWell(
+                                onTap: () {
+                                  estInitialBuyCashTooltipKey.currentState?.ensureTooltipVisible();
+                                },
+                                child: Tooltip(
+                                  message: TranslationKeys.estInitialBuyCashDescription,
+                                  key: estInitialBuyCashTooltipKey,
+                                  margin: EdgeInsets.only(left: 20, right: 20),
+                                  preferBelow: false,
+                                  child: Icon(
+                                    Icons.info_outline,
+                                    size: 15,
+                                    color: Color(0xffa2b0bc),
+                                  ),
                                 ),
                               )
                             ],
@@ -491,14 +508,20 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
                                 width: 3,
                               ),
 
-                              Tooltip(
-                                message: TranslationKeys.actualInitialBuyCashDescription,
-                                margin: EdgeInsets.only(left: 20, right: 20),
-                                preferBelow: false,
-                                child: Icon(
-                                  Icons.info_outline,
-                                  size: 15,
-                                  color: Color(0xffa2b0bc),
+                              InkWell(
+                                onTap: () {
+                                  actualInitialBuyCashTooltipKey.currentState?.ensureTooltipVisible();
+                                },
+                                child: Tooltip(
+                                  key: actualInitialBuyCashTooltipKey,
+                                  message: TranslationKeys.actualInitialBuyCashDescription,
+                                  margin: EdgeInsets.only(left: 20, right: 20),
+                                  preferBelow: false,
+                                  child: Icon(
+                                    Icons.info_outline,
+                                    size: 15,
+                                    color: Color(0xffa2b0bc),
+                                  ),
                                 ),
                               )
                             ],
@@ -971,14 +994,20 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
                     width: 3,
                   ),
 
-                  Tooltip(
-                    message: TranslationKeys.buyQuantityDescription,
-                    margin: EdgeInsets.only(left: 20, right: 20),
-                    preferBelow: false,
-                    child: Icon(
-                      Icons.info_outline,
-                      size: 15,
-                      color: Color(0xffa2b0bc),
+                  InkWell(
+                    onTap: () {
+                      buyQuantityTooltipKey.currentState?.ensureTooltipVisible();
+                    },
+                    child: Tooltip(
+                      message: TranslationKeys.buyQuantityDescription,
+                      key: buyQuantityTooltipKey,
+                      margin: EdgeInsets.only(left: 20, right: 20),
+                      preferBelow: false,
+                      child: Icon(
+                        Icons.info_outline,
+                        size: 15,
+                        color: Color(0xffa2b0bc),
+                      ),
                     ),
                   )
                 ],

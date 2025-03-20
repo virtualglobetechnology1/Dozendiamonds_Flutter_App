@@ -62,6 +62,16 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
 
   bool showFormula = false;
 
+  final GlobalKey<TooltipState> cashNeededTooltipKey = GlobalKey<TooltipState>();
+  final GlobalKey<TooltipState> actualCashAllocatedTooltipKey = GlobalKey<TooltipState>();
+  final GlobalKey<TooltipState> calculatedStepsAboveTooltipKey = GlobalKey<TooltipState>();
+  final GlobalKey<TooltipState> stepBelowTooltipKey = GlobalKey<TooltipState>();
+  final GlobalKey<TooltipState> calculatedStepSizeTooltipKey = GlobalKey<TooltipState>();
+  final GlobalKey<TooltipState> orderSizeTooltipKey = GlobalKey<TooltipState>();
+  final GlobalKey<TooltipState> stepAboveTooltipKey = GlobalKey<TooltipState>();
+  final GlobalKey<TooltipState> stepSizeTooltipKey = GlobalKey<TooltipState>();
+
+
   void initState() {
     super.initState();
     _stateProvider = Provider.of(context, listen: false);
@@ -372,14 +382,20 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                     width: 3,
                   ),
 
-                  Tooltip(
-                    message: TranslationKeys.cashNeededDescription,
-                    margin: EdgeInsets.only(left: 20, right: 20),
-                    preferBelow: false,
-                    child: Icon(
-                      Icons.info_outline,
-                      size: 15,
-                      color: Color(0xffa2b0bc),
+                  InkWell(
+                    onTap: () {
+                      cashNeededTooltipKey.currentState?.ensureTooltipVisible();
+                    },
+                    child: Tooltip(
+                      key: cashNeededTooltipKey,
+                      message: TranslationKeys.cashNeededDescription,
+                      margin: EdgeInsets.only(left: 20, right: 20),
+                      preferBelow: false,
+                      child: Icon(
+                        Icons.info_outline,
+                        size: 15,
+                        color: Color(0xffa2b0bc),
+                      ),
                     ),
                   )
                 ],
@@ -424,14 +440,20 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                     width: 3,
                   ),
 
-                  Tooltip(
-                    message: TranslationKeys.actualCashAllocatedDescription,
-                    margin: EdgeInsets.only(left: 20, right: 20),
-                    preferBelow: false,
-                    child: Icon(
-                      Icons.info_outline,
-                      size: 15,
-                      color: Color(0xffa2b0bc),
+                  InkWell(
+                    onTap: () {
+                      actualCashAllocatedTooltipKey.currentState?.ensureTooltipVisible();
+                    },
+                    child: Tooltip(
+                      key: actualCashAllocatedTooltipKey,
+                      message: TranslationKeys.actualCashAllocatedDescription,
+                      margin: EdgeInsets.only(left: 20, right: 20),
+                      preferBelow: false,
+                      child: Icon(
+                        Icons.info_outline,
+                        size: 15,
+                        color: Color(0xffa2b0bc),
+                      ),
                     ),
                   )
                 ],
@@ -484,14 +506,20 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                         width: 3,
                       ),
 
-                      Tooltip(
-                        message: TranslationKeys.calculatedStepsAboveDescription,
-                        margin: EdgeInsets.only(left: 20, right: 20),
-                        preferBelow: false,
-                        child: Icon(
-                          Icons.info_outline,
-                          size: 15,
-                          color: Color(0xffa2b0bc),
+                      InkWell(
+                        onTap: () {
+                          calculatedStepsAboveTooltipKey.currentState?.ensureTooltipVisible();
+                        },
+                        child: Tooltip(
+                          key: calculatedStepsAboveTooltipKey,
+                          message: TranslationKeys.calculatedStepsAboveDescription,
+                          margin: EdgeInsets.only(left: 20, right: 20),
+                          preferBelow: false,
+                          child: Icon(
+                            Icons.info_outline,
+                            size: 15,
+                            color: Color(0xffa2b0bc),
+                          ),
                         ),
                       )
                     ],
@@ -567,14 +595,20 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                         width: 3,
                       ),
 
-                      Tooltip(
-                        message: TranslationKeys.stepsBelowDescription,
-                        margin: EdgeInsets.only(left: 20, right: 20),
-                        preferBelow: false,
-                        child: Icon(
-                          Icons.info_outline,
-                          size: 15,
-                          color: Color(0xffa2b0bc),
+                      InkWell(
+                        onTap: () {
+                          stepBelowTooltipKey.currentState?.ensureTooltipVisible();
+                        },
+                        child: Tooltip(
+                          key: stepBelowTooltipKey,
+                          message: TranslationKeys.stepsBelowDescription,
+                          margin: EdgeInsets.only(left: 20, right: 20),
+                          preferBelow: false,
+                          child: Icon(
+                            Icons.info_outline,
+                            size: 15,
+                            color: Color(0xffa2b0bc),
+                          ),
                         ),
                       )
                     ],
@@ -650,14 +684,20 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                         width: 3,
                       ),
 
-                      Tooltip(
-                        message: TranslationKeys.calculatedStepSizeDescription,
-                        margin: EdgeInsets.only(left: 20, right: 20),
-                        preferBelow: false,
-                        child: Icon(
-                          Icons.info_outline,
-                          size: 15,
-                          color: Color(0xffa2b0bc),
+                      InkWell(
+                        onTap: () {
+                          calculatedStepSizeTooltipKey.currentState?.ensureTooltipVisible();
+                        },
+                        child: Tooltip(
+                          key: calculatedStepSizeTooltipKey,
+                          message: TranslationKeys.calculatedStepSizeDescription,
+                          margin: EdgeInsets.only(left: 20, right: 20),
+                          preferBelow: false,
+                          child: Icon(
+                            Icons.info_outline,
+                            size: 15,
+                            color: Color(0xffa2b0bc),
+                          ),
                         ),
                       )
                     ],
@@ -733,14 +773,20 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                         width: 3,
                       ),
 
-                      Tooltip(
-                        message: TranslationKeys.orderSizeDescription,
-                        margin: EdgeInsets.only(left: 20, right: 20),
-                        preferBelow: false,
-                        child: Icon(
-                          Icons.info_outline,
-                          size: 15,
-                          color: Color(0xffa2b0bc),
+                      InkWell(
+                        onTap: () {
+                          orderSizeTooltipKey.currentState?.ensureTooltipVisible();
+                        },
+                        child: Tooltip(
+                          key: orderSizeTooltipKey,
+                          message: TranslationKeys.orderSizeDescription,
+                          margin: EdgeInsets.only(left: 20, right: 20),
+                          preferBelow: false,
+                          child: Icon(
+                            Icons.info_outline,
+                            size: 15,
+                            color: Color(0xffa2b0bc),
+                          ),
                         ),
                       )
                     ],
@@ -887,14 +933,20 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                       width: 3,
                     ),
 
-                    Tooltip(
-                      message: TranslationKeys.stepsAboveDescription,
-                      margin: EdgeInsets.only(left: 20, right: 20),
-                      preferBelow: false,
-                      child: Icon(
-                        Icons.info_outline,
-                        size: 15,
-                        color: Color(0xffa2b0bc),
+                    InkWell(
+                      onTap: () {
+                        stepAboveTooltipKey.currentState?.ensureTooltipVisible();
+                      },
+                      child: Tooltip(
+                        key: stepAboveTooltipKey,
+                        message: TranslationKeys.stepsAboveDescription,
+                        margin: EdgeInsets.only(left: 20, right: 20),
+                        preferBelow: false,
+                        child: Icon(
+                          Icons.info_outline,
+                          size: 15,
+                          color: Color(0xffa2b0bc),
+                        ),
                       ),
                     )
                   ],
@@ -1108,14 +1160,20 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                       width: 3,
                     ),
 
-                    Tooltip(
-                      message: TranslationKeys.stepSizeDescription,
-                      margin: EdgeInsets.only(left: 20, right: 20),
-                      preferBelow: false,
-                      child: Icon(
-                        Icons.info_outline,
-                        size: 15,
-                        color: Color(0xffa2b0bc),
+                    InkWell(
+                      onTap: () {
+                        stepSizeTooltipKey.currentState?.ensureTooltipVisible();
+                      },
+                      child: Tooltip(
+                        key: stepSizeTooltipKey,
+                        message: TranslationKeys.stepSizeDescription,
+                        margin: EdgeInsets.only(left: 20, right: 20),
+                        preferBelow: false,
+                        child: Icon(
+                          Icons.info_outline,
+                          size: 15,
+                          color: Color(0xffa2b0bc),
+                        ),
                       ),
                     )
                   ],
