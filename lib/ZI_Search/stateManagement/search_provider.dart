@@ -28,6 +28,15 @@ class SearchProvider extends ChangeNotifier {
   SearchProvider(this.navigatorKey);
   final GlobalKey<NavigatorState> navigatorKey;
 
+  bool _showStockListSection = true;
+
+  bool get showStockListSection => _showStockListSection;
+
+  set showStockListSection(bool value) {
+    _showStockListSection = value;
+    notifyListeners();
+  }
+
   List<TickerModel> _tickerList = [];
 
   List<TickerModel> get tickerList => _tickerList;

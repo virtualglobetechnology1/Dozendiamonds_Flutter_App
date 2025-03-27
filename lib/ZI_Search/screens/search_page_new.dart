@@ -54,7 +54,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
 
   bool showSearchField = false;
   bool showSelectedStockSection = false;
-  bool showStockListSection = true;
+  // bool showStockListSection = true;
 
   /// Global key for the first showcase widget
   final GlobalKey _firstShowcaseWidget = GlobalKey();
@@ -132,7 +132,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
 
     if(value == false) {
       setState(() {
-        showStockListSection = true;
+        searchProvider.showStockListSection = true;
         showSelectedStockSection = true;
       });
 
@@ -149,7 +149,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
       });
     } else {
       setState(() {
-        showStockListSection = false;
+        searchProvider.showStockListSection = false;
         showSelectedStockSection = false;
       });
     }
@@ -322,7 +322,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                                     height: 15,
                                   ),
 
-                                  (showStockListSection)
+                                  (searchProvider.showStockListSection)
                                       ?Expanded(child: buildStockListSection(context, screenWidth))
                                       :SingleChildScrollView(child: buildLadderStepInfoSection(context, screenWidth)),
 
@@ -393,10 +393,11 @@ class _SearchPageNewState extends State<SearchPageNew> {
                     SharedPreferenceManager.saveIsFirstTimeOnLadderPage(false);
 
                     setState(() {
-                      showStockListSection = true;
+                      searchProvider.showStockListSection = true;
                       showSelectedStockSection = true;
                     });
 
+                    searchProvider.searchBarFocus.requestFocus();
                   },
                   child: Icon(
                     Icons.search,
@@ -413,7 +414,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
               InkWell(
                 onTap: () async {
                   setState(() {
-                    showStockListSection = !showStockListSection;
+                    searchProvider.showStockListSection = !searchProvider.showStockListSection;
                     showSelectedStockSection = !showSelectedStockSection;
                   });
 
@@ -1377,7 +1378,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                   SharedPreferenceManager.saveIsFirstTimeOnLadderPage(false);
 
                   setState(() {
-                    showStockListSection = true;
+                    searchProvider.showStockListSection = true;
                     showSelectedStockSection = true;
                   });
 

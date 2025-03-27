@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/constants/shared_preferences_manager.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -32,6 +33,8 @@ class NotificationProvider with ChangeNotifier {
       // Get FCM token
       _fcmToken = await _firebaseMessaging.getToken();
       print("FCM Token: $_fcmToken");
+
+      SharedPreferenceManager.saveFCMToken(_fcmToken ?? "");
 
       // Listen for foreground notifications
       FirebaseMessaging.onMessage.listen(_handleForegroundMessage);

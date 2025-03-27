@@ -106,4 +106,23 @@ class TranslationKeys {
   static const buyQuantity = "Buy Quantity";
   static const buyQuantityDescription = "It is the quantity of units that are bought at the beginning of the trade";
 
+  static const selectLadderStepSize = "Select Step Size";
+  static const calculatedInitialBuyQuantity = "Calculated Initial Buy Quantity";
+  static const cashNeededDescription = "The price at which the stocks are bought. (they are set to be as the current market price by default)";
+  static const actualCashAllocated = "Actual Cash Allocated";
+  static const actualCashAllocatedDescription = "It is the lowest price at which a stock can be bought in the ladder.";
+  static const calculatedStepsAbove = "Calculated Steps Above";
+  static const calculatedStepsAboveDescription = "The multiplier of the Initial Price that will lead to Target Price.";
+  static const stepsBelow = "Steps Below (SB)";
+  static const stepsBelowDescription = "The number of steps between initial price and minimum price. Here 'step' refers to the step size";
+  static const calculatedStepSize = "Calculated Step Size";
+  static const calculatedStepSizeDescription = "It is the step size calculated by the system where step size is difference of points to buy or sell units";
+  static const orderSizeDescription = "The number of units of a stock bought or sold at every step.";
+  static const stepsAbove = "Steps Above";
+  static const suggestedByUser = "Suggested by user";
+  static const stepsAboveDescription = "The number of steps between initial price and maximum price. Here 'step' refers to the step size.";
+  static const stepSizeDescription = "It is the size at which if the stock price increases or decreases, buy or sell activity is executed";
+  static const stepSizeWarning = "Suggested values by user are used to guide the calculated values and may not be accepted exactly by the app";
+
+
 }

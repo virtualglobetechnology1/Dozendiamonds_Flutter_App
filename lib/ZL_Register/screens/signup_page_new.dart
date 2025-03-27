@@ -13,6 +13,7 @@ import 'package:validators/validators.dart';
 
 import '../../ZG_signupEmail/models/verify_email_request.dart';
 import '../../ZG_signupEmail/widgets/verify_email_dialog.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/models/http_api_exception.dart';
 import '../../global/widgets/custom_container.dart';
@@ -82,6 +83,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
   }
 
   void _registerUser() async {
+    String fcmToken = await SharedPreferenceManager.getFCMToken() ?? "";
     SignupRestApiService()
         .getRegisteredUser(RegisterUserRequest(
       emailId: emailController.text,
@@ -90,6 +92,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
       lastName: lastNameController.text,
       password: passwordController.text,
       confirmPassword: confirmpasswordController.text,
+      fcmToken: fcmToken,
     ))
         .then((res) {
       showCustomAlertDialogFromHelper(context, res!.message.toString(), () {

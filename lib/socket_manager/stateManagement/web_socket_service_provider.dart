@@ -175,18 +175,17 @@ class WebSocketServiceProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  StreamSubscription? _subscription;
-
   Future<void> connect() async {
     print("inside connect socket");
     String domain = ApiConstant.wsDomain;
     final userId = await _getUserID;
-    AuthenticationRestApiService authentication = AuthenticationRestApiService();
+    AuthenticationRestApiService authentication =
+        AuthenticationRestApiService();
     String token = await authentication.generateToken();
     // String url = "$domain/ddStockTable?userId=$userId";
     // String url = "$domain/wl/watchlist?userId=$userId";
     String url = "$domain/wl/watchlist?userId=5595";
-    // url = url +"&token=$token";
+    url = url + "&token=$token";
 
     // token = 'eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJ0aW1lIjoiTW9uIE1hciAxNyAyMDI1IDA5OjIyOjUyIEdNVCswMDAwIChDb29yZGluYXRlZCBVbml2ZXJzYWwgVGltZSkiLCJpYXQiOjE3NDIyMDMzNzIsImV4cCI6MTc0MjIwNjM3Mn0.m8Ms9ipDy_s4rxa7TnUo5HT2Anh3PYkeUVAOlSoukKs_DOpbDm9SCxdz6-jnPYThe_3mJza3sfv14ijRnDqxJw';
     print(url);
@@ -200,34 +199,23 @@ class WebSocketServiceProvider with ChangeNotifier {
     //       "Authorization": "$token"
     //   },
     // );
-    if(kIsWeb) {
-      _channel = WebSocketChannel.connect(
-        Uri.parse(url),
-      );
-    } else {
-      // _channel = IOWebSocketChannel.connect(
-      //   Uri.parse(url),
-      //   // url,
-      //   headers: {
-      //     "Authorization": "$token"
-      //   },
-      // );
-      _channel = WebSocketChannel.connect(
-        Uri.parse(url),
-      );
-    }
-    print("after cllingss");
+
+    _channel = WebSocketChannel.connect(
+      Uri.parse(url),
+    );
+
+    print("after cllingss ${_channel}");
     _status = "Connected";
 
     print("connected to the url ${url}");
-    _subscription = _channel!.stream.listen((event) {
-      // print("on listen socket");
+    _channel!.stream.listen((event) {
+      print("on listen socket");
 
       try {
         final decodedJson = jsonDecode(event) as Map<String, dynamic>;
         DdStockSocketDataResponse value =
             DdStockSocketDataResponse().fromJson(decodedJson);
-
+        print("here is the value ${value}");
         _ddStockSocketDataResponse = value;
 
         ddWatchlistStockList = _ddStockSocketDataResponse.ddStock ?? [];
@@ -267,7 +255,7 @@ class WebSocketServiceProvider with ChangeNotifier {
     if (_channel != null) {
       print("inside sendMessagge");
       // _channel!.sink.add(jsonEncode({'message': message}));
-      String jsonData = jsonEncode(data);  // Convert Map to JSON String
+      String jsonData = jsonEncode(data); // Convert Map to JSON String
       _channel!.sink.add(jsonData);
       print("Sent: $jsonData");
     }
@@ -285,7 +273,7 @@ class WebSocketServiceProvider with ChangeNotifier {
       String domainWs = ApiConstant.wsDomain;
       var url = Uri.parse("$domainWs/generic?userId=$userId");
 
-        _channel = IOWebSocketChannel.connect(url);
+      _channel = IOWebSocketChannel.connect(url);
       // _channel = WebSocketChannel.connect(url);
       _channel!.stream.listen((event) {
         final decodedJson = jsonDecode(event) as Map<String, dynamic>;

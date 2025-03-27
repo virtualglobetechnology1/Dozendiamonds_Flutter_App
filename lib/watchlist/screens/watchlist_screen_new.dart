@@ -25,15 +25,14 @@ class WatchlistScreenNew extends StatefulWidget {
   final bool isAuthenticationPresent;
   const WatchlistScreenNew(
       {super.key,
-        this.isAuthenticationPresent = false,
-        required this.updateIndex});
+      this.isAuthenticationPresent = false,
+      required this.updateIndex});
 
   @override
   State<WatchlistScreenNew> createState() => _WatchlistScreenNewState();
 }
 
 class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
-
   late CustomHomeAppBarProvider customHomeAppBarProvider;
   late WatchlistProvider watchlistProvider;
   late WebSocketServiceProvider webSocketServiceProvider;
@@ -55,13 +54,14 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
   void initState() {
     super.initState();
     Provider.of<WatchlistProvider>(context, listen: false).fetchWatchList();
-    Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.addListener(_onSearchChanged);
+    Provider.of<WatchlistProvider>(context, listen: false)
+        .searchedStockNameTextController
+        .addListener(_onSearchChanged);
 
     _timeStream = Stream.periodic(Duration(seconds: 1), (_) {
       return _formattedCurrentTime();
     });
     // searchStockFocusNode = FocusNode();
-
   }
 
   String _formattedCurrentTime() {
@@ -72,8 +72,12 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
 
   @override
   void dispose() {
-    Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.removeListener(_onSearchChanged);
-    Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.dispose();
+    Provider.of<WatchlistProvider>(context, listen: false)
+        .searchedStockNameTextController
+        .removeListener(_onSearchChanged);
+    Provider.of<WatchlistProvider>(context, listen: false)
+        .searchedStockNameTextController
+        .dispose();
     _debounce?.cancel();
     // searchStockFocusNode.dispose();
     super.dispose();
@@ -85,13 +89,25 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
     _debounce = Timer(const Duration(milliseconds: 500), () {
       // Call your API here
-      print('Search query: ${Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.text}');
-      if(Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.text.length > 1) {
-        if(oldStockName != Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.text) {
-          oldStockName = Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.text;
-          watchlistProvider.searchStock(Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.text);
+      print(
+          'Search query: ${Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.text}');
+      if (Provider.of<WatchlistProvider>(context, listen: false)
+              .searchedStockNameTextController
+              .text
+              .length >
+          1) {
+        if (oldStockName !=
+            Provider.of<WatchlistProvider>(context, listen: false)
+                .searchedStockNameTextController
+                .text) {
+          oldStockName = Provider.of<WatchlistProvider>(context, listen: false)
+              .searchedStockNameTextController
+              .text;
+          watchlistProvider.searchStock(
+              Provider.of<WatchlistProvider>(context, listen: false)
+                  .searchedStockNameTextController
+                  .text);
         }
-
       } else {
         watchlistProvider.searchedStockList.clear();
         watchlistProvider.isSearchingStock = false;
@@ -101,7 +117,6 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
 
   @override
   Widget build(BuildContext context) {
-
     double screenWidth = screenWidthRecognizer(context);
 
     customHomeAppBarProvider =
@@ -115,97 +130,89 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
 
     return SafeArea(
         child: Center(
-          child: Stack(
-            children: [
-              Center(
-                child: Container(
-                    color: (themeProvider.defaultTheme)
-                        ? Color(0XFFF5F5F5)
-                        : Colors.transparent,
-                  width: screenWidth,
-                  child: Scaffold(
-
-                    drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-                    key: _key,
-                    // backgroundColor: Colors.red,
-                    backgroundColor: (themeProvider.defaultTheme)
-                        ? Color(0XFFF5F5F5)
-                        : Color(0xFF15181F),
-                    // appBar: PreferredSize(
-                    //   preferredSize: Size.fromHeight((false) ? 280 + 45 : 45),
-                    //   child: CustomHomeAppBarWithProviderNew(
-                    //       backButton: false, leadingAction: _triggerDrawer),
-                    // ),
-                    // appBar: PreferredSize(
-                    //   preferredSize: Size.fromHeight(42),
-                    //   child: AppBar(
-                    //     backgroundColor: Color(0xff2C2C31),
-                    //     leading: InkWell(
-                    //       onTap: () {
-                    //         _key.currentState!.openDrawer();
-                    //       },
-                    //       child: Icon(
-                    //         Icons.menu,
-                    //         color: Colors.white,
-                    //       ),
-                    //     ),
-                    //     actions: [
-                    //       // Icon(
-                    //       //   Icons.lightbulb_outline,
-                    //       //   color: Colors.white,
-                    //       // ),
-                    //
-                    //       SizedBox(
-                    //         width: 10,
-                    //       ),
-                    //     ],
-                    //   ),
-                    // ),
-                    body: Stack(
+            child: Stack(children: [
+      Center(
+          child: Container(
+              color: (themeProvider.defaultTheme)
+                  ? Color(0XFFF5F5F5)
+                  : Colors.transparent,
+              width: screenWidth,
+              child: Scaffold(
+                drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                key: _key,
+                // backgroundColor: Colors.red,
+                backgroundColor: (themeProvider.defaultTheme)
+                    ? Color(0XFFF5F5F5)
+                    : Color(0xFF15181F),
+                // appBar: PreferredSize(
+                //   preferredSize: Size.fromHeight((false) ? 280 + 45 : 45),
+                //   child: CustomHomeAppBarWithProviderNew(
+                //       backButton: false, leadingAction: _triggerDrawer),
+                // ),
+                // appBar: PreferredSize(
+                //   preferredSize: Size.fromHeight(42),
+                //   child: AppBar(
+                //     backgroundColor: Color(0xff2C2C31),
+                //     leading: InkWell(
+                //       onTap: () {
+                //         _key.currentState!.openDrawer();
+                //       },
+                //       child: Icon(
+                //         Icons.menu,
+                //         color: Colors.white,
+                //       ),
+                //     ),
+                //     actions: [
+                //       // Icon(
+                //       //   Icons.lightbulb_outline,
+                //       //   color: Colors.white,
+                //       // ),
+                //
+                //       SizedBox(
+                //         width: 10,
+                //       ),
+                //     ],
+                //   ),
+                // ),
+                body: Stack(
+                  children: [
+                    Column(
                       children: [
-                        Column(
-                          children: [
-
-                            SizedBox(
-                              height: 45,
-                            ),
-
-                            SizedBox(
-                              height: 10,
-                            ),
-
-                            buildTimeSection(context),
-
-                            Expanded(
-                              child: (watchlistProvider.showSearchPage)?buildSearchPageSection(context, screenWidth):Column(
-                                children: [
-
-                                  buildTopNameSection(context, screenWidth),
-
-                                  Expanded(
-                                    child: (watchlistProvider.watchList.isEmpty)
-                                        ?buildEmptyWatchlistSection(context, screenWidth)
-                                        :buildWatchlistListSection(context, screenWidth),
-                                  )
-
-                                  // buildStockCard(context, screenWidth)
-                                ],
-                              ),
-                            ),
-                          ],
+                        SizedBox(
+                          height: 45,
                         ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        buildTimeSection(context),
+                        Expanded(
+                          child: (watchlistProvider.showSearchPage)
+                              ? buildSearchPageSection(context, screenWidth)
+                              : Column(
+                                  children: [
+                                    buildTopNameSection(context, screenWidth),
 
-                        CustomHomeAppBarWithProviderNew(
-                            backButton: false, leadingAction: _triggerDrawer),
+                                    Expanded(
+                                      child:
+                                          (watchlistProvider.watchList.isEmpty)
+                                              ? buildEmptyWatchlistSection(
+                                                  context, screenWidth)
+                                              : buildWatchlistListSection(
+                                                  context, screenWidth),
+                                    )
+
+                                    // buildStockCard(context, screenWidth)
+                                  ],
+                                ),
+                        ),
                       ],
                     ),
-                  )
-                )
-              )
-            ]
-          )
-        )
-    );
+                    CustomHomeAppBarWithProviderNew(
+                        backButton: false, leadingAction: _triggerDrawer),
+                  ],
+                ),
+              )))
+    ])));
   }
 
   Widget buildTimeSection(BuildContext context) {
@@ -220,31 +227,30 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               );
             }
-            return Row(
-                children: [
-                  Text(
-                    "Time : ",
-                    style: TextStyle(
-                      fontSize: 16,
-                      // fontWeight: FontWeight.bold
-                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
-                    ),
-    
-                  ),
-    
-                  Text(
-                    snapshot.data ?? '',
-                    style: TextStyle(
-                      fontSize: 16,
-                      // fontWeight: FontWeight.bold,
-                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
-                    ),
-                  )
-                ]
-            );
+            return Row(children: [
+              Text(
+                "Time : ",
+                style: TextStyle(
+                  fontSize: 16,
+                  // fontWeight: FontWeight.bold
+                  color: (themeProvider.defaultTheme)
+                      ? Colors.black
+                      : Colors.white,
+                ),
+              ),
+              Text(
+                snapshot.data ?? '',
+                style: TextStyle(
+                  fontSize: 16,
+                  // fontWeight: FontWeight.bold,
+                  color: (themeProvider.defaultTheme)
+                      ? Colors.black
+                      : Colors.white,
+                ),
+              )
+            ]);
           },
-        )
-    );
+        ));
   }
 
   Widget buildTopNameSection(BuildContext context, double screenWidth) {
@@ -262,15 +268,12 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
               color: Color(0xfff0f0f0),
             ),
           ),
-
           Row(
             children: [
               InkWell(
                 onTap: () {
                   watchlistProvider.showSearchPage = true;
-                  setState((){
-
-                  });
+                  setState(() {});
                   print("below is watchlistProvider");
                   print(watchlistProvider.showSearchPage);
                 },
@@ -296,7 +299,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
       ),
     );
   }
-  
+
   Widget buildEmptyWatchlistSection(BuildContext context, double screenWidth) {
     return Center(
       child: Column(
@@ -308,11 +311,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
             height: 180,
             width: 180,
           ),
-
           SizedBox(
             height: 20,
           ),
-
           Text(
             "Your watchlist is empty :(",
             textAlign: TextAlign.center,
@@ -322,11 +323,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
               color: Color(0xfff0f0f0),
             ),
           ),
-
           SizedBox(
             height: 6,
           ),
-
           SizedBox(
             width: screenWidth - 100,
             child: Text(
@@ -384,68 +383,54 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           InkWell(
-            onTap: () {
-
-            },
-            child: Row(
-                children: [
-                  Icon(
-                    Icons.sort,
-                    color: Color(0xff808083),
-                  ),
-
-                  SizedBox(
-                    width: 5,
-                  ),
-
-                  Text(
-                      "Filters",
-                    style: GoogleFonts.poppins(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w300,
-                      color: Color(0xff808083)
-                    ),
-                  )
-                ]
-            ),
+            onTap: () {},
+            child: Row(children: [
+              Icon(
+                Icons.sort,
+                color: Color(0xff808083),
+              ),
+              SizedBox(
+                width: 5,
+              ),
+              Text(
+                "Filters",
+                style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w300,
+                    color: Color(0xff808083)),
+              )
+            ]),
           ),
-
           InkWell(
             onTap: () {
               CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                  buildSortBySection(context, screenWidth),
-                  context,
-                height: 300
-              );
+                  buildSortBySection(context, screenWidth), context,
+                  height: 300);
             },
-            child: Row(
-              children: [
-                Icon(
-                  Icons.filter_list,
-                  color: Color(0xff808083),
-                ),
-
-                SizedBox(
-                  width: 5,
-                ),
-
-                Text(
-                  "Sort by",
-                  style: GoogleFonts.poppins(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                      color: Color(0xff808083)
-                  ),
-                )
-              ]
-            ),
+            child: Row(children: [
+              Icon(
+                Icons.filter_list,
+                color: Color(0xff808083),
+              ),
+              SizedBox(
+                width: 5,
+              ),
+              Text(
+                "Sort by",
+                style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: Color(0xff808083)),
+              )
+            ]),
           )
         ],
       ),
     );
   }
 
-  Widget buildStockCardFromWebSocket(BuildContext context, double screenWidth, int index) {
+  Widget buildStockCardFromWebSocket(
+      BuildContext context, double screenWidth, int index) {
     return CustomContainer(
       backgroundColor: Color(0xff2c2c31).withOpacity(0.39),
       borderRadius: 0,
@@ -453,7 +438,8 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
       margin: EdgeInsets.zero,
       paddingEdge: EdgeInsets.zero,
       child: Padding(
-        padding: const EdgeInsets.only(left: 16, right: 16, top: 9, bottom: 9.0),
+        padding:
+            const EdgeInsets.only(left: 16, right: 16, top: 9, bottom: 9.0),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -464,37 +450,38 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                   children: [
                     Text(
                       // "NTPC",
-                      webSocketServiceProvider.ddWatchlistStockList[index].tickerName ?? "",
+                      webSocketServiceProvider
+                              .ddWatchlistStockList[index].tickerName ??
+                          "",
                       style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
                         fontSize: 16,
                         color: Color(0xfff0f0f0),
                       ),
                     ),
-
                     CustomContainer(
                       backgroundColor: Color(0xff3a2d7f),
                       borderRadius: 20,
                       child: Padding(
-                        padding: const EdgeInsets.only(left: 8, right: 8.0, top: 3, bottom: 3),
+                        padding: const EdgeInsets.only(
+                            left: 8, right: 8.0, top: 3, bottom: 3),
                         child: Text(
-                          // "BSE",
-                            webSocketServiceProvider.ddWatchlistStockList[index].tickerExchange ?? "",
+                            // "BSE",
+                            webSocketServiceProvider.ddWatchlistStockList[index]
+                                    .tickerExchange ??
+                                "",
                             style: GoogleFonts.poppins(
                               fontWeight: FontWeight.w400,
                               fontSize: 12,
                               color: Color(0xfff0f0f0),
-                            )
-                        ),
+                            )),
                       ),
                     )
                   ],
                 ),
-
                 SizedBox(
                   height: 3,
                 ),
-
                 Container(
                   width: screenWidth * 0.35,
                   child: Text(
@@ -509,7 +496,6 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                 )
               ],
             ),
-
             Row(
               children: [
                 Column(
@@ -517,19 +503,32 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                   children: [
                     Row(
                       children: [
-                        (webSocketServiceProvider.ddWatchlistStockList[index].updatedAt == null || webSocketServiceProvider.ddWatchlistStockList[index].updatedAt == "null")
-                            ?Container():Text(
-                          "Updated: ${DateFormat('hh:mm:ss a').format(DateTime.parse(webSocketServiceProvider.ddWatchlistStockList[index].updatedAt ?? DateTime.now().toString()))} ",
-                          style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w300,
-                            fontSize: 12,
-                            color: Color(0xfff0f0f0),
-                          ),
-                        ),
-
+                        (webSocketServiceProvider.ddWatchlistStockList[index]
+                                        .updatedAt ==
+                                    null ||
+                                webSocketServiceProvider
+                                        .ddWatchlistStockList[index]
+                                        .updatedAt ==
+                                    "null")
+                            ? Container()
+                            : Text(
+                                "Updated: ${DateFormat('hh:mm:ss a').format(DateTime.parse(webSocketServiceProvider.ddWatchlistStockList[index].updatedAt ?? DateTime.now().toString()))} ",
+                                style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w300,
+                                  fontSize: 12,
+                                  color: Color(0xfff0f0f0),
+                                ),
+                              ),
                         Text(
-                          (webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice == null || webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice == "null")
-                              ?"-":"| ${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice ?? "0.0"))}",
+                          (webSocketServiceProvider.ddWatchlistStockList[index]
+                                          .tickerPrice ==
+                                      null ||
+                                  webSocketServiceProvider
+                                          .ddWatchlistStockList[index]
+                                          .tickerPrice ==
+                                      "null")
+                              ? "-"
+                              : "| ${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice ?? "0.0"))}",
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w600,
                             fontSize: 16,
@@ -538,75 +537,133 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                         ),
                       ],
                     ),
-
                     SizedBox(
                       height: 3,
                     ),
-
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         Text(
                           // "+3.09 ",
-                          (webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice == null || webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice == "null")
-                              ?"-"
-                              :((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice ?? "0.0") ?? 0) == 0)
-                              ?"-"
-                              :"${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice ?? "0.0"))}",
+                          (webSocketServiceProvider.ddWatchlistStockList[index]
+                                          .upDownPrice ==
+                                      null ||
+                                  webSocketServiceProvider
+                                          .ddWatchlistStockList[index]
+                                          .upDownPrice ==
+                                      "null")
+                              ? "-"
+                              : ((double.tryParse(webSocketServiceProvider
+                                                  .ddWatchlistStockList[index]
+                                                  .upDownPrice ??
+                                              "0.0") ??
+                                          0) ==
+                                      0)
+                                  ? "0.0"
+                                  : "${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice ?? "0.0"))}",
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 16,
-                            color: ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice ?? "0.0") ?? 0) < 0)
-                                ?Colors.redAccent //Color(0xffe21e00)
-                                :Color(0xff00ff89),
+                            color: ((double.tryParse(webSocketServiceProvider
+                                                .ddWatchlistStockList[index]
+                                                .upDownPercentage ??
+                                            "0.0") ??
+                                        0) ==
+                                    0)
+                                ? Colors.white
+                                : ((double.tryParse(webSocketServiceProvider
+                                                    .ddWatchlistStockList[index]
+                                                    .upDownPrice ??
+                                                "0.0") ??
+                                            0) <
+                                        0)
+                                    ? Colors.redAccent //Color(0xffe21e00)
+                                    : Color(0xff00ff89),
                           ),
                         ),
-
                         SizedBox(
                           width: 5,
                         ),
-
                         Text(
                           // "(1.03%)",
-                          (webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage == null || webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage == "null")
-                              ?"-"
-                              :((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) == 0)
-                              ?"-"
-                              :"(${double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "")}%)",
+                          (webSocketServiceProvider.ddWatchlistStockList[index]
+                                          .upDownPercentage ==
+                                      null ||
+                                  webSocketServiceProvider
+                                          .ddWatchlistStockList[index]
+                                          .upDownPercentage ==
+                                      "null")
+                              ? "-"
+                              : ((double.tryParse(webSocketServiceProvider
+                                                  .ddWatchlistStockList[index]
+                                                  .upDownPercentage ??
+                                              "0.0") ??
+                                          0) ==
+                                      0)
+                                  ? "(0.0%) "
+                                  : "(${double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "")}%)",
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w300,
                             fontSize: 16,
-                            color:
-                            ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) < 0)
-                                ?Colors.redAccent //Color(0xffe21e00)
-                                :Color(0xff00ff89),
+                            color: ((double.tryParse(webSocketServiceProvider
+                                                .ddWatchlistStockList[index]
+                                                .upDownPercentage ??
+                                            "0.0") ??
+                                        0) ==
+                                    0)
+                                ? Colors.white
+                                : ((double.tryParse(webSocketServiceProvider
+                                                    .ddWatchlistStockList[index]
+                                                    .upDownPercentage ??
+                                                "0.0") ??
+                                            0) <
+                                        0)
+                                    ? Colors.redAccent //Color(0xffe21e00)
+                                    : Color(0xff00ff89),
                           ),
                         ),
-
-                        Icon(
-                          // stock
-                          //     .isPositive!
-                            ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) < 0)
-                                ?Icons.arrow_drop_down:Icons.arrow_drop_up,
-                            color:
-                            ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) < 0)
-                                ?Colors.redAccent //Color(0xffe21e00)
-                                :Color(0xff00ff89)
-                        )
+                        ((double.tryParse(webSocketServiceProvider
+                                            .ddWatchlistStockList[index]
+                                            .upDownPercentage ??
+                                        "0.0") ??
+                                    0) ==
+                                0)
+                            ? Icon(Icons.horizontal_rule,
+                                color: Colors.white, size: 12)
+                            : Icon(
+                                ((double.tryParse(webSocketServiceProvider
+                                                    .ddWatchlistStockList[index]
+                                                    .upDownPercentage ??
+                                                "0.0") ??
+                                            0) <
+                                        0)
+                                    ? Icons.arrow_drop_down
+                                    : Icons.arrow_drop_up,
+                                color: ((double.tryParse(
+                                                webSocketServiceProvider
+                                                        .ddWatchlistStockList[
+                                                            index]
+                                                        .upDownPercentage ??
+                                                    "0.0") ??
+                                            0) <
+                                        0)
+                                    ? Colors.redAccent //Color(0xffe21e00)
+                                    : Color(0xff00ff89))
                       ],
                     )
                   ],
                 ),
-
                 SizedBox(
                   width: 16,
                 ),
-
                 InkWell(
                   onTap: () {
                     Map<String, dynamic> messageData = {
                       "add": false,
-                      "tickerIds": [webSocketServiceProvider.ddWatchlistStockList[index].tickerId]
+                      "tickerIds": [
+                        webSocketServiceProvider
+                            .ddWatchlistStockList[index].tickerId
+                      ]
                     };
 
                     webSocketServiceProvider.sendMessage(messageData);
@@ -643,7 +700,8 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
     );
   }
 
-  Widget buildStockCard(BuildContext context, double screenWidth, WatchlistData stock, int index) {
+  Widget buildStockCard(BuildContext context, double screenWidth,
+      WatchlistData stock, int index) {
     return CustomContainer(
       backgroundColor: Color(0xff2c2c31).withOpacity(0.39),
       borderRadius: 0,
@@ -651,7 +709,8 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
       margin: EdgeInsets.zero,
       paddingEdge: EdgeInsets.zero,
       child: Padding(
-        padding: const EdgeInsets.only(left: 16, right: 16, top: 9, bottom: 9.0),
+        padding:
+            const EdgeInsets.only(left: 16, right: 16, top: 9, bottom: 9.0),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -669,30 +728,27 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                         color: Color(0xfff0f0f0),
                       ),
                     ),
-
                     CustomContainer(
                       backgroundColor: Color(0xff3a2d7f),
                       borderRadius: 20,
                       child: Padding(
-                        padding: const EdgeInsets.only(left: 8, right: 8.0, top: 3, bottom: 3),
+                        padding: const EdgeInsets.only(
+                            left: 8, right: 8.0, top: 3, bottom: 3),
                         child: Text(
-                          // "BSE",
-                          stock.wlExchange ?? "",
-                          style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w400,
-                            fontSize: 12,
-                            color: Color(0xfff0f0f0),
-                          )
-                        ),
+                            // "BSE",
+                            stock.wlExchange ?? "",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 12,
+                              color: Color(0xfff0f0f0),
+                            )),
                       ),
                     )
                   ],
                 ),
-
                 SizedBox(
                   height: 3,
                 ),
-
                 Container(
                   width: screenWidth * 0.35,
                   child: Text(
@@ -707,7 +763,6 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                 )
               ],
             ),
-
             Row(
               children: [
                 Column(
@@ -715,19 +770,31 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                   children: [
                     Row(
                       children: [
-                        (webSocketServiceProvider.updatedAtList[(stock.wlTickerId)] == null || webSocketServiceProvider.updatedAtList[(stock.wlTickerId)] == "null")
-                            ?Container():Text(
-                          "Updated: ${webSocketServiceProvider.updatedAtList[stock.wlTickerId]} ",
-                          style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w300,
-                            fontSize: 12,
-                            color: Color(0xfff0f0f0),
-                          ),
-                        ),
-
+                        (webSocketServiceProvider
+                                        .updatedAtList[(stock.wlTickerId)] ==
+                                    null ||
+                                webSocketServiceProvider
+                                        .updatedAtList[(stock.wlTickerId)] ==
+                                    "null")
+                            ? Container()
+                            : Text(
+                                "Updated: ${webSocketServiceProvider.updatedAtList[stock.wlTickerId]} ",
+                                style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w300,
+                                  fontSize: 12,
+                                  color: Color(0xfff0f0f0),
+                                ),
+                              ),
                         Text(
-                          (webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] == null || webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] == "null")
-                              ?"-":"| ${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] ?? "0.0"))}",
+                          (webSocketServiceProvider.lastTradedPriceResponseMap[
+                                          (stock.wlTickerId)] ==
+                                      null ||
+                                  webSocketServiceProvider
+                                              .lastTradedPriceResponseMap[
+                                          (stock.wlTickerId)] ==
+                                      "null")
+                              ? "-"
+                              : "| ${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] ?? "0.0"))}",
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w600,
                             fontSize: 16,
@@ -736,88 +803,111 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                         ),
                       ],
                     ),
-
                     SizedBox(
                       height: 3,
                     ),
-
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         Text(
                           // "+3.09 ",
-                          (webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] == null || webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] == "null")
-                              ?"-"
-                              :((double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0") ?? 0) == 0)
-                              ?"-"
-                              :"${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0"))}",
+                          (webSocketServiceProvider.upDownStockPrice[
+                                          (stock.wlTickerId)] ==
+                                      null ||
+                                  webSocketServiceProvider.upDownStockPrice[
+                                          (stock.wlTickerId)] ==
+                                      "null")
+                              ? "-"
+                              : ((double.tryParse(webSocketServiceProvider
+                                                      .upDownStockPrice[
+                                                  (stock.wlTickerId)] ??
+                                              "0.0") ??
+                                          0) ==
+                                      0)
+                                  ? "-"
+                                  : "${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0"))}",
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 16,
-                            color: ((double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0") ?? 0) < 0)
-                                ?Colors.redAccent //Color(0xffe21e00)
-                                :Color(0xff00ff89),
+                            color: ((double.tryParse(webSocketServiceProvider
+                                                    .upDownStockPrice[
+                                                (stock.wlTickerId)] ??
+                                            "0.0") ??
+                                        0) <
+                                    0)
+                                ? Colors.redAccent //Color(0xffe21e00)
+                                : Color(0xff00ff89),
                           ),
                         ),
-
                         SizedBox(
                           width: 5,
                         ),
-
                         Text(
                           // "(1.03%)",
-                          (webSocketServiceProvider.upDownStockPercentage[(stock.wlTickerId)] == null || webSocketServiceProvider.upDownStockPercentage[(stock.wlTickerId)] == "null")
-                              ?"-"
-                              :((double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0") ?? 0) == 0)
-                              ?"-"
-                              :"(${double.tryParse(webSocketServiceProvider.upDownStockPercentage[(stock.wlTickerId)] ?? "")}%)",
+                          (webSocketServiceProvider.upDownStockPercentage[
+                                          (stock.wlTickerId)] ==
+                                      null ||
+                                  webSocketServiceProvider
+                                              .upDownStockPercentage[
+                                          (stock.wlTickerId)] ==
+                                      "null")
+                              ? "-"
+                              : ((double.tryParse(webSocketServiceProvider
+                                                      .upDownStockPrice[
+                                                  (stock.wlTickerId)] ??
+                                              "0.0") ??
+                                          0) ==
+                                      0)
+                                  ? "-"
+                                  : "(${double.tryParse(webSocketServiceProvider.upDownStockPercentage[(stock.wlTickerId)] ?? "")}%)",
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w300,
                             fontSize: 16,
-                            color:
-                            ((double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0") ?? 0) < 0)
-                                ?Colors.redAccent //Color(0xffe21e00)
-                                :Color(0xff00ff89),
+                            color: ((double.tryParse(webSocketServiceProvider
+                                                    .upDownStockPrice[
+                                                (stock.wlTickerId)] ??
+                                            "0.0") ??
+                                        0) <
+                                    0)
+                                ? Colors.redAccent //Color(0xffe21e00)
+                                : Color(0xff00ff89),
                           ),
                         ),
-
                         Icon(
-                          // stock
-                          //     .isPositive!
-                          ((double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0") ?? 0) < 0)
-                        ?Icons.arrow_drop_down:Icons.arrow_drop_up,
-                          color:
-                          ((double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0") ?? 0) < 0)
-                              ?Colors.redAccent //Color(0xffe21e00)
-                              :Color(0xff00ff89)
-                        )
+                            // stock
+                            //     .isPositive!
+                            ((double.tryParse(webSocketServiceProvider
+                                                    .upDownStockPrice[
+                                                (stock.wlTickerId)] ??
+                                            "0.0") ??
+                                        0) <
+                                    0)
+                                ? Icons.arrow_drop_down
+                                : Icons.arrow_drop_up,
+                            color: ((double.tryParse(webSocketServiceProvider
+                                                    .upDownStockPrice[
+                                                (stock.wlTickerId)] ??
+                                            "0.0") ??
+                                        0) <
+                                    0)
+                                ? Colors.redAccent //Color(0xffe21e00)
+                                : Color(0xff00ff89))
                       ],
                     )
                   ],
                 ),
-
                 SizedBox(
                   width: 16,
                 ),
-
                 InkWell(
                   onTap: () {
                     setState(() {
                       watchlistProvider
-                          .removeWatchList(
-                          stock
-                              .wlId!
-                              .toString(),
-                          stock
-                              .wlTickerId!
-                              .toString())
-                          .then(
-                              (onValue) {
-                            watchlistProvider
-                                .watchList
-                                .removeAt(
-                                index);
-                          });
+                          .removeWatchList(stock.wlId!.toString(),
+                              stock.wlTickerId!.toString())
+                          .then((onValue) {
+                        watchlistProvider.watchList.removeAt(index);
+                      });
                     });
                   },
                   child: Icon(
@@ -836,47 +926,39 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
   }
 
   Widget buildSearchPageSection(BuildContext context, double screenWidth) {
-    return Column(
-      children: [
-
-        SizedBox(
-          height: 12,
-        ),
-
-        Padding(
-          padding: const EdgeInsets.only(left: 16, right: 16.0),
-          child: buildSearchField(context, screenWidth),
-        ),
-
-        SizedBox(
-          height: 12,
-        ),
-
-        (watchlistProvider.searchedStockNameTextController.text == "")?Container():Padding(
-          padding: const EdgeInsets.only(left: 16.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Text(
-                "${watchlistProvider.searchedStockList.length} results for ${watchlistProvider.searchedStockNameTextController.text}",
-                style: GoogleFonts.poppins(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
+    return Column(children: [
+      SizedBox(
+        height: 12,
+      ),
+      Padding(
+        padding: const EdgeInsets.only(left: 16, right: 16.0),
+        child: buildSearchField(context, screenWidth),
+      ),
+      SizedBox(
+        height: 12,
+      ),
+      (watchlistProvider.searchedStockNameTextController.text == "")
+          ? Container()
+          : Padding(
+              padding: const EdgeInsets.only(left: 16.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Text(
+                    "${watchlistProvider.searchedStockList.length} results for ${watchlistProvider.searchedStockNameTextController.text}",
+                    style: GoogleFonts.poppins(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
-
-        SizedBox(
-          height: 12,
-        ),
-
-        Expanded(
-          child: buildSearchList(context, screenWidth)
-        )
-      ]
-    );
+            ),
+      SizedBox(
+        height: 12,
+      ),
+      Expanded(child: buildSearchList(context, screenWidth))
+    ]);
   }
 
   Widget buildSearchField(BuildContext context, double screenWidth) {
@@ -894,7 +976,6 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
         borderColor: Color(0xff2c2c31),
         margin: EdgeInsets.zero,
         focusedBorderColor: Color(0xff5cbbff),
-
         showLeadingWidget: true,
         leading: Icon(
           Icons.search,
@@ -913,9 +994,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
           watchlistProvider.searchedStockNameTextController.clear();
         },
         counterText: "",
-        textInputFormatters: [
-
-        ],
+        textInputFormatters: [],
         controller: watchlistProvider.searchedStockNameTextController,
         borderRadius: 12,
         labelText: '',
@@ -925,35 +1004,35 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
   }
 
   Widget buildSearchList(BuildContext context, double screenWidth) {
-
     return watchlistProvider.searchedStockList.isEmpty
         ? Container(
-      margin: EdgeInsets.only(
-          top: MediaQuery.of(context).size.height * 0.25),
-      child: Center(
-        child: Text(
-          "No Stocks",
-        ),
-      ),
-    )
+            margin:
+                EdgeInsets.only(top: MediaQuery.of(context).size.height * 0.25),
+            child: Center(
+              child: Text(
+                "No Stocks",
+              ),
+            ),
+          )
         : ListView.separated(
-      // physics: BouncingScrollPhysics(),
-      // shrinkWrap: true,
-      itemCount: watchlistProvider.searchedStockList.length,
-      itemBuilder: (context, index) {
-        SearchedStockData stock =
-        watchlistProvider.searchedStockList[index];
-        return buildSearchStockCard(context, screenWidth, stock, index);
-      },
-      separatorBuilder: (context, index) {
-        return SizedBox(
-          height: 10,
-        );
-      },
-    );
+            // physics: BouncingScrollPhysics(),
+            // shrinkWrap: true,
+            itemCount: watchlistProvider.searchedStockList.length,
+            itemBuilder: (context, index) {
+              SearchedStockData stock =
+                  watchlistProvider.searchedStockList[index];
+              return buildSearchStockCard(context, screenWidth, stock, index);
+            },
+            separatorBuilder: (context, index) {
+              return SizedBox(
+                height: 10,
+              );
+            },
+          );
   }
 
-  Widget buildSearchStockCard(BuildContext context, double screenWidth, SearchedStockData stock, int index) {
+  Widget buildSearchStockCard(BuildContext context, double screenWidth,
+      SearchedStockData stock, int index) {
     return CustomContainer(
       backgroundColor: Color(0xff2c2c31).withOpacity(0.39),
       borderRadius: 0,
@@ -961,7 +1040,8 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
       margin: EdgeInsets.zero,
       paddingEdge: EdgeInsets.zero,
       child: Padding(
-        padding: const EdgeInsets.only(left: 16, right: 16, top: 9, bottom: 9.0),
+        padding:
+            const EdgeInsets.only(left: 16, right: 16, top: 9, bottom: 9.0),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -979,30 +1059,27 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                         color: Color(0xfff0f0f0),
                       ),
                     ),
-
                     CustomContainer(
                       backgroundColor: Color(0xff3a2d7f),
                       borderRadius: 20,
                       child: Padding(
-                        padding: const EdgeInsets.only(left: 8, right: 8.0, top: 3, bottom: 3),
+                        padding: const EdgeInsets.only(
+                            left: 8, right: 8.0, top: 3, bottom: 3),
                         child: Text(
-                          // "BSE",
+                            // "BSE",
                             stock.tickerExchange ?? "",
                             style: GoogleFonts.poppins(
                               fontWeight: FontWeight.w400,
                               fontSize: 12,
                               color: Color(0xfff0f0f0),
-                            )
-                        ),
+                            )),
                       ),
                     )
                   ],
                 ),
-
                 SizedBox(
                   height: 3,
                 ),
-
                 Text(
                   // "NTPC Limited",
                   '${stock.tickerIssuerName ?? ""}',
@@ -1014,49 +1091,60 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                 )
               ],
             ),
-
             Row(
               children: [
-
-                (watchlistProvider.watchList.any((item) => item.wlTickerId == watchlistProvider.searchedStockList[index].tickerId) || watchlistProvider.searchedStockList[index].isSelected!)
+                (watchlistProvider.watchList.any((item) =>
+                            item.wlTickerId ==
+                            watchlistProvider
+                                .searchedStockList[index].tickerId) ||
+                        watchlistProvider.searchedStockList[index].isSelected!)
                     ? Icon(
-                  // Icons.add_circle_outline,
-                  // Icons.check_circle_outline,
-                  Icons.bookmark,
-                  size: 22,
-                  color: Color(0xff1a94f2),
-                ) : InkWell(
-                  onTap: () async {
+                        // Icons.add_circle_outline,
+                        // Icons.check_circle_outline,
+                        Icons.bookmark,
+                        size: 22,
+                        color: Color(0xff1a94f2),
+                      )
+                    : InkWell(
+                        onTap: () async {
+                          print("tap");
+                          print(watchlistProvider.isButtonClicked);
+                          if (!watchlistProvider.isButtonClicked) {
+                            watchlistProvider.isButtonClicked = true;
+                            // await searchProvider
+                            //     .updateSelectedStockListNew(
+                            //     index, context);
+                            Map<String, dynamic> messageData = {
+                              "add": true,
+                              "tickerIds": [
+                                watchlistProvider
+                                        .searchedStockList[index].tickerId ??
+                                    0
+                              ]
+                            };
 
-                    print("tap");
-                    print(watchlistProvider.isButtonClicked);
-                    if (!watchlistProvider.isButtonClicked) {
-                      watchlistProvider.isButtonClicked = true;
-                      // await searchProvider
-                      //     .updateSelectedStockListNew(
-                      //     index, context);
-
-                      List<SelectedTickerModel> selectedStock = [SelectedTickerModel(
-                          ssTickerId: watchlistProvider
-                              .searchedStockList[index].tickerId?? 0
-                      )];
-                      await watchlistProvider
-                          .addToWatchlist(selectedStock);
-                      watchlistProvider.searchedStockList[index].isSelected = true;
-                      await watchlistProvider.fetchWatchList();
-                      await webSocketServiceProvider.disconnect();
-                      await webSocketServiceProvider.connect();
-                    }
-
-                  },
-                  child: Icon(
-                    // Icons.add_circle_outline,
-                    // Icons.add_circle_outline,
-                    Icons.bookmark_border,
-                    size: 22,
-                    color: Color(0xff808083), //Color(0xff1a94f2),
-                  ),
-                )
+                            webSocketServiceProvider.sendMessage(messageData);
+                            watchlistProvider.isButtonClicked = false;
+                            // List<SelectedTickerModel> selectedStock = [SelectedTickerModel(
+                            //     ssTickerId: watchlistProvider
+                            //         .searchedStockList[index].tickerId?? 0
+                            // )];
+                            // await watchlistProvider
+                            //     .addToWatchlist(selectedStock);
+                            // watchlistProvider.searchedStockList[index].isSelected = true;
+                            // await watchlistProvider.fetchWatchList();
+                            // await webSocketServiceProvider.disconnect();
+                            // await webSocketServiceProvider.connect();
+                          }
+                        },
+                        child: Icon(
+                          // Icons.add_circle_outline,
+                          // Icons.add_circle_outline,
+                          Icons.bookmark_border,
+                          size: 22,
+                          color: Color(0xff808083), //Color(0xff1a94f2),
+                        ),
+                      )
               ],
             )
           ],
@@ -1067,160 +1155,131 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
 
   Widget buildSortBySection(BuildContext context, double screenWidth) {
     return Container(
-        decoration: BoxDecoration(
-          color: Color(0xff2c2c31),
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(20),
-            topRight: Radius.circular(20),
-          ),
+      decoration: BoxDecoration(
+        color: Color(0xff2c2c31),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
         ),
-
+      ),
       child: Padding(
         padding: const EdgeInsets.only(left: 16, right: 16.0),
-        child: Column(
-          children: [
-
-            SizedBox(
-              height: 15,
+        child: Column(children: [
+          SizedBox(
+            height: 15,
+          ),
+          Row(children: [
+            Icon(
+              Icons.filter_list,
             ),
-
-            Row(
-              children: [
-                Icon(
-                  Icons.filter_list,
-                ),
-
-                SizedBox(
-                  width: 10,
-                ),
-
-                Text(
-                  "Sort By",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 18,
-                    fontFamily: "Britanica",
-                    color: Color(0xfff0f0f0)
+            SizedBox(
+              width: 10,
+            ),
+            Text(
+              "Sort By",
+              style: TextStyle(
+                  fontWeight: FontWeight.w400,
+                  fontSize: 18,
+                  fontFamily: "Britanica",
+                  color: Color(0xfff0f0f0)),
+            )
+          ]),
+          SizedBox(
+            height: 12,
+          ),
+          Divider(
+            thickness: 1,
+            color: Color(0xfff0f0f0),
+          ),
+          SizedBox(
+            height: 18,
+          ),
+          Column(
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    Icons.circle_outlined,
+                    color: Color(0xfff0f0f0),
                   ),
-                )
-              ]
-            ),
-
-            SizedBox(
-              height: 12,
-            ),
-
-            Divider(
-              thickness: 1,
-              color: Color(0xfff0f0f0),
-            ),
-
-            SizedBox(
-              height: 18,
-            ),
-
-            Column(
-              children: [
-
-                Row(
-                  children: [
-                    Icon(
-                      Icons.circle_outlined,
-                      color: Color(0xfff0f0f0),
-                    ),
-
-                    SizedBox(
-                      width: 6,
-                    ),
-
-                    Text(
-                      "Alphabetically",
-                      style: GoogleFonts.poppins(
-                          fontWeight: FontWeight.w400,
-                          fontSize: 16,
-                          color: Color(0xfff0f0f0)
-                      ),
-                    )
-                  ],
-                ),
-
-                SizedBox(
-                  height: 15,
-                ),
-
-                Row(
-                  children: [
-                    Icon(
-                        Icons.radio_button_checked,
-                      color: Color(0xff1a94f2),
-                    ),
-
-                    SizedBox(
-                      width: 6,
-                    ),
-
-                    Text(
-                      "Last added",
-                      style: GoogleFonts.poppins(
+                  SizedBox(
+                    width: 6,
+                  ),
+                  Text(
+                    "Alphabetically",
+                    style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w400,
                         fontSize: 16,
-                        color: Color(0xfff0f0f0)
-                      ),
-                    )
-                  ],
-                )
-              ],
-            ),
-
-            SizedBox(
-              height: 22,
-            ),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                InkWell(
-                  onTap: () {
-                    Navigator.pop(context);
-                    },
-                  child: Text(
-                    "Cancel",
+                        color: Color(0xfff0f0f0)),
+                  )
+                ],
+              ),
+              SizedBox(
+                height: 15,
+              ),
+              Row(
+                children: [
+                  Icon(
+                    Icons.radio_button_checked,
+                    color: Color(0xff1a94f2),
+                  ),
+                  SizedBox(
+                    width: 6,
+                  ),
+                  Text(
+                    "Last added",
                     style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 16,
+                        color: Color(0xfff0f0f0)),
+                  )
+                ],
+              )
+            ],
+          ),
+          SizedBox(
+            height: 22,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              InkWell(
+                onTap: () {
+                  Navigator.pop(context);
+                },
+                child: Text(
+                  "Cancel",
+                  style: GoogleFonts.poppins(
                       fontWeight: FontWeight.w500,
                       fontSize: 16.5,
-                      color: Color(0xfff0f0f0)
-                    ),
+                      color: Color(0xfff0f0f0)),
+                ),
+              ),
+              SizedBox(
+                width: 18,
+              ),
+              CustomContainer(
+                backgroundColor: Color(0xfff0f0f0),
+                borderRadius: 12,
+                paddingEdge: EdgeInsets.zero,
+                margin: EdgeInsets.zero,
+                padding: 0,
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                      left: 32, right: 32, top: 8, bottom: 8.0),
+                  child: Text(
+                    "Apply",
+                    style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 16.5,
+                        color: Color(0xff1a1a25)),
                   ),
                 ),
-
-                SizedBox(
-                  width: 18,
-                ),
-
-                CustomContainer(
-                  backgroundColor: Color(0xfff0f0f0),
-                  borderRadius: 12,
-                  paddingEdge: EdgeInsets.zero,
-                  margin: EdgeInsets.zero,
-                  padding: 0,
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 32, right: 32, top: 8, bottom: 8.0),
-                    child: Text(
-                      "Apply",
-                      style: GoogleFonts.poppins(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 16.5,
-                          color: Color(0xff1a1a25)
-                      ),
-                    ),
-                  ),
-                )
-              ],
-            )
-          ]
-        ),
+              )
+            ],
+          )
+        ]),
       ),
     );
   }
-
 }

@@ -415,6 +415,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
     _loadingHistoricalData = false;
     _updateState();
     return LineChartData(
+      clipData: const FlClipData.all(), // Clips all sides
       minY: _minYValueNew,
       maxY: _maxYValueNew,
       borderData: FlBorderData(
@@ -572,13 +573,15 @@ class _LineChartSample4State extends State<LineChartSample4> {
                   textAlign: TextAlign.center,
                 ),
               )
-            : SizedBox(
-                width: 500,
-                height: 200,
-                child: LineChart(
-                  _lineChartData!,
+            : ClipRect(
+                child: SizedBox(
+                  width: 500,
+                  height: 200,
+                  child: LineChart(
+                    _lineChartData!,
+                  ),
                 ),
-              );
+            );
   }
 
   Widget progressBar(BuildContext context) {
