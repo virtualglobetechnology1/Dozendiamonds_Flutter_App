@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:dozen_diamond/F_Funds/screens/add_funds_new.dart';
+import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step4_new.dart';
+import 'package:dozen_diamond/global/constants/shared_preferences_manager.dart';
 import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +15,7 @@ import 'package:dozen_diamond/generic_socket/screens/blockScreen.dart';
 import 'package:dozen_diamond/generic_socket/service/genericSocketService.dart';
 import 'package:dozen_diamond/socket_manager/stateManagement/web_socket_service_provider.dart';
 
+import '../../AD_Orders/stateManagement/order_provider.dart';
 import '../../ZI_Search/screens/ladder_intro_screen1.dart';
 import '../../ZI_Search/screens/search_page_new.dart';
 import '../../ZI_Search/screens/stock_by_sector_page_new.dart';
@@ -20,6 +23,7 @@ import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../ZZZZ_main/stateManagement/notification_provider.dart';
 import '../../create_ladder_detailed/screens/createladderSelectStock_new.dart';
 import '../../create_ladder_detailed/screens/createladder_step2_new.dart';
+import '../../create_ladder_detailed/screens/createladder_step3_new.dart';
 import '../../create_ladder_easy/screens/create_ladder_easy_screen_new.dart';
 import '../../depositories_verification/screens/in_progress_dialog.dart';
 import '../../depositories_verification/screens/not_authorized_dialog.dart';
@@ -90,6 +94,7 @@ class _CommonScreenState extends State<CommonScreen> {
   late NotificationProvider notificationProvider =
       Provider.of<NotificationProvider>(context);
   late ConnectivityProvider connectivityProvider;
+  late OrderProvider orderProvider;
   late TradeMainProvider tradeMainProvider;
   late DepositoriesVerificationProvider depositoriesVerificationProvider;
 
@@ -117,8 +122,10 @@ class _CommonScreenState extends State<CommonScreen> {
         CreateLadderSelectStockNew(),
         // CreateLadder2(),
         CreateLadder2New(),
-        CreateLadder3(),
-        CreateLadder4(),
+        // CreateLadder3(),
+        CreateLadder3New(),
+        // CreateLadder4(),
+        CreateLadder4New(),
         // CreateLadderEasyMain(),
         CreateLadderEasyScreenNew(),
         // StockBySectorPage(refreshProviderState: true),
@@ -163,6 +170,7 @@ class _CommonScreenState extends State<CommonScreen> {
       webSocketServiceProvider.startFetching();
       AppConfigProvider appConfigProvider =
           Provider.of<AppConfigProvider>(context, listen: false);
+      orderProvider = Provider.of<OrderProvider>(context, listen: false);
 
       webSocketServiceProvider.accountBlockage();
 
@@ -176,6 +184,8 @@ class _CommonScreenState extends State<CommonScreen> {
       });
 
       print("before calling getDes");
+
+      checkIfSuperUser();
 
       tradeMainProvider =
           Provider.of<TradeMainProvider>(context, listen: false);
@@ -204,9 +214,20 @@ class _CommonScreenState extends State<CommonScreen> {
         }
       });
 
-      notificationProvider =
-          Provider.of<NotificationProvider>(context, listen: false);
+      if (kIsWeb) {
+        notificationProvider =
+            Provider.of<NotificationProvider>(context, listen: false);
+      }
     });
+  }
+
+  checkIfSuperUser() async {
+    print("inside checkIfSuperUser");
+    bool isSuperUser = await SharedPreferenceManager.getIsSuper() ?? false;
+
+    print(isSuperUser);
+    orderProvider.isSuperUser = isSuperUser;
+    setState(() {});
   }
 
   Future<void> _checkIfBlocked() async {

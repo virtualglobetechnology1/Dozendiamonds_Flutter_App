@@ -7,6 +7,10 @@ class SharedPreferenceManager {
   static const String FIRST_TIME_ON_LADDER_PAGE = "FIRST_TIME_ON_LADDER_PAGE";
   static const String IS_LADDER_INTRO_DONE = "IS_LADDER_INTRO_DONE";
 
+  static const String FCM_TOKEN = "FCM_TOKEN";
+
+  static const String IS_SUPER = "IS_SUPER";
+
   static Future<void> saveLadderCreationType(String value) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString(LADDER_CREATION_TYPE, value);
@@ -51,4 +55,25 @@ class SharedPreferenceManager {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     return prefs.getBool(IS_LADDER_INTRO_DONE);
   }
+
+  static Future<void> saveFCMToken(String value) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setString(FCM_TOKEN, value);
+  }
+
+  static Future<String?> getFCMToken() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.getString(FCM_TOKEN);
+  }
+
+  static Future<void> saveIsSuper(bool value) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setBool(IS_SUPER, value);
+  }
+
+  static Future<bool?> getIsSuper() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(IS_SUPER);
+  }
+
 }

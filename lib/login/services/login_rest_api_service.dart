@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:dozen_diamond/global/constants/shared_preferences_manager.dart';
+
 import '../../global/constants/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
@@ -73,10 +75,13 @@ class LoginRestApiService {
       var accessToken = await _generateToken;
       print("here is the accesstoken ${accessToken}");
       var url = Uri.parse("${baseUrl}login/");
+
+      String fcmToken = await SharedPreferenceManager.getFCMToken() ?? "";
       var payload = json.encode(
         {
           "useremail": getLoginUserRequest.useremail,
           "password": getLoginUserRequest.password,
+          "fcm_token": fcmToken,
         },
       );
       var response = await http.post(
@@ -89,6 +94,13 @@ class LoginRestApiService {
       );
       if (httpStatusChecker(response)) {
         dynamic apiResponse = jsonDecode(response.body);
+
+        LoginUserResponse data = LoginUserResponse().fromJson(apiResponse);
+
+        print("before saving issuper");
+        print(data.data!.isSuper);
+        SharedPreferenceManager.saveIsSuper(data.data!.isSuper ?? false);
+
         return LoginUserResponse().fromJson(apiResponse);
       } else {
         throw HttpApiException(errorCode: 404);

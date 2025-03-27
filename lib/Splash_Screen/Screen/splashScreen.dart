@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../ZZZZ_main/stateManagement/notification_provider.dart';
 import '../../global/screens/no_internet_screen.dart';
 import '../../global/screens/server_under_maintenance_screen.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
@@ -53,6 +54,8 @@ class _SplashScreenState extends State<SplashScreen> {
   late WelcomeScreensProvider welcomeScreensProvider;
   late ConnectivityProvider connectivityProvider;
 
+  late NotificationProvider notificationProvider = Provider.of<NotificationProvider>(context);
+
   void initState() {
     super.initState();
     _tradeMainProvider = Provider.of(context, listen: false);
@@ -76,7 +79,15 @@ class _SplashScreenState extends State<SplashScreen> {
 
     // callInitialApi();
 
-    checkNavigation();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      checkNavigation();
+    });
+
+
+    if(kIsWeb == false){
+      notificationProvider = Provider.of<NotificationProvider>(context, listen: false);
+
+    }
   }
 
   checkNavigation() async {
@@ -102,7 +113,10 @@ class _SplashScreenState extends State<SplashScreen> {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           _customHomeAppBarProvider!.callInitialApi();
           _customHomeAppBarProvider!.getUserAccountDetails;
-          FocusScope.of(context).requestFocus(pinFocusNode);
+          // if(pinFocusNode.canRequestFocus){
+          //   FocusScope.of(context).requestFocus(pinFocusNode);
+          // }
+
         });
         await appConfigProvider.getAppConfig();
         if(kIsWeb == false) {

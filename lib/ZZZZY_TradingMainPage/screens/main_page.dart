@@ -20,6 +20,7 @@ import 'package:dozen_diamond/create_ladder_detailed/widgets/info_icon_display.d
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../AD_Orders/screens/hidden_order_tab.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
 import '../../AB_ladder/widgets/ladder_csv_confirm_dialog.dart';
 import '../../AD_orders/widgets/order_csv_confirm_dialog.dart';
@@ -40,6 +41,7 @@ import '../../AD_orders/screens/orders_tab.dart';
 
 import '../../AA_positions/screens/position_tab.dart';
 import '../../AC_trades/screens/trade_tab.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/widgets/3d_button.dart';
 import '../models/start_stop_smart_api_websocket_response.dart';
 import '../models/start_trading_request.dart';
@@ -135,8 +137,10 @@ class _MainPageState extends State<MainPage>
     _tradesProvider = Provider.of(context, listen: false);
     _customHomeAppBarProvider = Provider.of(context, listen: false);
     _currencyConstantsProvider = Provider.of(context, listen: false);
-    _tabController = TabController(
-        length: 5, vsync: this, initialIndex: _tradeMainProvider!.tabBarIndex);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      checkIfSuperUser();
+    });
+
     selectedTickerSimulation = activeLadderTickers[0];
     _tradeMainProvider = Provider.of(context, listen: false);
 
@@ -161,6 +165,24 @@ class _MainPageState extends State<MainPage>
     print("InitState is called of main_page");
 
     getUserEmail();
+  }
+
+  checkIfSuperUser() async {
+    print("inside checkIfSuperUser");
+    bool isSuperUser = await SharedPreferenceManager.getIsSuper() ?? false;
+
+
+    print(isSuperUser);
+    _orderProvider!.isSuperUser = isSuperUser;
+    print("below is init state isSuperUser");
+    print(_orderProvider!.isSuperUser);
+    _tabController = (_orderProvider!.isSuperUser)?TabController(
+        length: 6, vsync: this, initialIndex: _tradeMainProvider!.tabBarIndex)
+        :TabController(
+        length: 5, vsync: this, initialIndex: _tradeMainProvider!.tabBarIndex);
+    setState(() {
+
+    });
   }
 
   String email = "-";
@@ -373,6 +395,13 @@ class _MainPageState extends State<MainPage>
       return Container(
           margin: const EdgeInsets.all(10),
           child: Text("Orders",
+              style: TextStyle(
+                  color: value.defaultTheme ? Colors.black : Colors.white)));
+    })),
+    Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+      return Container(
+          margin: const EdgeInsets.all(10),
+          child: Text("Hidden Orders",
               style: TextStyle(
                   color: value.defaultTheme ? Colors.black : Colors.white)));
     })),
@@ -1272,29 +1301,63 @@ class _MainPageState extends State<MainPage>
   }
 
   Widget tradeTabBarBtnWidget() {
-    tabsButtonVisibility = [
-      () {
-        _ladderProvider?.defaultVisibilitySOfLadderBtns = 0;
-      },
-      () {
-        if (_tradesProvider!.trades != null) {
-          _tradesProvider?.defaultVisibilitySOfTradesBtns =
-              _tradesProvider!.trades!.data!.length;
-        }
-      },
-      () {
-        if (_orderProvider!.orders != null) {
-          _orderProvider?.defaultVisibilitySOfOrderBtns =
-              _orderProvider!.orders!.data!.length;
-        }
-      },
-      () {
-        if (_positionProvider!.positions != null) {
-          _positionProvider?.defaultVisibilitySOfPositionBtns =
-              _positionProvider!.positions!.data!.length;
-        }
-      },
-    ];
+
+    if(_orderProvider!.isSuperUser) {
+      tabsButtonVisibility = [
+            () {
+          _ladderProvider?.defaultVisibilitySOfLadderBtns = 0;
+        },
+            () {
+          if (_tradesProvider!.trades != null) {
+            _tradesProvider?.defaultVisibilitySOfTradesBtns =
+                _tradesProvider!.trades!.data!.length;
+          }
+        },
+            () {
+          if (_orderProvider!.orders != null) {
+            _orderProvider?.defaultVisibilitySOfOrderBtns =
+                _orderProvider!.orders!.data!.length;
+          }
+        },
+            () {
+          if (_orderProvider!.orders != null) {
+            _orderProvider?.defaultVisibilitySOfHiddenOrderBtns =
+                _orderProvider!.hiddenOrders!.data!.length;
+          }
+        },
+            () {
+          if (_positionProvider!.positions != null) {
+            _positionProvider?.defaultVisibilitySOfPositionBtns =
+                _positionProvider!.positions!.data!.length;
+          }
+        },
+      ];
+    } else {
+      tabsButtonVisibility = [
+            () {
+          _ladderProvider?.defaultVisibilitySOfLadderBtns = 0;
+        },
+            () {
+          if (_tradesProvider!.trades != null) {
+            _tradesProvider?.defaultVisibilitySOfTradesBtns =
+                _tradesProvider!.trades!.data!.length;
+          }
+        },
+            () {
+          if (_orderProvider!.orders != null) {
+            _orderProvider?.defaultVisibilitySOfOrderBtns =
+                _orderProvider!.orders!.data!.length;
+          }
+        },
+        () {
+          if (_positionProvider!.positions != null) {
+            _positionProvider?.defaultVisibilitySOfPositionBtns =
+                _positionProvider!.positions!.data!.length;
+          }
+        },
+      ];
+    }
+
 
     return TabBar(
       isScrollable: true,
@@ -1317,7 +1380,7 @@ class _MainPageState extends State<MainPage>
       // isScrollable: true,
       controller: _tabController,
       // tabs: _tabs,
-      tabs: [
+      tabs: (_orderProvider!.isSuperUser)?[
         Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
           return Container(
               margin: EdgeInsets.all(10),
@@ -1354,9 +1417,24 @@ class _MainPageState extends State<MainPage>
         Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
           return Container(
               margin: const EdgeInsets.all(10),
+              child: Text("Hidden Orders",
+                  style: TextStyle(
+                      color: (_orderProvider!.isSuperUser && tradeMainProvider.tabBarIndex == 3 )
+                          ? Colors.blue
+                          : (_orderProvider!.isSuperUser == false && tradeMainProvider.tabBarIndex == 2)
+                          ? Colors.blue
+                          : value.defaultTheme
+                          ? Colors.black
+                          : Colors.white)));
+        })),
+        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+          return Container(
+              margin: const EdgeInsets.all(10),
               child: Text("Positions",
                   style: TextStyle(
-                      color: (tradeMainProvider.tabBarIndex == 3)
+                      color: (_orderProvider!.isSuperUser && tradeMainProvider.tabBarIndex == 4 )
+                          ? Colors.blue
+                              : (_orderProvider!.isSuperUser == false && tradeMainProvider.tabBarIndex == 3)
                           ? Colors.blue
                           : value.defaultTheme
                               ? Colors.black
@@ -1367,11 +1445,69 @@ class _MainPageState extends State<MainPage>
               margin: const EdgeInsets.all(10),
               child: Text("Activity",
                   style: TextStyle(
-                      color: (tradeMainProvider.tabBarIndex == 4)
+                      color: (_orderProvider!.isSuperUser && tradeMainProvider.tabBarIndex == 5 )
+                          ? Colors.blue
+                          : (_orderProvider!.isSuperUser == false && tradeMainProvider.tabBarIndex == 4)
                           ? Colors.blue
                           : value.defaultTheme
                               ? Colors.black
                               : Colors.white)));
+        })),
+      ]:[
+        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+          return Container(
+              margin: EdgeInsets.all(10),
+              child: Text("Ladders",
+                  style: TextStyle(
+                      color: (tradeMainProvider.tabBarIndex == 0)
+                          ? Colors.blue
+                          : value.defaultTheme
+                          ? Colors.black
+                          : Colors.white)));
+        })),
+        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+          return Container(
+              margin: const EdgeInsets.all(10),
+              child: Text("Trades",
+                  style: TextStyle(
+                      color: (tradeMainProvider.tabBarIndex == 1)
+                          ? Colors.blue
+                          : value.defaultTheme
+                          ? Colors.black
+                          : Colors.white)));
+        })),
+        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+          return Container(
+              margin: const EdgeInsets.all(10),
+              child: Text("Orders",
+                  style: TextStyle(
+                      color: (tradeMainProvider.tabBarIndex == 2)
+                          ? Colors.blue
+                          : value.defaultTheme
+                          ? Colors.black
+                          : Colors.white)));
+        })),
+        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+          return Container(
+              margin: const EdgeInsets.all(10),
+              child: Text("Positions",
+                  style: TextStyle(
+                      color: (tradeMainProvider.tabBarIndex == 3)
+                          ? Colors.blue
+                          : value.defaultTheme
+                          ? Colors.black
+                          : Colors.white)));
+        })),
+        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+          return Container(
+              margin: const EdgeInsets.all(10),
+              child: Text("Activity",
+                  style: TextStyle(
+                      color: (tradeMainProvider.tabBarIndex == 4)
+                          ? Colors.blue
+                          : value.defaultTheme
+                          ? Colors.black
+                          : Colors.white)));
         })),
       ],
     );
@@ -1413,7 +1549,7 @@ class _MainPageState extends State<MainPage>
         controller: _tabController,
         physics: NeverScrollableScrollPhysics(),
         dragStartBehavior: DragStartBehavior.down,
-        children: [
+        children: (_orderProvider!.isSuperUser)?[
           LadderTab(
               initiallyExpanded: tradeMainState.expandWidget,
               ladderlist: ladderlist1,
@@ -1430,6 +1566,38 @@ class _MainPageState extends State<MainPage>
               selectedTicker: selectedTickerSimulation != "Select ticker"
                   ? selectedTickerSimulation
                   : null),
+
+          HiddenOrdersTab(
+              selectedTicker: selectedTickerSimulation != "Select ticker"
+                  ? selectedTickerSimulation
+                  : null),
+
+          PositionsTab(
+              selectedTicker: selectedTickerSimulation != "Select ticker"
+                  ? selectedTickerSimulation
+                  : null),
+
+          const ActivityTab(),
+
+          // const FavoriteTab()
+        ]:[
+          LadderTab(
+              initiallyExpanded: tradeMainState.expandWidget,
+              ladderlist: ladderlist1,
+              ladderDataRequest: getLadderDataRequest,
+              selectedTicker: selectedTickerSimulation != "Select ticker"
+                  ? selectedTickerSimulation
+                  : null),
+          TradesTab(
+              toggleReturnPrice: _toggledOption,
+              selectedTicker: selectedTickerSimulation != "Select ticker"
+                  ? selectedTickerSimulation
+                  : null),
+          OrdersTab(
+              selectedTicker: selectedTickerSimulation != "Select ticker"
+                  ? selectedTickerSimulation
+                  : null),
+
           PositionsTab(
               selectedTicker: selectedTickerSimulation != "Select ticker"
                   ? selectedTickerSimulation
@@ -1456,7 +1624,7 @@ class _MainPageState extends State<MainPage>
         return buildTradeForDesktop(context);
       } else {
         return DefaultTabController(
-          length: 5,
+          length: (_orderProvider!.isSuperUser)?6:5,
           child: Scaffold(
             key: _key,
             drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
@@ -1613,7 +1781,7 @@ class _MainPageState extends State<MainPage>
                   ],
                 ),
               ),
-              Row(children: [
+              (_orderProvider!.isSuperUser)?Row(children: [
                 Expanded(
                   flex: 4,
                   child: LadderTab(
@@ -1642,6 +1810,15 @@ class _MainPageState extends State<MainPage>
                               ? selectedTickerSimulation
                               : null),
                 ),
+
+                Expanded(
+                  flex: 3,
+                  child: HiddenOrdersTab(
+                      selectedTicker:
+                      selectedTickerSimulation != "Select ticker"
+                          ? selectedTickerSimulation
+                          : null),
+                ),
                 Expanded(
                   flex: 2,
                   child: PositionsTab(
@@ -1649,6 +1826,49 @@ class _MainPageState extends State<MainPage>
                           selectedTickerSimulation != "Select ticker"
                               ? selectedTickerSimulation
                               : null),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: const ActivityTab(),
+                ),
+              ]):Row(children: [
+                Expanded(
+                  flex: 4,
+                  child: LadderTab(
+                      initiallyExpanded: tradeMainProvider.expandWidget,
+                      ladderlist: ladderlist1,
+                      ladderDataRequest: getLadderDataRequest,
+                      selectedTicker:
+                      selectedTickerSimulation != "Select ticker"
+                          ? selectedTickerSimulation
+                          : null),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: TradesTab(
+                      toggleReturnPrice: _toggledOption,
+                      selectedTicker:
+                      selectedTickerSimulation != "Select ticker"
+                          ? selectedTickerSimulation
+                          : null),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: OrdersTab(
+                      selectedTicker:
+                      selectedTickerSimulation != "Select ticker"
+                          ? selectedTickerSimulation
+                          : null),
+                ),
+
+
+                Expanded(
+                  flex: 2,
+                  child: PositionsTab(
+                      selectedTicker:
+                      selectedTickerSimulation != "Select ticker"
+                          ? selectedTickerSimulation
+                          : null),
                 ),
                 Expanded(
                   flex: 3,

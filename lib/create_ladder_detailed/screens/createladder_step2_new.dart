@@ -61,6 +61,11 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
 
   bool showFormula = false;
 
+  final GlobalKey<TooltipState> initialBuyPriceTooltipKey = GlobalKey<TooltipState>();
+  final GlobalKey<TooltipState> minimumPriceTooltipKey = GlobalKey<TooltipState>();
+  final GlobalKey<TooltipState> targetPriceMultiplierTooltipKey = GlobalKey<TooltipState>();
+  final GlobalKey<TooltipState> targetPriceTooltipKey = GlobalKey<TooltipState>();
+
   void initState() {
     super.initState();
     _stateProvider = Provider.of(context, listen: false);
@@ -335,14 +340,20 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                             width: 3,
                           ),
 
-                          Tooltip(
-                            message: TranslationKeys.thePriceAtWhichTheStocksAreBoughtTheyAreSetToBeAsTheCurrentMarketPriceByDefault,
-                            margin: EdgeInsets.only(left: 20, right: 20),
-                            preferBelow: false,
-                            child: Icon(
-                              Icons.info_outline,
-                              size: 15,
-                              color: Color(0xffa2b0bc),
+                          InkWell(
+                            onTap: () {
+                              initialBuyPriceTooltipKey.currentState?.ensureTooltipVisible();
+                            },
+                            child: Tooltip(
+                              key: initialBuyPriceTooltipKey,
+                              message: TranslationKeys.thePriceAtWhichTheStocksAreBoughtTheyAreSetToBeAsTheCurrentMarketPriceByDefault,
+                              margin: EdgeInsets.only(left: 20, right: 20),
+                              preferBelow: false,
+                              child: Icon(
+                                Icons.info_outline,
+                                size: 15,
+                                color: Color(0xffa2b0bc),
+                              ),
                             ),
                           )
                         ],
@@ -418,14 +429,20 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                             width: 3,
                           ),
 
-                          Tooltip(
-                            message: TranslationKeys.itIsTheLowestPriceAtWhichAStockCanBeBoughtInTheLadder,
-                            margin: EdgeInsets.only(left: 20, right: 20),
-                            preferBelow: false,
-                            child: Icon(
-                              Icons.info_outline,
-                              size: 15,
-                              color: Color(0xffa2b0bc),
+                          InkWell(
+                            onTap: () {
+                              minimumPriceTooltipKey.currentState?.ensureTooltipVisible();
+                            },
+                            child: Tooltip(
+                              key: minimumPriceTooltipKey,
+                              message: TranslationKeys.itIsTheLowestPriceAtWhichAStockCanBeBoughtInTheLadder,
+                              margin: EdgeInsets.only(left: 20, right: 20),
+                              preferBelow: false,
+                              child: Icon(
+                                Icons.info_outline,
+                                size: 15,
+                                color: Color(0xffa2b0bc),
+                              ),
                             ),
                           )
                         ],
@@ -552,14 +569,20 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                     width: 3,
                   ),
 
-                  Tooltip(
-                    message: TranslationKeys.theMultiplierOfTheInitialPriceThatWillLeadToTargetPrice,
-                    margin: EdgeInsets.only(left: 20, right: 20),
-                    preferBelow: false,
-                    child: Icon(
-                      Icons.info_outline,
-                      size: 15,
-                      color: Color(0xffa2b0bc),
+                  InkWell(
+                    onTap: () {
+                      targetPriceMultiplierTooltipKey.currentState?.ensureTooltipVisible();
+                    },
+                    child: Tooltip(
+                      key: targetPriceMultiplierTooltipKey,
+                      message: TranslationKeys.theMultiplierOfTheInitialPriceThatWillLeadToTargetPrice,
+                      margin: EdgeInsets.only(left: 20, right: 20),
+                      preferBelow: false,
+                      child: Icon(
+                        Icons.info_outline,
+                        size: 15,
+                        color: Color(0xffa2b0bc),
+                      ),
                     ),
                   )
                 ],
@@ -579,7 +602,6 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                     FilteringTextInputFormatter.allow(
                       RegExp(r'^[0-9,\.]+$'),
                     ),
-                    NumberToCurrencyFormatter()
                   ],
                   keyboardType: TextInputType.number,
                   textStyle: GoogleFonts.poppins(
@@ -929,14 +951,20 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                     width: 3,
                   ),
 
-                  Tooltip(
-                    message: TranslationKeys.targetPriceDescription,
-                    margin: EdgeInsets.only(left: 20, right: 20),
-                    preferBelow: false,
-                    child: Icon(
-                      Icons.info_outline,
-                      size: 15,
-                      color: Color(0xffa2b0bc),
+                  InkWell(
+                    onTap: () {
+                      targetPriceTooltipKey.currentState?.ensureTooltipVisible();
+                    },
+                    child: Tooltip(
+                      key: targetPriceTooltipKey,
+                      message: TranslationKeys.targetPriceDescription,
+                      margin: EdgeInsets.only(left: 20, right: 20),
+                      preferBelow: false,
+                      child: Icon(
+                        Icons.info_outline,
+                        size: 15,
+                        color: Color(0xffa2b0bc),
+                      ),
                     ),
                   )
                 ],
@@ -956,7 +984,6 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                     FilteringTextInputFormatter.allow(
                       RegExp(r'^[0-9,\.]+$'),
                     ),
-                    NumberToCurrencyFormatter()
                   ],
                   keyboardType: TextInputType.number,
                   textStyle: GoogleFonts.poppins(

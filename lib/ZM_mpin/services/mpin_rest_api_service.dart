@@ -5,6 +5,7 @@ import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
 
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
 import '../models/get_mpin_request.dart';
@@ -59,10 +60,14 @@ class MpinRestApiService {
       var accessToken = await _generateToken;
 
       var url = Uri.parse("${baseUrl}validateMpin/");
+
+      String fcmToken = await SharedPreferenceManager.getFCMToken() ?? "";
+
       var payload = json.encode(
         {
           "userId": getValidateMpinRequest.userId,
           "mPinNo": getValidateMpinRequest.mPinNo,
+          "fcm_token": fcmToken,
         },
       );
       var response = await http.post(

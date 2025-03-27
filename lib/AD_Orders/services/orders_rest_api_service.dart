@@ -55,6 +55,33 @@ class OrdersRestApiService {
     }
   }
 
+  Future<GetAllOpenOrderListResponse?> getAllStockHiddenOrderList(
+      CurrencyConstants currencyConstantsProvider) async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl_v2$userId/cashHolding-order/fetch-all?isSuper=true");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return GetAllOpenOrderListResponse()
+            .fromJson(jsonDecode(response.body));
+      } else {
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      if (kDebugMode || kIsWeb) {
+        return OrderRestApiServiceDummyData()
+            .getOpenOrdersDummyData(currencyConstantsProvider);
+      } else {
+        throw e;
+      }
+    }
+  }
+
   Future<CloseOrderResponse> closeOrder(CloseOrderRequest closeOrder) async {
     try {
       var accessToken = await _generateToken;
