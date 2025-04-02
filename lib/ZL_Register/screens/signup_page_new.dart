@@ -11,6 +11,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:validators/validators.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZG_signupEmail/models/verify_email_request.dart';
 import '../../ZG_signupEmail/widgets/verify_email_dialog.dart';
 import '../../global/constants/shared_preferences_manager.dart';
@@ -58,6 +59,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
   bool showPhoneNumberFieldError = false;
 
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
+  late ThemeProvider themeProvider;
   bool _isObscure = true;
 
   final bool _isObscure1 = false;
@@ -112,6 +114,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
     double screenWidth = screenWidthRecognizer(context);
     navigateAuthenticationProvider =
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
 
     return WillPopScope(
         onWillPop: () async {
@@ -145,7 +148,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                       backgroundColor: Colors.transparent,
                     ),
               // resizeToAvoidBottomInset: false,
-              backgroundColor: Colors.transparent,
+              backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.black, //Colors.transparent,
               body: ListView(
                 children: [
                   Padding(
@@ -184,7 +187,8 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                                 "Please enter your Credential\nfor resetting your Mpin.",
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
-                                    color: Colors.lightBlueAccent, height: 1.3),
+                                    color: Colors.lightBlueAccent,
+                                    height: 1.3),
                               ),
                             ),
                             const SizedBox(
@@ -240,11 +244,19 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
               SizedBox(
                 height: 40,
                 child: MyTextField(
+                  isFilled: true,
+                  fillColor: (themeProvider.defaultTheme)
+                      ?Color(0xffCACAD3):Color(0xff2c2c31),
+                  borderColor: (themeProvider.defaultTheme)
+                      ?Color(0xffCACAD3):Color(0xff2c2c31),
+                  textStyle: TextStyle(
+                    color: (themeProvider.defaultTheme)
+                        ?Colors.black:Colors.white,
+                  ),
                   controller: firstNameController,
                   autovalidateMode: AutovalidateMode.onUserInteraction,
                   elevation: 0,
                   margin: EdgeInsets.zero,
-                  borderColor: Color(0xff2c2c31),
                   focusedBorderColor: Color(0xff5cbbff),
                   borderRadius: 8,
                   labelText: '',
@@ -313,11 +325,19 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
               SizedBox(
                 height: 40,
                 child: MyTextField(
+                  isFilled: true,
+                  fillColor: (themeProvider.defaultTheme)
+                      ?Color(0xffCACAD3):Color(0xff2c2c31),
+                  borderColor: (themeProvider.defaultTheme)
+                      ?Color(0xffCACAD3):Color(0xff2c2c31),
+                  textStyle: TextStyle(
+                    color: (themeProvider.defaultTheme)
+                        ?Colors.black:Colors.white,
+                  ),
                   autovalidateMode: AutovalidateMode.onUserInteraction,
                   elevation: 0,
                   controller: lastNameController,
                   margin: EdgeInsets.zero,
-                  borderColor: Color(0xff2c2c31),
                   focusedBorderColor: const Color(0xff5cbbff),
                   borderRadius: 8,
                   labelText: '',
@@ -395,11 +415,19 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
         SizedBox(
           height: 40,
           child: MyTextField(
+            isFilled: true,
+            fillColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            textStyle: TextStyle(
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white,
+            ),
             controller: emailController,
             elevation: 0,
             autovalidateMode: AutovalidateMode.onUserInteraction,
             margin: EdgeInsets.zero,
-            borderColor: Color(0xff2c2c31),
             focusedBorderColor:
                 (showEmailFieldError) ? Color(0xffd41f1f) : Color(0xff5cbbff),
             borderRadius: 8,
@@ -456,11 +484,19 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
         SizedBox(
           height: 40,
           child: MyTextField(
+            isFilled: true,
+            fillColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            textStyle: TextStyle(
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white,
+            ),
             controller: passwordController,
             autovalidateMode: AutovalidateMode.onUserInteraction,
             elevation: 0,
             margin: EdgeInsets.zero,
-            borderColor: Color(0xff2c2c31),
             focusedBorderColor: Color(0xff5cbbff),
             maxLine: 1,
             borderRadius: 8,
@@ -551,11 +587,20 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
         SizedBox(
           height: 40,
           child: MyTextField(
+            isFilled: true,
+            fillColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            textStyle: TextStyle(
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white,
+            ),
             controller: confirmpasswordController,
             autovalidateMode: AutovalidateMode.onUserInteraction,
             elevation: 0,
             margin: EdgeInsets.zero,
-            borderColor: Color(0xff2c2c31),
+            // borderColor: Color(0xff2c2c31),
             focusedBorderColor: const Color(0xff5cbbff),
             borderRadius: 8,
             labelText: '',
@@ -659,6 +704,15 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
         SizedBox(
           height: 40,
           child: MyTextField(
+            isFilled: true,
+            fillColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            textStyle: TextStyle(
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white,
+            ),
             selectedCountryCode: selectedCountryCode,
             onChangedForNumber: (MobileNumberCodeModel? newValue) {
               if (newValue != null) {
@@ -675,7 +729,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
             isForPhoneNumber: true,
             elevation: 0,
             margin: EdgeInsets.zero,
-            borderColor: Color(0xff2c2c31),
+            // borderColor: Color(0xff2c2c31),
             focusedBorderColor: const Color(0xff5cbbff),
             borderRadius: 8,
             labelText: '',

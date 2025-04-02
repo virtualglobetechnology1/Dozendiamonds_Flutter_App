@@ -42,6 +42,7 @@ import '../../global/stateManagement/app_config_provider.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
 import '../../global/stateManagement/progress_provider.dart';
 import '../../kyc/provider/kyc_provider.dart';
+import '../../login/stateManagement/auth_provider.dart';
 import '../../manage_brokers/5paisa/stateManagement/5paisa_broker_provider.dart';
 import '../../manage_brokers/ICICISecurities/stateManagement/icici_security_provider.dart';
 import '../../manage_brokers/angle_one/stateManagement/angle_one_broker_provider.dart';
@@ -90,6 +91,7 @@ void main() async {
   if(kIsWeb == false) {
     WidgetsFlutterBinding.ensureInitialized();
     await Firebase.initializeApp(); // Initialize Firebase
+    // FacebookSdk.sdkInitialize();
   }
 
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
@@ -199,6 +201,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => ConnectivityProvider()),
         ChangeNotifierProvider(create: (_) => ProgressProvider()),
         ChangeNotifierProvider(create: (_) => DepositoriesVerificationProvider(navigatorKey)),
+        ChangeNotifierProvider(create: (_) => AuthProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

@@ -169,6 +169,8 @@ class WebSocketServiceProvider with ChangeNotifier {
     String domain = ApiConstant.wsDomain;
     final userId = await _getUserID;
     String url = "$domain/ddStockTable?userId=$userId";
+    // String url = "$domain/wl/watchlist?userId=$userId";
+    // String url = "$domain/wl/watchlist?userId=5595";
 
     _channel = WebSocketChannel.connect(Uri.parse(url));
     _status = "Connected";

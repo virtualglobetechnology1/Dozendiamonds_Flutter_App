@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/global/constants/shared_preferences_manager.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
@@ -15,7 +16,10 @@ class NotificationProvider with ChangeNotifier {
   List<String> get notifications => _notifications;
 
   NotificationProvider() {
-    _initFCM();
+    if(kIsWeb == false){
+      _initFCM();
+    }
+
   }
 
   void _initFCM() async {
