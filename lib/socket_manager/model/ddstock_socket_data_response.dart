@@ -32,6 +32,7 @@ class DdStock implements ApiRequestResponse {
   String? tickerName;
   String? tickerPrice;
   String? tickerExchange;
+  String? issuerName;
   bool? isPositive = true;
   String? previousClose;
   String? upDownPrice = "0";
@@ -45,6 +46,7 @@ class DdStock implements ApiRequestResponse {
       this.tickerName,
       this.tickerPrice,
       this.tickerExchange,
+        this.issuerName,
         this.isPositive = true,
         this.previousClose,
         this.upDownPrice,
@@ -59,6 +61,7 @@ class DdStock implements ApiRequestResponse {
     tickerName = json['ticker_name'];
     tickerPrice = json['ticker_price'];
     tickerExchange = json['ticker_exchange'];
+    issuerName = json['ticker_issuer_name'];
     previousClose = (json['previous_close'] != null) ? json['previous_close'].toString() : '0';
     upDownPrice = (json['previous_close'] != null) ? (double.parse(json['ticker_price'].toString()) - double.parse(json['previous_close'].toString())).toStringAsFixed(2) : '0';
     isPositive = (double.parse(upDownPrice ?? '0.0') > 0) ? true : false;
@@ -75,6 +78,7 @@ class DdStock implements ApiRequestResponse {
     data['ticker_name'] = this.tickerName;
     data['ticker_price'] = this.tickerPrice;
     data['ticker_exchange'] = this.tickerExchange;
+    data['ticker_issuer_name'] = this.issuerName;
     return data;
   }
 }
