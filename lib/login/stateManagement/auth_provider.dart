@@ -33,11 +33,12 @@ class AuthProvider with ChangeNotifier {
       // final response = await http.post(Uri.parse("${ApiConstant.domain}/user/auth/google"),
       // final response = await http.post(Uri.parse("${ApiConstant.domain}/user/auth/googleSignUp"),
 
-      String url = "${ApiConstant.domain}/user/auth/googleSignIn";
+      // String url = "${ApiConstant.domain}/user/auth/googleSignIn";
+      String url = "${ApiConstant.domain}/user/auth/google";
 
-      if(isSignup) {
-        url = "${ApiConstant.domain}/user/auth/googleSignUp";
-      }
+      // if(isSignup) {
+      //   url = "${ApiConstant.domain}/user/auth/googleSignUp";
+      // }
       final response = await http.post(Uri.parse("${url}"),
           headers: {
             'Content-Type': 'application/json',
