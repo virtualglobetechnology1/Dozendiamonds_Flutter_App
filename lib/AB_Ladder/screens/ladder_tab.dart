@@ -1518,20 +1518,113 @@ class _LadderTabState extends State<LadderTab> {
                                 ),
                               ],
                             ),
-                            InkWell(
-                              onTap: () {
-                                print("icon tapped");
-                                ladderState.toggleAllValueVisible(
-                                    stockIndex, ladderIndex);
-                              },
-                              child: Icon(
-                                (ladderData.isAllValueVisible)
-                                    ? Icons.arrow_drop_down
-                                    : Icons.arrow_drop_up,
-                                color: (themeProvider.defaultTheme)
-                                    ? Colors.black
-                                    : Colors.white,
-                              ),
+                            Row(
+                              children: [
+
+                                InkWell(
+                                  onTap: () {
+                                    showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          return AlertDialog(
+                                            title: Text(
+                                              "Are you sure you want to download Executed orders ?",
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                            ),
+                                            content: Container(
+                                              child: Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Text(
+                                                    "* An email containing a CSV document will be sent to the registered email ID.",
+                                                    style: TextStyle(color: Colors.greenAccent),
+                                                  )
+                                                ],
+                                              ),
+                                            ),
+                                            actions: [
+                                              Row(
+                                                children: [
+                                                  SizedBox(
+                                                    width: 5,
+                                                  ),
+                                                  Expanded(
+                                                    child: ElevatedButton(
+                                                      onPressed: () async {
+                                                        Map<String, dynamic> data = {
+                                                          "lad_id": ladderData.ladId ?? "",
+                                                          "stock_name": stockData.stockName
+                                                        };
+                                                        LadderRestApiService().userLadderExecutedOrderDownloadCsv(data).then((value) {
+                                                          Navigator.pop(context);
+                                                          Fluttertoast.showToast(msg: "success");
+                                                        }).catchError((err) {
+                                                          Navigator.pop(context);
+                                                          print(err);
+                                                        });
+                                                      },
+                                                      child: Text('OK', style: TextStyle(fontSize: 18)),
+                                                    ),
+                                                  ),
+                                                  SizedBox(
+                                                    width: 10,
+                                                  ),
+                                                  Expanded(
+                                                    child: OutlinedButton(
+                                                      onPressed: () {
+                                                        Navigator.pop(context);
+                                                      },
+                                                      child: Text('Cancel', style: TextStyle(fontSize: 18)),
+                                                      style: OutlinedButton.styleFrom(
+                                                        side: BorderSide(color: Colors.blue),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  SizedBox(
+                                                    width: 5,
+                                                  ),
+                                                ],
+                                              )
+                                            ],
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius: BorderRadius.circular(7),
+                                              side: const BorderSide(
+                                                color: Colors.white,
+                                                width: 1,
+                                              ),
+                                            ),
+                                            actionsAlignment: MainAxisAlignment.center,
+                                            backgroundColor: const Color(0xFF15181F),
+                                          );
+                                        });
+                                    },
+                                  child: Text(
+                                    "Exc. Orders CSV",
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: themeProvider.defaultTheme ? Colors.blue : Color(0xFF0099CC),
+                                    ),
+                                  ),
+                                ),
+                                InkWell(
+                                  onTap: () {
+                                    print("icon tapped");
+                                    ladderState.toggleAllValueVisible(
+                                        stockIndex, ladderIndex);
+                                  },
+                                  child: Icon(
+                                    (ladderData.isAllValueVisible)
+                                        ? Icons.arrow_drop_down
+                                        : Icons.arrow_drop_up,
+                                    color: (themeProvider.defaultTheme)
+                                        ? Colors.black
+                                        : Colors.white,
+                                  ),
+                                ),
+                              ],
                             )
                           ],
                         ),
