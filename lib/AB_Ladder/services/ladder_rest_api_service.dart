@@ -272,4 +272,30 @@ class LadderRestApiService {
       }
     }
   }
+
+  Future<bool> userLadderExecutedOrderDownloadCsv(data) async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await _getUserID;
+      // var url = Uri.parse("$baseUrl2$userId/ladder/csv");
+      var url = Uri.parse("$baseUrl_v2$userId/order/downloadExecutedOrderCsv");
+
+      var payload = jsonEncode(data);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      if (httpStatusChecker(response)) {
+        return true;
+        // return UserLadderDownloadCsvResponse()
+        //     .fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
 }
