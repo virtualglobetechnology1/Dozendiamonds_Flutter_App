@@ -221,77 +221,79 @@ class _LoginPageNewState extends State<LoginPageNew> {
                     ),
               // resizeToAvoidBottomInset: false,
               backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.black, //Colors.transparent,
-              body: Padding(
-                padding: const EdgeInsets.only(left: 16, right: 16.0),
-                child: Form(
-                  key: _formkey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Image.asset(
-                        "lib/global/assets/logos/dozendiamond_logo.jpeg",
-                        width: 25,
-                      ),
-                      SizedBox(
-                        height: 12,
-                      ),
-                      Text(
-                        "Login to your account",
-                        style: TextStyle(
-                          fontSize: 32,
-                          fontWeight: FontWeight.w500,
-                          fontFamily: "Britanica",
+              body: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 16, right: 16.0),
+                  child: Form(
+                    key: _formkey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Image.asset(
+                          "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                          width: 25,
                         ),
-                      ),
-                      SizedBox(
-                        height: 15,
-                      ),
-                      if (widget.forgotMpin) ...[
-                        const FittedBox(
+                        SizedBox(
+                          height: 12,
+                        ),
+                        Text(
+                          "Login to your account",
+                          style: TextStyle(
+                            fontSize: 32,
+                            fontWeight: FontWeight.w500,
+                            fontFamily: "Britanica",
+                          ),
+                        ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        if (widget.forgotMpin) ...[
+                          const FittedBox(
+                            child: Text(
+                              "Please enter your Credential\nfor resetting your Mpin.",
+                              textAlign: TextAlign.start,
+                              style: TextStyle(
+                                  color: Colors.white, //Colors.lightBlueAccent,
+                                  height: 1.3),
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                        ],
+                        buildEmailField(context, screenWidth),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        buildPasswordField(context, screenWidth),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        InkWell(
+                          onTap: () {
+                            print(navigateAuthenticationProvider.selectedIndex);
+                            navigateAuthenticationProvider.previousIndex =
+                                navigateAuthenticationProvider.selectedIndex;
+                            navigateAuthenticationProvider.selectedIndex = 4;
+                            print(navigateAuthenticationProvider.selectedIndex);
+                          },
                           child: Text(
-                            "Please enter your Credential\nfor resetting your Mpin.",
-                            textAlign: TextAlign.start,
-                            style: TextStyle(
-                                color: Colors.white, //Colors.lightBlueAccent,
-                                height: 1.3),
+                            "Forgot Password?",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                              color: Color(0xff5cbbff),
+                            ),
                           ),
                         ),
-                        const SizedBox(
-                          height: 20,
+                
+                        SizedBox(
+                          height: 18,
                         ),
+                
+                        (kIsWeb == false)?buildFacebookAndGoogle(context):Container(),
                       ],
-                      buildEmailField(context, screenWidth),
-                      SizedBox(
-                        height: 15,
-                      ),
-                      buildPasswordField(context, screenWidth),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      InkWell(
-                        onTap: () {
-                          print(navigateAuthenticationProvider.selectedIndex);
-                          navigateAuthenticationProvider.previousIndex =
-                              navigateAuthenticationProvider.selectedIndex;
-                          navigateAuthenticationProvider.selectedIndex = 4;
-                          print(navigateAuthenticationProvider.selectedIndex);
-                        },
-                        child: Text(
-                          "Forgot Password?",
-                          style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 13,
-                            color: Color(0xff5cbbff),
-                          ),
-                        ),
-                      ),
-
-                      SizedBox(
-                        height: 18,
-                      ),
-
-                      (kIsWeb == false)?buildFacebookAndGoogle(context):Container(),
-                    ],
+                    ),
                   ),
                 ),
               ),
@@ -518,7 +520,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
           children: [
             CustomContainer(
               onTap: () async {
-                final success = await authProvider.loginWithFacebook();
+                // final success = await authProvider.loginWithFacebook();
               },
               height: 50,
               width: 50,
@@ -526,7 +528,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
               padding: 0,
               paddingEdge: EdgeInsets.zero,
               margin: EdgeInsets.zero,
-              backgroundColor: Color(0xff4285f4),
+              backgroundColor: Colors.grey, //Color(0xff4285f4),
               child: Center(
                 child: Image.asset(
                   'lib/login/assets/images/facebook_icon.png',
