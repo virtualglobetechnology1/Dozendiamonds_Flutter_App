@@ -26,18 +26,51 @@ class FetchRunIdResponse implements ApiRequestResponse {
 }
 
 class Data implements ApiRequestResponse {
-  List<int>? recentRun;
+  List<RecentRun>? recentRun;
 
   Data({this.recentRun});
 
   Data fromJson(Map<String, dynamic> json) {
-    recentRun = json['recent_run'].cast<int>();
+    if (json['recent_run'] != null) {
+      recentRun = <RecentRun>[];
+      json['recent_run'].forEach((v) {
+        recentRun!.add(new RecentRun().fromJson(v));
+      });
+    }
     return this;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['recent_run'] = this.recentRun;
+    if (this.recentRun != null) {
+      data['recent_run'] = this.recentRun!.map((v) => v.toJson()).toList();
+    }
+    return data;
+  }
+}
+
+class RecentRun implements ApiRequestResponse {
+  int? runId;
+  String? createdAt;
+  String? updatedAt;
+  int? ladderCount;
+
+  RecentRun({this.runId, this.createdAt, this.updatedAt, this.ladderCount});
+
+  RecentRun fromJson(Map<String, dynamic> json) {
+    runId = json['run_id'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+    ladderCount = json['ladder_count'];
+    return this;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['run_id'] = this.runId;
+    data['created_at'] = this.createdAt;
+    data['updated_at'] = this.updatedAt;
+    data['ladder_count'] = this.ladderCount;
     return data;
   }
 }

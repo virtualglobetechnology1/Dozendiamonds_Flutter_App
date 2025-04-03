@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../DD_Navigation/widgets/common_screen.dart';
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../global/functions/helper.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/models/http_api_exception.dart';
@@ -51,6 +52,7 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
 
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
   late WebSocketServiceProvider webSocketServiceProvider;
+  late ThemeProvider themeProvider;
 
   bool showMpinFieldError = false;
   String mpinFieldError = "";
@@ -164,12 +166,14 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
   Widget build(BuildContext context) {
     navigateAuthenticationProvider =
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
     return Center(
         child: Container(
           width: screenWidth,
           child: Scaffold(
-            backgroundColor: Colors.transparent,
+            backgroundColor: (themeProvider.defaultTheme)
+                ?Colors.white:Colors.transparent,
             appBar: AppBar(
               backgroundColor: Colors.transparent,
             ),
@@ -425,7 +429,8 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
                       });
                     }
                   },
-                  backgroundColor: Color(0xfff0f0f0),
+                  backgroundColor: (themeProvider.defaultTheme)
+                      ?Colors.black:Color(0xfff0f0f0),
                   borderRadius: 12,
                   height: 52,
                   width: screenWidth - 34,
@@ -433,7 +438,7 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
                     child: Text(
                       "Login",
                       style: GoogleFonts.poppins(
-                          color: Colors.black,
+                          color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
                           fontSize: 14,
                           fontWeight: FontWeight.w500
                       ),

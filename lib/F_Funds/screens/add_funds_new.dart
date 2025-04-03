@@ -209,7 +209,8 @@ class _AddFundsNewState extends State<AddFundsNew> {
                                     fontFamily: 'Britanica',
                                     fontSize: 24,
                                     fontWeight: FontWeight.w400,
-                                    color: Color(0xfff0f0f0),
+                                    color: (themeProvider.defaultTheme)
+                                        ?Colors.black:Color(0xfff0f0f0),
                                   ),
                                 ),
                                 Text(
@@ -217,7 +218,8 @@ class _AddFundsNewState extends State<AddFundsNew> {
                                   style: GoogleFonts.poppins(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w400,
-                                    color: Color(0x99f0f0f0),
+                                    color: (themeProvider.defaultTheme)
+                                        ?Colors.black:Color(0x99f0f0f0),
                                   ),
                                 ),
                               ],
@@ -230,9 +232,9 @@ class _AddFundsNewState extends State<AddFundsNew> {
                             children: [
                               Column(
                                 children: [
-                                  SizedBox(
-                                    height: 100,
-                                  ),
+                                  // SizedBox(
+                                  //   height: 100,
+                                  // ),
                                   SizedBox(
                                     height: 10,
                                   ),
@@ -243,7 +245,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
                                   buildAddCashSection(context, screenWidth)
                                 ],
                               ),
-                              buildNAVSection(context, screenWidth),
+                              // buildNAVSection(context, screenWidth),
                             ],
                           ),
                           SizedBox(
@@ -281,17 +283,17 @@ class _AddFundsNewState extends State<AddFundsNew> {
               fontFamily: "Britanica",
             ),
           ),
-          SizedBox(
-            height: 10,
-          ),
-          Text(
-            "Enter amount",
-            style: GoogleFonts.poppins(
-              fontWeight: FontWeight.w300,
-              fontSize: 13,
-              color: Color(0xfff8f8f9),
-            ),
-          ),
+          // SizedBox(
+          //   height: 10,
+          // ),
+          // Text(
+          //   "Enter amount",
+          //   style: GoogleFonts.poppins(
+          //     fontWeight: FontWeight.w300,
+          //     fontSize: 13,
+          //     // color: Color(0xfff8f8f9),
+          //   ),
+          // ),
           SizedBox(
             height: 5,
           ),
@@ -304,14 +306,23 @@ class _AddFundsNewState extends State<AddFundsNew> {
                   width: screenWidth - 130,
                   height: 40,
                   child: MyTextField(
+                    isFilled: true,
+                    fillColor: (themeProvider.defaultTheme)
+                        ?Color(0xffCACAD3):Color(0xff2c2c31),
+                    borderColor: (themeProvider.defaultTheme)
+                        ?Color(0xffCACAD3):Color(0xff2c2c31),
+                    textStyle: TextStyle(
+                      color: (themeProvider.defaultTheme)
+                          ?Colors.black:Colors.white,
+                    ),
                     maxLength: 14,
                     elevation: 0,
                     autovalidateMode: AutovalidateMode.onUserInteraction,
                     keyboardType: TextInputType.number,
-                    textStyle: (themeProvider.defaultTheme)
-                        ? TextStyle(color: Colors.black)
-                        : kBodyText,
-                    borderColor: Color(0xff2c2c31),
+                    // textStyle: (themeProvider.defaultTheme)
+                    //     ? TextStyle(color: Colors.black)
+                    //     : kBodyText,
+                    // borderColor: Color(0xff2c2c31),
                     margin: EdgeInsets.zero,
                     focusNode: _paperAmountFocus,
                     focusedBorderColor: (showAddCashFieldError)
@@ -364,6 +375,9 @@ class _AddFundsNewState extends State<AddFundsNew> {
                 margin: EdgeInsets.zero,
                 width: 100,
                 height: 40,
+                backgroundColor: (themeProvider.defaultTheme)
+                    ?Colors.black
+                    :Colors.white,
                 borderRadius: 12,
                 onTap:
                     paperFundsAmount.text == "" && paperFundsAmount.text.isEmpty
@@ -383,7 +397,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
                       style: GoogleFonts.poppins(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xff141414),
+                        color: (themeProvider.defaultTheme)?Colors.white:Color(0xff141414),
                       )),
                 ),
               )
@@ -538,62 +552,62 @@ class _AddFundsNewState extends State<AddFundsNew> {
                   padding: const EdgeInsets.all(10.0),
                   child: accountDetailsWidget(context),
                 ),
-                Divider(
-                  color: Color(0xff2c2c31),
-                  thickness: 1,
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(
-                      left: 10, right: 10.0, bottom: 15, top: 5),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.info_outline,
-                            size: 18,
-                            color: Color(0xffa2b0bc),
-                          ),
-                          SizedBox(
-                            width: 3,
-                          ),
-                          Text(
-                            "More info",
-                            style: GoogleFonts.poppins(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                              color: Color(0xff8d8d8d),
-                            ),
-                          )
-                        ],
-                      ),
-
-                      // Row(
-                      //   children: [
-                      //     Icon(
-                      //       Icons.add,
-                      //       size: 12,
-                      //       color: Color(0xffa2b0bc),
-                      //     ),
-                      //
-                      //     SizedBox(
-                      //       width: 1,
-                      //     ),
-                      //
-                      //     Text(
-                      //       "add cash",
-                      //       style: GoogleFonts.poppins(
-                      //         fontSize: 12,
-                      //         fontWeight: FontWeight.w400,
-                      //         color: Color(0xff8d8d8d),
-                      //       ),
-                      //     )
-                      //   ],
-                      // ),
-                    ],
-                  ),
-                )
+                // Divider(
+                //   color: Color(0xff2c2c31),
+                //   thickness: 1,
+                // ),
+                // Padding(
+                //   padding: const EdgeInsets.only(
+                //       left: 10, right: 10.0, bottom: 15, top: 5),
+                //   child: Row(
+                //     mainAxisAlignment: MainAxisAlignment.center,
+                //     children: [
+                //       Row(
+                //         children: [
+                //           Icon(
+                //             Icons.info_outline,
+                //             size: 18,
+                //             color: Color(0xffa2b0bc),
+                //           ),
+                //           SizedBox(
+                //             width: 3,
+                //           ),
+                //           Text(
+                //             "More info",
+                //             style: GoogleFonts.poppins(
+                //               fontSize: 14,
+                //               fontWeight: FontWeight.w400,
+                //               color: Color(0xff8d8d8d),
+                //             ),
+                //           )
+                //         ],
+                //       ),
+                //
+                //       // Row(
+                //       //   children: [
+                //       //     Icon(
+                //       //       Icons.add,
+                //       //       size: 12,
+                //       //       color: Color(0xffa2b0bc),
+                //       //     ),
+                //       //
+                //       //     SizedBox(
+                //       //       width: 1,
+                //       //     ),
+                //       //
+                //       //     Text(
+                //       //       "add cash",
+                //       //       style: GoogleFonts.poppins(
+                //       //         fontSize: 12,
+                //       //         fontWeight: FontWeight.w400,
+                //       //         color: Color(0xff8d8d8d),
+                //       //       ),
+                //       //     )
+                //       //   ],
+                //       // ),
+                //     ],
+                //   ),
+                // )
               ],
             ),
           ),
@@ -737,8 +751,8 @@ class _AddFundsNewState extends State<AddFundsNew> {
                           : Colors.black,
                       fillColor: WidgetStateColor.resolveWith((states) {
                         return states.contains(WidgetState.selected)
-                            ? Colors.white // Selected color
-                            : Colors.black; // Transparent when unselected
+                            ? (themeProvider.defaultTheme)?Colors.blue:Colors.white // Selected color
+                            : (themeProvider.defaultTheme)?Colors.white:Colors.black; // Transparent when unselected
                       }),
                     ),
                   ),
@@ -751,7 +765,8 @@ class _AddFundsNewState extends State<AddFundsNew> {
                           fontSize: 12,
                           fontWeight: FontWeight.w400,
                           color: (details[2])
-                              ? Color(0xfff0f0f0)
+                              ? (themeProvider.defaultTheme)
+                              ?Colors.black:Color(0xfff0f0f0)
                               : Color(0xff8d8d8d),
                         ),
                         // style: fundsPageFontSize
@@ -784,7 +799,11 @@ class _AddFundsNewState extends State<AddFundsNew> {
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
                   // color: Color(0xfff0f0f0)
-                  color: (details[2]) ? Color(0xfff0f0f0) : Color(0xff8d8d8d),
+                  color:
+                  (details[2])
+                      ? (themeProvider.defaultTheme)
+                      ?Colors.black:Color(0xfff0f0f0)
+                      : Color(0xff8d8d8d),
                 ),
               ),
               // Expanded(
@@ -806,7 +825,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
                 fontFamily: 'Britanica',
                 fontWeight: FontWeight.w400,
                 fontSize: 16,
-                color: Color(0xfff0f0f0),
+                color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
               ),
             ),
             Text(
@@ -819,7 +838,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
               style: GoogleFonts.poppins(
                 fontWeight: FontWeight.w500,
                 fontSize: 14, //16,
-                color: Color(0xfff0f0f0),
+                color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
               ),
             ),
           ],
@@ -836,7 +855,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
                     child: Container(
                       width: 1, // Thickness of the vertical line
                       // height: double.infinity, // Make it stretch to fit the Column
-                      color: Colors.white, // Line color
+                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white, // Line color
                     ),
                   ),
                   Expanded(
@@ -854,7 +873,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
                                     Container(
                                         height: 1,
                                         width: 10,
-                                        color: Colors.white),
+                                        color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
                                     SizedBox(
                                       height: 34,
                                       width: 24,
@@ -906,8 +925,8 @@ class _AddFundsNewState extends State<AddFundsNew> {
                                             (states) {
                                           return states.contains(
                                                   WidgetState.selected)
-                                              ? Colors.white // Selected color
-                                              : Colors
+                                              ? (themeProvider.defaultTheme)?Colors.blue:Colors.white // Selected color
+                                              : (themeProvider.defaultTheme)?Colors.white:Colors
                                                   .black; // Transparent when unselected
                                         }),
                                       ),
@@ -922,7 +941,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
                                             fontWeight: FontWeight.w400,
                                             // color: Color(0xfff0f0f0),
                                             color: (details[2])
-                                                ? Color(0xfff0f0f0)
+                                                ? (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0)
                                                 : Color(0xff8d8d8d),
                                           ),
                                         ),
@@ -958,7 +977,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
                                     fontWeight: FontWeight.w500,
                                     // color: Color(0xfff0f0f0)
                                     color: (details[2])
-                                        ? Color(0xfff0f0f0)
+                                        ? (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0)
                                         : Color(0xff8d8d8d),
                                   ),
                                 ),

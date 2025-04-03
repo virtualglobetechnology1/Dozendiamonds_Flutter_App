@@ -23,6 +23,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../broker_info/stateManagement/broker_info_provider.dart';
 import '../../global/functions/helper.dart';
 import '../../global/stateManagement/app_config_provider.dart';
+import '../../login/services/login_rest_api_service.dart';
 import '../../run_revert/stateManagement/runRevertProvider.dart';
 import '../../settings/screens/settings_page.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -726,6 +727,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                                 context, "Are you sure you want to logout", () {
                               SharedPreferences.getInstance()
                                   .then((value) async {
+                                LoginRestApiService().signOutGoogle();
                                 await value.remove("reg_id");
                                 await value.remove("reg_user");
                                 Navigator.of(context).pop();

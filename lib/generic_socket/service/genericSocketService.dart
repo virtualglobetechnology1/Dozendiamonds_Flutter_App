@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -35,7 +36,6 @@ class GenericRestApiService {
         print(androidInfo.id);
 
         return androidInfo.id; // Unique Android ID
-
       } catch (e) {
         print('Error fetching Android ID: $e');
         return "android-fallback-${DateTime.now().millisecondsSinceEpoch}";
@@ -64,25 +64,51 @@ class GenericRestApiService {
   Future<bool> genericSocketRestService(String deviceId) async {
     try {
       var userId = await _getUserID;
-
       var url =
           Uri.parse("$domainWs/generic?userId=$userId&deviceId=$deviceId");
+
       print("here is the domain $url");
-      bool isBlocked = false;
+
       _channel = WebSocketChannel.connect(url);
-      print("here is the domain $_channel");
-      _channel!.stream.listen((event) {
-        final decodedJson = jsonDecode(event) as Map<String, dynamic>;
-        print("here is the event $event");
-        GenericSocketResponse genericSocketResponse =
-            GenericSocketResponse().fromJson(decodedJson);
-        isBlocked = genericSocketResponse.isBlocked ?? false;
-        print("in the condition of isBlocked $isBlocked");
-      });
-      print("here is the blockage $isBlocked");
-      return isBlocked;
+      print("here is the channel $_channel");
+
+      final completer = Completer<bool>();
+
+      _channel!.stream.listen(
+        (event) {
+          final decodedJson = jsonDecode(event) as Map<String, dynamic>;
+          print("here is the event $event");
+
+          GenericSocketResponse genericSocketResponse =
+              GenericSocketResponse().fromJson(decodedJson);
+
+          print(
+              "here is the response from generic socket ${genericSocketResponse.isBlocked} and ${genericSocketResponse.toJson()}");
+
+          // Complete the future when we get a response
+          if (!completer.isCompleted) {
+            completer.complete(genericSocketResponse.isBlocked ?? false);
+          }
+        },
+        onError: (error) {
+          print("WebSocket error: $error");
+          if (!completer.isCompleted) {
+            completer.complete(false);
+          }
+        },
+        onDone: () {
+          print("WebSocket connection closed.");
+          if (!completer.isCompleted) {
+            completer.complete(false);
+          }
+        },
+      );
+
+      // Wait for the WebSocket response
+      return completer.future;
     } catch (e) {
-      throw e;
+      print("Error in genericSocketRestService: $e");
+      return false;
     }
   }
 }

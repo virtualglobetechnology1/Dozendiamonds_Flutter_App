@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dozen_diamond/global/constants/shared_preferences_manager.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 
 import '../../global/constants/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
@@ -15,6 +16,7 @@ import '../../login/models/login_user_request.dart';
 import '../../login/models/login_user_response.dart';
 import '../models/reset_password_link_request.dart';
 import '../models/reset_password_link_response.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class LoginRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -22,6 +24,11 @@ class LoginRestApiService {
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
+
+  final GoogleSignIn _googleSignIn = GoogleSignIn(
+    clientId: "http://1044513120066-ilfrajov5ie6iipjgt3apco53j67flq7.apps.googleusercontent.com",
+    serverClientId: "1044513120066-omqslede5hcqoot6pn4okdn8ccsfvr6t.apps.googleusercontent.com",
+  );
 
   Future<String> get _generateToken => authentication.generateToken();
 
@@ -37,6 +44,8 @@ class LoginRestApiService {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
+      print("below is response");
+      print(response);
       if (httpStatusChecker(response)) {
         return ForgotPasswordResponse().fromJson(jsonDecode(response.body));
       } else {
@@ -94,6 +103,13 @@ class LoginRestApiService {
       );
       if (httpStatusChecker(response)) {
         dynamic apiResponse = jsonDecode(response.body);
+
+        LoginUserResponse data = LoginUserResponse().fromJson(apiResponse);
+
+        print("before saving issuper");
+        print(data.data!.isSuper);
+        SharedPreferenceManager.saveIsSuper(data.data!.isSuper ?? false);
+
         return LoginUserResponse().fromJson(apiResponse);
       } else {
         throw HttpApiException(errorCode: 404);
@@ -152,5 +168,47 @@ class LoginRestApiService {
     } catch (e) {
       throw e;
     }
+  }
+
+  Future<GoogleSignInAccount?> signInWithGoogle() async {
+    try {
+      // Trigger the authentication flow
+      final GoogleSignInAccount? account = await _googleSignIn.signIn(
+
+      );
+      return account;
+    } catch (error) {
+      print("Google sign in error: $error");
+      return null;
+    }
+  }
+
+  Future<void> signOutGoogle() async {
+    await _googleSignIn.signOut();
+  }
+
+  Future<Map<String, dynamic>?> signInWithFacebook() async {
+    try {
+      final LoginResult result = await FacebookAuth.instance.login();
+
+      if (result.status == LoginStatus.success) {
+        // Get the user data
+        final userData = await FacebookAuth.instance.getUserData();
+        // The access token can be obtained as well:
+        final accessToken = result.accessToken?.token;
+        // You can include the access token with the userData if needed
+        return {'userData': userData, 'accessToken': accessToken};
+      } else {
+        print("Facebook login failed: ${result.status}");
+        return null;
+      }
+    } catch (error) {
+      print("Facebook sign in error: $error");
+      return null;
+    }
+  }
+
+  Future<void> logOutFacebook() async {
+    await FacebookAuth.instance.logOut();
   }
 }

@@ -1,10 +1,12 @@
 import 'package:dozen_diamond/ZG_signupEmail/services/signup_email_rest_api_service.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZG_signupEmail/models/verify_email_request.dart';
 import '../../ZG_signupEmail/widgets/verify_email_dialog.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
@@ -12,9 +14,11 @@ import '../../global/models/http_api_exception.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/error_dialog.dart';
 import '../../global/widgets/my_text_field.dart';
+import '../../localization/translation_keys.dart';
 import '../../navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 import '../models/login_user_request.dart';
 import '../services/login_rest_api_service.dart';
+import '../stateManagement/auth_provider.dart';
 
 class LoginPageNew extends StatefulWidget {
   final bool forgotMpin;
@@ -31,6 +35,8 @@ class _LoginPageNewState extends State<LoginPageNew> {
   final textEditingController = TextEditingController();
   final textEditingController1 = TextEditingController();
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
+  late AuthProvider authProvider;
+  late ThemeProvider themeProvider;
 
   bool _isObscure = true;
 
@@ -162,6 +168,8 @@ class _LoginPageNewState extends State<LoginPageNew> {
     double screenWidth = screenWidthRecognizer(context);
     navigateAuthenticationProvider =
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
+    authProvider = Provider.of<AuthProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
 
     return WillPopScope(
         onWillPop: () async {
@@ -212,7 +220,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
                       backgroundColor: Colors.transparent,
                     ),
               // resizeToAvoidBottomInset: false,
-              backgroundColor: Colors.transparent,
+              backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.black, //Colors.transparent,
               body: Padding(
                 padding: const EdgeInsets.only(left: 16, right: 16.0),
                 child: Form(
@@ -276,7 +284,13 @@ class _LoginPageNewState extends State<LoginPageNew> {
                             color: Color(0xff5cbbff),
                           ),
                         ),
-                      )
+                      ),
+
+                      SizedBox(
+                        height: 18,
+                      ),
+
+                      (kIsWeb == false)?buildFacebookAndGoogle(context):Container(),
                     ],
                   ),
                 ),
@@ -303,13 +317,18 @@ class _LoginPageNewState extends State<LoginPageNew> {
         SizedBox(
           height: 40,
           child: MyTextField(
+            isFilled: true,
+            fillColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
             elevation: 0,
             autovalidateMode: AutovalidateMode.onUserInteraction,
             textStyle: TextStyle(
-              color: Colors.white,
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white,
             ),
             keyboardType: TextInputType.emailAddress,
-            borderColor: Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
             margin: EdgeInsets.zero,
             focusedBorderColor:
                 (showEmailFieldError) ? Color(0xffd41f1f) : Color(0xff5cbbff),
@@ -378,9 +397,14 @@ class _LoginPageNewState extends State<LoginPageNew> {
         SizedBox(
           height: 40,
           child: MyTextField(
-            borderColor: Color(0xff2c2c31),
+            isFilled: true,
+            fillColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
             textStyle: TextStyle(
-              color: Colors.white,
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white,
             ),
             elevation: 0,
             margin: EdgeInsets.zero,
@@ -417,7 +441,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
                   backgroundColor: (textEditingController.text == "" ||
                           textEditingController1.text == "")
                       ? Color(0xffa8a8a8)
-                      : Color(0xfff0f0f0),
+                      : (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   borderRadius: 12,
                   height: 52,
                   width: screenWidth - 34,
@@ -428,7 +452,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
                           color: (textEditingController.text == "" ||
                                   textEditingController1.text == "")
                               ? Color.fromRGBO(242, 242, 242, 1)
-                              : Color.fromRGBO(11, 11, 11, 1),
+                              : (themeProvider.defaultTheme)?Colors.white:Color.fromRGBO(11, 11, 11, 1),
                           fontSize: 14,
                           fontWeight: FontWeight.w500),
                     ),
@@ -471,6 +495,135 @@ class _LoginPageNewState extends State<LoginPageNew> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget buildFacebookAndGoogle(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Text(
+          TranslationKeys.orContinueWith,
+          style: GoogleFonts.poppins(
+            fontWeight: FontWeight.w400,
+            color: Color(0xfff0f0f0),
+            fontSize: 13
+          ),
+        ),
+        SizedBox(
+          height: 12,
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            CustomContainer(
+              onTap: () async {
+                final success = await authProvider.loginWithFacebook();
+              },
+              height: 50,
+              width: 50,
+              borderRadius: 12,
+              padding: 0,
+              paddingEdge: EdgeInsets.zero,
+              margin: EdgeInsets.zero,
+              backgroundColor: Color(0xff4285f4),
+              child: Center(
+                child: Image.asset(
+                  'lib/login/assets/images/facebook_icon.png',
+                  height: 22,
+                ),
+              ),
+            ),
+
+            SizedBox(
+              width: 16,
+            ),
+
+            CustomContainer(
+              onTap: () async {
+                await authProvider.loginWithGoogle(false)
+                    .then((res) {
+                  ApiStateProvider().resetApiRetry();
+                  SharedPreferences.getInstance().then((pref) {
+                    if (widget.forgotMpin || !res!.data!.regMpinExist!) {
+                      print("in if");
+                      navigateAuthenticationProvider.previousIndex =
+                          navigateAuthenticationProvider.selectedIndex;
+                      navigateAuthenticationProvider.regId = res!.data!.regId!;
+                      navigateAuthenticationProvider.selectedIndex = 6;
+                      // Navigator.pushReplacement(
+                      //   context,
+                      //   MaterialPageRoute(
+                      //     builder: (context) => MpinGenerationPage(
+                      //       regId: res!.data!.regId!,
+                      //     ),
+                      //   ),
+                      // );
+                    } else if (res.data?.regAccountStatus == "BLOCKED") {
+                      showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return AlertDialog(
+                            title: Text("Account Blocked"),
+                            content: Text(
+                                "Your account is blocked. Please log in with another account."),
+                            actions: [
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.of(context).pop(); // Close the dialog
+                                },
+                                child: Text("OK"),
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    } else {
+                      print("in else");
+                      print(res.data?.regEmail);
+                      pref.setString("reg_user", res.data?.regUsername ?? "");
+                      pref.setString("reg_user_email", res.data?.regEmail ?? "");
+                      pref.setString(
+                          "reg_account_status", res.data?.regAccountStatus ?? "");
+                      pref.setInt("reg_id", res.data!.regId!);
+                      navigateAuthenticationProvider.previousIndex =
+                          navigateAuthenticationProvider.selectedIndex;
+                      navigateAuthenticationProvider.selectedIndex = 3;
+                    }
+                  });
+                }).catchError((err) {
+                  textEditingController1.clear();
+                  if (err.runtimeType == HttpApiException &&
+                      err.errorCode == 400 &&
+                      err.errorTitle == "User's email address is not verified.") {
+                    Fluttertoast.showToast(
+                      msg: 'Email sent to registered email ID containing verification pin!',
+                    );
+                    verifyEmailShootOtp();
+                  } else {
+                    print("hello from the error dialog");
+                    restApiErrorDialog(context,
+                        error: err, action: _loginUser, apiState: _apiStateProvider!);
+                  }
+                });
+              },
+              height: 50,
+              width: 50,
+              borderRadius: 12,
+              padding: 0,
+              paddingEdge: EdgeInsets.zero,
+              margin: EdgeInsets.zero,
+              backgroundColor: Color(0xfff1f5f9),
+              child: Center(
+                child: Image.asset(
+                  'lib/login/assets/images/google_icon.png',
+                  height: 22,
+                ),
+              ),
+            )
+          ],
+        )
+      ],
     );
   }
 }

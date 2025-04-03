@@ -13,6 +13,15 @@ class RunRevertProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  List<RecentRun> _revertRunData = [];
+
+  List<RecentRun> get revertRunData => _revertRunData;
+
+  set revertRunData(List<RecentRun> value) {
+    _revertRunData = value;
+    notifyListeners();
+  }
+
   FetchRunIdResponse _fetchRunIdResponse = FetchRunIdResponse();
 
   FetchRunIdResponse get fetchRunIdResponse => _fetchRunIdResponse;

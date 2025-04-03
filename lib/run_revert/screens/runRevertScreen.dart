@@ -16,10 +16,10 @@ class _RunRevertScreenState extends State<RunRevertScreen> {
   Widget build(BuildContext context) {
     final runRevertProvider =
         Provider.of<RunRevertProvider>(context, listen: true);
-    final dropdownItems =
+    runRevertProvider.revertRunData =
         runRevertProvider.fetchRunIdResponse.data?.recentRun ?? [];
+    int index = 0;
     double screenWidth = screenWidthRecognizer(context);
-
     return Scaffold(
       body: SingleChildScrollView(
         child: SafeArea(
@@ -29,75 +29,86 @@ class _RunRevertScreenState extends State<RunRevertScreen> {
                 child: Container(
                   width: screenWidth,
                   child: Padding(
-                    padding: const EdgeInsets.only(top: 70.0, right: 8),
-                    child: Row(
-                      children: [
-                        // Dropdown Button
-                        CustomContainer(
-                          borderColor: Colors.white,
-                          borderWidth: 1,
-                          backgroundColor: Colors.transparent,
-                          width: screenWidth - 110,
-                          height: 40,
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 8.0, right: 8),
-                            child: DropdownButtonHideUnderline(
-                              child: DropdownButton<int>(
-                                dropdownColor: Colors.black,
-                                value: runRevertProvider.selectedRunId == -1
-                                    ? null
-                                    : runRevertProvider.selectedRunId,
-                                hint: Text(
-                                  (dropdownItems.isNotEmpty)
-                                      ? 'Select the run id'
-                                      : 'No previous run found',
-                                  style: TextStyle(color: Colors.white),
-                                ),
-                                onChanged: (int? newValue) {
-                                  if (newValue != null) {
-                                    runRevertProvider.selectedRunId = newValue;
-                                  }
-                                },
-                                items: dropdownItems
-                                    .map<DropdownMenuItem<int>>((int value) {
-                                  return DropdownMenuItem<int>(
-                                    value: value,
-                                    child: Text(
-                                      value.toString(),
-                                      style:
-                                          const TextStyle(color: Colors.white),
-                                    ),
-                                  );
-                                }).toList(),
-                              ),
+                      padding: const EdgeInsets.only(top: 70.0, right: 8),
+                      child: SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.8,
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis
+                                .vertical, // Enables horizontal scrolling for large content
+                            child: DataTable(
+                              border: TableBorder.all(
+                                  color: Colors
+                                      .grey), // Optional: Adds border to table
+                              headingRowColor: MaterialStateColor.resolveWith(
+                                  (states) => Colors.blue.shade100),
+                              columns: const [
+                                DataColumn(
+                                    label: Text('Run ID',
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold))),
+                                DataColumn(
+                                    label: Text('Start Date',
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold))),
+                                DataColumn(
+                                    label: Text('End Date',
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold))),
+                                DataColumn(
+                                    label: Text('Ladder Count',
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold))),
+                              ],
+                              rows: runRevertProvider.revertRunData.map((run) {
+                                index++;
+                                return DataRow(cells: [
+                                  DataCell(Text(index.toString())),
+                                  DataCell(Text(run.createdAt.toString())),
+                                  DataCell(Text(run.updatedAt.toString())),
+                                  DataCell(Text(run.ladderCount.toString())),
+                                ]);
+                              }).toList(),
                             ),
-                          ),
-                        ),
-                        const SizedBox(
-                            width: 16.0), // Spacing between dropdown and button
-                        // Select Button
-                        ElevatedButton(
-                          onPressed: () {
-                            if (runRevertProvider.selectedRunId != -1) {
-                              _showConfirmationDialog(
-                                  context, runRevertProvider.selectedRunId);
-                            } else {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content:
-                                      Text('Please select a run ID first.'),
-                                ),
-                              );
-                            }
-                          },
-                          child: const Text(
-                            'Select',
-                            style: TextStyle(color: Colors.white),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                          ))),
+
+                  // child: Row(
+                  //   children: [
+                  //     // Dropdown Button
+                  //     CustomContainer(
+                  //       borderColor: Colors.white,
+                  //       borderWidth: 1,
+                  //       backgroundColor: Colors.transparent,
+                  //       width: screenWidth - 110,
+                  //       height: 40,
+                  //       child: Padding(
+                  //         padding: const EdgeInsets.only(left: 8.0, right: 8),
+                  //         child: Text("Example"),
+                  //       ),
+                  //     ),
+                  //     const SizedBox(
+                  //         width: 16.0), // Spacing between dropdown and button
+                  //     // Select Button
+                  //     ElevatedButton(
+                  //       onPressed: () {
+                  //         if (runRevertProvider.selectedRunId != -1) {
+                  //           _showConfirmationDialog(
+                  //               context, runRevertProvider.selectedRunId);
+                  //         } else {
+                  //           ScaffoldMessenger.of(context).showSnackBar(
+                  //             const SnackBar(
+                  //               content:
+                  //                   Text('Please select a run ID first.'),
+                  //             ),
+                  //           );
+                  //         }
+                  //       },
+                  //       child: const Text(
+                  //         'Select',
+                  //         style: TextStyle(color: Colors.white),
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
                 ),
               ),
               CustomHomeAppBarWithProvider(
@@ -112,7 +123,6 @@ class _RunRevertScreenState extends State<RunRevertScreen> {
     );
   }
 
-  // Function to show the confirmation dialog
   void _showConfirmationDialog(BuildContext context, int selectedRunId) {
     final runRevertProvider =
         Provider.of<RunRevertProvider>(context, listen: false);
@@ -133,14 +143,14 @@ class _RunRevertScreenState extends State<RunRevertScreen> {
           actions: <Widget>[
             TextButton(
               onPressed: () {
-                Navigator.of(context).pop(); // Close the dialog
+                Navigator.of(context).pop();
               },
               child: const Text('Cancel'),
             ),
             TextButton(
               onPressed: () {
                 runRevertProvider.revertRunIdOfAUser();
-                Navigator.of(context).pop(); // Close the dialog
+                Navigator.of(context).pop();
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text('Selected: $selectedRunId'),

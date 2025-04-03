@@ -47,7 +47,6 @@ class StringConstants {
 
   TextStyle aboveFieldText = GoogleFonts.poppins(
     fontSize: 13,
-    color: Colors.white,
     fontWeight: FontWeight.w300,
   );
   TextStyle linkText = GoogleFonts.poppins(
@@ -64,7 +63,6 @@ class StringConstants {
   TextStyle warningText = GoogleFonts.poppins(
       fontSize: 13, fontWeight: FontWeight.w400, color: Color(0xffd41f1f));
   TextStyle subtitleStyleForSignup = TextStyle(
-    color: Colors.white,
     fontSize: 16,
     fontWeight: FontWeight.w400,
     fontFamily: "Britanica",

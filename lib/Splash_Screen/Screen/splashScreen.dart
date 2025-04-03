@@ -79,9 +79,15 @@ class _SplashScreenState extends State<SplashScreen> {
 
     // callInitialApi();
 
-    checkNavigation();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      checkNavigation();
+    });
 
-    notificationProvider = Provider.of<NotificationProvider>(context, listen: false);
+
+    if(kIsWeb == false){
+      notificationProvider = Provider.of<NotificationProvider>(context, listen: false);
+
+    }
   }
 
   checkNavigation() async {
@@ -107,7 +113,10 @@ class _SplashScreenState extends State<SplashScreen> {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           _customHomeAppBarProvider!.callInitialApi();
           _customHomeAppBarProvider!.getUserAccountDetails;
-          FocusScope.of(context).requestFocus(pinFocusNode);
+          // if(pinFocusNode.canRequestFocus){
+          //   FocusScope.of(context).requestFocus(pinFocusNode);
+          // }
+
         });
         await appConfigProvider.getAppConfig();
         if(kIsWeb == false) {

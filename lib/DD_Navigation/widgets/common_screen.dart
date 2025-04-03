@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dozen_diamond/F_Funds/screens/add_funds_new.dart';
 import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step4_new.dart';
+import 'package:dozen_diamond/global/constants/shared_preferences_manager.dart';
 import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ import 'package:dozen_diamond/generic_socket/screens/blockScreen.dart';
 import 'package:dozen_diamond/generic_socket/service/genericSocketService.dart';
 import 'package:dozen_diamond/socket_manager/stateManagement/web_socket_service_provider.dart';
 
+import '../../AD_Orders/stateManagement/order_provider.dart';
 import '../../ZI_Search/screens/ladder_intro_screen1.dart';
 import '../../ZI_Search/screens/search_page_new.dart';
 import '../../ZI_Search/screens/stock_by_sector_page_new.dart';
@@ -89,8 +91,10 @@ class _CommonScreenState extends State<CommonScreen> {
   late WebSocketServiceProvider webSocketServiceProvider;
   final DataStrings dataStrings = DataStrings();
 
-  late NotificationProvider notificationProvider = Provider.of<NotificationProvider>(context);
+  late NotificationProvider notificationProvider =
+      Provider.of<NotificationProvider>(context);
   late ConnectivityProvider connectivityProvider;
+  late OrderProvider orderProvider;
   late TradeMainProvider tradeMainProvider;
   late DepositoriesVerificationProvider depositoriesVerificationProvider;
 
@@ -159,18 +163,20 @@ class _CommonScreenState extends State<CommonScreen> {
   void initState() {
     super.initState();
     _checkIfBlocked(); // Async check for block status
+    _checkIfBlocked(); // Async check for block status
     WidgetsBinding.instance.addPostFrameCallback((_) {
       webSocketServiceProvider =
           Provider.of<WebSocketServiceProvider>(context, listen: false);
       webSocketServiceProvider.startFetching();
       AppConfigProvider appConfigProvider =
-      Provider.of<AppConfigProvider>(context, listen: false);
+          Provider.of<AppConfigProvider>(context, listen: false);
+      orderProvider = Provider.of<OrderProvider>(context, listen: false);
 
       webSocketServiceProvider.accountBlockage();
 
       Provider.of<WebSocketServiceProvider>(context, listen: false)
           .startFetching();
-      appConfigProvider.getAppConfig().then((onValue){
+      appConfigProvider.getAppConfig().then((onValue) {
         // if(Platform.isIOS || Platform.isAndroid) {
         //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
         //   appConfigProvider.handleAppUpdate(context);
@@ -179,36 +185,49 @@ class _CommonScreenState extends State<CommonScreen> {
 
       print("before calling getDes");
 
-      tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
-      depositoriesVerificationProvider = Provider.of<DepositoriesVerificationProvider>(context, listen: false);
-      depositoriesVerificationProvider.getDepositoriesVerificationStatus().then((onValue){
+      checkIfSuperUser();
+
+      tradeMainProvider =
+          Provider.of<TradeMainProvider>(context, listen: false);
+      depositoriesVerificationProvider =
+          Provider.of<DepositoriesVerificationProvider>(context, listen: false);
+      depositoriesVerificationProvider
+          .getDepositoriesVerificationStatus()
+          .then((onValue) {
         // if(Platform.isIOS || Platform.isAndroid) {
         //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
         //   appConfigProvider.handleAppUpdate(context);
         // }
 
-        if(depositoriesVerificationProvider.depositoriesVerificationStatus != "authorized") {
+        if (depositoriesVerificationProvider.depositoriesVerificationStatus !=
+            "authorized") {
           tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
 
-          if(tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash) {
-
+          if (tradeMainProvider.tradingOptions ==
+              TradingOptions.tradingWithRealCash) {
             showDialog(
                 context: context,
                 builder: (ctx) => NotAuthorizedDialog(),
                 // builder: (ctx) => InProgressDialog(),
                 barrierDismissible: false);
-
           }
-
         }
-
-
-
       });
 
-      notificationProvider = Provider.of<NotificationProvider>(context, listen: false);
-
+      if (kIsWeb) {
+        notificationProvider =
+            Provider.of<NotificationProvider>(context, listen: false);
+      }
     });
+  }
+
+  checkIfSuperUser() async {
+    print("inside checkIfSuperUser");
+    bool isSuperUser = await SharedPreferenceManager.getIsSuper() ?? false;
+
+    print(isSuperUser);
+    orderProvider.isSuperUser = isSuperUser;
+    setState(() {});
   }
 
   Future<void> _checkIfBlocked() async {
@@ -225,8 +244,10 @@ class _CommonScreenState extends State<CommonScreen> {
     webSocketServiceProvider =
         Provider.of<WebSocketServiceProvider>(context, listen: true);
 
-    connectivityProvider = Provider.of<ConnectivityProvider>(context, listen: true);
-    depositoriesVerificationProvider = Provider.of<DepositoriesVerificationProvider>(context, listen: true);
+    connectivityProvider =
+        Provider.of<ConnectivityProvider>(context, listen: true);
+    depositoriesVerificationProvider =
+        Provider.of<DepositoriesVerificationProvider>(context, listen: true);
 
     print(
         "these is the socketProvider ${webSocketServiceProvider.isBlocked} and ${webSocketServiceProvider.showAnotherLoginButton}");

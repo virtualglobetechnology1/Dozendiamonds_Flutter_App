@@ -125,4 +125,5 @@ class TranslationKeys {
   static const stepSizeWarning = "Suggested values by user are used to guide the calculated values and may not be accepted exactly by the app";
 
 
+  static const orContinueWith = "or continue with";
 }

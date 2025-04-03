@@ -9,9 +9,47 @@ import '../services/orders_rest_api_service.dart';
 
 class OrderProvider extends ChangeNotifier {
   GetAllOpenOrderListResponse? _orders;
+
+  bool _isSuperUser = false;
+
+  bool get isSuperUser => _isSuperUser;
+
+  set isSuperUser(bool value) {
+    _isSuperUser = value;
+    notifyListeners();
+  }
+
+  GetAllOpenOrderListResponse? _hiddenOrders;
+
+  GetAllOpenOrderListResponse get hiddenOrders => _hiddenOrders!;
+
+  set hiddenOrders(GetAllOpenOrderListResponse value) {
+    _hiddenOrders = value;
+    notifyListeners();
+  }
+
   PartialOrderGenerationRequest? _partialOrderGenerationRequest;
   bool _isLoading = true;
+
+  bool _isHiddenOrdersLoading = true;
+
+  bool get isHiddenOrdersLoading => _isHiddenOrdersLoading;
+
+  set isHiddenOrdersLoading(bool value) {
+    _isHiddenOrdersLoading = value;
+    notifyListeners();
+  }
+
   List<bool> _orderActionVisible = [];
+
+  List<bool> _hiddenOrderActionVisible = [];
+
+  List<bool> get hiddenOrderActionVisible => _hiddenOrderActionVisible;
+
+  set hiddenOrderActionVisible(List<bool> value) {
+    _hiddenOrderActionVisible = value;
+    notifyListeners();
+  }
 
   bool get isLoading => _isLoading;
 
@@ -40,6 +78,24 @@ class OrderProvider extends ChangeNotifier {
     }
   }
 
+  Future<bool> fetchHiddenOrders(CurrencyConstants currencyConstantsProvider) async {
+    try {
+      GetAllOpenOrderListResponse? res = await OrdersRestApiService()
+          .getAllStockHiddenOrderList(currencyConstantsProvider);
+      if (res?.status == true && res?.data != null) {
+        _isHiddenOrdersLoading = false;
+        _hiddenOrders = res;
+        defaultVisibilitySOfHiddenOrderBtns = res!.data!.length;
+        notifyListeners();
+        return true;
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
   set toggleOrderActionBtnVisibilityAtIndex(int i) {
     orderActionVisible[i] = !orderActionVisible[i];
     for (int j = 0; j < orderActionVisible.length; j++) {
@@ -54,6 +110,13 @@ class OrderProvider extends ChangeNotifier {
     _orderActionVisible.clear();
     for (int j = 0; j < i; j++) {
       _orderActionVisible.add(false);
+    }
+  }
+
+  set defaultVisibilitySOfHiddenOrderBtns(int i) {
+    _hiddenOrderActionVisible.clear();
+    for (int j = 0; j < i; j++) {
+      _hiddenOrderActionVisible.add(false);
     }
   }
 

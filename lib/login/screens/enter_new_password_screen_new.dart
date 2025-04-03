@@ -180,7 +180,7 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
               ),
 
               bottomNavigationBar:
-              buildBottomNavigationSection(context, screenWidth),
+                  buildBottomNavigationSection(context, screenWidth),
             ),
           ),
         ));
@@ -219,17 +219,17 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
         ),
         (showPasswordFieldError)
             ? SizedBox(
-          height: 3,
-        )
+                height: 3,
+              )
             : Container(),
         (showPasswordFieldError)
             ? Text(
-          passwordFieldError,
-          style: GoogleFonts.poppins(
-              fontSize: 13,
-              fontWeight: FontWeight.w400,
-              color: Color(0xffd41f1f)),
-        )
+                passwordFieldError,
+                style: GoogleFonts.poppins(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w400,
+                    color: Color(0xffd41f1f)),
+              )
             : Container(),
       ],
     );
@@ -279,17 +279,17 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
         ),
         (showConfirmPasswordFieldError)
             ? SizedBox(
-          height: 3,
-        )
+                height: 3,
+              )
             : Container(),
         (showConfirmPasswordFieldError)
             ? Text(
-          confirmPasswordFieldError,
-          style: GoogleFonts.poppins(
-              fontSize: 13,
-              fontWeight: FontWeight.w400,
-              color: Color(0xffd41f1f)),
-        )
+                confirmPasswordFieldError,
+                style: GoogleFonts.poppins(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w400,
+                    color: Color(0xffd41f1f)),
+              )
             : Container(),
       ],
     );
@@ -338,11 +338,11 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
                             _submitPassword();
                           } else {
                             passwordFieldError =
-                            'Password must container number, one capital and small letter and one special character';
+                                'Password must container number, one capital and small letter and one special character';
                             showPasswordFieldError = true;
 
                             confirmPasswordFieldError =
-                            'Password must container number, one capital and small letter and one special character';
+                                'Password must container number, one capital and small letter and one special character';
                             showConfirmPasswordFieldError = true;
                           }
                         }
@@ -350,9 +350,9 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
                         setState(() {});
                       },
                       backgroundColor:
-                      // !showEmailFieldError
-                      //     ?
-                      Color(0xfff0f0f0),
+                          // !showEmailFieldError
+                          //     ?
+                          Color(0xfff0f0f0),
                       // : Color.fromRGBO(168, 168, 168, 1),
                       borderRadius: 12,
                       height: 52,
