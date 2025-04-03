@@ -128,7 +128,8 @@ class _SearchPageNewState extends State<SearchPageNew> {
 
     }
 
-    final value = (await SharedPreferenceManager.getIsFirstTimeOnLadderPage()) ?? true;
+    // final value = (await SharedPreferenceManager.getIsFirstTimeOnLadderPage()) ?? true;
+    final value = false; // (await SharedPreferenceManager.getIsFirstTimeOnLadderPage()) ?? true;
 
     if(value == false) {
       setState(() {

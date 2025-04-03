@@ -97,7 +97,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                 onTap: () async {
 
                   // final value = (await SharedPreferenceManager.getIsLadderIntroDone()) ?? false;
-                  final value = false; //(await SharedPreferenceManager.getIsLadderIntroDone()) ?? false;
+                  final value = true; //(await SharedPreferenceManager.getIsLadderIntroDone()) ?? false;
 
                   if(value) {
 
@@ -105,8 +105,8 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
 
                   } else {
                     SharedPreferenceManager.saveIsLadderIntroDone(true);
-                    // final value = (await SharedPreferenceManager.getIsFirstTimeOnLadderPage()) ?? true;
-                    final value = false; //(await SharedPreferenceManager.getIsFirstTimeOnLadderPage()) ?? true;
+                    final value = (await SharedPreferenceManager.getIsFirstTimeOnLadderPage()) ?? true;
+                    // final value = false; //(await SharedPreferenceManager.getIsFirstTimeOnLadderPage()) ?? true;
 
                     if(value == false) {
                       searchProvider.showStockListSection = true;
