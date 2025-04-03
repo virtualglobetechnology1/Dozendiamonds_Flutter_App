@@ -102,7 +102,7 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
         Container(
           height: 45,
           child: AppBar(
-            backgroundColor: Color(0xff2C2C31),
+            backgroundColor: Color(0xFF0066C0), // Color(0xff2C2C31),
             leading: (widget.backButton)?IconButton(
               onPressed: widget.isForPop
                   ? () {
@@ -152,7 +152,7 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
 
                   Icon(
                       (isNAVExpanded)?Icons.keyboard_arrow_up:Icons.keyboard_arrow_down,
-                      color: Colors.white.withOpacity(0.6)
+                      color: Colors.white, //Colors.white.withOpacity(0.6)
                   ),
 
                   SizedBox(
@@ -217,7 +217,7 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
     double accountUnrealizedProfit = positionValues - unsoldStockCost;
 
     return (isNAVExpanded)?Container(
-      color: Color(0xff2C2C31),
+      color: Color(0xFF0066C0), // Color(0xff2C2C31),
       child: Padding(
         padding: const EdgeInsets.only(left: 32, right: 32.0, bottom: 18),
         child: Column(

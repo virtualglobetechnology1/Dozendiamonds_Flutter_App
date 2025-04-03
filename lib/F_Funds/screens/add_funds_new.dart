@@ -462,7 +462,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
             height: 10,
           ),
           CustomContainer(
-            borderColor: Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)?Color(0xFF0066C0):Color(0xff2c2c31),
             backgroundColor: Colors.transparent,
             borderRadius: 16,
             paddingEdge: EdgeInsets.zero,
@@ -472,8 +472,8 @@ class _AddFundsNewState extends State<AddFundsNew> {
             child: Column(
               children: [
                 Container(
-                  decoration: const BoxDecoration(
-                    color: Color(0xff2c2c31),
+                  decoration: BoxDecoration(
+                    color: (themeProvider.defaultTheme)?Color(0xFF0066C0):Color(0xff2c2c31),
                     borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(16), // Top-left radius
                       topRight: Radius.circular(16), // Top-right radius
@@ -491,7 +491,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
                               style: GoogleFonts.poppins(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w400,
-                                color: Color(0xff8d8d8d),
+                                color: (themeProvider.defaultTheme)?Colors.white:Color(0xff8d8d8d),
                               ),
                             ),
                             Text(

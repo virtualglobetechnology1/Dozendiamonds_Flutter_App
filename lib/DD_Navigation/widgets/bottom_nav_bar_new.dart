@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZI_Search/stateManagement/search_provider.dart';
 import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/widgets/custom_container.dart';
@@ -19,12 +20,14 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
 
   late NavigationProvider navigationProvider;
   late SearchProvider searchProvider;
+  late ThemeProvider themeProvider;
 
   @override
   Widget build(BuildContext context) {
 
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     searchProvider = Provider.of<SearchProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
     return Container(
       width: screenWidth,
@@ -35,7 +38,8 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
           navigationProvider.selectedIndex == 6 ||
           navigationProvider.selectedIndex == 7 ||
           navigationProvider.selectedIndex == 8)
-          ?Color(0xff454545):Colors.transparent,
+          ?(themeProvider.defaultTheme)?Colors.white:Color(0xff454545)
+          :(themeProvider.defaultTheme)?Colors.white.withOpacity(0.9):Colors.transparent,
       child: Stack(
         children: [
 
@@ -44,7 +48,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
             child: Container(
               height: 65, //57,
               width: screenWidth,
-              color: Color(0xff2c2c31),
+              color: (themeProvider.defaultTheme)?Colors.white:Color(0xff2c2c31),
             ),
           ),
 
@@ -58,7 +62,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                 height: 75,
                 width: 71,
                 backgroundColor: (navigationProvider.selectedIndex == 0)
-                    ?Color(0xff2c2c31)
+                    ?(themeProvider.defaultTheme)?Colors.white:Color(0xff2c2c31)
                     :Colors.transparent,
                 padding: 0,
                 borderRadius: 100,
@@ -73,7 +77,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                       height: 24,
                       width: 24,
                       color: (navigationProvider.selectedIndex == 0)
-                          ?Color(0xff1a94f2):Colors.white,
+                          ?Color(0xff1a94f2):(themeProvider.defaultTheme)?Color(0xff2c2c31):Colors.white,
                     ),
 
                     SizedBox(
@@ -86,7 +90,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
                         color: (navigationProvider.selectedIndex == 0)
-                            ?Color(0xff1a94f2):Colors.white,
+                            ?Color(0xff1a94f2):(themeProvider.defaultTheme)?Color(0xff2c2c31):Colors.white,
                       ),
                     )
                   ],
@@ -121,7 +125,8 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                 height: 75,
                 width: 71,
                 backgroundColor: (navigationProvider.selectedIndex == 3 || navigationProvider.selectedIndex == 22 || navigationProvider.selectedIndex == 4)
-                    ?Color(0xff2c2c31):Colors.transparent,
+                    ?(themeProvider.defaultTheme)?Colors.white:Color(0xff2c2c31)
+                    :Colors.transparent,
                 padding: 0,
                 borderRadius: 100,
                 paddingEdge: EdgeInsets.zero,
@@ -135,7 +140,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                       height: 24,
                       width: 24,
                       color: (navigationProvider.selectedIndex == 3 || navigationProvider.selectedIndex == 22 || navigationProvider.selectedIndex == 4)
-                          ?Color(0xff1a94f2):Colors.white,
+                          ?Color(0xff1a94f2):(themeProvider.defaultTheme)?Color(0xff2c2c31):Colors.white,
                     ),
 
                     SizedBox(
@@ -148,7 +153,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
                         color: (navigationProvider.selectedIndex == 3 || navigationProvider.selectedIndex == 22 || navigationProvider.selectedIndex == 4)
-                            ?Color(0xff1a94f2):Colors.white,
+                            ?Color(0xff1a94f2):(themeProvider.defaultTheme)?Color(0xff2c2c31):Colors.white,
                       ),
                     )
                   ],
@@ -162,7 +167,8 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                 height: 75,
                 width: 71,
                 backgroundColor: (navigationProvider.selectedIndex == 18)
-                    ?Color(0xff2c2c31):Colors.transparent,
+                    ?(themeProvider.defaultTheme)?Colors.white:Color(0xff2c2c31)
+                    :Colors.transparent,
                 padding: 0,
                 borderRadius: 100,
                 paddingEdge: EdgeInsets.zero,
@@ -176,7 +182,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                       height: 24,
                       width: 24,
                       color: (navigationProvider.selectedIndex == 18)
-                          ?Color(0xff1a94f2):Colors.white,
+                          ?Color(0xff1a94f2):(themeProvider.defaultTheme)?Color(0xff2c2c31):Colors.white,
                     ),
 
                     SizedBox(
@@ -189,7 +195,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
                         color: (navigationProvider.selectedIndex == 18)
-                            ?Color(0xff1a94f2):Colors.white,
+                            ?Color(0xff1a94f2):(themeProvider.defaultTheme)?Color(0xff2c2c31):Colors.white,
                       ),
                     )
                   ],
@@ -203,7 +209,8 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                 height: 75,
                 width: 71,
                 backgroundColor: (navigationProvider.selectedIndex == 1)
-                    ?Color(0xff2c2c31):Colors.transparent,
+                    ?(themeProvider.defaultTheme)?Colors.white:Color(0xff2c2c31)
+                    :Colors.transparent,
                 padding: 0,
                 borderRadius: 100,
                 paddingEdge: EdgeInsets.zero,
@@ -217,7 +224,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                       height: 24,
                       width: 24,
                       color: (navigationProvider.selectedIndex == 1)
-                          ?Color(0xff1a94f2):Colors.white,
+                          ?Color(0xff1a94f2):(themeProvider.defaultTheme)?Color(0xff2c2c31):Colors.white,
                     ),
 
                     SizedBox(
@@ -230,7 +237,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
                         color: (navigationProvider.selectedIndex == 1)
-                            ?Color(0xff1a94f2):Colors.white,
+                            ?Color(0xff1a94f2):(themeProvider.defaultTheme)?Color(0xff2c2c31):Colors.white,
                       ),
                     )
                   ],
@@ -244,7 +251,8 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                 height: 75,
                 width: 71,
                 backgroundColor: (navigationProvider.selectedIndex == 2)
-                    ?Color(0xff2c2c31):Colors.transparent,
+                    ?(themeProvider.defaultTheme)?Colors.white:Color(0xff2c2c31)
+                    :Colors.transparent,
                 padding: 0,
                 borderRadius: 100,
                 paddingEdge: EdgeInsets.zero,
@@ -258,7 +266,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                       height: 24,
                       width: 24,
                       color: (navigationProvider.selectedIndex == 2)
-                          ?Color(0xff1a94f2):Colors.white,
+                          ?Color(0xff1a94f2):(themeProvider.defaultTheme)?Color(0xff2c2c31):Colors.white,
                     ),
 
                     SizedBox(
@@ -271,7 +279,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
                         color: (navigationProvider.selectedIndex == 2)
-                            ?Color(0xff1a94f2):Colors.white,
+                            ?Color(0xff1a94f2):(themeProvider.defaultTheme)?Color(0xff2c2c31):Colors.white,
                       ),
                     )
                   ],
