@@ -25,6 +25,8 @@ class LoginRestApiService {
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
 
+  Future<int> get _getUserID => authentication.getUserID();
+
   final GoogleSignIn _googleSignIn = GoogleSignIn(
     clientId: "http://1044513120066-ilfrajov5ie6iipjgt3apco53j67flq7.apps.googleusercontent.com",
     serverClientId: "1044513120066-omqslede5hcqoot6pn4okdn8ccsfvr6t.apps.googleusercontent.com",
@@ -210,5 +212,32 @@ class LoginRestApiService {
 
   Future<void> logOutFacebook() async {
     await FacebookAuth.instance.logOut();
+  }
+
+  Future<bool> deleteAccount(
+      Map<String, dynamic>? requestBody) async {
+    try {
+      var accessToken = await _generateToken;
+
+      // var payload = json.encode(partialOrderGenerationRequest.toJson());
+      var payload = json.encode(requestBody);
+      print(payload);
+
+      final userId = await _getUserID;
+
+      var url = Uri.parse("${baseUrl}${userId}/update-account-status");
+      var response = await http.put(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return true;
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
   }
 }

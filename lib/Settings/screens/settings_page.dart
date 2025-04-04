@@ -8,6 +8,8 @@ import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/kyc/kyc_main.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:dozen_diamond/global/widgets/my_text_field.dart';
 import 'package:provider/provider.dart';
@@ -18,9 +20,13 @@ import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
 import '../../depositories_verification/screens/depositories_verification_section.dart';
 import '../../formula_section/screens/formula_screen.dart';
 import '../../global/constants/shared_preferences_manager.dart';
+import '../../global/functions/helper.dart';
 import '../../global/stateManagement/app_config_provider.dart';
 import '../../kyc/screens/verify_aadhaar_screen.dart';
+import '../../login/services/login_rest_api_service.dart';
 import '../../manage_brokers/screens/broker_list.dart';
+import '../../navigateAuthentication/screens/navigate_authentication_screen.dart';
+import '../../navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 import '../../subscriptions/screens/subscriptions_list_screen.dart';
 import '../../subscriptions/stateManagement/subscription_provider.dart';
 
@@ -40,6 +46,7 @@ class _SettingPageState extends State<SettingPage> {
   late SettingProvider settingProvider;
   late SubscriptionProvider subscriptionProvider;
   late AppConfigProvider appConfigProvider;
+  late NavigateAuthenticationProvider navigateAuthenticationProvider;
   //
   late CurrencyConstants currencyConstants;
   void initState() {
@@ -359,6 +366,7 @@ class _SettingPageState extends State<SettingPage> {
     subscriptionProvider = Provider.of<SubscriptionProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
+    navigateAuthenticationProvider = Provider.of<NavigateAuthenticationProvider>(context, listen: true);
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -461,6 +469,8 @@ class _SettingPageState extends State<SettingPage> {
                         (appConfigProvider.appConfigData.formulaEnable! == false)
                             ?Container()
                             :formulaSectionOption(context),
+
+                        deleteAccountSectionOption(context),
 
                         SizedBox(
                           height: 20,
@@ -1271,6 +1281,148 @@ class _SettingPageState extends State<SettingPage> {
             )
           ],
         ),
+      ),
+    );
+  }
+
+  Widget deleteAccountSectionOption(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 15.0, right: 15, bottom: 15),
+      child: Column(
+        children: [
+          InkWell(
+            onTap: () {
+              showDialog(
+                barrierDismissible: false,
+                context: context,
+                builder: (context) {
+                  return AlertDialog(
+                    backgroundColor: Colors.transparent,
+                    content: Container(
+                      padding: const EdgeInsets.only(
+                        top: 20,
+                        bottom: 10,
+                        left: 20,
+                        right: 20,
+                      ),
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                      color: Colors.black,
+                      borderRadius: BorderRadius.circular(
+                        20,
+                      ),
+                      border: Border.all(
+                        color: Colors.white,
+                      ),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          "Are you sure you want to delete your account",
+                          style: const TextStyle(
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Expanded(
+                              child: TextButton(
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                  SharedPreferences.getInstance()
+                                      .then((value) async {
+                                    LoginRestApiService().signOutGoogle();
+                                    LoginRestApiService().deleteAccount({});
+                                    await value.remove("reg_id");
+                                    await value.remove("reg_user");
+                                    Navigator.of(context).pop();
+                                    navigateAuthenticationProvider.selectedIndex =
+                                    1;
+
+                                    Navigator.pushAndRemoveUntil(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                          NavigateAuthenticationScreen()),
+                                          (Route<dynamic> route) =>
+                                      false, // this removes all previous routes
+                                    );
+
+                                  });
+                                  Fluttertoast.showToast(
+                                  msg: "Successfully deleted the account");
+
+                                },
+                                child: const Text(
+                                  "Yes",
+                                  style: TextStyle(
+                                    color: Color(0xFF0099CC),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: TextButton(
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                },
+                                child: const Text(
+                                  "No",
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        )
+                      ],
+                    ),
+                  ),
+                );
+                });
+
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.delete,
+                      size: 20,
+                    ),
+                    SizedBox(
+                      width: 8,
+                    ),
+                    Text(
+                      "Delete Account",
+                      style: TextStyle(fontSize: 17),
+                    ),
+                  ],
+                ),
+                Icon(
+                    Icons.arrow_forward_ios,
+                    size: 15,
+                    color: Colors.blue
+                )
+              ],
+            ),
+          ),
+
+          SizedBox(
+            height: 10,
+          ),
+
+          Divider(
+            height: 10,
+          ),
+        ],
       ),
     );
   }
