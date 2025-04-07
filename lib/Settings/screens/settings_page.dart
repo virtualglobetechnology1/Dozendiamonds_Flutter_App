@@ -1295,7 +1295,7 @@ class _SettingPageState extends State<SettingPage> {
               showDialog(
                 barrierDismissible: false,
                 context: context,
-                builder: (context) {
+                builder: (contextt) {
                   return AlertDialog(
                     backgroundColor: Colors.transparent,
                     content: Container(
@@ -1333,29 +1333,40 @@ class _SettingPageState extends State<SettingPage> {
                             Expanded(
                               child: TextButton(
                                 onPressed: () {
-                                  Navigator.of(context).pop();
+                                  Navigator.of(contextt).pop();
                                   SharedPreferences.getInstance()
                                       .then((value) async {
                                     LoginRestApiService().signOutGoogle();
-                                    await LoginRestApiService().deleteAccount({});
-                                    await value.remove("reg_id");
-                                    await value.remove("reg_user");
-                                    Navigator.of(context).pop();
-                                    navigateAuthenticationProvider.selectedIndex =
-                                    1;
+                                    LoginRestApiService().deleteAccount({}).then((valuee) async {
+                                      await value.remove("reg_id");
+                                      await value.remove("reg_user");
+                                      print("came here");
+                                      // Navigator.of(context).pop();
+                                      navigateAuthenticationProvider.selectedIndex =
+                                      1;
 
-                                    Navigator.pushAndRemoveUntil(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                          NavigateAuthenticationScreen()),
-                                          (Route<dynamic> route) =>
-                                      false, // this removes all previous routes
-                                    );
+                                      Fluttertoast.showToast(
+                                          msg: "Successfully deleted the account");
+                                      print("came here before navigating");
+                                      // Navigator.push(
+                                      //   context,
+                                      //   MaterialPageRoute(
+                                      //       builder: (context) =>
+                                      //           NavigateAuthenticationScreen()), // this removes all previous routes
+                                      // );
+                                      Navigator.pushAndRemoveUntil(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                NavigateAuthenticationScreen()),
+                                            (Route<dynamic> route) =>
+                                        false, // this removes all previous routes
+                                      );
+                                    });
+
 
                                   });
-                                  Fluttertoast.showToast(
-                                  msg: "Successfully deleted the account");
+
 
                                 },
                                 child: const Text(
