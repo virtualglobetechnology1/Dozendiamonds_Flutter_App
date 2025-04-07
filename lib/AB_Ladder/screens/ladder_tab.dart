@@ -1520,7 +1520,6 @@ class _LadderTabState extends State<LadderTab> {
                             ),
                             Row(
                               children: [
-
                                 InkWell(
                                   onTap: () {
                                     showDialog(
@@ -1540,7 +1539,9 @@ class _LadderTabState extends State<LadderTab> {
                                                 children: [
                                                   Text(
                                                     "* An email containing a CSV document will be sent to the registered email ID.",
-                                                    style: TextStyle(color: Colors.greenAccent),
+                                                    style: TextStyle(
+                                                        color:
+                                                            Colors.greenAccent),
                                                   )
                                                 ],
                                               ),
@@ -1554,19 +1555,32 @@ class _LadderTabState extends State<LadderTab> {
                                                   Expanded(
                                                     child: ElevatedButton(
                                                       onPressed: () async {
-                                                        Map<String, dynamic> data = {
-                                                          "lad_id": ladderData.ladId ?? "",
-                                                          "stock_name": stockData.stockName
+                                                        Map<String, dynamic>
+                                                            data = {
+                                                          "lad_id": ladderData
+                                                                  .ladId ??
+                                                              "",
+                                                          "stock_name":
+                                                              stockData
+                                                                  .stockName
                                                         };
-                                                        LadderRestApiService().userLadderExecutedOrderDownloadCsv(data).then((value) {
-                                                          Navigator.pop(context);
-                                                          Fluttertoast.showToast(msg: "success");
+                                                        LadderRestApiService()
+                                                            .userLadderExecutedOrderDownloadCsv(
+                                                                data)
+                                                            .then((value) {
+                                                          Navigator.pop(
+                                                              context);
+                                                          Fluttertoast.showToast(
+                                                              msg: "success");
                                                         }).catchError((err) {
-                                                          Navigator.pop(context);
+                                                          Navigator.pop(
+                                                              context);
                                                           print(err);
                                                         });
                                                       },
-                                                      child: Text('OK', style: TextStyle(fontSize: 18)),
+                                                      child: Text('OK',
+                                                          style: TextStyle(
+                                                              fontSize: 18)),
                                                     ),
                                                   ),
                                                   SizedBox(
@@ -1577,9 +1591,13 @@ class _LadderTabState extends State<LadderTab> {
                                                       onPressed: () {
                                                         Navigator.pop(context);
                                                       },
-                                                      child: Text('Cancel', style: TextStyle(fontSize: 18)),
-                                                      style: OutlinedButton.styleFrom(
-                                                        side: BorderSide(color: Colors.blue),
+                                                      child: Text('Cancel',
+                                                          style: TextStyle(
+                                                              fontSize: 18)),
+                                                      style: OutlinedButton
+                                                          .styleFrom(
+                                                        side: BorderSide(
+                                                            color: Colors.blue),
                                                       ),
                                                     ),
                                                   ),
@@ -1590,22 +1608,27 @@ class _LadderTabState extends State<LadderTab> {
                                               )
                                             ],
                                             shape: RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.circular(7),
+                                              borderRadius:
+                                                  BorderRadius.circular(7),
                                               side: const BorderSide(
                                                 color: Colors.white,
                                                 width: 1,
                                               ),
                                             ),
-                                            actionsAlignment: MainAxisAlignment.center,
-                                            backgroundColor: const Color(0xFF15181F),
+                                            actionsAlignment:
+                                                MainAxisAlignment.center,
+                                            backgroundColor:
+                                                const Color(0xFF15181F),
                                           );
                                         });
-                                    },
+                                  },
                                   child: Text(
                                     "Exc. Orders CSV",
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
-                                      color: themeProvider.defaultTheme ? Colors.blue : Color(0xFF0099CC),
+                                      color: themeProvider.defaultTheme
+                                          ? Colors.blue
+                                          : Color(0xFF0099CC),
                                     ),
                                   ),
                                 ),
