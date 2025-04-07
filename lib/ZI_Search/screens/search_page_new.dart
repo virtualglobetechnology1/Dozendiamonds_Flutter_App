@@ -685,7 +685,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
     return Container(
         decoration: BoxDecoration(
           color: (themeProvider.defaultTheme)
-              ?Color(0xfff0f0f0)
+              ?Color(0xfff5f5f5)
               :Color(0xff454545),
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(12), // Apply radius only to top-left
@@ -1344,7 +1344,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14.5,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
               ),
@@ -1356,7 +1356,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w300,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
               )
@@ -1395,7 +1395,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                 paddingEdge: EdgeInsets.zero,
                 margin: EdgeInsets.zero,
                 borderRadius: 12,
-                backgroundColor: Color(0xfff0f0f0),
+                backgroundColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                 onTap: () {
 
                   SharedPreferenceManager.saveIsFirstTimeOnLadderPage(false);
@@ -1424,7 +1424,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                       style: GoogleFonts.poppins(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xff000000),
+                        color: (themeProvider.defaultTheme)?Color(0xfff0f0f0):Color(0xff000000),
                       )
                   ),
                 ),
@@ -1444,7 +1444,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
               margin: EdgeInsets.zero,
               borderRadius: 12,
               backgroundColor: Colors.transparent,
-              borderColor: Color(0xfff0f0f0),
+              borderColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
               onTap: () {
                 SharedPreferenceManager.saveIsFirstTimeOnLadderPage(false);
                 _navigationProvider.selectedIndex = 1;
@@ -1455,7 +1455,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                     style: GoogleFonts.poppins(
                       fontSize: 16.5,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xfff0f0f0),
+                      color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                     )
                 ),
               ),
@@ -1477,8 +1477,12 @@ class _SearchPageNewState extends State<SearchPageNew> {
           elevation: 0,
           autovalidateMode: AutovalidateMode.onUserInteraction,
           keyboardType: TextInputType.text,
+          isFilled: true,
+          fillColor: themeProvider.defaultTheme // value.defaultTheme
+              ? Color(0xfff0f0f0)
+              : Colors.black54,
           textStyle: TextStyle(
-              color: false // value.defaultTheme
+              color: themeProvider.defaultTheme // value.defaultTheme
                   ? Colors.black54
                   : Colors.white),
           borderColor: Color(0xff2c2c31),
@@ -1488,13 +1492,13 @@ class _SearchPageNewState extends State<SearchPageNew> {
           showLeadingWidget: true,
           leading: Icon(
             Icons.search,
-            color: false // value.defaultTheme
+            color: themeProvider.defaultTheme // value.defaultTheme
                 ? Colors.black
                 : Colors.white,
           ),
           trailing: Icon(
             Icons.close,
-            color: false // value.defaultTheme
+            color: themeProvider.defaultTheme // value.defaultTheme
                 ? Colors.black
                 : Colors.white,
           ),

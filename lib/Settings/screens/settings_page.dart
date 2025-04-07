@@ -1337,7 +1337,7 @@ class _SettingPageState extends State<SettingPage> {
                                   SharedPreferences.getInstance()
                                       .then((value) async {
                                     LoginRestApiService().signOutGoogle();
-                                    LoginRestApiService().deleteAccount({});
+                                    await LoginRestApiService().deleteAccount({});
                                     await value.remove("reg_id");
                                     await value.remove("reg_user");
                                     Navigator.of(context).pop();

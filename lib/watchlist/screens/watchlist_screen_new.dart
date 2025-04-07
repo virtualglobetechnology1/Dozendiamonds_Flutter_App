@@ -483,7 +483,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                   height: 3,
                 ),
                 Container(
-                  width: screenWidth * 0.35,
+                  width: screenWidth * 0.3,
                   child: Text(
                     // "NTPC Limited",
                     '${webSocketServiceProvider.ddWatchlistStockList[index].issuerName ?? ""}',
