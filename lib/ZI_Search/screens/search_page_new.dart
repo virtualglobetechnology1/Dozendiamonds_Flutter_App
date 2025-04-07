@@ -284,7 +284,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                           key: _key,
                           // backgroundColor: Colors.red,
                           backgroundColor: (themeProvider.defaultTheme)
-                              ? Color(0XFFF5F5F5)
+                              ? Color(0xfff0f0f0) //Color(0XFFF5F5F5)
                               : Color(0xFF15181F),
                           body: Stack(
                             children: [
@@ -362,7 +362,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
               fontFamily: 'Britanica',
               fontSize: 18,
               fontWeight: FontWeight.w400,
-              color: Color(0xfff0f0f0),
+              color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
             ),
           ),
 
@@ -402,7 +402,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                   },
                   child: Icon(
                     Icons.search,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                     size: 24,
                   ),
                 ),
@@ -422,7 +422,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                 },
                 child: Icon(
                   Icons.info_outline,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   size: 22,
                 ),
               ),
@@ -447,7 +447,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                 },
                 child: Icon(
                   Icons.filter_list,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   size: 24,
                 ),
               )
@@ -523,7 +523,9 @@ class _SearchPageNewState extends State<SearchPageNew> {
 
   Widget buildStockCard(BuildContext context, double screenWidth, int index) {
     return CustomContainer(
-      backgroundColor: Color(0xff2c2c31).withOpacity(0.39),
+      backgroundColor: (themeProvider.defaultTheme)
+          ?Colors.white
+          :Color(0xff2c2c31).withOpacity(0.39),
       borderRadius: 0,
       padding: 0,
       margin: EdgeInsets.zero,
@@ -546,7 +548,8 @@ class _SearchPageNewState extends State<SearchPageNew> {
                       style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
                         fontSize: 16,
-                        color: Color(0xfff0f0f0),
+                        color: (themeProvider.defaultTheme)
+                            ?Colors.black:Color(0xfff0f0f0),
                       ),
                     ),
 
@@ -583,7 +586,8 @@ class _SearchPageNewState extends State<SearchPageNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)
+                        ?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -612,7 +616,8 @@ class _SearchPageNewState extends State<SearchPageNew> {
                                         // Icons.check_circle_outline,
                                         Icons.bookmark,
                                         size: 22,
-                                        color: Color(0xfff0f0f0), //Color(0xff1a94f2),
+                                        color: (themeProvider.defaultTheme)
+                                            ?Color(0xff808083):Color(0xfff0f0f0), //Color(0xff1a94f2),
                                       ),
                     ) : InkWell(
                   onTap: () async {
@@ -634,7 +639,8 @@ class _SearchPageNewState extends State<SearchPageNew> {
                     // Icons.add_circle_outline,
                     Icons.bookmark_border,
                     size: 22,
-                    color: Color(0xfff0f0f0), // Color(0xff808083), //Color(0xff1a94f2),
+                    color: (themeProvider.defaultTheme)
+                        ?Colors.black:Color(0xfff0f0f0), // Color(0xff808083), //Color(0xff1a94f2),
                   ),
                 ),
 
@@ -678,7 +684,9 @@ class _SearchPageNewState extends State<SearchPageNew> {
   Widget buildBottomSheetSection(BuildContext context , double screenWidth) {
     return Container(
         decoration: BoxDecoration(
-          color: Color(0xff454545),
+          color: (themeProvider.defaultTheme)
+              ?Color(0xfff0f0f0)
+              :Color(0xff454545),
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(12), // Apply radius only to top-left
               topRight: Radius.circular(12),
@@ -699,7 +707,9 @@ class _SearchPageNewState extends State<SearchPageNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)
+                        ?Colors.black
+                        :Color(0xfff0f0f0),
                   ),
                 ):InkWell(
                   onTap: () {
@@ -715,7 +725,9 @@ class _SearchPageNewState extends State<SearchPageNew> {
                         style: GoogleFonts.poppins(
                           fontWeight: FontWeight.w400,
                           fontSize: 14,
-                          color: Color(0xfff0f0f0),
+                          color: (themeProvider.defaultTheme)
+                              ?Colors.black
+                              :Color(0xfff0f0f0),
                         ),
                       ),
 
@@ -724,7 +736,9 @@ class _SearchPageNewState extends State<SearchPageNew> {
                         style: GoogleFonts.poppins(
                           fontWeight: FontWeight.w700,
                           fontSize: 14,
-                          color: Color(0xfff0f0f0),
+                          color: (themeProvider.defaultTheme)
+                              ?Colors.black
+                              :Color(0xfff0f0f0),
                         ),
                       ),
 
@@ -733,7 +747,9 @@ class _SearchPageNewState extends State<SearchPageNew> {
                             ?Icons.keyboard_arrow_up_outlined
                             :Icons.keyboard_arrow_down_outlined,
                         size: 24,
-                        color: Color(0xfff0f0f0),
+                        color: (themeProvider.defaultTheme)
+                            ?Colors.black
+                            :Color(0xfff0f0f0),
                       )
                     ],
                   ),
@@ -761,7 +777,9 @@ class _SearchPageNewState extends State<SearchPageNew> {
                     margin: EdgeInsets.zero,
                     borderRadius: 12,
                     backgroundColor: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
-                        ?Color(0xffa8a8a8):Color(0xfff0f0f0),
+                        ?Color(0xffa8a8a8):(themeProvider.defaultTheme)
+                        ?Colors.black
+                        :Color(0xfff0f0f0),
                     onTap: () {
 
                       if(searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty){
@@ -799,6 +817,8 @@ class _SearchPageNewState extends State<SearchPageNew> {
                             fontSize: 14.5,
                             fontWeight: FontWeight.w500,
                             color: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
+                                ?Color(0xfff0f0f0)
+                                :(themeProvider.defaultTheme)
                                 ?Color(0xfff0f0f0)
                                 :Color(0xff000000),
                           )
@@ -859,7 +879,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
         // ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(50),
-          color: themeProvider.defaultTheme ? Color(0xffffffff).withOpacity(0.15) : Color(0xffffffff).withOpacity(0.15),
+          color: themeProvider.defaultTheme ? Color(0xff000000).withOpacity(0.15) : Color(0xffffffff).withOpacity(0.15),
           // border: Border.all(
           //     color: themeProvider.defaultTheme ? Color(0xffffffff).withOpacity(0.15) : Color(0xffffffff).withOpacity(0.15)),
         ),
@@ -878,7 +898,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                     fontWeight: FontWeight.w400,
                       fontSize: 16,
                       color: themeProvider.defaultTheme
-                          ? Colors.white
+                          ? Colors.black
                           : Colors.white)
               ),
 
@@ -891,7 +911,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                   style: TextStyle(
                       fontSize: 14,
                       color: themeProvider.defaultTheme
-                          ? Colors.white
+                          ? Colors.black
                           : Colors.white)),
               SizedBox(
                 width: 8,
@@ -920,7 +940,9 @@ class _SearchPageNewState extends State<SearchPageNew> {
                 },
                 child: Icon(
                   Icons.close,
-                  color: Color(0xffa8a8a8),
+                  color: (themeProvider.defaultTheme)
+                      ?Colors.black
+                      :Color(0xffa8a8a8),
                   size: 24,
                 ),
               ),
@@ -1534,7 +1556,9 @@ class _SearchPageNewState extends State<SearchPageNew> {
                   margin: EdgeInsets.zero,
                   padding: 0,
                   backgroundColor: Colors.transparent,
-                  borderColor: Color(0xfff0f0f0),
+                  borderColor: (themeProvider.defaultTheme)
+                      ?Color(0xff1a94f2)
+                      :Color(0xfff0f0f0),
                   borderRadius: 50,
                   onTap: () {
                     if (searchProvider.currentPage > 0) {
@@ -1589,7 +1613,9 @@ class _SearchPageNewState extends State<SearchPageNew> {
                   margin: EdgeInsets.zero,
                   padding: 0,
                   backgroundColor: Colors.transparent,
-                  borderColor: Color(0xfff0f0f0),
+                  borderColor: (themeProvider.defaultTheme)
+                      ?Color(0xff1a94f2)
+                      :Color(0xfff0f0f0),
                   borderRadius: 50,
                   onTap: () {
                     searchProvider.isLoading = true;
@@ -1639,7 +1665,9 @@ class _SearchPageNewState extends State<SearchPageNew> {
     return Container(
       width: screenWidth,
       decoration: BoxDecoration(
-        color: Color(0xff2c2c31),
+        color: (themeProvider.defaultTheme)
+            ?Color(0xfff0f0f0)
+            :Color(0xff2c2c31),
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(20),
           topRight: Radius.circular(20),
@@ -1671,7 +1699,9 @@ class _SearchPageNewState extends State<SearchPageNew> {
                           fontWeight: FontWeight.w400,
                           fontSize: 18,
                           fontFamily: "Britanica",
-                          color: Color(0xfff0f0f0)
+                          color: (themeProvider.defaultTheme)
+                              ?Colors.black
+                              :Color(0xfff0f0f0)
                       ),
                     )
                   ]
@@ -1683,7 +1713,9 @@ class _SearchPageNewState extends State<SearchPageNew> {
 
               Divider(
                 thickness: 1,
-                color: Color(0xfff0f0f0),
+                color: (themeProvider.defaultTheme)
+                    ?Colors.black
+                    :Color(0xfff0f0f0),
               ),
 
               SizedBox(
@@ -1789,7 +1821,9 @@ class _SearchPageNewState extends State<SearchPageNew> {
                   ),
                   //
                   CustomContainer(
-                    backgroundColor: Color(0xfff0f0f0),
+                    backgroundColor: (themeProvider.defaultTheme)
+                        ?Colors.black
+                        :Color(0xfff0f0f0),
                     borderRadius: 12,
                     paddingEdge: EdgeInsets.zero,
                     margin: EdgeInsets.zero,
@@ -1804,7 +1838,9 @@ class _SearchPageNewState extends State<SearchPageNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 16.5,
-                            color: Color(0xff1a1a25)
+                            color: (themeProvider.defaultTheme)
+                                ?Color(0xfff0f0f0)
+                                :Color(0xff1a1a25)
                         ),
                       ),
                     ),

@@ -159,7 +159,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
                   key: _key,
                   // backgroundColor: Colors.red,
                   backgroundColor: (themeProvider.defaultTheme)
-                      ? Color(0XFFF5F5F5)
+                      ? Color(0xfff0f0f0) //Color(0XFFF5F5F5)
                       : Color(0xFF15181F),
                   // appBar: PreferredSize(
                   //   preferredSize: Size.fromHeight(42),
