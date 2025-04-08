@@ -125,7 +125,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                   drawer: const NavigationDrawerWidget(),
                   key: _key,
                   backgroundColor: (themeProvider.defaultTheme)
-                      ? Color(0XFFF5F5F5)
+                      ? Color(0XFFF0F0F0)
                       : Color(0xFF15181F),
                   body: Stack(
                     children: [
@@ -218,7 +218,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 },
                 child: Icon(
                   Icons.arrow_back,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   size: 18,
                 ),
               ),
@@ -233,7 +233,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                   fontFamily: "Britannica",
                   fontWeight: FontWeight.w400,
                   fontSize: 18,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                 ),
               )
             ],
@@ -270,7 +270,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                   });
                 },
                 borderRadius: 50,
-                borderColor: Color(0xfff0f0f0), // Color(0xff1a94f2),
+                borderColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0), // Color(0xff1a94f2),
                 padding: 0,
                 paddingEdge: EdgeInsets.zero,
                 margin: EdgeInsets.zero,
@@ -295,7 +295,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w300,
                   fontSize: 14,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                 ),
               )
             ],
@@ -309,13 +309,13 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16.0),
       child: CustomContainer(
-        borderColor: Color(0xff2c2c31),
+        borderColor: (themeProvider.defaultTheme)?Color(0xffBEDAF0):Color(0xff2c2c31),
         borderRadius: 10,
         backgroundColor: Colors.transparent,
         child: Padding(
           padding: const EdgeInsets.only(left: 6, right: 6, top: 8, bottom: 8.0),
           child: CustomContainer(
-            backgroundColor: Color(0xff1b1b1b),
+            backgroundColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
             borderRadius: 10,
             child: Padding(
               padding: const EdgeInsets.only(top: 9, bottom: 9, right: 10, left: 10.0),
@@ -332,7 +332,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                             style: GoogleFonts.poppins(
                               fontWeight: FontWeight.w300,
                               fontSize: 14,
-                              color: Color(0xffa2b0bc),
+                              color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
                             ),
                           ),
 
@@ -352,7 +352,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                               child: Icon(
                                 Icons.info_outline,
                                 size: 15,
-                                color: Color(0xffa2b0bc),
+                                color: (themeProvider.defaultTheme)?Color(0xff6e6e6e):Color(0xffa2b0bc),
                               ),
                             ),
                           )
@@ -380,9 +380,11 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                             textStyle: GoogleFonts.poppins(
                               fontWeight: FontWeight.w400,
                               fontSize: 14,
-                              color: Color(0xfff0f0f0),
+                              color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                             ),
-                            borderColor: Color(0xff2c2c31),
+                            borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                            fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                            isFilled: true,
                             margin: EdgeInsets.zero,
                             contentPadding: EdgeInsets.only(left: 12, bottom: 5),
                             focusedBorderColor: Color(0xff5cbbff),
@@ -421,7 +423,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                             style: GoogleFonts.poppins(
                               fontWeight: FontWeight.w300,
                               fontSize: 14,
-                              color: Color(0xffa2b0bc),
+                              color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
                             ),
                           ),
 
@@ -441,7 +443,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                               child: Icon(
                                 Icons.info_outline,
                                 size: 15,
-                                color: Color(0xffa2b0bc),
+                                color: (themeProvider.defaultTheme)?Color(0xff6e6e6e):Color(0xffa2b0bc),
                               ),
                             ),
                           )
@@ -469,9 +471,11 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                             textStyle: GoogleFonts.poppins(
                               fontWeight: FontWeight.w400,
                               fontSize: 14,
-                              color: Color(0xfff0f0f0),
+                              color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                             ),
-                            borderColor: Color(0xff2c2c31),
+                            borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                            fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                            isFilled: true,
                             margin: EdgeInsets.zero,
                             contentPadding: EdgeInsets.only(left: 12, bottom: 5),
                             focusedBorderColor: Color(0xff5cbbff),
@@ -515,7 +519,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w600,
                   fontSize: 16,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                 ),
               )
             ],
@@ -561,7 +565,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                     style: GoogleFonts.poppins(
                       fontWeight: FontWeight.w300,
                       fontSize: 14,
-                      color: Color(0xffa2b0bc),
+                      color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
                     ),
                   ),
 
@@ -581,7 +585,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                       child: Icon(
                         Icons.info_outline,
                         size: 15,
-                        color: Color(0xffa2b0bc),
+                        color: (themeProvider.defaultTheme)?Color(0xff6e6e6e):Color(0xffa2b0bc),
                       ),
                     ),
                   )
@@ -607,9 +611,11 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                   textStyle: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
-                  borderColor: Color(0xff2c2c31),
+                  borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                  isFilled: true,
+                  fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
                   margin: EdgeInsets.zero,
                   contentPadding: EdgeInsets.only(left: 12, bottom: 5),
                   focusedBorderColor: Color(0xff5cbbff),
@@ -681,7 +687,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                 ),
               ),
 
@@ -690,7 +696,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                 ),
               )
             ],
@@ -753,7 +759,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
           style: GoogleFonts.poppins(
             fontWeight: FontWeight.w600,
             fontSize: 12,
-            color: Color(0xffa2b0bc),
+            color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
           ),
         ),
 
@@ -943,7 +949,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                     style: GoogleFonts.poppins(
                       fontWeight: FontWeight.w300,
                       fontSize: 14,
-                      color: Color(0xffa2b0bc),
+                      color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
                     ),
                   ),
 
@@ -963,7 +969,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                       child: Icon(
                         Icons.info_outline,
                         size: 15,
-                        color: Color(0xffa2b0bc),
+                        color: (themeProvider.defaultTheme)?Color(0xff6e6e6e):Color(0xffa2b0bc),
                       ),
                     ),
                   )
@@ -989,9 +995,11 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                   textStyle: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
-                  borderColor: Color(0xff2c2c31),
+                  borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                  isFilled: true,
+                  fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
                   margin: EdgeInsets.zero,
                   contentPadding: EdgeInsets.only(left: 12, bottom: 5),
                   focusedBorderColor: Color(0xff5cbbff),
@@ -1059,7 +1067,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                 ),
               ),
 
@@ -1068,7 +1076,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                 ),
               )
             ],
@@ -1126,7 +1134,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
   Widget buildCreateLadderStep2ButtonSection(BuildContext context, double screenWidth) {
     return Container(
       decoration: BoxDecoration(
-        color: Color(0xff454545),
+        color: (themeProvider.defaultTheme)?Color(0xfff5f5f5f5):Color(0xff454545),
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(12), // Apply radius only to top-left
           topRight: Radius.circular(12),
@@ -1144,8 +1152,9 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 paddingEdge: EdgeInsets.zero,
                 margin: EdgeInsets.zero,
                 borderRadius: 12,
-                backgroundColor: (true)
-                    ?Color(0xfff0f0f0):Color(0xffa8a8a8),
+                backgroundColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                // backgroundColor: (true)
+                //     ?Color(0xfff0f0f0):Color(0xffa8a8a8),
                 onTap: () async {
                   print(
                       "here is the value of the following ${_stateProvider!.targetPriceController.text}");
@@ -1183,8 +1192,9 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                       style: GoogleFonts.poppins(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w500,
-                        color: (true)
-                            ?Color(0xff000000):Color(0xfff0f0f0),
+                        color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                        // color: (true)
+                        //     ?Color(0xff000000):Color(0xfff0f0f0),
                       )
                   ),
                 ),
