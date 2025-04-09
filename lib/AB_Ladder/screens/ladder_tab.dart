@@ -1095,7 +1095,7 @@ class _LadderTabState extends State<LadderTab> {
                         context: context,
                         builder: (context) => buildModifyOptions(
                             context, ladderData, stockLadder),
-                      );
+                      ).then((_) => modifyBtnClick = false);
                     }
                   },
                   child: const Text(
@@ -1265,28 +1265,36 @@ class _LadderTabState extends State<LadderTab> {
     ladderAddOrWithdrawCashProvider =
         Provider.of<LadderAddOrWithdrawCashProvider>(context, listen: true);
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
-    return Consumer<ThemeProvider>(builder: (context, value, child) {
-      return Consumer<LadderProvider>(builder: (_, state, __) {
-        return state.isLoading
-            ? Center(child: Text("N/A"))
-            : state.stockLadders.isEmpty
-                ? Center(
-                    child: Text(
-                      "No ladders",
-                      style: TextStyle(fontSize: 18),
-                    ),
-                  )
-                : ListView.builder(
-                    itemBuilder: (context, index) {
-                      return ladderListUi(
-                          stockLadderData: state.stockLadders[index],
-                          value: value,
-                          ladderState: state,
-                          stockIndex: index);
-                    },
-                    itemCount: state.stockLadders.length,
-                  );
-      });
-    });
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        print("back button pressed");
+        navigationProvider.previousSelectedIndex = 12;
+        navigationProvider.selectedIndex = 12;
+      },
+      child: Consumer<ThemeProvider>(builder: (context, value, child) {
+        return Consumer<LadderProvider>(builder: (_, state, __) {
+          return state.isLoading
+              ? Center(child: Text("N/A"))
+              : state.stockLadders.isEmpty
+                  ? Center(
+                      child: Text(
+                        "No ladders",
+                        style: TextStyle(fontSize: 18),
+                      ),
+                    )
+                  : ListView.builder(
+                      itemBuilder: (context, index) {
+                        return ladderListUi(
+                            stockLadderData: state.stockLadders[index],
+                            value: value,
+                            ladderState: state,
+                            stockIndex: index);
+                      },
+                      itemCount: state.stockLadders.length,
+                    );
+        });
+      }),
+    );
   }
 }

@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../preview_microservice/widgets/top_navigation.dart';
+
 class AnalysisPriceVsValue extends StatefulWidget {
   final AnalysisType userSelectedAnalysis;
   final String userSelectedStock;
@@ -256,8 +258,10 @@ class _AnalysisPriceVsNumberOfStocksState extends State<AnalysisPriceVsValue> {
         ),
         // backgroundColor: Colors.white,
       ),
-      swapAnimationDuration: Duration(milliseconds: 150), // Optional
-      swapAnimationCurve: Curves.linear, // Optional
+      duration: Duration(milliseconds: 150),
+      curve: Curves.linear,
+      // swapAnimationDuration: Duration(milliseconds: 150), // Optional
+      // swapAnimationCurve: Curves.linear, // Optional
     );
   }
 
@@ -276,6 +280,9 @@ class _AnalysisPriceVsNumberOfStocksState extends State<AnalysisPriceVsValue> {
                   SizedBox(
                     height: AppBar().preferredSize.height * 1.2,
                   ),
+                  // SizedBox(
+                  //   height: 20
+                  // ),
                   Container(
                     margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
                     child: Row(
@@ -354,7 +361,8 @@ class _AnalysisPriceVsNumberOfStocksState extends State<AnalysisPriceVsValue> {
                 ],
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            // CustomHomeAppBarWithProvider(backButton: true),
+            TopNavigation.TopBarNavigation(context),
           ],
         ),
       ),

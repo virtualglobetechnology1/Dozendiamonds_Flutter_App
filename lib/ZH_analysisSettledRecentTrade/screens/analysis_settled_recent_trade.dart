@@ -4,6 +4,7 @@ import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
 import '../../ZH_analysis/models/sort_toggle_button.dart';
 import '../../global/services/num_formatting.dart';
+import '../../preview_microservice/widgets/top_navigation.dart';
 import '../models/settled_recent_trade_table_request.dart';
 import '../models/settled_recent_trade_table_response.dart'
     as settledTradeModel;
@@ -344,6 +345,9 @@ class _AnalysisSettledRecentTradeState
                   SizedBox(
                     height: AppBar().preferredSize.height * 1.2,
                   ),
+                  // SizedBox(
+                  //   height: 20
+                  // ),
                   Container(
                     margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
                     child: Row(
@@ -363,7 +367,7 @@ class _AnalysisSettledRecentTradeState
                   SizedBox(
                     height: 10,
                   ),
-                  _selectedAnalysisType!.itemId == 5
+                  _selectedAnalysisType!.itemId == 12 //5
                       ? settledTradeRecent != null
                           ? settledTradeRecentWidget()
                           : Container(
@@ -374,7 +378,8 @@ class _AnalysisSettledRecentTradeState
                 ],
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            // CustomHomeAppBarWithProvider(backButton: true),
+            TopNavigation.TopBarNavigation(context),
           ],
         ),
       ),

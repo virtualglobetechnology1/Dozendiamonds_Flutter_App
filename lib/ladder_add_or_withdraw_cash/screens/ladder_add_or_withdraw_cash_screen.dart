@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../create_ladder_easy/widgets/my_text_field.dart';
 import '../../global/constants/currency_constants.dart';
+import '../../preview_microservice/widgets/top_navigation.dart';
 import '../stateManagement/ladder_add_or_withdraw_cash_provider.dart';
 
 class LadderAddOrWithdrawCashScreen extends StatelessWidget {
@@ -20,12 +21,18 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     currencyConstantsProvider =
         Provider.of<CurrencyConstants>(context, listen: true);
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        print("back button pressed");
         navigationProvider.selectedIndex =
             navigationProvider.previousSelectedIndex;
-        return false;
       },
+      // onWillPop: () async {
+      //   navigationProvider.selectedIndex =
+      //       navigationProvider.previousSelectedIndex;
+      //   return false;
+      // },
       child: SafeArea(
         child: Scaffold(
           body: SingleChildScrollView(
@@ -35,6 +42,13 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+
+                  const SizedBox(
+                    height: 10,
+                  ),
+
+                  TopNavigation.TopBarNavigation(context),
+
                   const SizedBox(
                     height: 10,
                   ),
@@ -278,7 +292,15 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
               color: Color(0xFF0099CC),
             ),
           ),
-          onPressed: () {},
+          onPressed: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  "Change Accepted Successfully",
+                ),
+              ),
+            );
+          },
           child: const Text('Accept Changes',
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white)),

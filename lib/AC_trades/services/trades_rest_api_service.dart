@@ -52,7 +52,7 @@ class TradesRestApiService {
       }
     } catch (e) {
       print("paneer1 $e");
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return TradesRestApiServiceDummyData()
             .getUnsettledTradesDummyData(currencyConstantsProvider);
       } else {

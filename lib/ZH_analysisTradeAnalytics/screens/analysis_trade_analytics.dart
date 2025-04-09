@@ -6,6 +6,7 @@ import '../../ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
 import '../../ZH_analysis/models/sort_toggle_button.dart';
 import '../../global/services/num_formatting.dart';
+import '../../preview_microservice/widgets/top_navigation.dart';
 import '../models/all_trade_analytics_request.dart';
 import '../models/all_trade_analytics_response.dart' as allTradeAlias;
 import '../services/analysis_trade_analytics_rest_api_service.dart';
@@ -522,6 +523,9 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                   SizedBox(
                     height: AppBar().preferredSize.height * 1.2,
                   ),
+                  // SizedBox(
+                  //   height: 20
+                  // ),
                   Container(
                     margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
                     child: Row(
@@ -559,7 +563,7 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                       ],
                     ),
                   ),
-                  _selectedAnalysisType!.itemId == 6
+                  _selectedAnalysisType!.itemId == 14 //6
                       ? allTrade != null
                           ? allTradeWidget()
                           : Container(
@@ -570,7 +574,8 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                 ],
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            // CustomHomeAppBarWithProvider(backButton: true),
+            TopNavigation.TopBarNavigation(context),
           ],
         ),
       ),

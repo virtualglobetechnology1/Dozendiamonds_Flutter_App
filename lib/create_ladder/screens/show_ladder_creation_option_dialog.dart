@@ -63,8 +63,7 @@ class _LadderCreationOptionScreenState
           children: [
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                primary: Colors.blue,
-                onPrimary: Colors.black,
+                foregroundColor: Colors.black, backgroundColor: Colors.blue,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
               ),
@@ -79,8 +78,7 @@ class _LadderCreationOptionScreenState
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                primary: Colors.green,
-                onPrimary: Colors.black,
+                foregroundColor: Colors.black, backgroundColor: Colors.green,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
               ),
@@ -123,8 +121,7 @@ class _LadderCreationOptionScreenState
       children: [
         ElevatedButton(
           style: ElevatedButton.styleFrom(
-            primary: Colors.blue,
-            onPrimary: Colors.black,
+            foregroundColor: Colors.black, backgroundColor: Colors.blue,
             padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
           ),
           onPressed: () {
@@ -162,8 +159,7 @@ class _LadderCreationOptionScreenState
       children: [
         ElevatedButton(
           style: ElevatedButton.styleFrom(
-            primary: Colors.blue,
-            onPrimary: Colors.black,
+            foregroundColor: Colors.black, backgroundColor: Colors.blue,
             padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
           ),
           onPressed: () {

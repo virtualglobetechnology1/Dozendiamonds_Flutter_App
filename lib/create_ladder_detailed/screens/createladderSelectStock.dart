@@ -20,6 +20,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../preview_microservice/widgets/top_navigation.dart';
 
 class CreateLadderSelectStock extends StatefulWidget {
   const CreateLadderSelectStock({super.key});
@@ -121,7 +122,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       callInitialApi();
     }).catchError((err) {
       print(err);
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         print(userClipID);
 
         stateProvider!.ladderCreationScreen1.removeWhere((value) {
@@ -604,18 +605,30 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   //       _navigationProvider.selectedIndex;
                   //   _navigationProvider.selectedIndex = 8;
                   // } else if (ladderCreationType == 'custom') {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => LadderCreationOptionScreen(
-                        indexOfLadder: value.index,
-                        message: "Choose your ladder creation option",
-                        navigationProvider: _navigationProvider,
-                        createLadderEasyProvider: createLadderEasyProvider,
-                        value: value, // Replace with the correct value object
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        "Cash Allocated Successfully",
                       ),
                     ),
                   );
+
+                  // Navigator.push(
+                  //   context,
+                  //   MaterialPageRoute(
+                  //     builder: (context) => LadderCreationOptionScreen(
+                  //       indexOfLadder: value.index,
+                  //       message: "Choose your ladder creation option",
+                  //       navigationProvider: _navigationProvider,
+                  //       createLadderEasyProvider: createLadderEasyProvider,
+                  //       value: value, // Replace with the correct value object
+                  //     ),
+                  //   ),
+                  // );
+
+
+
                   // } else {
                   //   _navigationProvider.previousSelectedIndex =
                   //       _navigationProvider.selectedIndex;
@@ -776,12 +789,18 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     createLadderEasyProvider =
         Provider.of<CreateLadderEasyProvider>(context, listen: true);
 
-    return WillPopScope(
-      onWillPop: () async {
-        _navigationProvider.selectedIndex =
-            _navigationProvider.previousSelectedIndex;
-        return false;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        print("back button pressed");
+        _navigationProvider.previousSelectedIndex = 12;
+        _navigationProvider.selectedIndex = 12;
       },
+      // onWillPop: () async {
+      //   _navigationProvider.selectedIndex =
+      //       _navigationProvider.previousSelectedIndex;
+      //   return false;
+      // },
       child: Scaffold(
         key: _key,
         resizeToAvoidBottomInset: false,
@@ -853,10 +872,12 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   Expanded(child: selectLadderParameterBtn())
                 ],
               ),
-              CustomHomeAppBarWithProvider(
-                backButton: false,
-                leadingAction: _triggerDrawer,
-              ),
+
+              TopNavigation.TopBarNavigation(context),
+              // CustomHomeAppBarWithProvider(
+              //   backButton: false,
+              //   leadingAction: _triggerDrawer,
+              // ),
             ],
           ),
         ),

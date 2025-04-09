@@ -64,6 +64,7 @@ import '../../ZZZZY_TradingMainPage/screens/main_page.dart';
 import 'package:flutter/material.dart';
 
 import '../../create_ladder_easy/create_ladder_easy_main.dart';
+import '../../preview_microservice/screens/preview_microservice_screen.dart';
 import './bottom_nav_bar.dart';
 import './nav_drawer.dart';
 
@@ -102,7 +103,7 @@ class _CommonScreenState extends State<CommonScreen> {
         AddFunds(
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
-        ),
+        ), // 0
         MainPage(
           enableBackButton: false,
           enableMenuButton: true,
@@ -110,19 +111,21 @@ class _CommonScreenState extends State<CommonScreen> {
           goToIndex: widget.goToIndex,
           initiallyExpanded: widget.initiallyExpanded,
           selectedTicker: widget.selectedTicker,
-        ),
-        SelectAnalysisType(),
-        SearchPage(updateIndex: () {}, refreshProviderState: true),
-        CreateLadderSelectStock(),
-        CreateLadder2(),
-        CreateLadder3(),
-        CreateLadder4(),
-        CreateLadderEasyMain(),
+        ), // 1
+        SelectAnalysisType(), // 2
+        SearchPage(updateIndex: () {}, refreshProviderState: true), // 3
+        CreateLadderSelectStock(), // 4
+        CreateLadder2(), // 5
+        CreateLadder3(), // 6
+        CreateLadder4(), // 7
+        CreateLadderEasyMain(), // 8
         StockBySectorPage(
           refreshProviderState: true,
-        ),
-        LadderAddOrWithdrawCashScreen(),
-        MergeLadderScreen(),
+        ), // 9
+        LadderAddOrWithdrawCashScreen(), // 10
+        MergeLadderScreen(), // 11
+
+        PreviewMicroserviceScreen(), // 12
       ];
 
   @override
@@ -135,7 +138,7 @@ class _CommonScreenState extends State<CommonScreen> {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     return Scaffold(
       drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-      bottomNavigationBar: const BottomNavigationbar(),
+      // bottomNavigationBar: const BottomNavigationbar(),
       body: pages[navigationProvider.selectedIndex],
     );
   }

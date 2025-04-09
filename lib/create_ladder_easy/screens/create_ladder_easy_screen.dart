@@ -10,6 +10,7 @@ import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../global/constants/currency_constants.dart';
+import '../../preview_microservice/widgets/top_navigation.dart';
 import '../stateManagement/create_ladder_easy_provider.dart';
 import '../utils/utility.dart';
 import '../widgets/my_text_field.dart';
@@ -73,13 +74,19 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
     tradeMainProvider = Provider.of(context);
     _currencyConstantsProvider = Provider.of(context);
 
-    return WillPopScope(
-      onWillPop: () async {
-        navigationProvider.selectedIndex =
-            navigationProvider.previousSelectedIndex;
-        navigationProvider.previousSelectedIndex = 3;
-        return false;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        print("back button pressed");
+        navigationProvider.previousSelectedIndex = 12;
+        navigationProvider.selectedIndex = 12;
       },
+      // onWillPop: () async {
+      //   navigationProvider.selectedIndex =
+      //       navigationProvider.previousSelectedIndex;
+      //   navigationProvider.previousSelectedIndex = 3;
+      //   return false;
+      // },
       child: Scaffold(
         key: _key,
         drawer: const NavigationDrawerWidget(),
@@ -166,10 +173,12 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                     ],
                   ),
                 ),
-                CustomHomeAppBarWithProvider(
-                  backButton: false,
-                  leadingAction: _triggerDrawer,
-                ),
+
+                TopNavigation.TopBarNavigation(context),
+                // CustomHomeAppBarWithProvider(
+                //   backButton: false,
+                //   leadingAction: _triggerDrawer,
+                // ),
               ],
             ),
           ),

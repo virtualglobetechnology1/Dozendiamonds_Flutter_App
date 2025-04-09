@@ -27,7 +27,8 @@ class AuthenticationRestApiService {
       if (httpStatusChecker(response)) {
         dynamic apiResponse = jsonDecode(response.body);
         if (apiResponse["status"] == true) {
-          accessToken = apiResponse["token"];
+          // accessToken = apiResponse["token"];
+          accessToken = apiResponse["data"]["token"];
         }
       }
       return accessToken;

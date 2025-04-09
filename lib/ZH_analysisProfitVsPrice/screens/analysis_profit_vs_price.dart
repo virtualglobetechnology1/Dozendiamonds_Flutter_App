@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
+import '../../preview_microservice/widgets/top_navigation.dart';
 import '../models/analytics_profit_vs_price_graph_request.dart';
 import '../models/analytics_profit_vs_price_graph_response.dart';
 import '../services/analysis_profit_vs_price_rest_api_service.dart';
@@ -384,8 +385,10 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
         ),
         // backgroundColor: Colors.white,
       ),
-      swapAnimationDuration: Duration(milliseconds: 150), // Optional
-      swapAnimationCurve: Curves.linear, // Optional
+      duration: Duration(milliseconds: 150),
+      curve: Curves.linear,
+      // swapAnimationDuration: Duration(milliseconds: 150), // Optional
+      // swapAnimationCurve: Curves.linear, // Optional
     );
   }
 
@@ -404,6 +407,9 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
                   SizedBox(
                     height: AppBar().preferredSize.height * 1.2,
                   ),
+                  // SizedBox(
+                  //   height: 20,
+                  // ),
                   Container(
                     margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
                     child: Row(
@@ -433,7 +439,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
                       ],
                     ),
                   ),
-                  _selectedAnalysisType!.itemId == 1
+                  _selectedAnalysisType!.itemId == 1 || _selectedAnalysisType!.itemId == 13
                       ? !_graphDataAvailable
                           ? Container(
                               margin: EdgeInsets.only(top: 10, left: 40),
@@ -490,7 +496,8 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
                 ],
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            // CustomHomeAppBarWithProvider(backButton: true),
+            TopNavigation.TopBarNavigation(context),
           ],
         ),
       ),

@@ -4,6 +4,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 
+import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../global/functions/helper.dart';
 import '../../global/models/http_api_exception.dart';
 import '../../global/services/socket_manager.dart';
@@ -17,6 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../global/services/stock_price_listener.dart';
 import '../../login/widgets/background_image.dart';
 import '../../navigateAuthentication/screens/navigate_authentication_screen.dart';
+import '../../preview_microservice/screens/preview_microservice_screen.dart';
 import '../services/mpin_rest_api_service.dart';
 
 class MpinValidatorPage extends StatefulWidget {
@@ -44,6 +46,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
   bool _isObscure = true;
 
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
+  late NavigationProvider navigationProvider;
 
   ApiStateProvider? _apiStateProvider;
   @override
@@ -106,6 +109,11 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
         .then((value) {
       Navigator.of(context).pop();
       if (value!.status!) {
+        // Navigator.pushReplacement(
+        //   context,
+        //   MaterialPageRoute(builder: (context) => PreviewMicroserviceScreen()),
+        // );
+        navigationProvider.selectedIndex = 12;
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => const CommonScreen()),
@@ -139,6 +147,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
   Widget build(BuildContext context) {
     navigateAuthenticationProvider =
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
+    navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     return Stack(
       children: [
         const BackgroundImage(),

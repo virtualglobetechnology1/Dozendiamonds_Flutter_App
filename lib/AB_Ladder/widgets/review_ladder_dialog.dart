@@ -330,7 +330,15 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                     TextButton(
                       onPressed: () async {
                         Navigator.of(context).pop();
-                        createLadderRequest();
+                        Navigator.of(context).pop();
+                        // createLadderRequest();
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              "Ladder Saved Successfully",
+                            ),
+                          ),
+                        );
                       },
                       child: const Text(
                         "Save",

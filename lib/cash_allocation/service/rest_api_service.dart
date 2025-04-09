@@ -1,18 +1,19 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:dozen_diamond/create_ladder_detailed/constants/dummy_user_stock_and_ladder_data.dart';
+// import 'package:dozen_diamond/cash_allocation/constants/dummy_user_stock_and_ladder_data.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../F_Funds/models/get_user_account_details_respone_addFunds.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../create_ladder_detailed/constants/http_api_constant.dart';
+import '../../create_ladder_detailed/constants/message_constant.dart';
 import '../../global/constants/api_constants.dart';
 import '../../global/constants/app_modules.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
-import '../../createLadder/constants/dummy_user_stock_and_ladder_data.dart';
-import '../../createLadder/constants/http_api_constant.dart';
-import '../../createLadder/constants/message_constant.dart';
 import '../models/copy_ladder_request.dart';
 import '../models/copy_ladder_response.dart';
 import '../models/ladder_creation_parameter_values.dart';
@@ -230,7 +231,7 @@ class RestApiService {
       if (httpStatusChecker(response)) {
         return result;
       } else {
-        if (kDebugMode) {
+        if (kDebugMode || kIsWeb) {
           return DummyUserStockAndLadderData().getDummyUserStockAndLadder();
         } else {
           throw HttpApiException(errorCode: 404);
@@ -240,7 +241,7 @@ class RestApiService {
       }
     } catch (e) {
       print("Error in the fetchLadderCreationTickers function $e");
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return DummyUserStockAndLadderData().getDummyUserStockAndLadder();
       } else {
         throw e;

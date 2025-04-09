@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 
 import '../../global/constants/currency_constants.dart';
+import '../models/ExtraCashVsPriceDataResponse.dart';
 import '../models/closedOrderPriceAndUnits.dart';
 
 class DummyAnalysisPriceVsNumberOfStocksData {
@@ -30,6 +31,29 @@ class DummyAnalysisPriceVsNumberOfStocksData {
 
     // Use the fromJson method to convert the map to TradeAnalyticsStocksResponse
     ClosedOrderPriceAndUnitsResponse response = ClosedOrderPriceAndUnitsResponse().fromJson(jsonData);
+
+    return response;
+  }
+
+  Future<ExtraCashVsPriceDataResponse> extraCashVsPriceOfStocksDummy() async {
+    print("in side extraCashVsPriceOfStocksDummy");
+
+    String filePath = (CurrencyConstants().currency == '₹')
+        ?'lib/ZH_analysisPriceVsNumberOfStocks/assets/JSON/dummy_extra_cash_vs_price.json'
+        :'lib/ZH_analysisPriceVsNumberOfStocks/assets/JSON/dummy_extra_cash_vs_price.json';
+
+    // Read the file as a string
+    // String jsonString = await File(filePath).readAsString();
+    String jsonString = await rootBundle.loadString(filePath);
+
+    // Decode the JSON string into a Map
+    Map<String, dynamic> jsonData = jsonDecode(jsonString);
+
+    // Use the fromJson method to convert the map to TradeAnalyticsStocksResponse
+    ExtraCashVsPriceDataResponse response = ExtraCashVsPriceDataResponse.fromJson(jsonData);
+
+    print("below is lenth");
+
 
     return response;
   }

@@ -17,6 +17,7 @@ import 'package:dozen_diamond/ZH_analysisUnsettledRecentBuy/screens/analysis_uns
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
@@ -24,6 +25,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../preview_microservice/widgets/top_navigation.dart';
 import '../services/analytics_rest_api_service.dart';
 
 class SelectAnalysisType extends StatefulWidget {
@@ -157,7 +159,10 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               userSelectedStock: _selectedStock!,
             );
           case 5:
-            return ExtraCashVsPrice();
+            return ExtraCashVsPrice(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
           case 6:
             return AverageCostVsPrice();
           case 7:
@@ -461,52 +466,68 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
     });
   }
 
+  late NavigationProvider navigationProvider;
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      key: _key,
-      drawer: NavigationDrawerWidget(),
-      resizeToAvoidBottomInset: false,
-      body: SafeArea(
-        child: Stack(
-          children: [
-            SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    height: AppBar().preferredSize.height * 1.5,
-                  ),
-                  Container(
-                    margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
-                    child: Text(
-                      warningMessage!,
-                      style: TextStyle(fontSize: 18, color: Color(0xFF0099CC)),
+    navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        print("back button pressed");
+        navigationProvider.previousSelectedIndex = 12;
+        navigationProvider.selectedIndex = 12;
+      },
+
+      child: Scaffold(
+        key: _key,
+        drawer: NavigationDrawerWidget(),
+        resizeToAvoidBottomInset: false,
+        body: SafeArea(
+          child: Stack(
+            children: [
+              SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: AppBar().preferredSize.height * 1.5,
                     ),
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Row(
-                    children: [
-                      Expanded(child: stockListDropdown()),
-                      SizedBox(
-                          width:
-                              16), // Add some spacing between dropdown and date setter
-                      Expanded(child: dateSetter()),
-                    ],
-                  ),
-                  ..._analysisTypes
-                      .map((analysisType) => analysisButton(analysisType))
-                      .toList(),
-                ],
+                    // SizedBox(
+                    //   height: 20,
+                    // ),
+                    Container(
+                      margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
+                      child: Text(
+                        warningMessage!,
+                        style: TextStyle(fontSize: 18, color: Color(0xFF0099CC)),
+                      ),
+                    ),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(child: stockListDropdown()),
+                        SizedBox(
+                            width:
+                                16), // Add some spacing between dropdown and date setter
+                        Expanded(child: dateSetter()),
+                      ],
+                    ),
+                    ..._analysisTypes
+                        .map((analysisType) => analysisButton(analysisType))
+                        .toList(),
+                  ],
+                ),
               ),
-            ),
-            CustomHomeAppBarWithProvider(
-              backButton: false,
-              leadingAction: _triggerDrawer,
-            ),
-          ],
+              TopNavigation.TopBarNavigation(context),
+              // CustomHomeAppBarWithProvider(
+              //   backButton: false,
+              //   leadingAction: _triggerDrawer,
+              // ),
+            ],
+          ),
         ),
       ),
     );

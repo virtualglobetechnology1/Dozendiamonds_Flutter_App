@@ -372,31 +372,31 @@ class _LoginPageState extends State<LoginPage> {
                                         iconName: Icons.lock_outline,
                                         validatorName: 'password',
                                       ),
-                                      Container(
-                                        margin: const EdgeInsets.only(
-                                            top: 20, right: 8),
-                                        child: InkWell(
-                                          onTap: () {
-                                            print(navigateAuthenticationProvider
-                                                .selectedIndex);
-                                            navigateAuthenticationProvider
-                                                    .previousIndex =
-                                                navigateAuthenticationProvider
-                                                    .selectedIndex;
-                                            navigateAuthenticationProvider
-                                                .selectedIndex = 4;
-                                            print(navigateAuthenticationProvider
-                                                .selectedIndex);
-                                          },
-                                          child: const Text(
-                                            "Forgot Password",
-                                            textAlign: TextAlign.left,
-                                            style: TextStyle(
-                                              color: Colors.blue,
-                                            ),
-                                          ),
-                                        ),
-                                      )
+                                      // Container(
+                                      //   margin: const EdgeInsets.only(
+                                      //       top: 20, right: 8),
+                                      //   child: InkWell(
+                                      //     onTap: () {
+                                      //       print(navigateAuthenticationProvider
+                                      //           .selectedIndex);
+                                      //       navigateAuthenticationProvider
+                                      //               .previousIndex =
+                                      //           navigateAuthenticationProvider
+                                      //               .selectedIndex;
+                                      //       navigateAuthenticationProvider
+                                      //           .selectedIndex = 4;
+                                      //       print(navigateAuthenticationProvider
+                                      //           .selectedIndex);
+                                      //     },
+                                      //     child: const Text(
+                                      //       "Forgot Password",
+                                      //       textAlign: TextAlign.left,
+                                      //       style: TextStyle(
+                                      //         color: Colors.blue,
+                                      //       ),
+                                      //     ),
+                                      //   ),
+                                      // )
                                     ],
                                   ),
                                 ),
@@ -426,15 +426,15 @@ class _LoginPageState extends State<LoginPage> {
                                               bottomNavigatonIndex: 2,
                                             ),
                                           ),
-                                          if (!widget.forgotMpin) ...[
-                                            const SizedBox(
-                                              width: 15,
-                                            ),
-                                            Flexible(
-                                                child: SignUpButton(
-                                              buttonText: 'SIGNUP',
-                                            )),
-                                          ],
+                                          // if (!widget.forgotMpin) ...[
+                                          //   const SizedBox(
+                                          //     width: 15,
+                                          //   ),
+                                          //   Flexible(
+                                          //       child: SignUpButton(
+                                          //     buttonText: 'SIGNUP',
+                                          //   )),
+                                          // ],
                                         ],
                                       ),
                                     ],

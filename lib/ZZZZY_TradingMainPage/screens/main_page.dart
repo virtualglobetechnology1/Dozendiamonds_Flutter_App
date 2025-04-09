@@ -35,6 +35,7 @@ import '../../AD_orders/screens/orders_tab.dart';
 
 import '../../AA_positions/screens/position_tab.dart';
 import '../../AC_trades/screens/trade_tab.dart';
+import '../../preview_microservice/widgets/top_navigation.dart';
 import '../models/start_trading_request.dart';
 import '../services/trade_main_rest_api_service.dart';
 
@@ -1214,13 +1215,15 @@ class _MainPageState extends State<MainPage>
                     ],
                   ),
                 ),
-                if (widget.enableBackButton == false &&
-                    widget.enableMenuButton == true)
-                  CustomHomeAppBarWithProvider(
-                    backButton: false,
-                    leadingAction:
-                        _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
-                  ),
+
+                TopNavigation.TopBarNavigation(context),
+                // if (widget.enableBackButton == false &&
+                //     widget.enableMenuButton == true)
+                //   CustomHomeAppBarWithProvider(
+                //     backButton: false,
+                //     leadingAction:
+                //         _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                //   ),
               ],
             ),
           ),

@@ -6,6 +6,7 @@ import 'package:dozen_diamond/merge_ladder/stateManagement/dart/merge_ladder_pro
 import '../Settings/mainFile/settingsMain.dart';
 import '../global/constants/currency_constants.dart';
 
+
 class MergeLadderMain extends StatefulWidget {
   const MergeLadderMain({super.key});
 
@@ -21,6 +22,7 @@ class _MergeLadderMainState extends State<MergeLadderMain> {
 
   @override
   Widget build(BuildContext context) {
+
     GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
     return MultiProvider(
       providers: [

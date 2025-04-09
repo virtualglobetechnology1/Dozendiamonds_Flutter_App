@@ -30,6 +30,8 @@ import '../../global/services/stock_price_listener.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'dart:io';
 
+import '../../merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
+import '../../preview_microservice/screens/preview_microservice_screen.dart';
 import '../services/push_notification.dart';
 
 ThemeManager themeManager = new ThemeManager();
@@ -50,25 +52,38 @@ Future _firebaseBackgroundMessage(RemoteMessage message) async {
 }
 
 void main() async {
+
+  print("inside main");
+
   WidgetsFlutterBinding.ensureInitialized();
 
-  //<--------starts here ------->
-  if (!kIsWeb) {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-    String userNotificationToken = await PushNotification.init();
-    //listening to background notification
-    print("here is the token $userNotificationToken");
-    FirebaseMessaging.onBackgroundMessage(_firebaseBackgroundMessage);
-    // MainFileService().pushNotificationResponse(userNotificationToken);
+
+  print("before going in kisWeb");
+  if(kIsWeb == false) {
+    WidgetsFlutterBinding.ensureInitialized();
+    await Firebase.initializeApp(); // Initialize Firebase
+    // FacebookSdk.sdkInitialize();
   }
+  //<--------starts here ------->
+  // if (!kIsWeb) {
+  //   await Firebase.initializeApp(
+  //     options: DefaultFirebaseOptions.currentPlatform,
+  //   );
+  //   String userNotificationToken = await PushNotification.init();
+  //   //listening to background notification
+  //   print("here is the token $userNotificationToken");
+  //   FirebaseMessaging.onBackgroundMessage(_firebaseBackgroundMessage);
+  //   // MainFileService().pushNotificationResponse(userNotificationToken);
+  // }
   //<-------ends here----------->
 
+  print("after WidgetsFlutterBinding");
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
   HttpOverrides.global = MyHttpOverrides();
+
+  print("before calling myapp");
   runApp(const MyApp());
 }
 
@@ -114,6 +129,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(
             value: CreateLadderEasyProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: SettingProvider()),
+        ChangeNotifierProvider.value(value: MergeLadderProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(
@@ -125,6 +141,7 @@ class _MyAppState extends State<MyApp> {
 
           routes: {
             "/": (context) => SplashScreen(),
+            // "/": (context) => PreviewMicroserviceScreen(),
           },
 
           // home: const LoginPage(),

@@ -4,6 +4,8 @@ import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/priceVsVal
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/services/priceVsValueVsNOSService.dart';
 import 'package:flutter/material.dart';
 
+import '../models/ExtraCashVsPriceDataResponse.dart';
+
 class DateTimeProvider extends ChangeNotifier {
   DateTime? _endDateTime;
   DateTime? _startDateTime;
@@ -51,6 +53,23 @@ class DateTimeProvider extends ChangeNotifier {
       endDateTime = dateTime;
     }
     notifyListeners();
+  }
+
+  ExtraCashVsPriceDataResponse _extraCashGraphData = ExtraCashVsPriceDataResponse();
+
+  ExtraCashVsPriceDataResponse get extraCashGraphData => _extraCashGraphData;
+
+  set extraCashGraphData(ExtraCashVsPriceDataResponse value) {
+    _extraCashGraphData = value;
+    notifyListeners();
+  }
+
+  Future<void> getExtraGraphData(selectedStock) async {
+    extraCashGraphData = await PriceVsValueVsNoOfStocks()
+        .extraCashVsPriceOfStocks();
+
+    print("below is extra cash graph data");
+    print(extraCashGraphData.data!.isEmpty);
   }
 
   Future<void> getGraphData(selectedStock) async {

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
+import '../../preview_microservice/widgets/top_navigation.dart';
 import '../model/ladder_list_model.dart';
 import '../stateManagement/dart/merge_ladder_provider.dart';
 
@@ -21,13 +22,19 @@ class MergeLadderScreen extends StatelessWidget {
     mergeLadderProvider =
         Provider.of<MergeLadderProvider>(context, listen: true);
 
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        print("back button pressed");
         navigationProvider.selectedIndex =
             navigationProvider.previousSelectedIndex;
-
-        return false;
       },
+      // onWillPop: () async {
+      //   navigationProvider.selectedIndex =
+      //       navigationProvider.previousSelectedIndex;
+      //
+      //   return false;
+      // },
       child: SafeArea(
         child: Scaffold(
           body: SingleChildScrollView(
@@ -40,6 +47,13 @@ class MergeLadderScreen extends StatelessWidget {
                   const SizedBox(
                     height: 10,
                   ),
+
+                  TopNavigation.TopBarNavigation(context),
+
+                  const SizedBox(
+                    height: 10,
+                  ),
+
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -131,7 +145,15 @@ class MergeLadderScreen extends StatelessWidget {
               color: Color(0xFF0099CC),
             ),
           ),
-          onPressed: () {},
+          onPressed: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  "Ladder Merge Successfully",
+                ),
+              ),
+            );
+          },
           child: const Text('Merge Ladders',
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white)),

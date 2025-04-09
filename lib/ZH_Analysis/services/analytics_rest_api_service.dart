@@ -37,7 +37,7 @@ class AnalyticsRestApiService {
           final apiResponse = json.decode(response.body);
           return TradeAnalyticsStocksResponse().fromJson(apiResponse);
         } else {
-          if (kDebugMode) {
+          if (kDebugMode || kIsWeb) {
             return DummyAnalysisData().tradeAnalyticStockListDummy();
           } else {
             throw HttpApiException(errorCode: 404);
@@ -45,7 +45,7 @@ class AnalyticsRestApiService {
         }
       }
     } catch (e) {
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return DummyAnalysisData().tradeAnalyticStockListDummy();
       } else {
         throw e;

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class NavigationProvider extends ChangeNotifier {
-  int _selectedIndex = 0;
+  int _selectedIndex = 12;
   int _previousSelectedIndex = 0;
 
   int get selectedIndex => _selectedIndex;

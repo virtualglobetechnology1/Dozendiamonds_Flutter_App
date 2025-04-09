@@ -1,15 +1,20 @@
 class ApiConstant {
   // https://dduat.virtualglobetechnology.com
   // static const baseUrl = "https://uatdd.virtualglobetechnology.com/user/";
-  static const domain = 'https://uatdd.virtualglobetechnology.com';
+  // static const domain = 'https://uatdd.virtualglobetechnology.com';
+  static const domain = 'https://uat.dozendiamonds.com';
   static const api = '/api';
   static const version = '1';
   static const baseUrl_v2 =
-      "https://uatdd.virtualglobetechnology.com/api/v1/user/";
-  static const baseUrl = "https://uatdd.virtualglobetechnology.com/user/";
-  static const baseUrl1 = "https://uatdd.virtualglobetechnology.com/stocks/";
+      // "https://uatdd.virtualglobetechnology.com/api/v1/user/";
+      "https://uat.dozendiamonds.com/api/v1/user/";
+  // static const baseUrl = "https://uatdd.virtualglobetechnology.com/user/";
+  static const baseUrl = "https://uat.dozendiamonds.com/user/";
+  // static const baseUrl1 = "https://uatdd.virtualglobetechnology.com/stocks/";
+  static const baseUrl1 = "https://uat.dozendiamonds.com/stocks/";
   static const baseUrl2 =
-      "https://uatdd.virtualglobetechnology.com/ladderRouter/user/";
+      // "https://uatdd.virtualglobetechnology.com/ladderRouter/user/";
+      "https://uat.dozendiamonds.com/ladderRouter/user/";
   static const simpleBaseUrl = "$domain$api/v$version/";
   static const clientID = "DOZEN_DIAMONDS_CLIENT_ID";
   static const secretKey =

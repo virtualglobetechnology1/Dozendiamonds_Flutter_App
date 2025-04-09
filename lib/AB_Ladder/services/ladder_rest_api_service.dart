@@ -168,10 +168,17 @@ class LadderRestApiService {
       print("getLadder here us the url $url");
       print(
           "getLadder here is the response of rest api function ${response.body}");
+
       if (httpStatusChecker(response)) {
+        if(GetLadderResponse().fromJson(jsonDecode(response.body)).data!.isEmpty) {
+          if (kDebugMode || kIsWeb) {
+            return LadderRestApiServiceDummyData()
+                .getLadderDummyData(currencyConstantsProvider);
+          }
+        }
         return GetLadderResponse().fromJson(jsonDecode(response.body));
       } else {
-        if (kDebugMode) {
+        if (kDebugMode || kIsWeb) {
           return LadderRestApiServiceDummyData()
               .getLadderDummyData(currencyConstantsProvider);
         } else {
@@ -180,7 +187,7 @@ class LadderRestApiService {
       }
     } catch (e) {
       print("Gajar $e");
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return LadderRestApiServiceDummyData()
             .getLadderDummyData(currencyConstantsProvider);
       } else {
@@ -229,7 +236,7 @@ class LadderRestApiService {
         return StockHistoricalDataResponse()
             .fromJson(jsonDecode(response.body));
       } else {
-        if (kDebugMode) {
+        if (kDebugMode || kIsWeb) {
           return LadderRestApiServiceDummyData()
               .loadLadderRestApiServiceDummyData(
                   stockName: stockData.symbolName!);
@@ -238,7 +245,7 @@ class LadderRestApiService {
         }
       }
     } catch (e) {
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return LadderRestApiServiceDummyData()
             .loadLadderRestApiServiceDummyData(
                 stockName: stockData.symbolName!);

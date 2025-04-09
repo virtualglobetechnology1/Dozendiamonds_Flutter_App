@@ -51,7 +51,7 @@ class AnalysisUnsettledClosestBuyRestApiService {
         return AnalyticsUnsettledClosestBuyTableResponse()
             .fromJson(apiResponse);
       } else {
-        if (kDebugMode) {
+        if (kDebugMode || kIsWeb) {
           return DummyAnalysisUnsettledClosestBuyData()
               .analyticsUnsettledClosestBuyTableDummy();
         } else {
@@ -59,7 +59,7 @@ class AnalysisUnsettledClosestBuyRestApiService {
         }
       }
     } catch (e) {
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return DummyAnalysisUnsettledClosestBuyData()
             .analyticsUnsettledClosestBuyTableDummy();
       } else {

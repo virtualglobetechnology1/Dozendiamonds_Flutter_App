@@ -9,6 +9,7 @@ import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../global/constants/custom_colors_light.dart';
 import '../../global/widgets/selected_stock_warning_dialog.dart';
+import '../../preview_microservice/widgets/top_navigation.dart';
 import '../stateManagement/search_provider.dart';
 
 class SearchPage extends StatefulWidget {
@@ -71,40 +72,50 @@ class _SearchPageState extends State<SearchPage> {
     searchProvider = Provider.of<SearchProvider>(context, listen: true);
     _navigationProvider =
         Provider.of<NavigationProvider>(context, listen: true);
-    return Scaffold(
-      key: _key,
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      resizeToAvoidBottomInset: false,
-      drawer: const NavigationDrawerWidget(),
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Column(
-              children: [
-                SizedBox(
-                  height: AppBar().preferredSize.height * 1.2,
-                ),
-                Row(
-                  children: [
-                    searchBar(),
-                    stockFilterDialogBoxBtn(),
-                  ],
-                ),
-                searchedStockListing(),
-                (!searchProvider.isLoading)
-                    ? searchedStockPaginationBtns()
-                    : Container(),
-                if (searchProvider.selectedStockList.data != null &&
-                    searchProvider.selectedStockList.data!.isNotEmpty)
-                  ...selectedStockListing(),
-              ],
-            ),
-            CustomHomeAppBarWithProvider(
-              backButton: false,
-              leadingAction:
-                  _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
-            ),
-          ],
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        print("back button pressed");
+        _navigationProvider.previousSelectedIndex = 12;
+        _navigationProvider.selectedIndex = 12;
+      },
+      child: Scaffold(
+        key: _key,
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        resizeToAvoidBottomInset: false,
+        drawer: const NavigationDrawerWidget(),
+        body: SafeArea(
+          child: Stack(
+            children: [
+              Column(
+                children: [
+                  SizedBox(
+                    height: AppBar().preferredSize.height * 1.2,
+                  ),
+                  Row(
+                    children: [
+                      searchBar(),
+                      stockFilterDialogBoxBtn(),
+                    ],
+                  ),
+                  searchedStockListing(),
+                  (!searchProvider.isLoading)
+                      ? searchedStockPaginationBtns()
+                      : Container(),
+                  if (searchProvider.selectedStockList.data != null &&
+                      searchProvider.selectedStockList.data!.isNotEmpty)
+                    ...selectedStockListing(),
+                ],
+              ),
+
+              TopNavigation.TopBarNavigation(context),
+              // CustomHomeAppBarWithProvider(
+              //   backButton: false,
+              //   leadingAction:
+              //       _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
+              // ),
+            ],
+          ),
         ),
       ),
     );
@@ -712,33 +723,37 @@ class _SearchPageState extends State<SearchPage> {
           ),
         ),
       ),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Container(
-            margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
-            alignment: Alignment.centerLeft,
-            child: ElevatedButton(
-                onPressed: () async {
-                  if (!searchProvider.isBtnClicked) {
-                    searchProvider.isBtnClicked = true;
-                    searchProvider.searchBarFocus.unfocus();
-                    searchProvider.textEditingController.clear();
-                    searchProvider.isBtnClicked = false;
-                    _navigationProvider.previousSelectedIndex =
-                        _navigationProvider.selectedIndex;
 
-                    _navigationProvider.selectedIndex = 4;
-
-                    print(
-                        "the next button in search ${_navigationProvider.selectedIndex}");
-                  }
-                },
-                style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
-                child: Text('Next', style: TextStyle(fontSize: 17))),
-          ),
-        ],
-      ),
+      SizedBox(
+        height: 10,
+      )
+      // Row(
+      //   mainAxisAlignment: MainAxisAlignment.end,
+      //   children: [
+      //     Container(
+      //       margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
+      //       alignment: Alignment.centerLeft,
+      //       child: ElevatedButton(
+      //           onPressed: () async {
+      //             if (!searchProvider.isBtnClicked) {
+      //               searchProvider.isBtnClicked = true;
+      //               searchProvider.searchBarFocus.unfocus();
+      //               searchProvider.textEditingController.clear();
+      //               searchProvider.isBtnClicked = false;
+      //               _navigationProvider.previousSelectedIndex =
+      //                   _navigationProvider.selectedIndex;
+      //
+      //               _navigationProvider.selectedIndex = 4;
+      //
+      //               print(
+      //                   "the next button in search ${_navigationProvider.selectedIndex}");
+      //             }
+      //           },
+      //           style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
+      //           child: Text('Next', style: TextStyle(fontSize: 17))),
+      //     ),
+      //   ],
+      // ),
     ];
   }
 }

@@ -1027,8 +1027,10 @@ class LineChartSample2 extends StatelessWidget {
               right: 18.0, left: 12.0, top: 24, bottom: 12),
           child: LineChart(
             mainData(),
-            swapAnimationCurve: Curves.easeInOutCubic,
-            swapAnimationDuration: const Duration(milliseconds: 1000),
+            duration: Duration(milliseconds: 1000),
+            curve: Curves.easeInOutCubic,
+            // swapAnimationCurve: Curves.easeInOutCubic,
+            // swapAnimationDuration: const Duration(milliseconds: 1000),
           ),
         ),
       ),

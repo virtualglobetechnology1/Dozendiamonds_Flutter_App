@@ -49,9 +49,9 @@ class SocketManager {
         'tick',
       );
     });
-    _socket.onReconnecting((data) {
-      print('On Reconnecting');
-    });
+    // _socket.onReconnecting((data) {
+    //   print('On Reconnecting');
+    // });
     _socket.emit(
       'tick',
     );

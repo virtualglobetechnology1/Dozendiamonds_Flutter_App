@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../preview_microservice/widgets/top_navigation.dart';
 
 class CreateLadder2 extends StatefulWidget {
   const CreateLadder2({super.key});
@@ -51,55 +52,75 @@ class _CreateLadder2State extends State<CreateLadder2> {
 
   Widget targetPriceUI() {
     return Row(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
-          mainAxisSize: MainAxisSize.max,
           children: [
-            Text(
-              "Target Price",
-              style: TextStyle(fontSize: 16),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Target Price",
+                  style: TextStyle(fontSize: 16),
+                ),
+                Text(
+                    "Range: ${amountToInrFormat(context, _stateProvider!.initialBuyPrice * 1.2)} to ${amountToInrFormat(context, _stateProvider!.initialBuyPrice * 50)}",
+                    style: TextStyle(fontSize: 12)),
+              ],
             ),
-            InfoIconDisplay().infoIconDisplay(context,
-                termsInfoConstant.titleTarget, termsInfoConstant.messageTarget),
+            SizedBox(
+              width: 27,
+              height: 27,
+              child: InfoIconDisplay().infoIconDisplay(
+                  context,
+                  termsInfoConstant.titleTarget,
+                  termsInfoConstant.messageTarget),
+            ),
           ],
         ),
         SizedBox(
-          width: 30,
-        ),
-        Expanded(
-          flex: 3,
-          child: TextFormField(
-            controller: _stateProvider!.targetPriceController,
-            onTap: () {
-              List<String> splittedValues = doublValueSplitterBydot(
-                  _stateProvider!
-                      .ladderCreationParametersScreen1.clpTargetPrice!.text);
-              _stateProvider!.updateTargetPrice(
-                splittedValues[0],
-                splittedValues[1],
-                _stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!
-                    .text.length,
-              );
-            },
-            onChanged: (onChangeValue) {
-              List<String> splittedValues =
-                  doublValueSplitterBydot(onChangeValue);
-              _stateProvider!.updateTargetPrice(
-                splittedValues[0],
-                splittedValues[1],
-                _stateProvider!.targetPriceController.selection.baseOffset,
-              );
-            },
-            decoration: allocatedAmountFieldDecoration(
-                CurrencyIcon(
-                    size: 18,
-                    color: _themeProvider!.defaultTheme
-                        ? Colors.black
-                        : Colors.white),
-                _themeProvider!.defaultTheme),
-            keyboardType: TextInputType.number,
-            focusNode: _focusNode,
+          width: 120,
+          height: 30,
+          child: Row(
+            children: [
+              Expanded(
+                flex: 3,
+                child: TextFormField(
+                  controller: _stateProvider!.targetPriceController,
+                  onTap: () {
+                    List<String> splittedValues = doublValueSplitterBydot(
+                        _stateProvider!.ladderCreationParametersScreen1
+                            .clpTargetPrice!.text);
+                    _stateProvider!.updateTargetPrice(
+                      splittedValues[0],
+                      splittedValues[1],
+                      _stateProvider!.ladderCreationParametersScreen1
+                          .clpTargetPrice!.text.length,
+                    );
+                  },
+                  onChanged: (onChangeValue) {
+                    List<String> splittedValues =
+                        doublValueSplitterBydot(onChangeValue);
+                    _stateProvider!.updateTargetPrice(
+                      splittedValues[0],
+                      splittedValues[1],
+                      _stateProvider!
+                          .targetPriceController.selection.baseOffset,
+                    );
+                  },
+                  decoration: allocatedAmountFieldDecoration(
+                      CurrencyIcon(
+                          size: 18,
+                          color: _themeProvider!.defaultTheme
+                              ? Colors.black
+                              : Colors.white),
+                      _themeProvider!.defaultTheme),
+                  keyboardType: TextInputType.number,
+                  focusNode: _focusNode,
+                ),
+              ),
+            ],
           ),
         ),
       ],
@@ -167,14 +188,17 @@ class _CreateLadder2State extends State<CreateLadder2> {
           flex: 2,
           child: Row(
             children: [
-              Container(
-                width: MediaQuery.of(context).size.width * 0.3,
-                child: Text("Target Price Multiplier (K)",
-                    style: TextStyle(fontSize: 16)),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("Target Price Multiplier (K)",
+                      style: TextStyle(fontSize: 16)),
+                  Text("Range: 1.2 to 50", style: TextStyle(fontSize: 12))
+                ],
               ),
               SizedBox(
-                width: 10,
-                height: 10,
+                width: 27,
+                height: 27,
                 child: InfoIconDisplay().infoIconDisplay(
                     context,
                     termsInfoConstant.titleMultiplier,
@@ -183,35 +207,43 @@ class _CreateLadder2State extends State<CreateLadder2> {
             ],
           ),
         ),
-        Expanded(
-          flex: 1,
-          child: TextFormField(
-            controller: _stateProvider!.targetPriceMultiplierController,
-            maxLength: 6,
-            onTap: () {
-              _stateProvider!.updateTargetPriceMultiplier(
-                _stateProvider!.ladderCreationParametersScreen1
-                    .targetPriceMultiplier!.text,
-                _stateProvider!.ladderCreationParametersScreen1
-                    .targetPriceMultiplier!.text.length,
-              );
-            },
-            onChanged: (onChangeValue) {
-              _stateProvider!.updateTargetPriceMultiplier(
-                onChangeValue,
-                _stateProvider!
-                    .targetPriceMultiplierController.selection.baseOffset,
-              );
-            },
-            decoration: allocatedAmountFieldDecoration(
-              Icon(Icons.close,
-                  size: 14,
-                  color: _themeProvider!.defaultTheme
-                      ? Colors.black
-                      : Colors.white),
-              _themeProvider!.defaultTheme,
-            ),
-            keyboardType: TextInputType.number,
+        SizedBox(
+          width: 80,
+          height: 30,
+          child: Row(
+            children: [
+              Expanded(
+                flex: 1,
+                child: TextFormField(
+                  controller: _stateProvider!.targetPriceMultiplierController,
+                  maxLength: 6,
+                  onTap: () {
+                    _stateProvider!.updateTargetPriceMultiplier(
+                      _stateProvider!.ladderCreationParametersScreen1
+                          .targetPriceMultiplier!.text,
+                      _stateProvider!.ladderCreationParametersScreen1
+                          .targetPriceMultiplier!.text.length,
+                    );
+                  },
+                  onChanged: (onChangeValue) {
+                    _stateProvider!.updateTargetPriceMultiplier(
+                      onChangeValue,
+                      _stateProvider!
+                          .targetPriceMultiplierController.selection.baseOffset,
+                    );
+                  },
+                  decoration: allocatedAmountFieldDecoration(
+                    Icon(Icons.close,
+                        size: 14,
+                        color: _themeProvider!.defaultTheme
+                            ? Colors.black
+                            : Colors.white),
+                    _themeProvider!.defaultTheme,
+                  ),
+                  keyboardType: TextInputType.number,
+                ),
+              ),
+            ],
           ),
         ),
       ],
@@ -225,28 +257,41 @@ class _CreateLadder2State extends State<CreateLadder2> {
         Row(
           children: [
             Text("Minimum Price", style: TextStyle(fontSize: 16)),
-            InfoIconDisplay().infoIconDisplay(
-                context,
-                termsInfoConstant.titleMinimum,
-                termsInfoConstant.messageMinimum)
+            SizedBox(
+              width: 27,
+              height: 27,
+              child: InfoIconDisplay().infoIconDisplay(
+                  context,
+                  termsInfoConstant.titleMinimum,
+                  termsInfoConstant.messageMinimum),
+            )
           ],
         ),
         SizedBox(
           width: 30,
         ),
-        Expanded(
-          flex: 3,
-          child: Container(
-            padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-            decoration: BoxDecoration(
-                color: Colors.grey, borderRadius: BorderRadius.circular(5)),
-            child: Text(
-              "${currencyConstantsProvider.currency} ${_stateProvider!.minimumPrice}",
-              style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.black,
-                  fontWeight: FontWeight.w600),
-            ),
+        SizedBox(
+          width: 120,
+          height: 30,
+          child: Row(
+            children: [
+              Expanded(
+                flex: 3,
+                child: Container(
+                  padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                  decoration: BoxDecoration(
+                      color: Colors.grey,
+                      borderRadius: BorderRadius.circular(5)),
+                  child: Text(
+                    "${currencyConstantsProvider.currency} ${_stateProvider!.minimumPrice}",
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ],
@@ -260,28 +305,41 @@ class _CreateLadder2State extends State<CreateLadder2> {
         Row(
           children: [
             Text("Initial Buy Price", style: TextStyle(fontSize: 16)),
-            InfoIconDisplay().infoIconDisplay(
-                context,
-                termsInfoConstant.titleInitial,
-                termsInfoConstant.messageInitial)
+            SizedBox(
+              width: 27,
+              height: 27,
+              child: InfoIconDisplay().infoIconDisplay(
+                  context,
+                  termsInfoConstant.titleInitial,
+                  termsInfoConstant.messageInitial),
+            )
           ],
         ),
         SizedBox(
           width: 30,
         ),
-        Expanded(
-          flex: 3,
-          child: Container(
-            padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-            decoration: BoxDecoration(
-                color: Colors.grey, borderRadius: BorderRadius.circular(5)),
-            child: Text(
-              "${currencyConstantsProvider.currency} ${_stateProvider!.initialBuyPrice}",
-              style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.black,
-                  fontWeight: FontWeight.w600),
-            ),
+        SizedBox(
+          width: 120,
+          height: 30,
+          child: Row(
+            children: [
+              Expanded(
+                flex: 3,
+                child: Container(
+                  padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                  decoration: BoxDecoration(
+                      color: Colors.grey,
+                      borderRadius: BorderRadius.circular(5)),
+                  child: Text(
+                    "${currencyConstantsProvider.currency} ${_stateProvider!.initialBuyPrice}",
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ],
@@ -322,7 +380,9 @@ class _CreateLadder2State extends State<CreateLadder2> {
   Widget backBtn() {
     return ElevatedButton(
       onPressed: () {
-        _navigationProvider.selectedIndex = 4;
+        // _navigationProvider.selectedIndex = 4;
+        _navigationProvider.previousSelectedIndex = 12;
+        _navigationProvider.selectedIndex = 12;
       },
       child: Text("Back"),
     );
@@ -340,83 +400,94 @@ class _CreateLadder2State extends State<CreateLadder2> {
   @override
   Widget build(BuildContext context) {
     CurrencyConstants currencyConstantsProvider = Provider.of(context);
-    return Scaffold(
-        key: _key,
-        drawer: const NavigationDrawerWidget(),
-        body: SafeArea(
-          child: Stack(
-            children: [
-              SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      height: AppBar().preferredSize.height * 1.2,
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        headingUi(),
-                        Container(
-                            child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              margin: EdgeInsets.only(left: 30.0, right: 20.0),
-                              child: Consumer<CreateLadderProvider>(
-                                  builder: (context, value, child) {
-                                if (_stateProvider!
-                                    .ladderCreationScreen1.isEmpty) {
-                                  return Center(
-                                      child: CircularProgressIndicator());
-                                }
-                                return Consumer<ThemeProvider>(
-                                    builder: (context, themeValue, child) {
-                                  return Column(
-                                    children: [
-                                      initialBuyPriceUi(
-                                          currencyConstantsProvider),
-                                      SizedBox(height: 5),
-                                      minimumPriceUi(currencyConstantsProvider),
-                                      Divider(height: 2, color: Colors.white),
-                                      SizedBox(height: 5),
-                                      kFormulaUi(),
-                                      SizedBox(height: 10),
-                                      targetPriceMultiplierUi(),
-                                      SizedBox(height: 10),
-                                      targetPriceUI(),
-                                      if (_stateProvider!
-                                              .targetPriceWarning.length !=
-                                          0)
-                                        targetPriceWarningUi(),
-                                    ],
-                                  );
-                                });
-                              }),
-                            ),
-                          ],
-                        )),
-                        SizedBox(
-                          height: 20,
-                        ),
-                        Align(
-                          alignment: Alignment.bottomCenter,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: [backBtn(), nextBtn()],
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        print("back button pressed");
+        _navigationProvider.previousSelectedIndex = 12;
+        _navigationProvider.selectedIndex = 12;
+      },
+      child: Scaffold(
+          key: _key,
+          drawer: const NavigationDrawerWidget(),
+          body: SafeArea(
+            child: Stack(
+              children: [
+                SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: AppBar().preferredSize.height * 1.2,
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          headingUi(),
+                          Container(
+                              child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                margin: EdgeInsets.only(left: 30.0, right: 20.0),
+                                child: Consumer<CreateLadderProvider>(
+                                    builder: (context, value, child) {
+                                  if (_stateProvider!
+                                      .ladderCreationScreen1.isEmpty) {
+                                    return Center(
+                                        child: CircularProgressIndicator());
+                                  }
+                                  return Consumer<ThemeProvider>(
+                                      builder: (context, themeValue, child) {
+                                    return Column(
+                                      children: [
+                                        initialBuyPriceUi(
+                                            currencyConstantsProvider),
+                                        SizedBox(height: 5),
+                                        minimumPriceUi(currencyConstantsProvider),
+                                        SizedBox(height: 5),
+                                        Divider(height: 2, color: Colors.white),
+                                        SizedBox(height: 5),
+                                        kFormulaUi(),
+                                        SizedBox(height: 10),
+                                        targetPriceMultiplierUi(),
+                                        SizedBox(height: 10),
+                                        targetPriceUI(),
+                                        if (_stateProvider!
+                                                .targetPriceWarning.length !=
+                                            0)
+                                          targetPriceWarningUi(),
+                                      ],
+                                    );
+                                  });
+                                }),
+                              ),
+                            ],
+                          )),
+                          SizedBox(
+                            height: 20,
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                          Align(
+                            alignment: Alignment.bottomCenter,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: [backBtn(), nextBtn()],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              CustomHomeAppBarWithProvider(
-                backButton: false,
-                leadingAction: _triggerDrawer,
-              ),
-            ],
-          ),
-        ));
+
+                TopNavigation.TopBarNavigation(context),
+                // CustomHomeAppBarWithProvider(
+                //   backButton: false,
+                //   leadingAction: _triggerDrawer,
+                // ),
+              ],
+            ),
+          )),
+    );
   }
 }

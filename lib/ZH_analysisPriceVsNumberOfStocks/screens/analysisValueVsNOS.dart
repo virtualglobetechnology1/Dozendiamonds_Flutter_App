@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../preview_microservice/widgets/top_navigation.dart';
+
 class AnalysisValueVsNumberOfStocks extends StatefulWidget {
   final AnalysisType userSelectedAnalysis;
   final String userSelectedStock;
@@ -62,13 +64,13 @@ class _AnalysisPriceVsNumberOfStocksState
       for (var i = 0; i < graphData.orders!.length; i++) {
         hiddenGraphData.add(FlSpot(
             double.parse((graphData.orders![i].totalUnits!).toString()),
-            double.tryParse((graphData.orders![i].totalUnits).toString()) ??
+            double.tryParse((graphData.orders![i].value).toString()) ??
                 0));
         selectedGraphData.add(LineChartBarData(
           spots: [
             FlSpot(
                 double.parse((graphData.orders![i].totalUnits!).toString()),
-                double.tryParse((graphData.orders![i].totalUnits).toString()) ??
+                double.tryParse((graphData.orders![i].value).toString()) ??
                     0)
           ],
           barWidth: 10,
@@ -183,7 +185,7 @@ class _AnalysisPriceVsNumberOfStocksState
                         .add(LineTooltipItem("", TextStyle(fontSize: 0)));
                   } else {
                     tooltipData.add(LineTooltipItem(
-                        "${i == 0 ? 'tradeValueAtTime: ${value[i].x}\n' : ''}units: ${value[i].y}",
+                        "${i == 0 ? 'number of stocks: ${value[i].x}\n' : ''}value: ${value[i].y}",
                         TextStyle(color: Colors.white),
                         textAlign: TextAlign.left));
                   }
@@ -197,7 +199,7 @@ class _AnalysisPriceVsNumberOfStocksState
         ),
         titlesData: FlTitlesData(
           bottomTitles: AxisTitles(
-            axisNameWidget: Text("tradeValueAtTime"),
+            axisNameWidget: Text("number of stock"),
             sideTitles: SideTitles(
               showTitles: true,
               // interval: 30,
@@ -220,7 +222,7 @@ class _AnalysisPriceVsNumberOfStocksState
             axisNameSize: 16,
           ),
           leftTitles: AxisTitles(
-            axisNameWidget: Text("units"),
+            axisNameWidget: Text("value"),
             axisNameSize: 16,
             sideTitles: SideTitles(
               showTitles: true,
@@ -258,8 +260,10 @@ class _AnalysisPriceVsNumberOfStocksState
         ),
         // backgroundColor: Colors.white,
       ),
-      swapAnimationDuration: Duration(milliseconds: 150), // Optional
-      swapAnimationCurve: Curves.linear, // Optional
+      duration: Duration(milliseconds: 150),
+      curve: Curves.linear,
+      // swapAnimationDuration: Duration(milliseconds: 150), // Optional
+      // swapAnimationCurve: Curves.linear, // Optional
     );
   }
 
@@ -278,6 +282,10 @@ class _AnalysisPriceVsNumberOfStocksState
                   SizedBox(
                     height: AppBar().preferredSize.height * 1.2,
                   ),
+
+                  // SizedBox(
+                  //   height: 20,
+                  // ),
                   Container(
                     margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
                     child: Row(
@@ -313,7 +321,8 @@ class _AnalysisPriceVsNumberOfStocksState
                                     width: MediaQuery.of(context).size.width,
                                     margin: EdgeInsets.only(
                                         right: 50, top: 5, bottom: 10),
-                                    child: profitVsPriceLineChart()),
+                                    child: profitVsPriceLineChart()
+                                ),
                                 Container(
                                   alignment: Alignment.centerRight,
                                   child: Row(
@@ -353,7 +362,8 @@ class _AnalysisPriceVsNumberOfStocksState
                 ],
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            // CustomHomeAppBarWithProvider(backButton: true),
+            TopNavigation.TopBarNavigation(context),
           ],
         ),
       ),

@@ -69,7 +69,7 @@ class RestApiService {
       if (httpStatusChecker(response)) {
         return result;
       } else {
-        if (kDebugMode) {
+        if (kDebugMode || kIsWeb) {
           // return DummyUserStockAndLadderData().getDummyUserStockAndLadder() ;
           throw HttpApiException(errorCode: 404);
         } else {
@@ -80,7 +80,7 @@ class RestApiService {
       }
     } catch (e) {
       print("Error in the fetchLadderCreationTickers function $e");
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         // return DummyUserStockAndLadderData().getDummyUserStockAndLadder();
         throw e;
       } else {
