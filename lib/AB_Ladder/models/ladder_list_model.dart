@@ -50,6 +50,10 @@ class Ladder {
   final int? ladRecentTradeId;
   bool noFollowup = false;
 
+  int? timeToRecoverInMonth = 0;
+  int? noOfTradesPerMonth = 0;
+  double? amountAlreadyRecovered = 0.0;
+
   Ladder({
     this.isVisible = true, // Default value for visibility
     this.isAllValueVisible = true,
@@ -86,5 +90,9 @@ class Ladder {
     required this.ladInitialBuyExecuted,
     this.ladRecentTradeId,
     this.noFollowup = false,
+
+    this.timeToRecoverInMonth = 0,
+    this.noOfTradesPerMonth = 0,
+    this.amountAlreadyRecovered = 0.0,
   });
 }
