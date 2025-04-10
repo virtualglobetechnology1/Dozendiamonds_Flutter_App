@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dozen_diamond/F_Funds/screens/add_funds_new.dart';
+import 'package:dozen_diamond/F_Funds/screens/add_funds_new_new.dart';
 import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step4_new.dart';
 import 'package:dozen_diamond/global/constants/shared_preferences_manager.dart';
 import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
@@ -103,7 +104,11 @@ class _CommonScreenState extends State<CommonScreen> {
         //   updateIndex: navigationProvider.onItemTapped,
         //   isAuthenticationPresent: true,
         // ),
-        AddFundsNew(
+        // AddFundsNew(
+        //   updateIndex: navigationProvider.onItemTapped,
+        //   isAuthenticationPresent: true,
+        // ),
+        AddFundsNewNew(
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
         ),
