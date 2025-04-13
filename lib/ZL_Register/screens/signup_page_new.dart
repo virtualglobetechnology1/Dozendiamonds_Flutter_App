@@ -9,6 +9,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:validators/validators.dart';
 
 import '../../Settings/stateManagement/theme_provider.dart';
@@ -806,8 +807,10 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                   ),
                   WidgetSpan(
                     child: InkWell(
-                      onTap: () {
+                      onTap: () async {
                         // Handle terms of use click
+                        final Uri url = Uri.parse("https://dozendiamonds.com/terms-of-use/");
+                        await launchUrl(url, mode: LaunchMode.externalApplication);
                       },
                       child: Text(
                         strings.termsOfUse,
@@ -817,12 +820,16 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                   ),
                   TextSpan(
                     text: ' ${strings.and} ',
-                    style: strings.aboveFieldText,
+                    style: strings.aboveFieldText.copyWith(
+                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                    ),
                   ),
                   WidgetSpan(
                     child: InkWell(
-                      onTap: () {
+                      onTap: () async {
                         // Handle privacy policy click
+                        final Uri url = Uri.parse("https://dozendiamonds.com/privacy-policy/");
+                        await launchUrl(url, mode: LaunchMode.externalApplication);
                       },
                       child: Text(
                         strings.privacyPolicy,

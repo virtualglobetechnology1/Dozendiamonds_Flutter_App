@@ -69,7 +69,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
     return Container(
       width: screenWidth,
       decoration: BoxDecoration(
-        color: Color(0xff2c2c31),
+        color: (themeProvider.defaultTheme)?Colors.white:Color(0xff2c2c31),
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(20),
           topRight: Radius.circular(20),
@@ -92,7 +92,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
             padding: const EdgeInsets.only(left: 10, right: 10.0),
             child: Divider(
               thickness: 1,
-              color: Color(0xff808083),
+              color: (themeProvider.defaultTheme)?Colors.black:Color(0xff808083),
             ),
           ),
 
@@ -136,7 +136,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
               fontFamily: "Britanica",
               fontSize: 18,
               fontWeight: FontWeight.w400,
-              color: Color(0xfff0f0f0),
+              color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
             ),
           ),
 
@@ -149,7 +149,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
             style: GoogleFonts.poppins(
               fontWeight: FontWeight.w300,
               fontSize: 14,
-              color: Color(0xffa2b0bc),
+              color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
             ),
           )
         ],
@@ -171,7 +171,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w400,
                   fontSize: 14,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                 ),
               ),
 
@@ -181,7 +181,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w400,
                   fontSize: 14,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                 ),
               )
             ],
@@ -199,7 +199,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w300,
                   fontSize: 14,
-                  color: Color(0xffa2b0bc),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
                 ),
               ),
 
@@ -209,7 +209,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w400,
                   fontSize: 14,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                 ),
               )
             ],
@@ -226,8 +226,9 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
       child: Column(
         children: [
           CustomContainer(
-            backgroundColor: (selectedMode == "Detailed")
-                ?Color(0xff163a57):Color(0xff1d1d1f),
+            backgroundColor: (themeProvider.defaultTheme)?Color(0xffBEDAF0):(selectedMode == "Detailed")
+                ?Color(0xff163a57)
+                :Color(0xff1d1d1f),
             padding: 0,
             paddingEdge: EdgeInsets.zero,
             margin: EdgeInsets.zero,
@@ -254,7 +255,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                             style: GoogleFonts.poppins(
                               fontSize: 16,
                               fontWeight: FontWeight.w400,
-                              color: Color(0xfff0f0f0),
+                              color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                             ),
                           ),
 
@@ -268,7 +269,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                               fontSize: 12,
                               fontWeight: FontWeight.w400,
                               fontStyle: FontStyle.italic,
-                              color: Color(0xfff0f0f0),
+                              color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                             ),
                           ),
 
@@ -303,7 +304,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                         ),
                       ):CustomContainer(
                         borderRadius: 50,
-                        borderColor: Color(0xfff0f0f0), // Color(0xff1a94f2),
+                        borderColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0), // Color(0xff1a94f2),
                         padding: 0,
                         paddingEdge: EdgeInsets.zero,
                         margin: EdgeInsets.zero,
@@ -330,7 +331,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                     style: GoogleFonts.poppins(
                       fontSize: 14,
                       fontWeight: FontWeight.w300,
-                      color: Color(0xffa2b0bc)
+                      color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc)
                     ),
                   )
                 ],
@@ -343,8 +344,9 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
           ),
 
           CustomContainer(
-            backgroundColor: (selectedMode == 'Detailed')
-                ?Color(0xff1d1d1f):Color(0xff163a57), // Color(0xff163a57),
+            backgroundColor: (themeProvider.defaultTheme)?Color(0xffBEDAF0):(selectedMode == 'Detailed')
+                ?Color(0xff1d1d1f)
+                :Color(0xff163a57), // Color(0xff163a57),
             padding: 0,
             paddingEdge: EdgeInsets.zero,
             margin: EdgeInsets.zero,
@@ -370,7 +372,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                             style: GoogleFonts.poppins(
                               fontSize: 16,
                               fontWeight: FontWeight.w400,
-                              color: Color(0xfff0f0f0),
+                              color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                             ),
                           ),
 
@@ -403,7 +405,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
 
                       (selectedMode == "Detailed")?CustomContainer(
                         borderRadius: 50,
-                        borderColor: Color(0xfff0f0f0), // Color(0xff1a94f2),
+                        borderColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0), // Color(0xff1a94f2),
                         padding: 0,
                         paddingEdge: EdgeInsets.zero,
                         margin: EdgeInsets.zero,
@@ -446,7 +448,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                     style: GoogleFonts.poppins(
                         fontSize: 14,
                         fontWeight: FontWeight.w300,
-                        color: Color(0xffa2b0bc)
+                        color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc)
                     ),
                   )
                 ],
@@ -519,7 +521,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                   style: GoogleFonts.poppins(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xfff0f0f0)
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0)
                   )
               ),
             ),
@@ -534,8 +536,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
             paddingEdge: EdgeInsets.zero,
             margin: EdgeInsets.zero,
             borderRadius: 12,
-            backgroundColor: (false)
-                ?Color(0xffa8a8a8):Color(0xfff0f0f0),
+            backgroundColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
             onTap: () async {
 
               if(selectedMode == "Easy") {
@@ -592,7 +593,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                   style: GoogleFonts.poppins(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w500,
-                    color: (false)
+                    color: (themeProvider.defaultTheme)
                         ?Color(0xfff0f0f0)
                         :Color(0xff000000),
                   )

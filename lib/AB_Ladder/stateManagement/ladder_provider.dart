@@ -219,7 +219,12 @@ class LadderProvider extends ChangeNotifier {
                   ladLastTradePrice: 0,
                   ladPositionId: j.ladPositionId,
                   ladRecentTradeId: j.ladRecentTradeId,
-                  noFollowup: j.noFollowup!));
+                  noFollowup: j.noFollowup!,
+
+                  timeToRecoverInMonth: j.timeToRecoverInMonth ?? 0,
+                  noOfTradesPerMonth: j.noOfTradesPerMonth ?? 0,
+                  amountAlreadyRecovered: j.amountAlreadyRecovered ?? 0.0,
+              ));
               print("test 1");
             }
             if (iteration == indexOfStockFilterChange) {

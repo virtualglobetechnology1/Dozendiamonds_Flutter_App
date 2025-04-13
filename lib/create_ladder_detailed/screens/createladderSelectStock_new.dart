@@ -197,7 +197,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                           key: _key,
                           // backgroundColor: Colors.red,
                           backgroundColor: (themeProvider.defaultTheme)
-                              ? Color(0XFFF5F5F5)
+                              ? Color(0XFFF0F0F0)
                               : Color(0xFF15181F),
                           body: Stack(
                             children: [
@@ -226,7 +226,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                     Padding(
                                       padding: const EdgeInsets.only(left: 16, right: 16.0),
                                       child: Divider(
-                                        color: Color(0xffa2b0bc), // Color(0xff2c2c31),
+                                        color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc), // Color(0xff2c2c31),
                                       ),
                                     ),
                                 
@@ -302,7 +302,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                 },
                 child: Icon(
                   Icons.arrow_back,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   size: 20,
                 ),
               ),
@@ -315,7 +315,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                 TranslationKeys.reviewAndCustomizeYourLadderSetup.tr,
                 style: TextStyle(
                   fontFamily: 'Britanica',
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   fontWeight: FontWeight.w400,
                   fontSize: 18,
                 ),
@@ -332,7 +332,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
             style: GoogleFonts.poppins(
               fontWeight: FontWeight.w300,
               fontSize: 14,
-              color: Color(0xffa2b0bc)
+              color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc)
             ),
           )
         ],
@@ -353,7 +353,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w400,
                   fontSize: 14,
-                  color: Color(0xffa2b0bc),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
                 ),
               ),
 
@@ -364,7 +364,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
-                  color: Color(0xffa2b0bc),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
                 ),
               ),
             ],
@@ -382,7 +382,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w400,
                   fontSize: 14,
-                  color: Color(0xffa2b0bc),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
                 ),
               ),
 
@@ -391,7 +391,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
-                  color: Color(0xffa2b0bc),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
                 ),
               ),
             ],
@@ -409,7 +409,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w400,
                   fontSize: 14,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                 ),
               ),
 
@@ -423,7 +423,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                     style: GoogleFonts.poppins(
                       fontWeight: FontWeight.w500,
                       fontSize: 14,
-                      color: Color(0xfff0f0f0),
+                      color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                     ),
                   );
                 }
@@ -443,7 +443,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
           }
         return Container(
           decoration: BoxDecoration(
-            color: Color(0xff454545),
+            color: (themeProvider.defaultTheme)?Color(0xfff5f5f5):Color(0xff454545),
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(12), // Apply radius only to top-left
               topRight: Radius.circular(12),
@@ -461,8 +461,8 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                     paddingEdge: EdgeInsets.zero,
                     margin: EdgeInsets.zero,
                     borderRadius: 12,
-                    backgroundColor: (false)
-                        ?Color(0xffa8a8a8):Color(0xfff0f0f0),
+                    backgroundColor: (themeProvider.defaultTheme)
+                        ?Colors.black:Color(0xfff0f0f0),
                     onTap: () async {
 
                       // ----------------------------
@@ -602,7 +602,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                           style: GoogleFonts.poppins(
                             fontSize: 14.5,
                             fontWeight: FontWeight.w500,
-                            color: (false)
+                            color: (themeProvider.defaultTheme)
                                 ?Color(0xfff0f0f0)
                                 :Color(0xff000000),
                           )
@@ -707,8 +707,8 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
         paddingEdge: EdgeInsets.zero,
         margin: EdgeInsets.zero,
         padding: 0,
-        backgroundColor: Color(0xff1d1d1f),
-        borderColor: Color(0xff2c2c31),
+        backgroundColor: (themeProvider.defaultTheme)?Color(0xffBEDAF0):Color(0xff1d1d1f),
+        borderColor: (themeProvider.defaultTheme)?Color(0xffBEDAF0):Color(0xff2c2c31),
         borderRadius: 10,
         child: Padding(
           padding: const EdgeInsets.all(12.0),
@@ -729,7 +729,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                               style: GoogleFonts.poppins(
                                 fontWeight: FontWeight.w400,
                                 fontSize: 14,
-                                color: Color(0xfff0f0f0),
+                                color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                               ),
                             ),
 
@@ -820,7 +820,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                   style: GoogleFonts.poppins(
                                     fontWeight: FontWeight.w400,
                                     fontSize: 14,
-                                    color: Color(0xfff0f0f0),
+                                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                                   ),
                                 ),
                                 SizedBox(width: 5),
@@ -833,7 +833,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                     child: Icon(
                                         Icons.edit,
                                         size: 16,
-                                      color: Color(0xffa2b0bc),
+                                      color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
                                     ))
                               ],
                             )
@@ -855,7 +855,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                               style: GoogleFonts.poppins(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w300,
-                                color: Color(0xfff0f0f0)
+                                color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0)
                               )
                             ),
 
@@ -863,6 +863,8 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                               height: 30,
                               width: screenWidth * 0.3,
                               child: MyTextField(
+                                isFilled: true,
+                                fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Colors.transparent,
                                 labelText: "",
                                 maxLength: 14,
                                 elevation: 0,
@@ -878,9 +880,9 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                 textStyle: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w400,
                                   fontSize: 14,
-                                  color: Color(0xfff0f0f0),
+                                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                                 ),
-                                borderColor: Color(0xff2c2c31),
+                                borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
                                 margin: EdgeInsets.zero,
                                 contentPadding: EdgeInsets.only(left: 12, bottom: 5),
                                 focusedBorderColor: Color(0xff5cbbff),
@@ -1009,7 +1011,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
           style: GoogleFonts.poppins(
               fontWeight: FontWeight.w300,
               fontSize: 12,
-              color: Color(0xffa2b0bc)
+              color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc)
           ),
         ),
 
@@ -1115,7 +1117,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
     return Container(
       width: screenWidth,
       decoration: BoxDecoration(
-        color: Color(0xff2c2c31),
+        color: (themeProvider.defaultTheme)?Colors.white:Color(0xff2c2c31),
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(20),
           topRight: Radius.circular(20),
@@ -1141,7 +1143,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                         fontFamily: 'Britanica',
                         fontSize: 18,
                         fontWeight: FontWeight.w400,
-                        color: Color(0xfff0f0f0),
+                        color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                       ),
                     ),
                   ],
@@ -1177,7 +1179,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                         style: GoogleFonts.poppins(
                           fontWeight: FontWeight.w400,
                           fontSize: 14,
-                          color: Color(0xfff0f0f0),
+                          color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                         ),
                       ),
                     ),
@@ -1189,7 +1191,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                         style: GoogleFonts.poppins(
                           fontWeight: FontWeight.w400,
                           fontSize: 14,
-                          color: Color(0xfff0f0f0),
+                          color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                         ),
                       ),
                     )
@@ -1246,8 +1248,8 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                       paddingEdge: EdgeInsets.zero,
                       margin: EdgeInsets.zero,
                       borderRadius: 12,
-                      backgroundColor: (false)
-                          ?Color(0xffa8a8a8):Color(0xfff0f0f0),
+                      backgroundColor: (themeProvider.defaultTheme)
+                          ?Colors.black:Color(0xfff0f0f0),
                       onTap: () async {
                         Navigator.pop(context);
                       },
@@ -1258,7 +1260,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                             style: GoogleFonts.poppins(
                               fontSize: 14.5,
                               fontWeight: FontWeight.w500,
-                              color: (false)
+                              color: (themeProvider.defaultTheme)
                                   ?Color(0xfff0f0f0)
                                   :Color(0xff000000),
                             )
@@ -1288,7 +1290,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
           paddingEdge: EdgeInsets.zero,
           padding: 0,
           margin: EdgeInsets.zero,
-          backgroundColor: Color(0xff1d1d1f),
+          backgroundColor: (themeProvider.defaultTheme)?Color(0xffBEDAF0):Color(0xff1d1d1f),
           borderRadius: 10,
           borderWidth: 0,
           onTap: () {
@@ -1339,7 +1341,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                     style: GoogleFonts.poppins(
                                       fontWeight: FontWeight.w400,
                                       fontSize: 14,
-                                      color: Color(0xfff0f0f0)
+                                      color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0)
                                     ),
                                   ),
                                   Text(
@@ -1348,7 +1350,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                     style: GoogleFonts.poppins(
                                         fontWeight: FontWeight.w400,
                                         fontSize: 12,
-                                        color: Color(0xffa2b0bc)
+                                        color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc)
                                     ),
                                   )
                                 ],
@@ -1380,7 +1382,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                 style: GoogleFonts.poppins(
                                     fontWeight: FontWeight.w300,
                                     fontSize: 14,
-                                    color: Color(0xffa2b0bc)
+                                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc)
                                 ),
                               ),
 
@@ -1389,7 +1391,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                 style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w400,
                                   fontSize: 14,
-                                  color: Color(0xfff0f0f0),
+                                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                                 ),
                               )
                             ],
@@ -1424,7 +1426,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                 style: GoogleFonts.poppins(
                                     fontWeight: FontWeight.w300,
                                     fontSize: 14,
-                                    color: Color(0xffa2b0bc)
+                                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc)
                                 ),
                               ),
 
@@ -1433,7 +1435,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                 style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w400,
                                   fontSize: 14,
-                                  color: Color(0xfff0f0f0),
+                                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                                 ),
                               )
                             ],
@@ -1458,7 +1460,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                 style: GoogleFonts.poppins(
                                     fontWeight: FontWeight.w300,
                                     fontSize: 14,
-                                    color: Color(0xffa2b0bc)
+                                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc)
                                 ),
                               ),
 
@@ -1467,7 +1469,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                 style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w400,
                                   fontSize: 14,
-                                  color: Color(0xfff0f0f0),
+                                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                                 ),
                               )
                             ],
@@ -1494,7 +1496,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                 style: GoogleFonts.poppins(
                                     fontWeight: FontWeight.w300,
                                     fontSize: 14,
-                                    color: Color(0xffa2b0bc)
+                                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc)
                                 ),
                               ),
 
@@ -1503,7 +1505,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                 style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w400,
                                   fontSize: 14,
-                                  color: Color(0xfff0f0f0),
+                                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                                 ),
                               )
                             ],
@@ -1528,7 +1530,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                 style: GoogleFonts.poppins(
                                     fontWeight: FontWeight.w300,
                                     fontSize: 14,
-                                    color: Color(0xffa2b0bc)
+                                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc)
                                 ),
                               ),
 
@@ -1537,7 +1539,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                 style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w400,
                                   fontSize: 14,
-                                  color: Color(0xfff0f0f0),
+                                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                                 ),
                               )
                             ],
@@ -1564,7 +1566,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                 style: GoogleFonts.poppins(
                                     fontWeight: FontWeight.w300,
                                     fontSize: 14,
-                                    color: Color(0xffa2b0bc)
+                                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc)
                                 ),
                               ),
 
@@ -1573,7 +1575,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                 style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w400,
                                   fontSize: 14,
-                                  color: Color(0xfff0f0f0),
+                                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                                 ),
                               )
                             ],

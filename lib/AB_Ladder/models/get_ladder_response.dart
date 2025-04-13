@@ -94,6 +94,10 @@ class LadderData implements ApiRequestResponse {
   int? ladRecentTradeId;
   int? ladReinvestExtraCash;
   bool? noFollowup = false;
+
+  int? timeToRecoverInMonth = 0;
+  int? noOfTradesPerMonth = 0;
+  double? amountAlreadyRecovered = 0.0;
   int? ladExecutedOrders;
   int? ladOpenOrders;
   LadderData(
@@ -128,6 +132,9 @@ class LadderData implements ApiRequestResponse {
       this.ladRecentTradeId,
       this.ladReinvestExtraCash,
       this.noFollowup = false,
+      this.timeToRecoverInMonth = 0,
+      this.noOfTradesPerMonth = 0,
+      this.amountAlreadyRecovered = 0.0,
       this.ladExecutedOrders = 0,
       this.ladOpenOrders = 0});
   @override
@@ -175,6 +182,16 @@ class LadderData implements ApiRequestResponse {
     ladOpenOrders = json['lad_open_orders'];
     // noFollowup = json['no_followup'] ?? false;
     noFollowup = (json['order_follow_up'] == "NO_FOLLOW_UP") ? true : false;
+
+    timeToRecoverInMonth = json['time_to_recover_in_month'] != null
+        ? json['time_to_recover_in_month']
+        : 0;
+    noOfTradesPerMonth = json['no_of_trades_per_month'] != null
+        ? json['no_of_trades_per_month']
+        : 0;
+    amountAlreadyRecovered = json['amount_already_recovered'] != null
+        ? json['amount_already_recovered']
+        : 0.0;
     return this;
   }
 
@@ -214,6 +231,11 @@ class LadderData implements ApiRequestResponse {
     data['no_followup'] = this.noFollowup;
     data['lad_open_orders'] = this.ladOpenOrders;
     data['lad_executed_orders'] = this.ladExecutedOrders;
+
+    data['time_to_recover_in_month'] = this.timeToRecoverInMonth;
+    data['no_of_trades_per_month'] = this.noOfTradesPerMonth;
+    data['amount_already_recovered'] = this.amountAlreadyRecovered;
+
     return data;
   }
 }
