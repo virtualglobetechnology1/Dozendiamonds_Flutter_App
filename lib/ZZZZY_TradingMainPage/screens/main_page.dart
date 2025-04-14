@@ -822,7 +822,7 @@ class _MainPageState extends State<MainPage>
                     height: 10,
                   ),
                   Container(
-                    width: screenWidthRecognizer(context) * 0.3,
+                    width: screenWidthRecognizer(context) * 0.33,
                     child: tradeMainState.isLoading
                         ? Container(
                             padding: EdgeInsets.symmetric(

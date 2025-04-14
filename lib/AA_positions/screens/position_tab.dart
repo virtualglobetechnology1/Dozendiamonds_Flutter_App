@@ -386,7 +386,20 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Cash spent: ${amountToInrFormat(context, -position.postnCashGain)}",
+                          "Cash spent on unsold stock: ${amountToInrFormat(context, -position.postnUnsoldStockCashGain)}",
+                          // "Cash spent: ${amountToInrFormat(context, -position.postnUnsoldStockCashGain)}",
+                          style: TextStyle(
+                            fontSize: 16,
+                            // color: Colors.white,
+                            color: (themeProvider.defaultTheme)
+                                ? Colors.black
+                                : Colors.yellow[200],
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
+                        Text(
+                          "Total Cash Spent: ${amountToInrFormat(context, -position.postnCashGain)}",
+                          // "Cash spent: ${amountToInrFormat(context, -position.postnUnsoldStockCashGain)}",
                           style: TextStyle(
                             fontSize: 16,
                             // color: Colors.white,
