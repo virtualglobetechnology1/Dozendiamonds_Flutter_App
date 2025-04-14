@@ -110,7 +110,6 @@ class LadderProvider extends ChangeNotifier {
   }
 
   void toggleAllVisible(bool value) {
-
     toggleAllVisibleValue = value;
     for (int i = 0; i < _stockLadders.length; i++) {
       for (int j = 0; j < _stockLadders[i].ladders.length; j++) {
@@ -119,12 +118,11 @@ class LadderProvider extends ChangeNotifier {
     }
 
     notifyListeners();
-
   }
 
   void toggleAllValueVisible(int stockIndex, int ladderIndex) {
     _stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible =
-    !_stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible;
+        !_stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible;
     // for (int i = 0; i < _stockLadders.length; i++) {
     //   for (int j = 0; j < _stockLadders[i].ladders.length; j++) {
     //     if (stockIndex != i) {
@@ -184,46 +182,47 @@ class LadderProvider extends ChangeNotifier {
           if (i.ladderData != null) {
             for (var j in i.ladderData!) {
               ladders.add(Ladder(
-                  isVisible: false,
-                  ladCashAllocated: j.ladCashAllocated,
-                  ladCashGain: j.ladCashGain,
-                  ladStepSize: j.ladStepSize,
-                  ladCashLeft: j.ladCashLeft,
-                  ladCashNeeded: j.ladCashNeeded,
-                  ladNumOfStepsAbove: j.ladNumOfStepsAbove,
-                  ladNumOfStepsBelow: j.ladNumOfStepsBelow,
-                  ladCurrentQuantity: j.ladCurrentQuantity,
-                  ladDefaultBuySellQuantity: j.ladDefaultBuySellQuantity,
-                  ladExchange: j.ladExchange ?? "",
-                  ladExtraCashGenerated: j.ladExtraCashGenerated,
-                  ladExtraCashLeft: 0.0,
-                  ladId: j.ladId,
-                  ladInitialBuyExecuted: j.ladInitialBuyExecuted ?? 0,
-                  ladName: j.ladName ?? "",
-                  ladInitialBuyPrice: j.ladInitialBuyPrice,
-                  ladInitialBuyQuantity: j.ladInitialBuyQuantity,
-                  ladMinimumPrice: j.ladMinimumPrice,
-                  ladRealizedProfit: j.ladRealizedProfit,
-                  ladStatus: j.ladStatus!.toUpperCase() == "INACTIVE"
-                      ? FilterOption.inactive
-                      : j.ladStatus!.toUpperCase() == "ACTIVE"
-                          ? FilterOption.active
-                          : FilterOption.cashEmpty,
-                  ladTargetPrice: j.ladTargetPrice,
-                  ladTicker: j.ladTicker ?? "",
-                  ladTickerId: j.ladTickerId!,
-                  ladTradingMode: j.ladTradingMode ?? "Simulation",
-                  ladUserId: j.ladUserId,
-                  ladDefinitionId: j.ladDefinitionId,
-                  ladLastTradeOrderPrice: j.ladLastTradeOrderPrice,
-                  ladLastTradePrice: 0,
-                  ladPositionId: j.ladPositionId,
-                  ladRecentTradeId: j.ladRecentTradeId,
-                  noFollowup: j.noFollowup!,
-
-                  timeToRecoverInMonth: j.timeToRecoverInMonth ?? 0,
-                  noOfTradesPerMonth: j.noOfTradesPerMonth ?? 0,
-                  amountAlreadyRecovered: j.amountAlreadyRecovered ?? 0.0,
+                isVisible: false,
+                ladCashAllocated: j.ladCashAllocated,
+                ladCashGain: j.ladCashGain,
+                ladStepSize: j.ladStepSize,
+                ladCashLeft: j.ladCashLeft,
+                ladCashNeeded: j.ladCashNeeded,
+                ladNumOfStepsAbove: j.ladNumOfStepsAbove,
+                ladNumOfStepsBelow: j.ladNumOfStepsBelow,
+                ladCurrentQuantity: j.ladCurrentQuantity,
+                ladDefaultBuySellQuantity: j.ladDefaultBuySellQuantity,
+                ladExchange: j.ladExchange ?? "",
+                ladExtraCashGenerated: j.ladExtraCashGenerated,
+                ladExtraCashLeft: 0.0,
+                ladId: j.ladId,
+                ladInitialBuyExecuted: j.ladInitialBuyExecuted ?? 0,
+                ladName: j.ladName ?? "",
+                ladInitialBuyPrice: j.ladInitialBuyPrice,
+                ladInitialBuyQuantity: j.ladInitialBuyQuantity,
+                ladMinimumPrice: j.ladMinimumPrice,
+                ladRealizedProfit: j.ladRealizedProfit,
+                ladStatus: j.ladStatus!.toUpperCase() == "INACTIVE"
+                    ? FilterOption.inactive
+                    : j.ladStatus!.toUpperCase() == "ACTIVE"
+                        ? FilterOption.active
+                        : FilterOption.cashEmpty,
+                ladTargetPrice: j.ladTargetPrice,
+                ladTicker: j.ladTicker ?? "",
+                ladTickerId: j.ladTickerId!,
+                ladTradingMode: j.ladTradingMode ?? "Simulation",
+                ladUserId: j.ladUserId,
+                ladDefinitionId: j.ladDefinitionId,
+                ladLastTradeOrderPrice: j.ladLastTradeOrderPrice,
+                ladLastTradePrice: 0,
+                ladPositionId: j.ladPositionId,
+                ladRecentTradeId: j.ladRecentTradeId,
+                noFollowup: j.noFollowup!,
+                ladExecutedOrders: j.ladExecutedOrders,
+                ladOpenOrders: j.ladOpenOrders,
+                timeToRecoverInMonth: j.timeToRecoverInMonth ?? 0,
+                noOfTradesPerMonth: j.noOfTradesPerMonth ?? 0,
+                amountAlreadyRecovered: j.amountAlreadyRecovered ?? 0.0,
               ));
               print("test 1");
             }

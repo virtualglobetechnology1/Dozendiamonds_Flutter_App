@@ -8,8 +8,8 @@ class ApiConstant {
   static const wsDomain_new = 'wss://uat.dozendiamonds.com';
   // // static const wsDomain = 'wss://2fw8x25q-3000.inc1.devtunnels.ms';
   static const domain =
-      //     // 'https://api-app.dozendiamonds.com'; //app.dozendiamonds.com
-      'https://uat.dozendiamonds.com'; //app.dozendiamonds.com
+      'http://localhost:3000'; //app.dozendiamonds.com
+  // 'https://uat.dozendiamonds.com'; //app.dozendiamonds.com
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; // chaitanya
   // 'https://jhthkkgf-3000.inc1.devtunnels.ms'; // saif
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; //app.dozendiamonds.com

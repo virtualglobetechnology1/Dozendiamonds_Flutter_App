@@ -1922,7 +1922,34 @@ class _LadderTabState extends State<LadderTab> {
                               ],
                             ),
                           ),
-
+                          Container(
+                            alignment: Alignment.topLeft,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "Ladder exe. orders/ open orders",
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: !value.defaultTheme
+                                        ? Colors.white
+                                        : Colors.black,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                ),
+                                Text(
+                                  "${ladderData.ladExecutedOrders} / ${ladderData.ladOpenOrders}",
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: !value.defaultTheme
+                                        ? Colors.white
+                                        : Colors.black,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                           Container(
                             alignment: Alignment.topLeft,
                             child: Row(
@@ -1951,7 +1978,6 @@ class _LadderTabState extends State<LadderTab> {
                               ],
                             ),
                           ),
-
                           Container(
                             alignment: Alignment.topLeft,
                             child: Row(
@@ -1980,7 +2006,6 @@ class _LadderTabState extends State<LadderTab> {
                               ],
                             ),
                           ),
-
                           Container(
                             alignment: Alignment.topLeft,
                             child: Row(
