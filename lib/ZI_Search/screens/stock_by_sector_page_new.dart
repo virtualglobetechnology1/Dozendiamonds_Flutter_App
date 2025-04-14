@@ -135,25 +135,38 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
           autovalidateMode: AutovalidateMode.onUserInteraction,
           keyboardType: TextInputType.text,
           textStyle: TextStyle(
-              color: false // value.defaultTheme
+              color: themeProvider.defaultTheme // value.defaultTheme
                   ? Colors.black54
-                  : Colors.white),
+                  : Colors.white
+              // color: false // value.defaultTheme
+              //     ? Colors.black54
+              //     : Colors.white
+          ),
           borderColor: Color(0xff2c2c31),
           margin: EdgeInsets.zero,
           focusedBorderColor: Color(0xff5cbbff),
-
+          isFilled: true,
+          fillColor: themeProvider.defaultTheme // value.defaultTheme
+              ? Color(0xfff0f0f0)
+              : Colors.black54,
           showLeadingWidget: true,
           leading: Icon(
             Icons.search,
-            color: false // value.defaultTheme
+            color: themeProvider.defaultTheme // value.defaultTheme
                 ? Colors.black
                 : Colors.white,
+            // color: false // value.defaultTheme
+            //     ? Colors.black
+            //     : Colors.white,
           ),
           trailing: Icon(
             Icons.close,
-            color: false // value.defaultTheme
+            color: themeProvider.defaultTheme // value.defaultTheme
                 ? Colors.black
                 : Colors.white,
+            // color: false // value.defaultTheme
+            //     ? Colors.black
+            //     : Colors.white,
           ),
           trailingFunction: () {
 
@@ -204,7 +217,7 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
               fontFamily: 'Britanica',
               fontSize: 18,
               fontWeight: FontWeight.w400,
-              color: Color(0xfff0f0f0),
+              color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
             ),
           ),
 
@@ -219,7 +232,7 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                 },
                 child: Icon(
                   Icons.search,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   size: 24,
                 ),
               ),
@@ -301,7 +314,9 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
 
   Widget buildSectorStockCard(BuildContext context, double screenWidth, int index) {
     return CustomContainer(
-      backgroundColor: Color(0xff2c2c31).withOpacity(0.39),
+      backgroundColor: (themeProvider.defaultTheme)
+          ?Colors.white
+          :Color(0xff2c2c31).withOpacity(0.39),
       borderRadius: 0,
       padding: 0,
       margin: EdgeInsets.zero,
@@ -324,7 +339,8 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                       style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
                         fontSize: 16,
-                        color: Color(0xfff0f0f0),
+                        color: (themeProvider.defaultTheme)
+                            ?Colors.black:Color(0xfff0f0f0),
                       ),
                     ),
 
@@ -361,7 +377,8 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)
+                        ?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -390,7 +407,8 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                     // Icons.check_circle_outline,
                     Icons.bookmark,
                     size: 22,
-                    color: Color(0xfff0f0f0), //Color(0xff1a94f2),
+                    color: (themeProvider.defaultTheme)
+                        ?Color(0xff808083):Color(0xfff0f0f0), //Color(0xfff0f0f0), //Color(0xff1a94f2),
                   ),
                 ) : InkWell(
                   onTap: () async {
@@ -412,7 +430,8 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                     // Icons.add_circle_outline,
                     Icons.bookmark_border,
                     size: 22,
-                    color: Color(0xfff0f0f0), // Color(0xff808083), //Color(0xff1a94f2),
+                    color: (themeProvider.defaultTheme)
+                        ?Colors.black:Color(0xfff0f0f0), // Color(0xfff0f0f0), // Color(0xff808083), //Color(0xff1a94f2),
                   ),
                 ),
 
@@ -595,7 +614,9 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
   Widget buildBottomSheetSection(BuildContext context , double screenWidth) {
     return Container(
         decoration: BoxDecoration(
-          color: Color(0xff454545),
+          color: (themeProvider.defaultTheme)
+              ?Color(0xfff5f5f5)
+              :Color(0xff454545),
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(12), // Apply radius only to top-left
             topRight: Radius.circular(12),
@@ -616,7 +637,9 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                     style: GoogleFonts.poppins(
                       fontWeight: FontWeight.w400,
                       fontSize: 14,
-                      color: Color(0xfff0f0f0),
+                      color: (themeProvider.defaultTheme)
+                          ?Colors.black
+                          :Color(0xfff0f0f0),
                     ),
                   ):InkWell(
                     onTap: () {
@@ -632,7 +655,9 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
-                            color: Color(0xfff0f0f0),
+                            color: (themeProvider.defaultTheme)
+                                ?Colors.black
+                                :Color(0xfff0f0f0),
                           ),
                         ),
 
@@ -641,7 +666,9 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w700,
                             fontSize: 14,
-                            color: Color(0xfff0f0f0),
+                            color: (themeProvider.defaultTheme)
+                                ?Colors.black
+                                :Color(0xfff0f0f0),
                           ),
                         ),
 
@@ -650,7 +677,9 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                               ?Icons.keyboard_arrow_up_outlined
                               :Icons.keyboard_arrow_down_outlined,
                           size: 24,
-                          color: Color(0xfff0f0f0),
+                          color: (themeProvider.defaultTheme)
+                              ?Colors.black
+                              :Color(0xfff0f0f0),
                         )
                       ],
                     ),
@@ -662,7 +691,9 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                     margin: EdgeInsets.zero,
                     borderRadius: 12,
                     backgroundColor: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
-                        ?Color(0xffa8a8a8):Color(0xfff0f0f0),
+                        ?Color(0xffa8a8a8):(themeProvider.defaultTheme)
+                        ?Colors.black
+                        :Color(0xfff0f0f0),
                     onTap: () {
 
                       if(searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty){
@@ -700,6 +731,8 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                             fontSize: 14.5,
                             fontWeight: FontWeight.w500,
                             color: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
+                                ?Color(0xfff0f0f0)
+                                :(themeProvider.defaultTheme)
                                 ?Color(0xfff0f0f0)
                                 :Color(0xff000000),
                           )
@@ -759,7 +792,7 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
         // ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(50),
-          color: themeProvider.defaultTheme ? Color(0xffffffff).withOpacity(0.15) : Color(0xffffffff).withOpacity(0.15),
+          color: themeProvider.defaultTheme ? Color(0xff000000).withOpacity(0.15) : Color(0xffffffff).withOpacity(0.15),
           // border: Border.all(
           //     color: themeProvider.defaultTheme ? Color(0xffffffff).withOpacity(0.15) : Color(0xffffffff).withOpacity(0.15)),
         ),
@@ -778,7 +811,7 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                       fontWeight: FontWeight.w400,
                       fontSize: 16,
                       color: themeProvider.defaultTheme
-                          ? Colors.white
+                          ? Colors.black
                           : Colors.white)
               ),
 
@@ -791,7 +824,7 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                   style: TextStyle(
                       fontSize: 14,
                       color: themeProvider.defaultTheme
-                          ? Colors.white
+                          ? Colors.black
                           : Colors.white)),
               SizedBox(
                 width: 8,
@@ -820,7 +853,9 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                 },
                 child: Icon(
                   Icons.close,
-                  color: Color(0xffa8a8a8),
+                  color: (themeProvider.defaultTheme)
+                      ?Colors.black
+                      :Color(0xffa8a8a8),
                   size: 24,
                 ),
               ),
