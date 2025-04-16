@@ -778,7 +778,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                                     "null")
                             ? Container()
                             : Text(
-                                "Updated: ${webSocketServiceProvider.updatedAtList[stock.wlTickerId]} ",
+                                "${webSocketServiceProvider.updatedAtList[stock.wlTickerId]} ",
                                 style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w300,
                                   fontSize: 12,
