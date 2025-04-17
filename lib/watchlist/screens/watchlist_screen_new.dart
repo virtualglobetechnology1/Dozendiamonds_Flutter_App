@@ -194,7 +194,8 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
 
                                     Expanded(
                                       child:
-                                          (watchlistProvider.watchList.isEmpty)
+                                          // (watchlistProvider.watchList.isEmpty)
+                                          (webSocketServiceProvider.ddWatchlistStockList.isEmpty)
                                               ? buildEmptyWatchlistSection(
                                                   context, screenWidth)
                                               : buildWatchlistListSection(
