@@ -136,7 +136,7 @@ class VerifyAadhaarScreen extends StatelessWidget {
                           color: Colors.white,
                         ),
                       ):Text(
-                        "Varify",
+                        "Verify",
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 16,
