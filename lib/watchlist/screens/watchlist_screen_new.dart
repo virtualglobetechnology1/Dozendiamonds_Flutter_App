@@ -194,7 +194,8 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
 
                                     Expanded(
                                       child:
-                                          (watchlistProvider.watchList.isEmpty)
+                                          // (watchlistProvider.watchList.isEmpty)
+                                          (webSocketServiceProvider.ddWatchlistStockList.isEmpty)
                                               ? buildEmptyWatchlistSection(
                                                   context, screenWidth)
                                               : buildWatchlistListSection(
@@ -512,7 +513,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                                     "null")
                             ? Container()
                             : Text(
-                                "Updated: ${DateFormat('hh:mm:ss a').format(DateTime.parse(webSocketServiceProvider.ddWatchlistStockList[index].updatedAt ?? DateTime.now().toString()))} ",
+                                "${DateFormat('hh:mm:ss a').format(DateTime.parse(webSocketServiceProvider.ddWatchlistStockList[index].updatedAt ?? DateTime.now().toString()))} ",
                                 style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w300,
                                   fontSize: 12,
