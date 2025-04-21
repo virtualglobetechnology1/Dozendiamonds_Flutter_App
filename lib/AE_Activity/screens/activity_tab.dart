@@ -96,7 +96,7 @@ class _ActivityTabState extends State<ActivityTab> {
                 child: InfoIconDisplay().infoIconDisplay(
                   context,
                   "About Activity Levels",
-                  "Level 1: All the Activities that you can see in 5 tabs (Ladder, Trades, Orders, Positions and Activity) \n\nCalculation activity perform while creating orders, generating trades, position, etc. \n\nLevel 3: Fetch and update data in the database \n\nLevel 4: Error logs in level 4",
+                  "Level 1: All the Activities that you can see in 5 tabs (Ladder, Trades, Orders, Positions and Activity) \n\nLevel 2: Calculation activity perform while creating orders, generating trades, position, etc. \n\nLevel 3: Fetch and update data in the database \n\nLevel 4: Error logs in level 4",
                   color: (themeProvider.defaultTheme)
                       ? Colors.black
                       : Colors.white,
