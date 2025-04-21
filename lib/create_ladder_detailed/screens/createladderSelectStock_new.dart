@@ -27,6 +27,7 @@ import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
+import '../../ZI_Search/stateManagement/search_provider.dart';
 import '../../create_ladder/screens/show_ladder_creation_option_dialog_new.dart';
 import '../../global/stateManagement/progress_provider.dart';
 import '../../global/widgets/custom_container.dart';
@@ -47,11 +48,13 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
 
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   CreateLadderProvider? stateProvider;
+  SearchProvider? searchProvider;
   FundsProvider? _fundsProvider;
   late NavigationProvider _navigationProvider;
   late ThemeProvider themeProvider;
   late ProgressProvider progressProvider;
   late CurrencyConstants currencyConstants;
+  late CreateLadderProvider createLadderProvider;
 
   StockPriceListener? _stockPriceListener;
   RestApiService restApiService = RestApiService();
@@ -66,7 +69,6 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
   double minFontSize = 14;
 
   late CreateLadderEasyProvider createLadderEasyProvider;
-  late CreateLadderProvider createLadderProvider;
 
   InputDecoration cashAllocatedTextFormFieldDecoration = InputDecoration(
     prefixIcon: Padding(
@@ -96,8 +98,14 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
     _stockPriceListener = Provider.of(context, listen: false);
     stateProvider!.index = 0;
     callInitialApi();
-    progressProvider = Provider.of(context, listen: false);
-    progressProvider.updateProgress(0.2);
+    // progressProvider = Provider.of(context, listen: false);
+    // progressProvider.updateProgress(0.2);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+
+      progressProvider = Provider.of(context, listen: false);
+      progressProvider.updateProgress(0.2);
+
+    });
   }
 
   void _triggerDrawer() {
@@ -106,7 +114,8 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
 
   Future<void> callInitialApi() async {
     try {
-
+      searchProvider = Provider.of(context, listen: false);
+      await stateProvider!.stockRecommendationParameters(searchProvider!.selectedStockList.data!);
       bool stockListEmpty = await stateProvider!.getUserStockAndLadder();
       if (stockListEmpty) {
         print("inside shtiss");
@@ -303,7 +312,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                 child: Icon(
                   Icons.arrow_back,
                   color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                  size: 20,
+                  size: 24,
                 ),
               ),
 
@@ -430,6 +439,11 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
               ),
             ],
           ),
+
+          SizedBox(
+            height: 8,
+          ),
+
         ],
       ),
     );

@@ -20,17 +20,17 @@ class SocketManager {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     int? userId = prefs.getInt("reg_id");
 
-    _socket = IO.io(
-      'wss://uatdd.virtualglobetechnology.com?userId=$userId',
-      <String, dynamic>{
-        'transports': ['websocket'],
-        'extraHeaders': {
-          'access_token':
-              '5+5`3LaZLjE[>nBq10tLcZ-{?/HlG]:uJZZ[A@LJZ/q+BcG^bBMtA(POv!}l2IohUBB/,%tNMep=B5]6GMLi:uJ}Bpm89`/FRlPG)Q8;K)~`:gI+I?'
-        },
-        'autoConnect': true,
-      },
-    );
+    // _socket = IO.io(
+    //   'wss://uatdd.virtualglobetechnology.com?userId=$userId',
+    //   <String, dynamic>{
+    //     'transports': ['websocket'],
+    //     'extraHeaders': {
+    //       'access_token':
+    //           '5+5`3LaZLjE[>nBq10tLcZ-{?/HlG]:uJZZ[A@LJZ/q+BcG^bBMtA(POv!}l2IohUBB/,%tNMep=B5]6GMLi:uJ}Bpm89`/FRlPG)Q8;K)~`:gI+I?'
+    //     },
+    //     'autoConnect': true,
+    //   },
+    // );
     _socket.on('reconnect', (data) {
       print('Reconnect');
       socket.emit(

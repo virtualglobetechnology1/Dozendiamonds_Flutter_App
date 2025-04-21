@@ -420,7 +420,7 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                             .sectorTickerList[index].tickerId,
                       )
                     ];
-                    await watchlistProvider.addToWatchlist(data);
+                    await watchlistProvider.addToWatchlist(data, context);
                     await searchProvider.fetchWatchList();
                     searchProvider.sectorTickerList = await searchProvider.determineSelectedAndUnselectedTickers(
                         searchProvider.sectorTickerList, searchProvider.selectedStockList.data ?? []);
@@ -685,59 +685,90 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                     ),
                   ),
 
-                  CustomContainer(
-                    padding: 0,
-                    paddingEdge: EdgeInsets.zero,
-                    margin: EdgeInsets.zero,
-                    borderRadius: 12,
-                    backgroundColor: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
-                        ?Color(0xffa8a8a8):(themeProvider.defaultTheme)
-                        ?Colors.black
-                        :Color(0xfff0f0f0),
-                    onTap: () {
-
-                      if(searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty){
-
-                        Fluttertoast.showToast(
-                            msg: 'Select Ticker');
-
-                      } else {
-
-                        if (!searchProvider.isBtnClicked) {
-                          createDetailedLadderProvider.cashAllocatedControllerList.clear();
-                          watchlistProvider
-                              .addToWatchlist(searchProvider.selectedStockList.data!);
-                          searchProvider.isBtnClicked = true;
-                          searchProvider.searchBarFocus.unfocus();
-                          searchProvider.textEditingController.clear();
-                          searchProvider.isBtnClicked = false;
-                          _navigationProvider.previousSelectedIndex =
-                              _navigationProvider.selectedIndex;
-
-                          _navigationProvider.selectedIndex = 4;
-                          createDetailedLadderProvider.stockRecommendationParameters(searchProvider.selectedStockList.data!);
-
-                          print(
-                              "the next button in search ${_navigationProvider.selectedIndex}");
-                        }
-
-                      }
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
-                      child: Text(
-                          "Assign cash",
-                          style: GoogleFonts.poppins(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w500,
-                            color: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
-                                ?Color(0xfff0f0f0)
-                                :(themeProvider.defaultTheme)
-                                ?Color(0xfff0f0f0)
-                                :Color(0xff000000),
-                          )
+                  Row(
+                    children: [
+                      Container(
+                        margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
+                        height: 27,
+                        alignment: Alignment.centerLeft,
+                        child: ElevatedButton(
+                            onPressed: () async {
+                              watchlistProvider
+                                  .addToWatchlist(searchProvider.selectedStockList.data!, context);
+                            },
+                            style: OutlinedButton.styleFrom(
+                              backgroundColor: Colors.green,
+                              // shape: RoundedRectangleBorder(
+                              //   borderRadius: BorderRadius.circular(5),
+                              // ),
+                              // side: const BorderSide(
+                              //   color: Color(0xFF0099CC),
+                              // ),
+                            ),
+                            // style: ElevatedButton.styleFrom().copyWith(
+                            //   backgroundColor: MaterialStateProperty<Color?>?.green,
+                            // ),
+                            child: Text('Add to Watchlist',
+                                style: TextStyle(color: Colors.white)
+                              // style: TextStyle(fontSize: 17)
+                            )),
                       ),
-                    ),
+
+                      CustomContainer(
+                        padding: 0,
+                        paddingEdge: EdgeInsets.zero,
+                        margin: EdgeInsets.zero,
+                        borderRadius: 12,
+                        backgroundColor: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
+                            ?Color(0xffa8a8a8):(themeProvider.defaultTheme)
+                            ?Colors.black
+                            :Color(0xfff0f0f0),
+                        onTap: () {
+
+                          if(searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty){
+
+                            Fluttertoast.showToast(
+                                msg: 'Select Ticker');
+
+                          } else {
+
+                            if (!searchProvider.isBtnClicked) {
+                              createDetailedLadderProvider.cashAllocatedControllerList.clear();
+                              watchlistProvider
+                                  .addToWatchlist(searchProvider.selectedStockList.data!, context);
+                              searchProvider.isBtnClicked = true;
+                              searchProvider.searchBarFocus.unfocus();
+                              searchProvider.textEditingController.clear();
+                              searchProvider.isBtnClicked = false;
+                              _navigationProvider.previousSelectedIndex =
+                                  _navigationProvider.selectedIndex;
+
+                              _navigationProvider.selectedIndex = 4;
+                              createDetailedLadderProvider.stockRecommendationParameters(searchProvider.selectedStockList.data!);
+
+                              print(
+                                  "the next button in search ${_navigationProvider.selectedIndex}");
+                            }
+
+                          }
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
+                          child: Text(
+                              "Assign cash",
+                              style: GoogleFonts.poppins(
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w500,
+                                color: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
+                                    ?Color(0xfff0f0f0)
+                                    :(themeProvider.defaultTheme)
+                                    ?Color(0xfff0f0f0)
+                                    :Color(0xff000000),
+                              )
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

@@ -27,6 +27,7 @@ Widget showConfirmationDialog(
             }
             Provider.of<TradeMainProvider>(context, listen: false)
                 .switchingTradeMode(indexValue);
+
             Navigator.pop(context);
           },
         );
@@ -167,31 +168,31 @@ Widget switchTarding() {
                         ),
                         Switch(
                           value:
-                          value.tradingOptions == TradingOptions.paperCash
+                          value.tradingOptions == TradingOptions.tradingWithRealCash
                               ? true
                               : false,
                           onChanged: (value1) => {
-                            Fluttertoast.showToast(
-                                msg: "Real Market trading is currently locked")
-                            // if (value1)
-                            //   {
-                            //     showDialog(
-                            //       context: context,
-                            //       builder: (context) {
-                            //         return showConfirmationDialog(
-                            //             0, "Real Time Trading");
-                            //       },
-                            //     ),
-                            //   }
-                            // else
-                            //   {
-                            //     showDialog(
-                            //         context: context,
-                            //         builder: (context) {
-                            //           return showWarningDialog(
-                            //               "Real Time Trading");
-                            //         })
-                            //   },
+                            // Fluttertoast.showToast(
+                            //     msg: "Real Market trading is currently locked")
+                            if (value1)
+                              {
+                                showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return showConfirmationDialog(
+                                        2, "Real Time Trading", context);
+                                  },
+                                ),
+                              }
+                            else
+                              {
+                                showDialog(
+                                    context: context,
+                                    builder: (context) {
+                                      return showWarningDialog(
+                                          "Real Time Trading", context);
+                                    })
+                              },
                           },
                           inactiveTrackColor: Colors.grey,
                           inactiveThumbColor: Colors.white,
@@ -211,27 +212,27 @@ Widget switchTarding() {
                               ? true
                               : false,
                           onChanged: (value1) => {
-                            Fluttertoast.showToast(
-                                msg: "Real Market trading is currently locked")
-                            // if (value1)
-                            //   {
-                            //     showDialog(
-                            //       context: context,
-                            //       builder: (context) {
-                            //         return showConfirmationDialog(
-                            //             0, "Real Time Trading");
-                            //       },
-                            //     ),
-                            //   }
-                            // else
-                            //   {
-                            //     showDialog(
-                            //         context: context,
-                            //         builder: (context) {
-                            //           return showWarningDialog(
-                            //               "Real Time Trading");
-                            //         })
-                            //   },
+                            // Fluttertoast.showToast(
+                            //     msg: "Real Market trading is currently locked")
+                            if (value1)
+                              {
+                                showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return showConfirmationDialog(
+                                        2, "Real Time Trading", context);
+                                  },
+                                ),
+                              }
+                            else
+                              {
+                                showDialog(
+                                    context: context,
+                                    builder: (context) {
+                                      return showWarningDialog(
+                                          "Real Time Trading", context);
+                                    })
+                              },
                           },
                           inactiveTrackColor: Colors.grey,
                           inactiveThumbColor: Colors.white,

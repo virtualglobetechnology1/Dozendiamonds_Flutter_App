@@ -138,29 +138,33 @@ class CreateLadderProvider extends ChangeNotifier {
   bool get displayFormulaOfOrderSize => _displayFormulaOfOrderSize;
 
   bool get displayFormulaOfCashNeeded => _displayFormulaOfCashNeeded;
-  bool _isRecommendedParametersEnabledScreen1 = true;
-  bool get isRecommendedParametersEnabledScreen1 =>
+  Map<String, bool> _isRecommendedParametersEnabledScreen1 = {};
+  Map<String, bool> get isRecommendedParametersEnabledScreen1 =>
       _isRecommendedParametersEnabledScreen1;
 
-  set isRecommendedParametersEnabledScreen1(bool value) {
+  set isRecommendedParametersEnabledScreen1(Map<String, bool> value) {
+
     _isRecommendedParametersEnabledScreen1 = value;
-    // getUserStockAndLadder();
     notifyListeners();
+    updateRecommendedParameter();
+
+    // getUserStockAndLadder();
+
   }
 
-  bool _isRecommendedParametersEnabledScreen3 = false;
-  bool get isRecommendedParametersEnabledScreen3 =>
+  Map<String, bool> _isRecommendedParametersEnabledScreen3 = {};
+  Map<String, bool> get isRecommendedParametersEnabledScreen3 =>
       _isRecommendedParametersEnabledScreen3;
 
-  set isRecommendedParametersEnabledScreen3(bool value) {
+  set isRecommendedParametersEnabledScreen3(Map<String, bool> value) {
     _isRecommendedParametersEnabledScreen3 = value;
     notifyListeners();
   }
 
-  bool _recommendedParametersNotAvailable = false;
-  bool get recommendedParametersNotAvailable =>
+  Map<String, bool> _recommendedParametersNotAvailable = {};
+  Map<String, bool> get recommendedParametersNotAvailable =>
       _recommendedParametersNotAvailable;
-  set recommendedParametersNotAvailable(bool value) {
+  set recommendedParametersNotAvailable(Map<String, bool> value) {
     _recommendedParametersNotAvailable = value;
     notifyListeners();
   }
@@ -458,9 +462,9 @@ class CreateLadderProvider extends ChangeNotifier {
             stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]?.targetPriceMultipler ?? "") ??
         0;
     if (givenTargetPrice == (recommendedMultipler * initialBuyPrice)) {
-      _isRecommendedParametersEnabledScreen1 = true;
+      _isRecommendedParametersEnabledScreen1[ladderCreationParametersScreen1.clpTicker ?? ""] = true;
     } else {
-      _isRecommendedParametersEnabledScreen1 = false;
+      _isRecommendedParametersEnabledScreen1[ladderCreationParametersScreen1.clpTicker ?? ""] = false;
     }
     if (parsedTargetPrice != null &&
         parsedTargetPrice < initialBuyPrice * 1.2) {
@@ -687,6 +691,76 @@ class CreateLadderProvider extends ChangeNotifier {
 
     // cashAllocatedControllerList[item1.clpTickerId!] = _ladderCreationScreen2[oldIndex].clpCashAllocated!;
 
+
+    // new code start here
+
+    double targetPriceMultiplier;
+
+    if(stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""] != null) {
+      recommendedParametersNotAvailable[ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+      _isRecommendedParametersEnabledScreen1[ladderCreationParametersScreen1.clpTicker ?? ""] = true;
+      // _isRecommendedParametersEnabledScreen3 = true;
+      targetPriceMultiplier = double.tryParse(
+          stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]?.targetPriceMultipler ??
+              "") ??
+          0.0;
+
+      // new code starts from here
+      ladderCreationParametersScreen1.targetPriceMultiplier!.text = targetPriceMultiplier.toString();
+      updateTargetPriceMultiplier(
+        ladderCreationParametersScreen1
+            .targetPriceMultiplier!.text,
+        ladderCreationParametersScreen1
+            .targetPriceMultiplier!.text.length,
+      );
+
+      //step size code start here
+
+      // String inputStepSize = stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]!.stepsSize!.toString();
+      //
+      // stepSizeController.value = TextEditingValue(
+      //   text: inputStepSize.toString(),
+      //   selection: TextSelection.fromPosition(TextPosition(
+      //       offset: stepSizeController.selection.baseOffset)),
+      // );
+      //
+      // List<String> splittedValues =
+      // doublValueSplitterBydot(stepSizeController.text);
+      // updateStepSize(
+      //   splittedValues[0],
+      //   splittedValues[1],
+      //   stepSizeController.selection.baseOffset,
+      // );
+      //
+      // if (stepSizeController.text != "" &&
+      //     stepSizeController.text != "0") {
+
+
+      //   numberOfStepsAboveController.text = (calculateFieldNumberOfStepAbove(
+      //       double.parse(stepSizeController.text.replaceAll(",", ""))))
+      //       .toString();
+      // }
+
+      // step size code end here
+
+      // new code end here
+    } else {
+
+      _recommendedParametersNotAvailable[ladderCreationParametersScreen1.clpTicker ?? ""] = true;
+      _isRecommendedParametersEnabledScreen1[ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+      _isRecommendedParametersEnabledScreen3[ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+      targetPriceMultiplier = 2;
+      ladderCreationParametersScreen1.targetPriceMultiplier!.text = targetPriceMultiplier.toString();
+      updateTargetPriceMultiplier(
+        ladderCreationParametersScreen1
+            .targetPriceMultiplier!.text,
+        ladderCreationParametersScreen1
+            .targetPriceMultiplier!.text.length,
+      );
+    }
+
+    // new code end here
+
     notifyListeners();
   }
 
@@ -780,9 +854,9 @@ class CreateLadderProvider extends ChangeNotifier {
       String? stringTargetPriceMultiplier, int cursorOffset) {
     if (stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]?.targetPriceMultipler ==
         stringTargetPriceMultiplier) {
-      _isRecommendedParametersEnabledScreen1 = true;
+      // _isRecommendedParametersEnabledScreen1 = true;
     } else {
-      _isRecommendedParametersEnabledScreen1 = false;
+      // _isRecommendedParametersEnabledScreen1 = false;
     }
     String? processedTargetPriceMultiplier = stringTargetPriceMultiplier;
     double parsedTargetPriceMultiplier =
@@ -1586,9 +1660,55 @@ class CreateLadderProvider extends ChangeNotifier {
     getUserStockAndLadder();
   }
 
+  updateRecommendedParameter() {
+
+    double targetPriceMultiplier;
+
+    print("inside updateRecommendedParameter");
+    print(_isRecommendedParametersEnabledScreen1);
+    print(stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""] != null);
+    print(stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]);
+
+
+    if(_isRecommendedParametersEnabledScreen1[ladderCreationParametersScreen1.clpTicker ?? ""] ?? false) {
+      print("inside if");
+      if(stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""] != null) {
+        print("inside if if");
+        recommendedParametersNotAvailable[ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+        // _isRecommendedParametersEnabledScreen1 = false;
+        targetPriceMultiplier = double.tryParse(
+            stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]?.targetPriceMultipler ??
+                "") ??
+            0.0;
+
+        // new code starts from here
+        ladderCreationParametersScreen1.targetPriceMultiplier!.text = targetPriceMultiplier.toString();
+        updateTargetPriceMultiplier(
+          ladderCreationParametersScreen1
+              .targetPriceMultiplier!.text,
+          ladderCreationParametersScreen1
+              .targetPriceMultiplier!.text.length,
+        );
+
+        // new code end here
+      } else {
+
+        print("inside if else");
+
+        _recommendedParametersNotAvailable[ladderCreationParametersScreen1.clpTicker ?? ""] = true;
+        // _isRecommendedParametersEnabledScreen1 = false;
+        targetPriceMultiplier = 2;
+      }
+    } else {
+      print("inside else");
+      // _isRecommendedParametersEnabledScreen1 = true;
+    }
+
+
+  }
+
   Future<bool> getUserStockAndLadder(
       {bool cashAllocatedChanged = false}) async {
-
 
     try {
 
@@ -1619,40 +1739,77 @@ class CreateLadderProvider extends ChangeNotifier {
           print("calculated which values inputs $tickerAndLadderData");
           int numberOfStepsAbove = 40;
           double targetPriceMultiplier;
-          _isRecommendedParametersEnabledScreen1 = true;
+          // _isRecommendedParametersEnabledScreen1 = true;
           print("here here here");
           print(stockRecommendedParametersData);
           print(stockRecommendedParametersData[value.data!.ladderCreationTickerList![index].ssTicker!]);
+          print(_ladderCreationScreen1.isNotEmpty);
+          print(_ladderCreationScreen1.length > index);
           // print(
           //     "here is the index of the stock ${stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]?.ddSrpId} ${_isRecommendedParametersEnabledScreen1} and ${stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]?.ddSrpId != null} ${index} and ${stockRecommendedParametersData.length}");
-          if (_isRecommendedParametersEnabledScreen1 &&
+          if ((_isRecommendedParametersEnabledScreen1[value.data!.ladderCreationTickerList![index].ssTicker!] ?? false) &&
               _ladderCreationScreen1.isNotEmpty && _ladderCreationScreen1.length > index
           // stockRecommendedParametersData.length > index &&
           // stockRecommendedParametersData[value.data!.ladderCreationTickerList![index].ssTicker ?? ""]?.ddSrpId != null
           ) {
             print("isdie this one");
-            _recommendedParametersNotAvailable = false;
+            _recommendedParametersNotAvailable[ladderCreationParametersScreen1.clpTicker ?? ""] = false;
             // print(
             //     "hello there targetPrice ${stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]?.targetPriceMultipler}");
             if(stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""] != null) {
-              recommendedParametersNotAvailable = false;
-              _isRecommendedParametersEnabledScreen1 = true;
+              recommendedParametersNotAvailable[ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+              _isRecommendedParametersEnabledScreen1[ladderCreationParametersScreen1.clpTicker ?? ""] = true;
+              // _isRecommendedParametersEnabledScreen3 = true;
               targetPriceMultiplier = double.tryParse(
                   stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]?.targetPriceMultipler ??
                       "") ??
                   0.0;
+
+              // new code starts from here
+              ladderCreationParametersScreen1.targetPriceMultiplier!.text = targetPriceMultiplier.toString();
+              updateTargetPriceMultiplier(
+                ladderCreationParametersScreen1
+                    .targetPriceMultiplier!.text,
+                ladderCreationParametersScreen1
+                    .targetPriceMultiplier!.text.length,
+              );
+
+              // String inputStepSize = stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]!.stepsSize!.toString();
+              //
+              // stepSizeController.value = TextEditingValue(
+              //   text: inputStepSize.toString(),
+              //   selection: TextSelection.fromPosition(TextPosition(
+              //       offset: stepSizeController.selection.baseOffset)),
+              // );
+              //
+              // List<String> splittedValues =
+              // doublValueSplitterBydot(stepSizeController.text);
+              // updateStepSize(
+              //   splittedValues[0],
+              //   splittedValues[1],
+              //   stepSizeController.selection.baseOffset,
+              // );
+              //
+              // if (stepSizeController.text != "" &&
+              //     stepSizeController.text != "0") {
+              //   numberOfStepsAboveController.text = (calculateFieldNumberOfStepAbove(
+              //       double.parse(stepSizeController.text.replaceAll(",", ""))))
+              //       .toString();
+              // }
+
+              // new code end here
             } else {
 
-              _recommendedParametersNotAvailable = true;
-              _isRecommendedParametersEnabledScreen1 = false;
+              _recommendedParametersNotAvailable[ladderCreationParametersScreen1.clpTicker ?? ""] = true;
+              _isRecommendedParametersEnabledScreen1[ladderCreationParametersScreen1.clpTicker ?? ""] = false;
               targetPriceMultiplier = 2;
             }
 
           } else if(stockRecommendedParametersData[value.data!.ladderCreationTickerList![index].ssTicker ?? ""]?.ddSrpId != null) {
 
-            _recommendedParametersNotAvailable = false;
+            _recommendedParametersNotAvailable[value.data!.ladderCreationTickerList![index].ssTicker ?? ""] = false;
             print("inside here else");
-            _isRecommendedParametersEnabledScreen1 = true;
+            _isRecommendedParametersEnabledScreen1[value.data!.ladderCreationTickerList![index].ssTicker!] = true;
             targetPriceMultiplier = double.tryParse(
                 stockRecommendedParametersData[value.data!.ladderCreationTickerList![index].ssTicker ?? ""]?.targetPriceMultipler ??
                     "") ??
@@ -1660,8 +1817,8 @@ class CreateLadderProvider extends ChangeNotifier {
 
           } else if (stockRecommendedParametersData[value.data!.ladderCreationTickerList![index].ssTicker ?? ""]?.ddSrpId == null) {
             print("hello in the onChanged of the 1415");
-            _recommendedParametersNotAvailable = true;
-            _isRecommendedParametersEnabledScreen1 = false;
+            _recommendedParametersNotAvailable[value.data!.ladderCreationTickerList![index].ssTicker ?? ""] = true;
+            _isRecommendedParametersEnabledScreen1[value.data!.ladderCreationTickerList![index].ssTicker!] = false;
             targetPriceMultiplier = 2;
           } else {
             targetPriceMultiplier = 2;
@@ -1754,6 +1911,7 @@ class CreateLadderProvider extends ChangeNotifier {
           LadderCreationScreen1 screen1 = LadderCreationScreen1(
             clpTickerId: tickerAndLadderData.ssTickerId,
             clpTicker: tickerAndLadderData.ssTicker,
+            currentPrice: tickerAndLadderData.ssCurrentPrice,
             ladderDetails: tickerAndLadderData.ladderDetails?.map((ladderData) {
               return LadderDetails(
                 ladId: ladderData.ladId,
@@ -1773,6 +1931,7 @@ class CreateLadderProvider extends ChangeNotifier {
                 ladInitialBuyPrice: ladderData.ladInitialBuyPrice,
                 ladDefinitionId: ladderData.ladDefinitionId,
                 ladNumOfStepsAbove: ladderData.ladNumOfStepsAbove,
+
               );
             }).toList(),
             clpStockId: tickerAndLadderData.ssId,

@@ -7,6 +7,7 @@ class LadderCreationScreen1 {
   List<LadderDetails>? ladderDetails;
   int? clpStockId;
   String? clpExchange;
+  String? currentPrice;
   TextEditingController? clpInitialPurchasePrice;
   TextEditingController? targetPriceMultiplier;
   TextEditingController? clpTargetPrice;
@@ -20,5 +21,6 @@ class LadderCreationScreen1 {
     required this.targetPriceMultiplier,
     required this.clpTargetPrice,
     required this.clpMinimumPrice,
+    this.currentPrice,
   });
 }

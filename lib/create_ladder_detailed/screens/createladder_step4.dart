@@ -675,7 +675,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
             ),
           ),
           Switch(
-            value: _stateProvider!.isRecommendedParametersEnabledScreen3,
+            value: _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? false,
             onChanged: (bool value) {
               Fluttertoast.showToast(msg: "These feature is currently locked");
               // _stateProvider!.isRecommendedParametersEnabledScreen3 = value;

@@ -174,7 +174,7 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
                 child: Icon(
                   Icons.arrow_back,
                   color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                  size: 18,
+                  size: 22,
                 ),
               ),
 
@@ -373,8 +373,10 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
                                   color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                                 ),
                                 isFilled: false,
-                                fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
-                                borderColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                                // fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                                // borderColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                                borderColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
+                                fillColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
                                 margin: EdgeInsets.zero,
                                 contentPadding: EdgeInsets.only(left: 12, bottom: 5),
                                 focusedBorderColor: Color(0xff5cbbff),
@@ -464,8 +466,10 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
                                   color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                                 ),
                                 isFilled: true,
-                                fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
-                                borderColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                                // fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                                // borderColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                                borderColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
+                                fillColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
                                 margin: EdgeInsets.zero,
                                 contentPadding: EdgeInsets.only(left: 12, bottom: 5),
                                 focusedBorderColor: Color(0xff5cbbff),
@@ -555,8 +559,10 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
                                   color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                                 ),
                                 isFilled: true,
-                                fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
-                                borderColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                                // fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                                // borderColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                                borderColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
+                                fillColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
                                 margin: EdgeInsets.zero,
                                 contentPadding: EdgeInsets.only(left: 12, bottom: 5),
                                 focusedBorderColor: Color(0xff5cbbff),
@@ -1159,7 +1165,7 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
         value: (_stateProvider!.initialBuyQtyController.text.isEmpty)
             ? min
             : (targetPrice > max)
-            ? max
+            ? max <= 1 ? 2 : max
             : (targetPrice < min)
             ? min
             : targetPrice,

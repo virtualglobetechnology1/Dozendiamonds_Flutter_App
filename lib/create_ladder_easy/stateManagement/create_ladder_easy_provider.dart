@@ -15,6 +15,9 @@ class CreateLadderEasyProvider extends ChangeNotifier {
   late OptimalLadderCalculation optimalLadderCalculation;
   final GlobalKey<NavigatorState> navigatorKey;
 
+  TextEditingController targetPriceMultiplierTextEditingController =
+  TextEditingController(text: "");
+
   TextEditingController targetTextEditingController =
       TextEditingController(text: "");
 
@@ -23,6 +26,9 @@ class CreateLadderEasyProvider extends ChangeNotifier {
 
   TextEditingController numberOfStepsAboveTextEditingController =
       TextEditingController(text: "");
+
+  TextEditingController stepSizeTextEditingController =
+    TextEditingController(text: "");
 
   double _numberOfStepAboveForSlider = 0.0;
 
@@ -48,6 +54,25 @@ class CreateLadderEasyProvider extends ChangeNotifier {
 
   set enableTargetButton(bool value) {
     _enableTargetButton = value;
+    notifyListeners();
+  }
+
+  bool _enableTargetPriceMultiplierButton = false;
+
+  bool get enableTargetPriceMultiplierButton =>
+      _enableTargetPriceMultiplierButton;
+
+  set enableTargetPriceMultiplierButton(bool value) {
+    _enableTargetPriceMultiplierButton = value;
+    notifyListeners();
+  }
+
+  bool _enableStepSizeButton = false;
+
+  bool get enableStepSizeButton => _enableStepSizeButton;
+
+  set enableStepSizeButton(bool value) {
+    _enableStepSizeButton = value;
     notifyListeners();
   }
 
@@ -78,6 +103,24 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  String _targetPriceMultiplierErrorText = "";
+
+  String get targetPriceMultiplierErrorText => _targetPriceMultiplierErrorText;
+
+  set targetPriceMultiplierErrorText(String value) {
+    _targetPriceMultiplierErrorText = value;
+    notifyListeners();
+  }
+
+  String _stepSizeErrorText = "";
+
+  String get stepSizeErrorText => _stepSizeErrorText;
+
+  set stepSizeErrorText(String value) {
+    _stepSizeErrorText = value;
+    notifyListeners();
+  }
+
   String _initialBuyErrorText = "";
 
   String get initialBuyErrorText => _initialBuyErrorText;
@@ -102,6 +145,15 @@ class CreateLadderEasyProvider extends ChangeNotifier {
 
   set targetValue(double value) {
     _targetValue = value;
+    notifyListeners();
+  }
+
+  double _targetPriceMultiplierValue = 1.2;
+
+  double get targetPriceMultiplierValue => _targetPriceMultiplierValue;
+
+  set targetPriceMultiplierValue(double value) {
+    _targetPriceMultiplierValue = value;
     notifyListeners();
   }
 
@@ -239,6 +291,15 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  double _currentPrice = 0.0;
+
+  double get currentPrice => _currentPrice;
+
+  set currentPrice(double value) {
+    _currentPrice = value;
+    notifyListeners();
+  }
+
   List<LadderDetails> _ladderDetailsList = <LadderDetails>[];
 
   List<LadderDetails> get ladderDetailsList => _ladderDetailsList;
@@ -271,6 +332,75 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     numberOfStepAboveForSlider = 0;
     numberOfStepsAboveValue = 0;
   }
+
+  void validateTargetPriceMultiplierValue(value) {
+    if (value != "") {
+
+      if ((double.parse(value) >= 1.2) &&
+          (double.parse(value) <= 50)) {
+        enableTargetPriceMultiplierButton = true;
+        targetPriceMultiplierValue = double.parse(value);
+        targetPriceMultiplierErrorText = '';
+      // } else if (double.parse(value) <= ((double.tryParse(targetTextEditingController.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(initialBuyPrice.toString().replaceAll(",", "")) ?? 0.0))) {
+      //   enableStepSizeButton = true;
+      //   stepSizeValue = double.parse(value);
+      //   targetErrorText = '';
+      } else if (double.parse(value) < 1.2) {
+        enableTargetPriceMultiplierButton = false;
+        targetPriceMultiplierValue = 1.2;
+        targetPriceMultiplierErrorText = "Please enter value in range";
+      } else if (double.parse(value) > 50) {
+        enableTargetPriceMultiplierButton = false;
+        targetPriceMultiplierValue = 50; //double.parse(value);
+        targetPriceMultiplierErrorText = "Please enter value in range";
+      } else {
+        enableTargetPriceMultiplierButton = false;
+        targetPriceMultiplierValue = double.parse(value);
+        targetPriceMultiplierErrorText =
+        "Please enter valid value";
+      }
+    } else {
+      enableStepSizeButton = false;
+      stepSizeErrorText = "";
+      stepSizeValue = 0.0;
+    }
+    updateCheckbox = false;
+  }
+
+  void validateStepSizeValue(value) {
+    if (value != "") {
+
+      if ((double.parse(value) > (((double.tryParse(targetTextEditingController.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(initialBuyPrice.toString().replaceAll(",", "")) ?? 0.0)) / (double.tryParse(initialBuyQuantityTextEditingController.text.replaceAll(",", "")) ?? 0.0))) &&
+          (double.parse(value) <= ((double.tryParse(targetTextEditingController.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(initialBuyPrice.toString().replaceAll(",", "")) ?? 0.0)))) {
+        enableStepSizeButton = true;
+        stepSizeValue = double.parse(value);
+        stepSizeErrorText = '';
+        // } else if (double.parse(value) <= ((double.tryParse(targetTextEditingController.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(initialBuyPrice.toString().replaceAll(",", "")) ?? 0.0))) {
+        //   enableStepSizeButton = true;
+        //   stepSizeValue = double.parse(value);
+        //   targetErrorText = '';
+      } else if (double.parse(value) <= (((double.tryParse(targetTextEditingController.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(initialBuyPrice.toString().replaceAll(",", "")) ?? 0.0)) / (double.tryParse(initialBuyQuantityTextEditingController.text.replaceAll(",", "")) ?? 0.0))) {
+        enableStepSizeButton = false;
+        stepSizeValue = 0.0;
+        stepSizeErrorText = "Please enter value in range";
+      } else if (double.parse(value) > ((double.tryParse(targetTextEditingController.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(initialBuyPrice.toString().replaceAll(",", "")) ?? 0.0))) {
+        enableStepSizeButton = false;
+        stepSizeValue = double.parse(value);
+        stepSizeErrorText = "Please enter value in range";
+      } else {
+        enableStepSizeButton = false;
+        stepSizeValue = double.parse(value);
+        stepSizeErrorText =
+        "Please enter valid value";
+      }
+    } else {
+      enableStepSizeButton = false;
+      stepSizeErrorText = "";
+      stepSizeValue = 0.0;
+    }
+    updateCheckbox = false;
+  }
+
 
   void validateTargetValue(value) {
     if (value != "") {
@@ -358,7 +488,8 @@ class CreateLadderEasyProvider extends ChangeNotifier {
   Future<void> calculateLadderParameter(BuildContext context) async {
     if (targetTextEditingController.text.isEmpty ||
         initialBuyQuantityTextEditingController.text.isEmpty ||
-        numberOfStepsAboveTextEditingController.text.isEmpty) {
+        numberOfStepsAboveTextEditingController.text.isEmpty ||
+        stepSizeTextEditingController.text.isEmpty) {
       print("in if of calculateLadderParameter");
       // showDialog(
       //   context: navigatorKey.currentContext!,
@@ -598,13 +729,22 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     targetTextEditingController.clear();
     initialBuyQuantityTextEditingController.clear();
     numberOfStepsAboveTextEditingController.clear();
+    stepSizeTextEditingController.clear();
+    targetPriceMultiplierTextEditingController.clear();
+
     updateCheckbox = false;
     enableTargetButton = false;
     enableInitialBuyQuantityButton = false;
     enableNumberOfStepsAboveButton = false;
+    enableStepSizeButton = false;
+    enableTargetPriceMultiplierButton = false;
+
     targetErrorText = '';
     initialBuyErrorText = '';
     numberOfStepAboveErrorText = '';
+    stepSizeErrorText = "";
+    targetPriceMultiplierErrorText = "";
+
     targetValue = 0.0;
     ticker = '';
     tickerId = '';
@@ -620,5 +760,9 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     cashNeeded = 0.0;
     finalCashAllocation = 0.0;
     initialBuyCash = 0.0;
+
+    stepSizeValue = 0.0;
+    targetPriceMultiplierValue = 0.0;
+
   }
 }

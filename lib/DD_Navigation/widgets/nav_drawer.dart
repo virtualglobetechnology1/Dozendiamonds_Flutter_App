@@ -20,9 +20,12 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../Settings/stateManagement/setting_provider.dart';
 import '../../broker_info/stateManagement/broker_info_provider.dart';
 import '../../global/functions/helper.dart';
+import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/stateManagement/app_config_provider.dart';
+import '../../global/widgets/my_text_field.dart';
 import '../../login/services/login_rest_api_service.dart';
 import '../../run_revert/stateManagement/runRevertProvider.dart';
 import '../../settings/screens/settings_page.dart';
@@ -52,6 +55,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
   late AppConfigProvider appConfigProvider;
   late TradeMainProvider tradeMainProvider;
   late RunRevertProvider runRevertProvider;
+  late SettingProvider settingProvider;
+  late ThemeProvider themeProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
   CurrencyConstants? _currencyConstantsProvider;
   void _updateState() {
@@ -193,6 +198,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
     appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
     tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: true);
     runRevertProvider = Provider.of<RunRevertProvider>(context, listen: false);
+    settingProvider = Provider.of<SettingProvider>(context, listen: false);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: false);
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(top: Radius.circular(4.0)),
       child: Drawer(
@@ -713,6 +720,36 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     ),
                   ),
                 ),
+
+
+
+                Container(
+                  decoration: BoxDecoration(
+                    color:
+                    value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                  ),
+                  child: ListTile(
+                    onTap: () {
+                      showDialog(
+                        barrierDismissible: true,
+                        context: context,
+                        builder: (context) => contactCustomerSupportDialog(context),
+                      );
+                    },
+                    leading: Icon(
+                      Icons.support_agent, // Help icon
+                      color: value.defaultTheme ? Colors.black : Colors.white70,
+                    ),
+                    title: Text(
+                      'Customer Support',
+                      style: TextStyle(
+                          fontSize: 15,
+                          color:
+                          value.defaultTheme ? Colors.black : Colors.white),
+                    ),
+                  ),
+                ),
+
                 (appConfigProvider.appConfigData.logoutEnableDrawer! == false)
                     ? Container()
                     : Container(
@@ -882,6 +919,175 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
           ],
         );
       },
+    );
+  }
+
+  Widget contactCustomerSupportDialog(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: Container(
+        width: screenWidth - 40,
+        padding: const EdgeInsets.only(bottom: 5),
+        // width: double.infinity,
+        decoration: BoxDecoration(
+          color: Color(
+              0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: Colors.white54,
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  margin: const EdgeInsets.symmetric(
+                    vertical: 20,
+                    horizontal: 10,
+                  ),
+                  child: const Text(
+                    "Contact Customer Support",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                MyTextField(
+                    isFilled: true,
+                    fillColor: (themeProvider.defaultTheme)
+                        ?Color(0xffCACAD3):Color(0xff2c2c31),
+                    borderColor: (themeProvider.defaultTheme)
+                        ?Color(0xffCACAD3):Color(0xff2c2c31),
+                    elevation: 0,
+                    isLabelEnabled: false,
+                    controller: settingProvider.subjectTextEditingController,
+                    borderWidth: 1,
+                    // fillColor: Colors.transparent,
+                    contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+                    borderRadius: 5,
+                    labelText: "Subject",
+                    maxLine: 1,
+                    // borderColor: Colors.white,
+                    focusedBorderColor: Colors.white,
+                    onChanged: (value) {}),
+                SizedBox(
+                  height: 5,
+                ),
+                MyTextField(
+                    controller: settingProvider.messageTextEditingController,
+                    isFilled: true,
+                    fillColor: (themeProvider.defaultTheme)
+                        ?Color(0xffCACAD3):Color(0xff2c2c31),
+                    borderColor: (themeProvider.defaultTheme)
+                        ?Color(0xffCACAD3):Color(0xff2c2c31),
+                    elevation: 0,
+                    isLabelEnabled: false,
+                    borderWidth: 1,
+                    // fillColor: Colors.transparent,
+                    contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+                    borderRadius: 5,
+                    labelText: "Message",
+                    maxLine: 5,
+                    // borderColor: Colors.white,
+                    focusedBorderColor: Colors.white,
+                    onChanged: (value) {})
+              ]),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 12.0, right: 12),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 5,
+                  ),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        Navigator.pop(context);
+                      },
+                      child: Text(
+                        'Cancel',
+                        style: TextStyle(
+                            fontSize: 16,
+                          color: Colors.black
+                        ),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 20,
+                  ),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        if (settingProvider.subjectTextEditingController.text !=
+                            "" &&
+                            settingProvider.messageTextEditingController.text !=
+                                "") {
+                          final value =
+                          await settingProvider.sendContactSupportMain(
+                              settingProvider
+                                  .subjectTextEditingController.text,
+                              settingProvider
+                                  .messageTextEditingController.text);
+
+                          if (value == "true") {
+                            Navigator.pop(context);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text("Mail sent successfully"),
+                              ),
+                            );
+                          } else {
+                            Navigator.pop(context);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(value),
+                              ),
+                            );
+                          }
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text("Please enter subject and message"),
+                            ),
+                          );
+                        }
+                      },
+                      child: Text(
+                          'Send',
+                          style: TextStyle(
+                              fontSize: 16,
+                            color: Colors.black
+                          )
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        side: BorderSide(color: Colors.blue),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 5,
+                  ),
+                ],
+              ),
+            )
+          ],
+        ),
+      ),
     );
   }
 }

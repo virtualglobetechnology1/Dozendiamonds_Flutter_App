@@ -513,7 +513,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
           child: ElevatedButton(
               onPressed: () async {
                 watchlistProvider
-                    .addToWatchlist(searchProvider.selectedStockList.data!);
+                    .addToWatchlist(searchProvider.selectedStockList.data!, context);
               },
               style: OutlinedButton.styleFrom(
                 backgroundColor: Colors.green,
@@ -573,7 +573,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                   createDetailedLadderProvider.ladderCreationScreen2.clear();
                   createDetailedLadderProvider.ladderCreationScreen3.clear();
                   watchlistProvider
-                      .addToWatchlist(searchProvider.selectedStockList.data!);
+                      .addToWatchlist(searchProvider.selectedStockList.data!, context);
                   searchProvider.isBtnClicked = true;
                   searchProvider.isBtnClicked = true;
                   searchProvider.searchBarFocus.unfocus();

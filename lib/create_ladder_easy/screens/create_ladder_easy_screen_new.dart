@@ -93,8 +93,11 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
 
   storeInitialValuesInFields() {
     createLadderEasyProvider.targetValue = createLadderEasyProvider
-        .tickerPrice *
-        2; //((((createLadderEasyProvider.tickerPrice * 1.2) + 1)+(createLadderEasyProvider.tickerPrice * 50))/2).floorToDouble();
+        .tickerPrice * createLadderEasyProvider.targetPriceMultiplierValue;
+        // 2; //((((createLadderEasyProvider.tickerPrice * 1.2) + 1)+(createLadderEasyProvider.tickerPrice * 50))/2).floorToDouble();
+
+    createLadderEasyProvider.targetPriceMultiplierTextEditingController.text = createLadderEasyProvider.targetPriceMultiplierValue.toString();
+
     createLadderEasyProvider.targetTextEditingController.text =
         createLadderEasyProvider.targetValue.toStringAsFixed(0);
 
@@ -118,6 +121,12 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
         createLadderEasyProvider.numberOfStepsAboveValue;
     createLadderEasyProvider.numberOfStepsAboveTextEditingController.text =
         createLadderEasyProvider.numberOfStepsAboveValue.toStringAsFixed(0);
+
+    double stepSize = ((createLadderEasyProvider.targetValue - createLadderEasyProvider.initialBuyPrice) / createLadderEasyProvider.numberOfStepsAboveValue);
+    print("here is the stepsize $stepSize");
+    stepSize = (stepSize * 100).floorToDouble() / 100;
+    createLadderEasyProvider.stepSizeTextEditingController.text = stepSize.toString();
+    createLadderEasyProvider.stepSizeValue = stepSize;
   }
 
   double getInitialBuyQuantityValueSlider() {
@@ -346,7 +355,7 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
             child: Icon(
               Icons.arrow_back,
               color: Color(0xfff0f0f0),
-              size: 18,
+              size: 22,
             ),
           ),
 
@@ -396,7 +405,34 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
                   ),
 
                   Text(
-                    "${_currencyConstantsProvider.currency}${Utility.amountFormat(createLadderEasyProvider.tickerPrice)}",
+                    "${_currencyConstantsProvider.currency}${Utility.amountFormat(createLadderEasyProvider.currentPrice)}",
+                    style: GoogleFonts.poppins(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                        color: Color(0xfff0f0f0)
+                    ),
+                  )
+                ],
+              ),
+
+              SizedBox(
+                height: 8,
+              ),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "${TranslationKeys.initialBuyPrice}:",
+                    style: GoogleFonts.poppins(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w300,
+                        color: Color(0xffa2b0bc)
+                    ),
+                  ),
+
+                  Text(
+                    "${_currencyConstantsProvider.currency}${Utility.amountFormat(createLadderEasyProvider.initialBuyPrice)}",
                     style: GoogleFonts.poppins(
                         fontSize: 14,
                         fontWeight: FontWeight.w400,
@@ -486,22 +522,34 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
         ),
 
         SizedBox(
-          height: 20,
+          height: 15,
+        ),
+
+        buildTargetPriceMultiplierSection(context, screenWidth),
+
+        SizedBox(
+          height: 15,
         ),
 
         buildTargetFieldAndSliderSection(context, screenWidth),
 
         SizedBox(
-          height: 20,
+          height: 15,
         ),
 
         buildInitialBuyQuantityFieldAndSliderSection(context, screenWidth),
 
         SizedBox(
-          height: 20,
+          height: 15,
         ),
 
-        buildNumberOfStepsAboveFieldAndSliderSection(context, screenWidth)
+        buildNumberOfStepsAboveFieldAndSliderSection(context, screenWidth),
+
+        SizedBox(
+          height: 15,
+        ),
+
+        buildStepSizeFieldAndSliderSection(context, screenWidth),
       ],
     );
   }
@@ -566,6 +614,9 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
                     createLadderEasyProvider.validateInitialBuyQuantityValue(
                         createLadderEasyProvider
                             .initialBuyQuantityTextEditingController.text);
+
+                    createLadderEasyProvider.validateStepSizeValue(createLadderEasyProvider
+                        .stepSizeTextEditingController.text);
                   },
                   validator: (value) {
                     print("inside of validator");
@@ -706,6 +757,9 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
             createLadderEasyProvider.validateInitialBuyQuantityValue(
                 createLadderEasyProvider
                     .initialBuyQuantityTextEditingController.text);
+
+            createLadderEasyProvider.validateStepSizeValue(createLadderEasyProvider
+                .stepSizeTextEditingController.text);
           });
         },
       ),
@@ -769,6 +823,9 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
                     createLadderEasyProvider.validateInitialBuyQuantityValue(
                         createLadderEasyProvider
                             .initialBuyQuantityTextEditingController.text);
+
+                    createLadderEasyProvider.validateStepSizeValue(createLadderEasyProvider
+                        .stepSizeTextEditingController.text);
                   },
                   validator: (value) {
                     if (value!.isNotEmpty && value != "") {
@@ -898,6 +955,9 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
             createLadderEasyProvider.validateInitialBuyQuantityValue(
                 createLadderEasyProvider
                     .initialBuyQuantityTextEditingController.text);
+
+            createLadderEasyProvider.validateStepSizeValue(createLadderEasyProvider
+                .stepSizeTextEditingController.text);
           });
         },
       ),
@@ -961,6 +1021,9 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
                     createLadderEasyProvider.validateInitialBuyQuantityValue(
                         createLadderEasyProvider
                             .initialBuyQuantityTextEditingController.text);
+
+                    createLadderEasyProvider.validateStepSizeValue(createLadderEasyProvider
+                        .stepSizeTextEditingController.text);
                   },
                   validator: (value) {
 
@@ -1086,6 +1149,9 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
             createLadderEasyProvider.validateInitialBuyQuantityValue(
                 createLadderEasyProvider
                     .initialBuyQuantityTextEditingController.text);
+
+            createLadderEasyProvider.validateStepSizeValue(createLadderEasyProvider
+                .stepSizeTextEditingController.text);
           });
         },
       ),
@@ -1845,6 +1911,445 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget buildTargetPriceMultiplierSection(BuildContext context, double screenWidth) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 16, right: 16.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "${TranslationKeys.targetPriceMultiplier}",
+                style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w300,
+                    color: Color(0xffa2b0bc)
+                ),
+              ),
+
+              SizedBox(
+                height: 30,
+                width: screenWidth * 0.3,
+                child: MyTextField(
+                  labelText: "",
+                  maxLength: 14,
+                  elevation: 0,
+                  textInputFormatters: <TextInputFormatter>[
+                    FilteringTextInputFormatter.digitsOnly
+                  ],
+                  controller:
+                  createLadderEasyProvider.targetPriceMultiplierTextEditingController,
+                  keyboardType: TextInputType.number,
+                  textStyle: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                  borderColor: Color(0xff2c2c31),
+                  margin: EdgeInsets.zero,
+                  contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                  focusedBorderColor: (createLadderEasyProvider.targetPriceMultiplierErrorText == "")
+                      ?Color(0xff5cbbff):Color(0xffd41f1f),
+                  showLeadingWidget: false  ,
+                  showTrailingWidget: createLadderEasyProvider.enableTargetPriceMultiplierButton,
+
+                  prefixText: "", // _currencyConstantsProvider.currency,
+
+                  counterText: "",
+                  borderRadius: 8,
+                  hintText: '',
+                  onChanged: (value) {
+
+
+                    createLadderEasyProvider.validateTargetPriceMultiplierValue(value);
+                    // createLadderEasyProvider.targetValue = createLadderEasyProvider.targetValue * double.parse(createLadderEasyProvider.targetPriceMultiplierTextEditingController.text);
+                    // createLadderEasyProvider.targetValue = createLadderEasyProvider.targetValue * createLadderEasyProvider.targetPriceMultiplierValue;
+                    createLadderEasyProvider.targetValue = createLadderEasyProvider.tickerPrice * createLadderEasyProvider.targetPriceMultiplierValue;
+                    createLadderEasyProvider.targetTextEditingController.text = createLadderEasyProvider.targetValue.toString();
+
+                    createLadderEasyProvider.validateNumberOfStepsAbove();
+
+                    createLadderEasyProvider.validateTargetValue(
+                        createLadderEasyProvider.targetTextEditingController.text);
+                    createLadderEasyProvider.validateInitialBuyQuantityValue(
+                        createLadderEasyProvider
+                            .initialBuyQuantityTextEditingController.text);
+                    createLadderEasyProvider.validateStepSizeValue(createLadderEasyProvider.stepSizeTextEditingController.text);
+                  },
+                  validator: (value) {
+                    // print("inside of validator");
+                    // if (value!.isNotEmpty && value != "") {
+                    //   print("inside if of validator");
+                    //   if (double.parse(value) <=
+                    //       Utility().multiplyBy1Point2(
+                    //           createLadderEasyProvider.tickerPrice ?? 0.0)) {
+                    //     print("insdie this0");
+                    //     createLadderEasyProvider.targetErrorText =
+                    //     "Target can not be less then 1.2 times of current price";
+                    //     // return "Can't be less then 1.2 times of current price";
+                    //   }
+                    // }
+                    return null;
+                  },
+                  trailing: Icon(
+                    Icons.check,
+                    color: (createLadderEasyProvider.enableTargetPriceMultiplierButton)
+                        ? Color(0xff00ff89)
+                        : (themeProvider.defaultTheme)
+                        ? Colors.black
+                        : Colors.white,
+                    size: 15,
+                  ),
+                  trailingFunction: () {
+                    if (createLadderEasyProvider
+                        .targetPriceMultiplierTextEditingController.text !=
+                        "") {
+                      createLadderEasyProvider.targetPriceMultiplierValue = double.parse(
+                          createLadderEasyProvider
+                              .targetTextEditingController.text);
+                    }
+                  },
+                ),
+              )
+            ],
+          ),
+        ),
+
+        (createLadderEasyProvider.targetPriceMultiplierErrorText == "")
+            ? Container()
+            : SizedBox(
+          height: 12,
+        ),
+
+
+        Padding(
+          padding: const EdgeInsets.only(left: 16, right: 16.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              (createLadderEasyProvider.targetPriceMultiplierErrorText == "")
+                  ? Container()
+                  : Text(
+                  createLadderEasyProvider.targetPriceMultiplierErrorText,
+                  style: GoogleFonts.poppins(
+                    color: Color(0xffa8a8a8),
+                    fontWeight: FontWeight.w400,
+                    fontSize: 13,
+                  )
+              )
+            ],
+          ),
+        ),
+
+        SizedBox(
+          height: 12,
+        ),
+
+        buildTargetPriceMultiplierSlider(context, screenWidth),
+
+        SizedBox(
+          height: 12,
+        ),
+
+        Padding(
+          padding: const EdgeInsets.only(left: 22, right: 22.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "1.2",
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xfff0f0f0),
+                ),
+              ),
+
+              Text(
+                "50",
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xfff0f0f0),
+                ),
+              )
+            ],
+          ),
+        )
+      ],
+    );
+  }
+
+  Widget buildTargetPriceMultiplierSlider(BuildContext context, double screenWidth) {
+    return SizedBox(
+      height: 15,
+      child: Slider(
+        inactiveColor: Color(0xff2c2c31),
+        activeColor: Color(0xff47b2ff),
+        value: (createLadderEasyProvider.targetPriceMultiplierTextEditingController.text == "")
+            ? 2
+            : (double.parse(
+            createLadderEasyProvider.targetPriceMultiplierTextEditingController.text) >
+            50)
+            ? 50
+            : (double.parse(createLadderEasyProvider
+            .targetPriceMultiplierTextEditingController.text) <
+            2)
+            ? 2
+            : double.parse(
+            createLadderEasyProvider.targetPriceMultiplierTextEditingController.text),
+        max: 50,
+        divisions: 50 - 2,
+        min: 2,
+        label: createLadderEasyProvider.targetPriceMultiplierTextEditingController.text,
+        onChanged: (double value) {
+
+          createLadderEasyProvider.targetPriceMultiplierTextEditingController.text = value.toString();
+          createLadderEasyProvider.validateTargetPriceMultiplierValue(value.toString());
+          // createLadderEasyProvider.targetValue = createLadderEasyProvider.targetValue * double.parse(createLadderEasyProvider.targetPriceMultiplierTextEditingController.text);
+          // createLadderEasyProvider.targetValue = createLadderEasyProvider.targetValue * createLadderEasyProvider.targetPriceMultiplierValue;
+          createLadderEasyProvider.targetValue = createLadderEasyProvider.tickerPrice * createLadderEasyProvider.targetPriceMultiplierValue;
+          createLadderEasyProvider.targetTextEditingController.text = createLadderEasyProvider.targetValue.toString();
+
+          createLadderEasyProvider.validateNumberOfStepsAbove();
+
+          createLadderEasyProvider.validateTargetValue(
+              createLadderEasyProvider.targetTextEditingController.text);
+          createLadderEasyProvider.validateInitialBuyQuantityValue(
+              createLadderEasyProvider
+                  .initialBuyQuantityTextEditingController.text);
+          createLadderEasyProvider.validateStepSizeValue(createLadderEasyProvider.stepSizeTextEditingController.text);
+          setState((){
+
+          });
+        },
+      ),
+    );
+  }
+
+  Widget buildStepSizeFieldAndSliderSection(BuildContext context, double screenWidth) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 16, right: 16.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "${TranslationKeys.stepSize}",
+                style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w300,
+                    color: Color(0xffa2b0bc)
+                ),
+              ),
+
+              SizedBox(
+                height: 30,
+                width: screenWidth * 0.3,
+                child: MyTextField(
+                  labelText: "",
+                  maxLength: 14,
+                  elevation: 0,
+                  textInputFormatters: <TextInputFormatter>[
+                    FilteringTextInputFormatter.digitsOnly
+                  ],
+                  controller:
+                  createLadderEasyProvider.stepSizeTextEditingController,
+                  keyboardType: TextInputType.number,
+                  textStyle: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                  borderColor: Color(0xff2c2c31),
+                  margin: EdgeInsets.zero,
+                  contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                  focusedBorderColor: (createLadderEasyProvider.targetErrorText == "")
+                      ?Color(0xff5cbbff):Color(0xffd41f1f),
+                  showLeadingWidget: false  ,
+                  showTrailingWidget: createLadderEasyProvider.enableTargetButton,
+
+                  // prefixText: _currencyConstantsProvider.currency,
+                  prefixText: "",
+
+                  counterText: "",
+                  borderRadius: 8,
+                  hintText: '',
+                  onChanged: (value) {
+
+                    createLadderEasyProvider.validateNumberOfStepsAbove();
+
+                    createLadderEasyProvider.validateTargetValue(
+                        createLadderEasyProvider.targetTextEditingController.text);
+                    createLadderEasyProvider.validateInitialBuyQuantityValue(
+                        createLadderEasyProvider
+                            .initialBuyQuantityTextEditingController.text);
+
+                    createLadderEasyProvider.validateStepSizeValue(value);
+                  },
+                  validator: (value) {
+
+                    return null;
+                  },
+                  trailing: Icon(
+                    Icons.check,
+                    color: (createLadderEasyProvider.enableStepSizeButton)
+                        ? Color(0xff00ff89)
+                        : (themeProvider.defaultTheme)
+                        ? Colors.black
+                        : Colors.white,
+                    size: 15,
+                  ),
+                  trailingFunction: () {
+                    if (createLadderEasyProvider
+                        .stepSizeTextEditingController.text !=
+                        "") {
+                      createLadderEasyProvider.stepSizeValue = double.parse(
+                          createLadderEasyProvider
+                              .stepSizeTextEditingController.text);
+                    }
+                  },
+                ),
+              )
+            ],
+          ),
+        ),
+
+        (createLadderEasyProvider.stepSizeErrorText == "")
+            ? Container()
+            : SizedBox(
+          height: 12,
+        ),
+
+
+        Padding(
+          padding: const EdgeInsets.only(left: 16, right: 16.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              (createLadderEasyProvider.stepSizeErrorText == "")
+                  ? Container()
+                  : Text(
+                  createLadderEasyProvider.stepSizeErrorText,
+                  style: GoogleFonts.poppins(
+                    color: Color(0xffa8a8a8),
+                    fontWeight: FontWeight.w400,
+                    fontSize: 13,
+                  )
+              )
+            ],
+          ),
+        ),
+
+        SizedBox(
+          height: 12,
+        ),
+
+        buildStepSizeSlider(context, screenWidth),
+
+        SizedBox(
+          height: 12,
+        ),
+
+        Padding(
+          padding: const EdgeInsets.only(left: 22, right: 22.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "${(((double.tryParse(createLadderEasyProvider.targetTextEditingController.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(createLadderEasyProvider.initialBuyPrice.toString().replaceAll(",", "")) ?? 0.0)) / (double.tryParse(createLadderEasyProvider.initialBuyQuantityTextEditingController.text.replaceAll(",", "")) ?? 0.0)).toStringAsFixed(2)}",
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xfff0f0f0),
+                ),
+              ),
+
+              Text(
+                "${((double.tryParse(createLadderEasyProvider.targetTextEditingController.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(createLadderEasyProvider.initialBuyPrice.toString().replaceAll(",", "")) ?? 0.0)).toStringAsFixed(2)}",
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xfff0f0f0),
+                ),
+              )
+            ],
+          ),
+        )
+      ],
+    );
+  }
+
+  Widget buildStepSizeSlider(BuildContext context, double screenWidth) {
+
+    double min = double.parse(
+        (((double.tryParse(createLadderEasyProvider.targetTextEditingController.text.replaceAll(",", "")) ??
+            0.0) -
+            (double.tryParse(createLadderEasyProvider
+                .initialBuyPrice
+                .toString()
+                .replaceAll(",", "")) ??
+                0.0)) /
+            (double.tryParse(createLadderEasyProvider
+                .initialBuyQuantityTextEditingController.text
+                .replaceAll(",", "")) ??
+                0.0))
+            .toStringAsFixed(2));
+    double max = double.parse(((double.tryParse(createLadderEasyProvider
+        .targetTextEditingController.text
+        .replaceAll(",", "")) ??
+        0.0) -
+        (double.tryParse(createLadderEasyProvider
+            .initialBuyPrice.toString()
+            .replaceAll(",", "")) ??
+            0.0))
+        .toStringAsFixed(2));
+    double stepsAbove = (createLadderEasyProvider.stepSizeTextEditingController.text == "")
+        ? min
+        : double.parse(
+        createLadderEasyProvider.stepSizeTextEditingController.text.replaceAll(",", ""));
+
+    return SizedBox(
+      height: 15,
+      child: Slider(
+        inactiveColor: Color(0xff2c2c31),
+        activeColor: Color(0xff47b2ff),
+        value: (createLadderEasyProvider.stepSizeTextEditingController.text == "")
+            ? min
+            : (stepsAbove > max)
+            ? max
+            : (stepsAbove < min)
+            ? min
+            : stepsAbove,
+        max: max <= 1 ? 2 : max,
+        divisions:
+        ((max - min) <= 0) ? 1 : int.parse((max - min).toStringAsFixed(0)),
+        min: min,
+        label: createLadderEasyProvider.stepSizeTextEditingController.text,
+        onChanged: (double value) {
+          setState(() {
+            createLadderEasyProvider.stepSizeValue = value.floorToDouble();
+            createLadderEasyProvider.stepSizeTextEditingController.text =
+                value.toStringAsFixed(0);
+
+            createLadderEasyProvider.validateNumberOfStepsAbove();
+
+            createLadderEasyProvider.validateTargetValue(
+                createLadderEasyProvider.targetTextEditingController.text);
+            createLadderEasyProvider.validateInitialBuyQuantityValue(
+                createLadderEasyProvider
+                    .initialBuyQuantityTextEditingController.text);
+
+            createLadderEasyProvider.validateStepSizeValue(createLadderEasyProvider
+                .stepSizeTextEditingController.text);
+          });
+        },
       ),
     );
   }

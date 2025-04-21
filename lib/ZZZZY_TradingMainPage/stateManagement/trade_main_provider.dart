@@ -169,6 +169,7 @@ class TradeMainProvider extends ChangeNotifier {
       await SettingRestApiService().switchingTradeMode(
           // SwitchingTradingModeRequest(tradingMode: "REALMARKET")); //'RealMarket'));
           SwitchingTradingModeRequest(tradingMode: "REAL")); //'RealMarket'));
+          // SwitchingTradingModeRequest(tradingMode: "REALTIME-PAPER")); //'RealMarket'));
     }
     notifyListeners();
   }
