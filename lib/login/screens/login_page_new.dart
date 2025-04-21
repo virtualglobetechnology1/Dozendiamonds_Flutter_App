@@ -15,7 +15,9 @@ import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/error_dialog.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../localization/translation_keys.dart';
+import '../../navigateAuthentication/screens/navigate_authentication_screen.dart';
 import '../../navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
+import '../../terms_of_use/screens/terms_of_use_screen.dart';
 import '../models/login_user_request.dart';
 import '../services/login_rest_api_service.dart';
 import '../stateManagement/auth_provider.dart';
@@ -99,7 +101,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
     ))
         .then((res) {
       ApiStateProvider().resetApiRetry();
-      SharedPreferences.getInstance().then((pref) {
+      SharedPreferences.getInstance().then((pref) async {
         if (widget.forgotMpin || !res!.data!.regMpinExist!) {
           print("in if");
           navigateAuthenticationProvider.previousIndex =
@@ -134,6 +136,54 @@ class _LoginPageNewState extends State<LoginPageNew> {
             },
           );
         } else {
+
+          // SharedPreferences prefs = await SharedPreferences.getInstance();
+          // bool hasAgreed = prefs.getBool('hasAgreedToTerms') ?? false;
+          //
+          // if (hasAgreed) {
+          //   print("in else");
+          //   print(res.data?.regEmail);
+          //   pref.setString("reg_user", res.data?.regUsername ?? "");
+          //   pref.setString("reg_user_email", res.data?.regEmail ?? "");
+          //   pref.setString(
+          //       "reg_account_status", res.data?.regAccountStatus ?? "");
+          //   pref.setInt("reg_id", res.data!.regId!);
+          //   navigateAuthenticationProvider.previousIndex =
+          //       navigateAuthenticationProvider.selectedIndex;
+          //   navigateAuthenticationProvider.selectedIndex = 3;
+          // } else {
+          //   Navigator.pushReplacement(
+          //     context,
+          //     MaterialPageRoute(
+          //       builder: (_) => TermsOfUseScreen(
+          //         onAgree: () {
+          //
+          //           Navigator.pushAndRemoveUntil(
+          //             context,
+          //             MaterialPageRoute(
+          //                 builder: (context) =>
+          //                     NavigateAuthenticationScreen()),
+          //                 (Route<dynamic> route) =>
+          //             false, // this removes all previous routes
+          //           );
+          //
+          //           print("in else");
+          //           print(res.data?.regEmail);
+          //           pref.setString("reg_user", res.data?.regUsername ?? "");
+          //           pref.setString("reg_user_email", res.data?.regEmail ?? "");
+          //           pref.setString(
+          //               "reg_account_status", res.data?.regAccountStatus ?? "");
+          //           pref.setInt("reg_id", res.data!.regId!);
+          //           navigateAuthenticationProvider.previousIndex =
+          //               navigateAuthenticationProvider.selectedIndex;
+          //           navigateAuthenticationProvider.selectedIndex = 3;
+          //         },
+          //       ),
+          //     ),
+          //   );
+          // }
+
+
           print("in else");
           print(res.data?.regEmail);
           pref.setString("reg_user", res.data?.regUsername ?? "");
@@ -508,7 +558,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
           TranslationKeys.orContinueWith,
           style: GoogleFonts.poppins(
             fontWeight: FontWeight.w400,
-            color: Color(0xfff0f0f0),
+            color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
             fontSize: 13
           ),
         ),
