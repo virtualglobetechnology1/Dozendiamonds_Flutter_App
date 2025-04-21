@@ -113,6 +113,22 @@ class BuySellProvider with ChangeNotifier {
   }
 
   Future<StockHistoricalDataResponse?> getHistoricalDataOfStock(
+      String stockName,
+      {bool checkHistorical = false}) async {
+    try {
+      if (_stocksHistoricalOneMinuteData.containsKey(stockName)) {
+        return _stocksHistoricalOneMinuteData[stockName];
+      } else {
+        await fetchOneMinuteHistoricalData(
+            stockName: stockName, checkHistorical: checkHistorical);
+        return getHistoricalDataOfStock(stockName);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<StockHistoricalDataResponse?> checkHistoricalDataOfStock(
       String stockName) async {
     try {
       if (_stocksHistoricalOneMinuteData.containsKey(stockName)) {
@@ -136,17 +152,26 @@ class BuySellProvider with ChangeNotifier {
     _stocksHistoricalOneMinuteData.clear();
   }
 
-  Future<void> fetchOneMinuteHistoricalData({required String stockName}) async {
+  Future<void> fetchOneMinuteHistoricalData(
+      {required String stockName, bool checkHistorical = false}) async {
     try {
       String exchange = "NSE";
       int monthsFromJan2023 =
           calculateMonthsPassed(DateTime(2023, 6, 1), DateTime.now());
-      StockHistoricalDataResponse? historicalData = await LadderRestApiService()
-          .getStockHistoricalData(StockHistoricalDataRequest(
-              symbolName: stockName,
-              exchange: exchange,
-              monthframe: monthsFromJan2023));
-
+      StockHistoricalDataResponse? historicalData;
+      if (checkHistorical) {
+        historicalData = await LadderRestApiService().checkStockHistoricalData(
+            StockHistoricalDataRequest(
+                symbolName: stockName,
+                exchange: exchange,
+                monthframe: monthsFromJan2023));
+      } else {
+        historicalData = await LadderRestApiService().getStockHistoricalData(
+            StockHistoricalDataRequest(
+                symbolName: stockName,
+                exchange: exchange,
+                monthframe: monthsFromJan2023));
+      }
       _stocksHistoricalOneMinuteData[stockName] = historicalData;
     } catch (e) {
       throw e;
