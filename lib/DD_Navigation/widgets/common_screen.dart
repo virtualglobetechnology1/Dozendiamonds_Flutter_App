@@ -32,6 +32,7 @@ import '../../depositories_verification/stateManagement/depositories_verificatio
 import '../../global/screens/no_internet_screen.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
 import '../../monitor/screens/monitor_screen.dart';
+import '../../questionnaire/screens/questionnaire_screen.dart';
 import '../../strategies/screens/strategies_screen.dart';
 import '../../watchlist/screens/watchlist_screen_new.dart';
 import './bottom_nav_bar.dart';
@@ -162,6 +163,10 @@ class _CommonScreenState extends State<CommonScreen> {
         ), // 21
 
         LadderIntroScreen1(updateIndex: () {}, refreshProviderState: true), //22
+        QuestionnaireScreen(
+          updateIndex: navigationProvider.onItemTapped,
+          isAuthenticationPresent: true,
+        ), //23
       ];
 
   @override

@@ -32,6 +32,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../authentication/stateManagement/authenticationProvider.dart';
 import '../../broker_info/stateManagement/broker_info_provider.dart';
+import '../../change_base_url/change_base_url_screen.dart';
 import '../../create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import '../../depositories_verification/stateManagement/depositories_verification_provider.dart';
 import '../../global/services/stock_price_listener.dart';
@@ -54,6 +55,7 @@ import '../../manage_brokers/upstox/stateManagement/upstox_broker_provider.dart'
 import '../../merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
 import '../../modify_ladder_target_price/stateManagment/modifyLadderTargetPriceProvider.dart';
 import '../../move_funds_to_ladder/stateManagement/move_funds_to_ladder_provider.dart';
+import '../../questionnaire/stateManagement/questionnaire_provider.dart';
 import '../../replicate_or_reduce/stateManagement/replicate_or_reduce_provider.dart';
 import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
 import '../../strategies/stateManagement/strategies_provider.dart';
@@ -202,6 +204,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => ProgressProvider()),
         ChangeNotifierProvider(create: (_) => DepositoriesVerificationProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => AuthProvider(navigatorKey)),
+        ChangeNotifierProvider(create: (_) => QuestionnaireProvider(navigatorKey)..loadQuestions()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(
@@ -219,6 +222,7 @@ class _MyAppState extends State<MyApp> {
 
           routes: {
             "/": (context) => SplashScreen(),
+            // "/": (context) => ChangeBaseUrlScreen(),
             // "/": (context) => WelcomeScreen(),
           },
 
