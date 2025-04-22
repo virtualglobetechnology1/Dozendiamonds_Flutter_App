@@ -800,7 +800,7 @@ class _SearchPageState extends State<SearchPage> {
             child: ElevatedButton(
                 onPressed: () async {
                   watchlistProvider
-                      .addToWatchlist(searchProvider.selectedStockList.data!);
+                      .addToWatchlist(searchProvider.selectedStockList.data!, context);
                 },
                 style: OutlinedButton.styleFrom(
                   backgroundColor: Colors.green,
@@ -854,7 +854,7 @@ class _SearchPageState extends State<SearchPage> {
                   if (!searchProvider.isBtnClicked) {
                     createDetailedLadderProvider.cashAllocatedControllerList.clear();
                     watchlistProvider
-                        .addToWatchlist(searchProvider.selectedStockList.data!);
+                        .addToWatchlist(searchProvider.selectedStockList.data!, context);
                     searchProvider.isBtnClicked = true;
                     searchProvider.searchBarFocus.unfocus();
                     searchProvider.textEditingController.clear();

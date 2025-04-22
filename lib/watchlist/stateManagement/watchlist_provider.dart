@@ -1,6 +1,8 @@
 import 'package:dozen_diamond/ZI_Search/models/selected_stock_model.dart';
+import 'package:dozen_diamond/socket_manager/stateManagement/web_socket_service_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
 
 import '../../global/models/http_api_exception.dart';
 import '../models/add_to_watchlist_response.dart';
@@ -213,7 +215,7 @@ class WatchlistProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> addToWatchlist(List<SelectedTickerModel> selectedTickers) async {
+  Future<bool> addToWatchlist(List<SelectedTickerModel> selectedTickers, BuildContext context) async {
     try {
       // List<Map<String, dynamic>> dataList = [];
       List<String> dataList = [];
@@ -230,21 +232,31 @@ class WatchlistProvider extends ChangeNotifier {
         'ticker_id': dataList,
       };
 
-      AddToWatchlistResponse? res =
-          await WatchlistRestApiService().addToWatchList(request);
+      // AddToWatchlistResponse? res =
+      //     await WatchlistRestApiService().addToWatchList(request);
+
+      WebSocketServiceProvider webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(context);
+      Map<String, dynamic> messageData = {
+        "add": true,
+        "tickerIds": dataList,
+      };
+
+      webSocketServiceProvider.sendMessage(messageData);
+
+      Fluttertoast.showToast(msg: "added to watchlist" ?? "");
 
       // if(res.message!.toLowerCase() == "success") {
-      if (res.status!) {
-        isButtonClicked = false;
-        // otpResponse = res;
-        Fluttertoast.showToast(msg: res.message ?? "");
-        return true;
-      } else {
-        isButtonClicked = false;
-        return false;
-      }
+      // if (res.status!) {
+      //   isButtonClicked = false;
+      //   // otpResponse = res;
+      //   Fluttertoast.showToast(msg: res.message ?? "");
+      //   return true;
+      // } else {
+      //   isButtonClicked = false;
+      //   return false;
+      // }
 
-      return false;
+      return true;
     } on HttpApiException catch (err) {
       isButtonClicked = false;
       print(err.errorSuggestion);

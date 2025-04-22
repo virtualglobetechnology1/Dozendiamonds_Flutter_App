@@ -63,6 +63,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
 
   final GlobalKey<TooltipState> initialBuyPriceTooltipKey = GlobalKey<TooltipState>();
   final GlobalKey<TooltipState> minimumPriceTooltipKey = GlobalKey<TooltipState>();
+  final GlobalKey<TooltipState> currentPriceKey = GlobalKey<TooltipState>();
   final GlobalKey<TooltipState> targetPriceMultiplierTooltipKey = GlobalKey<TooltipState>();
   final GlobalKey<TooltipState> targetPriceTooltipKey = GlobalKey<TooltipState>();
 
@@ -79,11 +80,57 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
       progressProvider = Provider.of(context, listen: false);
       progressProvider.updateProgress(0.4);
 
+      print("below is getUserStockAndLadder");
+      print(_stateProvider!.recommendedParametersNotAvailable);
+      print(_stateProvider!.recommendedParametersNotAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]);
+
     });
   }
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
+  }
+
+  Widget recommendedParameters() {
+    return Container(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            "Recommended Parameters",
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          Switch(
+            value: _stateProvider!.isRecommendedParametersEnabledScreen1[_stateProvider!.ladderCreationParametersScreen1.clpTicker] ?? false,
+            // _stateProvider!.recommendedParametersNotAvailable ?
+            // false
+            // : _stateProvider!.isRecommendedParametersEnabledScreen1,
+            onChanged: (bool value) {
+              // Fluttertoast.showToast(msg: "Feature Locked");
+              print(_stateProvider!.recommendedParametersNotAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]);
+              if (_stateProvider!.recommendedParametersNotAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? true) {
+                print("hello in the onChanged of the switch 1");
+                Fluttertoast.showToast(
+                    msg: "No Recommended Parameters available");
+              } else {
+                print("is recommended stock else part");
+                print(value);
+                print(_stateProvider!.isRecommendedParametersEnabledScreen1);
+                _stateProvider!.isRecommendedParametersEnabledScreen1[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = value;
+                print("after changing value");
+                print(_stateProvider!.isRecommendedParametersEnabledScreen1);
+                setState(() {
+
+                });
+              }
+            },
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -92,6 +139,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
     progressProvider = Provider.of<ProgressProvider>(context, listen: true);
     currencyConstantsProvider = Provider.of(context);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    _stateProvider = Provider.of<CreateLadderProvider>(context, listen: true);
     createLadderEasyProvider =
         Provider.of<CreateLadderEasyProvider>(context, listen: true);
 
@@ -219,7 +267,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 child: Icon(
                   Icons.arrow_back,
                   color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                  size: 18,
+                  size: 24,
                 ),
               ),
 
@@ -360,12 +408,14 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                       ),
 
 
-                      IgnorePointer(
-                        child: SizedBox(
+                      // IgnorePointer(
+                      //   child:
+                        SizedBox(
                           height: 30,
                           width: screenWidth * 0.3,
                           child: MyTextField(
-                            controller: TextEditingController(text: "${currencyConstantsProvider.currency}${_stateProvider!.initialBuyPrice}"),
+                            // controller: TextEditingController(text: "${currencyConstantsProvider.currency}${_stateProvider!.initialBuyPrice}"),
+                            controller: _stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!,
                             labelText: "",
                             isEnabled: true,
                             maxLength: 14,
@@ -384,6 +434,99 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                             ),
                             borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
                             fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                            isFilled: true,
+                            margin: EdgeInsets.zero,
+                            contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                            focusedBorderColor: Color(0xff5cbbff),
+                            showLeadingWidget: false  ,
+                            showTrailingWidget: false,
+                            // prefixText: currencyConstantsProvider.currency,
+
+                            counterText: "",
+                            borderRadius: 8,
+                            hintText: '',
+                            onChanged: (value) {
+
+                            },
+                            onFieldSubmitted: (value) {
+
+                            },
+                          ),
+                        ),
+                      // )
+
+                    ],
+                  ),
+
+                  SizedBox(
+                    height: 12,
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+
+                      Row(
+                        children: [
+                          Text(
+                            TranslationKeys.currentPrice,
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w300,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
+                            ),
+                          ),
+
+                          SizedBox(
+                            width: 3,
+                          ),
+
+                          InkWell(
+                            onTap: () {
+                              currentPriceKey.currentState?.ensureTooltipVisible();
+                            },
+                            child: Tooltip(
+                              key: currentPriceKey,
+                              message: TranslationKeys.stockCurrentPrice,
+                              margin: EdgeInsets.only(left: 20, right: 20),
+                              preferBelow: false,
+                              child: Icon(
+                                Icons.info_outline,
+                                size: 15,
+                                color: (themeProvider.defaultTheme)?Color(0xff6e6e6e):Color(0xffa2b0bc),
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+
+
+                      IgnorePointer(
+                        child: SizedBox(
+                          height: 30,
+                          width: screenWidth * 0.3,
+                          child: MyTextField(
+                            controller: TextEditingController(text: "${currencyConstantsProvider.currency}${_stateProvider!.ladderCreationParametersScreen1.currentPrice}"),
+                            labelText : "",
+                            isEnabled: true,
+                            maxLength: 14,
+                            elevation: 0,
+                            textInputFormatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.allow(
+                                RegExp(r'^[0-9,\.]+$'),
+                              ),
+                              NumberToCurrencyFormatter()
+                            ],
+                            keyboardType: TextInputType.number,
+                            textStyle: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                            ),
+                            // borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                            // fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                            borderColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
+                            fillColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
                             isFilled: true,
                             margin: EdgeInsets.zero,
                             contentPadding: EdgeInsets.only(left: 12, bottom: 5),
@@ -473,8 +616,10 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                               fontSize: 14,
                               color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                             ),
-                            borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-                            fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                            // borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                            // fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                            borderColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
+                            fillColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
                             isFilled: true,
                             margin: EdgeInsets.zero,
                             contentPadding: EdgeInsets.only(left: 12, bottom: 5),
@@ -524,6 +669,13 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
               )
             ],
           ),
+        ),
+
+        SizedBox(height: 10),
+
+        Padding(
+          padding: const EdgeInsets.only(left: 16, right: 16.0),
+          child: recommendedParameters(),
         ),
 
         SizedBox(
@@ -630,6 +782,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                       _stateProvider!.ladderCreationParametersScreen1
                           .targetPriceMultiplier!.text.length,
                     );
+                    _stateProvider!.isRecommendedParametersEnabledScreen1[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
                     setState((){
 
                     });
@@ -653,6 +806,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                       _stateProvider!.targetPriceMultiplierController
                           .selection.baseOffset,
                     );
+                    _stateProvider!.isRecommendedParametersEnabledScreen1[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
                     setState((){
 
                     });
@@ -712,7 +866,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
       child: Slider(
         inactiveColor: Color(0xff2c2c31),
         activeColor: Color(0xff47b2ff),
-        value: (_stateProvider!.targetPriceMultiplierController.text == "")
+        value: (_stateProvider!.targetPriceMultiplierController.text == "" || _stateProvider!.targetPriceMultiplierController.text == ".")
             ? 2
             : (double.parse(
             _stateProvider!.targetPriceMultiplierController.text) >
@@ -742,6 +896,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
             _stateProvider!.targetPriceMultiplierController.text,
             _stateProvider!.targetPriceMultiplierController.selection.baseOffset,
           );
+          _stateProvider!.isRecommendedParametersEnabledScreen1[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
           setState((){
 
           });
@@ -1005,7 +1160,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                   focusedBorderColor: Color(0xff5cbbff),
                   showLeadingWidget: false  ,
                   showTrailingWidget: false,
-                  prefixText: 'x',
+                  prefixText: '',
+                  // prefixText: 'x',
 
                   onTap: () {
                     List<String> splittedValues = doublValueSplitterBydot(

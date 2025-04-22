@@ -11,6 +11,7 @@ import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
+import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/constants/custom_colors_light.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
@@ -48,6 +49,7 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
   late NavigationProvider navigationProvider;
   late CurrencyConstants currencyConstants;
   late AppConfigProvider appConfigProvider;
+  late TradeMainProvider tradeMainProvider;
 
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
   TextEditingController paperFundsAmount = TextEditingController();
@@ -146,6 +148,7 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
     appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
+    tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: true);
 
     return SafeArea(
       child: Center(
@@ -533,13 +536,13 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
                 child: accountDetailsWidget(context),
               ),
             ),
-            Divider(
+            (tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash)?Container():Divider(
               height: 1,
               // color: Color(0xff2c2c31),
               color: (themeProvider.defaultTheme)?Color(0xfff0f0f0):Color(0xff474747),
               thickness: 1,
             ),
-            Container(
+            (tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash)?Container():Container(
               color: (themeProvider.defaultTheme)?Colors.white:Color(0xff2c2c31),
               child: Padding(
                 padding: const EdgeInsets.only(

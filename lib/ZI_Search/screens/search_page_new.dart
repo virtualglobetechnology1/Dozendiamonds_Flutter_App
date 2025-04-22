@@ -538,40 +538,56 @@ class _SearchPageNewState extends State<SearchPageNew> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Text(
-                      searchProvider
-                          .tickerList[index].ticker,
-                      // "NTPC",
-                      // stock.ticker ?? "",
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16,
-                        color: (themeProvider.defaultTheme)
-                            ?Colors.black:Color(0xfff0f0f0),
-                      ),
-                    ),
+                InkWell(
+                  onTap: () async {
+                    if(searchProvider
+                        .tickerList[index].isSelected == false) {
+                      print("tap");
+                      print(searchProvider.isBtnClicked);
+                      if (!searchProvider.isBtnClicked) {
+                        searchProvider.isBtnClicked = true;
+                        await searchProvider
+                            .updateSelectedStockListNew(
+                            index, context);
+                      }
+                    }
 
-                    CustomContainer(
-                      backgroundColor: Color(0xff3a2d7f),
-                      borderRadius: 20,
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 8, right: 8.0, top: 3, bottom: 3),
-                        child: Text(
-                          searchProvider
-                              .tickerList[index].tickerExchange,
-                          // "BSE",
-                            // stock.tickerExchange ?? "",
-                            style: GoogleFonts.poppins(
-                              fontWeight: FontWeight.w400,
-                              fontSize: 12,
-                              color: Color(0xfff0f0f0),
-                            )
+                  },
+                  child: Row(
+                    children: [
+                      Text(
+                        searchProvider
+                            .tickerList[index].ticker,
+                        // "NTPC",
+                        // stock.ticker ?? "",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                          color: (themeProvider.defaultTheme)
+                              ?Colors.black:Color(0xfff0f0f0),
                         ),
                       ),
-                    )
-                  ],
+
+                      CustomContainer(
+                        backgroundColor: Color(0xff3a2d7f),
+                        borderRadius: 20,
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 8, right: 8.0, top: 3, bottom: 3),
+                          child: Text(
+                            searchProvider
+                                .tickerList[index].tickerExchange,
+                            // "BSE",
+                              // stock.tickerExchange ?? "",
+                              style: GoogleFonts.poppins(
+                                fontWeight: FontWeight.w400,
+                                fontSize: 12,
+                                color: Color(0xfff0f0f0),
+                              )
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
                 ),
 
                 SizedBox(
@@ -596,64 +612,64 @@ class _SearchPageNewState extends State<SearchPageNew> {
             Row(
               children: [
 
-                (searchProvider
-                    .tickerList[index].isAddedToWatchList)
-                    ? InkWell(
-                  onTap: () async {
-                    searchProvider.updateTickerWatchlist(index, false, searchProvider.tickerList[index].wlId);
+                // (searchProvider
+                //     .tickerList[index].isAddedToWatchList)
+                //     ? InkWell(
+                //   onTap: () async {
+                //     searchProvider.updateTickerWatchlist(index, false, searchProvider.tickerList[index].wlId);
+                //
+                //     await watchlistProvider.removeWatchList(searchProvider
+                //         .tickerList[index].wlId, searchProvider
+                //         .tickerList[index].tickerId.toString());
+                //     await searchProvider.fetchWatchList();
+                //
+                //     searchProvider.tickerList = await searchProvider.determineSelectedAndUnselectedTickers(
+                //         searchProvider.tickerList, searchProvider.selectedStockList.data ?? []);
+                //
+                //   },
+                //       child: Icon(
+                //                         // Icons.add_circle_outline,
+                //                         // Icons.check_circle_outline,
+                //                         Icons.bookmark,
+                //                         size: 22,
+                //                         color: (themeProvider.defaultTheme)
+                //                             ?Color(0xff808083):Color(0xfff0f0f0), //Color(0xff1a94f2),
+                //                       ),
+                //     ) : InkWell(
+                //   onTap: () async {
+                //
+                //     searchProvider.updateTickerWatchlist(index, true, searchProvider.tickerList[index].wlId);
+                //     List<SelectedTickerModel>? data = [
+                //       SelectedTickerModel(
+                //         ssTickerId: searchProvider
+                //             .tickerList[index].tickerId,
+                //       )
+                //     ];
+                //     await watchlistProvider.addToWatchlist(data);
+                //     await searchProvider.fetchWatchList();
+                //     searchProvider.tickerList = await searchProvider.determineSelectedAndUnselectedTickers(
+                //         searchProvider.tickerList, searchProvider.selectedStockList.data ?? []);
+                //   },
+                //   child: Icon(
+                //     // Icons.add_circle_outline,
+                //     // Icons.add_circle_outline,
+                //     Icons.bookmark_border,
+                //     size: 22,
+                //     color: (themeProvider.defaultTheme)
+                //         ?Colors.black:Color(0xfff0f0f0), // Color(0xff808083), //Color(0xff1a94f2),
+                //   ),
+                // ),
 
-                    await watchlistProvider.removeWatchList(searchProvider
-                        .tickerList[index].wlId, searchProvider
-                        .tickerList[index].tickerId.toString());
-                    await searchProvider.fetchWatchList();
-
-                    searchProvider.tickerList = await searchProvider.determineSelectedAndUnselectedTickers(
-                        searchProvider.tickerList, searchProvider.selectedStockList.data ?? []);
-
-                  },
-                      child: Icon(
-                                        // Icons.add_circle_outline,
-                                        // Icons.check_circle_outline,
-                                        Icons.bookmark,
-                                        size: 22,
-                                        color: (themeProvider.defaultTheme)
-                                            ?Color(0xff808083):Color(0xfff0f0f0), //Color(0xff1a94f2),
-                                      ),
-                    ) : InkWell(
-                  onTap: () async {
-
-                    searchProvider.updateTickerWatchlist(index, true, searchProvider.tickerList[index].wlId);
-                    List<SelectedTickerModel>? data = [
-                      SelectedTickerModel(
-                        ssTickerId: searchProvider
-                            .tickerList[index].tickerId,
-                      )
-                    ];
-                    await watchlistProvider.addToWatchlist(data);
-                    await searchProvider.fetchWatchList();
-                    searchProvider.tickerList = await searchProvider.determineSelectedAndUnselectedTickers(
-                        searchProvider.tickerList, searchProvider.selectedStockList.data ?? []);
-                  },
-                  child: Icon(
-                    // Icons.add_circle_outline,
-                    // Icons.add_circle_outline,
-                    Icons.bookmark_border,
-                    size: 22,
-                    color: (themeProvider.defaultTheme)
-                        ?Colors.black:Color(0xfff0f0f0), // Color(0xff808083), //Color(0xff1a94f2),
-                  ),
-                ),
-
-                SizedBox(
-                  width: 10,
-                ),
+                // SizedBox(
+                //   width: 10,
+                // ),
 
                 searchProvider
                     .tickerList[index].isSelected
                     ?Icon(
                   Icons.check_circle,
                   color: Color(0xff1a94f2),
-                  size: 18,
+                  size: 22,
                 ):InkWell(
                   onTap: () async {
                     print("tap");
@@ -668,7 +684,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                   child: Icon(
                     Icons.add_circle_outline,
                     color: Color(0xff1a94f2),
-                    size: 18,
+                    size: 22,
                   ),
                 )
 
@@ -755,77 +771,147 @@ class _SearchPageNewState extends State<SearchPageNew> {
                   ),
                 ),
 
-                Showcase(
-                  titleAlignment: Alignment.topLeft,
-                  descriptionAlignment: Alignment.bottomLeft,
-                  titleTextStyle: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14,
-                      color: Color(0xff484848)
-                  ),
-                  descTextStyle: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 14,
-                      color: Color(0xff333333)
-                  ),
-                  key: _four,
-                  title: 'Assign Cash',
-                  description: "Click here to continue to assign cash",
-                  child: CustomContainer(
-                    padding: 0,
-                    paddingEdge: EdgeInsets.zero,
-                    margin: EdgeInsets.zero,
-                    borderRadius: 12,
-                    backgroundColor: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
-                        ?Color(0xffa8a8a8):(themeProvider.defaultTheme)
-                        ?Colors.black
-                        :Color(0xfff0f0f0),
-                    onTap: () {
+                Column(
+                  children: [
+                    // Container(
+                    //   margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
+                    //   height: 27,
+                    //   alignment: Alignment.centerLeft,
+                    //   child: ElevatedButton(
+                    //       onPressed: () async {
+                    //         watchlistProvider
+                    //             .addToWatchlist(searchProvider.selectedStockList.data!);
+                    //       },
+                    //       style: OutlinedButton.styleFrom(
+                    //         backgroundColor: Colors.green,
+                    //         // shape: RoundedRectangleBorder(
+                    //         //   borderRadius: BorderRadius.circular(5),
+                    //         // ),
+                    //         // side: const BorderSide(
+                    //         //   color: Color(0xFF0099CC),
+                    //         // ),
+                    //       ),
+                    //       // style: ElevatedButton.styleFrom().copyWith(
+                    //       //   backgroundColor: MaterialStateProperty<Color?>?.green,
+                    //       // ),
+                    //       child: Text('Add to Watchlist',
+                    //           style: TextStyle(color: Colors.white)
+                    //         // style: TextStyle(fontSize: 17)
+                    //       )),
+                    // ),
 
-                      if(searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty){
+                    Showcase(
+                      titleAlignment: Alignment.topLeft,
+                      descriptionAlignment: Alignment.bottomLeft,
+                      titleTextStyle: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: Color(0xff484848)
+                      ),
+                      descTextStyle: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w400,
+                          fontSize: 14,
+                          color: Color(0xff333333)
+                      ),
+                      key: _four,
+                      title: 'Assign Cash',
+                      description: "Click here to continue to assign cash",
+                      child: CustomContainer(
+                        padding: 0,
+                        paddingEdge: EdgeInsets.zero,
+                        margin: EdgeInsets.zero,
+                        borderRadius: 12,
+                        backgroundColor: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
+                            ?Color(0xffa8a8a8):(themeProvider.defaultTheme)
+                            ?Colors.black
+                            :Color(0xfff0f0f0),
+                        onTap: () {
 
-                        Fluttertoast.showToast(
-                            msg: 'Select Ticker');
+                          if(searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty){
 
-                      } else {
+                            Fluttertoast.showToast(
+                                msg: 'Select Ticker');
 
-                        if (!searchProvider.isBtnClicked) {
-                          createDetailedLadderProvider.cashAllocatedControllerList.clear();
-                          watchlistProvider
-                              .addToWatchlist(searchProvider.selectedStockList.data!);
-                          searchProvider.isBtnClicked = true;
-                          searchProvider.searchBarFocus.unfocus();
-                          searchProvider.textEditingController.clear();
-                          searchProvider.isBtnClicked = false;
-                          _navigationProvider.previousSelectedIndex =
-                              _navigationProvider.selectedIndex;
+                          } else {
 
-                          _navigationProvider.selectedIndex = 4;
-                          createDetailedLadderProvider.stockRecommendationParameters(searchProvider.selectedStockList.data!);
+                            if (!searchProvider.isBtnClicked) {
+                              createDetailedLadderProvider.cashAllocatedControllerList.clear();
+                              watchlistProvider
+                                  .addToWatchlist(searchProvider.selectedStockList.data!, context);
+                              searchProvider.isBtnClicked = true;
+                              searchProvider.searchBarFocus.unfocus();
+                              searchProvider.textEditingController.clear();
+                              searchProvider.isBtnClicked = false;
+                              _navigationProvider.previousSelectedIndex =
+                                  _navigationProvider.selectedIndex;
 
-                          print(
-                              "the next button in search ${_navigationProvider.selectedIndex}");
-                        }
+                              _navigationProvider.selectedIndex = 4;
+                              createDetailedLadderProvider.stockRecommendationParameters(searchProvider.selectedStockList.data!);
 
-                      }
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
-                      child: Text(
-                          "Assign cash",
-                          style: GoogleFonts.poppins(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w500,
-                            color: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
-                                ?Color(0xfff0f0f0)
-                                :(themeProvider.defaultTheme)
-                                ?Color(0xfff0f0f0)
-                                :Color(0xff000000),
-                          )
+                              print(
+                                  "the next button in search ${_navigationProvider.selectedIndex}");
+                            }
+
+                          }
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
+                          child: Text(
+                              "Assign cash",
+                              style: GoogleFonts.poppins(
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w500,
+                                color: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
+                                    ?Color(0xfff0f0f0)
+                                    :(themeProvider.defaultTheme)
+                                    ?Color(0xfff0f0f0)
+                                    :Color(0xff000000),
+                              )
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+
+                    SizedBox(
+                      height: 5,
+                    ),
+
+                    CustomContainer(
+                      padding: 0,
+                      paddingEdge: EdgeInsets.zero,
+                      margin: EdgeInsets.zero,
+                      borderRadius: 12,
+                      backgroundColor: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
+                          ?Color(0xffa8a8a8):(themeProvider.defaultTheme)
+                          ?Colors.black
+                          :Color(0xfff0f0f0),
+                      onTap: () {
+
+                        watchlistProvider
+                            .addToWatchlist(searchProvider.selectedStockList.data!, context);
+
+
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
+                        child: Text(
+                            "Add To Watchlist",
+                            style: GoogleFonts.poppins(
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w500,
+                              color: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
+                                  ?Color(0xfff0f0f0)
+                                  :(themeProvider.defaultTheme)
+                                  ?Color(0xfff0f0f0)
+                                  :Color(0xff000000),
+                            )
+                        ),
+                      ),
+                    ),
+                  ],
                 )
+
+
               ],
             ),
 

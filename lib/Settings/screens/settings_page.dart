@@ -1136,11 +1136,13 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Widget contactCustomerSupportDialog(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Container(
+        width: screenWidth - 40,
         padding: const EdgeInsets.only(bottom: 5),
-        width: double.infinity,
+        // width: double.infinity,
         decoration: BoxDecoration(
           color: Color(
               0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
@@ -1175,16 +1177,20 @@ class _SettingPageState extends State<SettingPage> {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 MyTextField(
                     isFilled: true,
+                    fillColor: (themeProvider.defaultTheme)
+                        ?Color(0xffCACAD3):Color(0xff2c2c31),
+                    borderColor: (themeProvider.defaultTheme)
+                        ?Color(0xffCACAD3):Color(0xff2c2c31),
                     elevation: 0,
                     isLabelEnabled: false,
                     controller: settingProvider.subjectTextEditingController,
                     borderWidth: 1,
-                    fillColor: Colors.transparent,
+                    // fillColor: Colors.transparent,
                     contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
                     borderRadius: 5,
                     labelText: "Subject",
                     maxLine: 1,
-                    borderColor: Colors.white,
+                    // borderColor: Colors.white,
                     focusedBorderColor: Colors.white,
                     onChanged: (value) {}),
                 SizedBox(
@@ -1193,15 +1199,19 @@ class _SettingPageState extends State<SettingPage> {
                 MyTextField(
                     controller: settingProvider.messageTextEditingController,
                     isFilled: true,
+                    fillColor: (themeProvider.defaultTheme)
+                        ?Color(0xffCACAD3):Color(0xff2c2c31),
+                    borderColor: (themeProvider.defaultTheme)
+                        ?Color(0xffCACAD3):Color(0xff2c2c31),
                     elevation: 0,
                     isLabelEnabled: false,
                     borderWidth: 1,
-                    fillColor: Colors.transparent,
+                    // fillColor: Colors.transparent,
                     contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
                     borderRadius: 5,
                     labelText: "Message",
                     maxLine: 5,
-                    borderColor: Colors.white,
+                    // borderColor: Colors.white,
                     focusedBorderColor: Colors.white,
                     onChanged: (value) {})
               ]),
@@ -1220,7 +1230,10 @@ class _SettingPageState extends State<SettingPage> {
                       },
                       child: Text(
                         'Cancel',
-                        style: TextStyle(fontSize: 16),
+                        style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.white
+                        ),
                       ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.red,
@@ -1234,15 +1247,15 @@ class _SettingPageState extends State<SettingPage> {
                     child: ElevatedButton(
                       onPressed: () async {
                         if (settingProvider.subjectTextEditingController.text !=
-                                "" &&
+                            "" &&
                             settingProvider.messageTextEditingController.text !=
                                 "") {
                           final value =
-                              await settingProvider.sendContactSupportMain(
-                                  settingProvider
-                                      .subjectTextEditingController.text,
-                                  settingProvider
-                                      .messageTextEditingController.text);
+                          await settingProvider.sendContactSupportMain(
+                              settingProvider
+                                  .subjectTextEditingController.text,
+                              settingProvider
+                                  .messageTextEditingController.text);
 
                           if (value == "true") {
                             Navigator.pop(context);
@@ -1267,7 +1280,13 @@ class _SettingPageState extends State<SettingPage> {
                           );
                         }
                       },
-                      child: Text('Send', style: TextStyle(fontSize: 16)),
+                      child: Text(
+                          'Send',
+                          style: TextStyle(
+                              fontSize: 16,
+                              color: Colors.white
+                          )
+                      ),
                       style: ElevatedButton.styleFrom(
                         side: BorderSide(color: Colors.blue),
                       ),

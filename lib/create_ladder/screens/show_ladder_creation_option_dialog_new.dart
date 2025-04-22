@@ -542,6 +542,9 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
               if(selectedMode == "Easy") {
 
                 widget.createLadderEasyProvider.ladderDetailsList.clear();
+                widget.createLadderEasyProvider.currentPrice = double.parse(
+                    createLadderProvider.ladderCreationParametersScreen1.currentPrice.toString()
+                        .replaceAll(",", ""));
                 for (int i = widget.indexOfLadder;
                 // i < widget.value.ladderCreationScreen1.length;
                 i < createLadderProvider.ladderCreationScreen1.length;

@@ -190,7 +190,7 @@ class LadderData implements ApiRequestResponse {
         ? json['no_of_trades_per_month']
         : 0;
     amountAlreadyRecovered = json['amount_already_recovered'] != null
-        ? json['amount_already_recovered']
+        ? double.parse(json['amount_already_recovered'].toString())
         : 0.0;
     return this;
   }

@@ -177,11 +177,11 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                               height: 15,
                             ),
 
-                            stepSizeWarning(context, screenWidth),
-
-                            SizedBox(
-                              height: 15,
-                            ),
+                            // stepSizeWarning(context, screenWidth),
+                            //
+                            // SizedBox(
+                            //   height: 15,
+                            // ),
 
                           ],
                         ),
@@ -219,7 +219,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                 child: Icon(
                   Icons.arrow_back,
                   color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                  size: 18,
+                  size: 22,
                 ),
               ),
 
@@ -549,8 +549,10 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                           color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                         ),
                         isFilled: true,
-                        fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                        // fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
                         borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                        // borderColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
+                        fillColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
                         margin: EdgeInsets.zero,
                         contentPadding: EdgeInsets.only(left: 12, bottom: 5),
                         focusedBorderColor: Color(0xff5cbbff),
@@ -640,8 +642,10 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                           color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                         ),
                         isFilled: true,
-                        fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                        // fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
                         borderColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                        // borderColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
+                        fillColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
                         margin: EdgeInsets.zero,
                         contentPadding: EdgeInsets.only(left: 12, bottom: 5),
                         focusedBorderColor: Color(0xff5cbbff),
@@ -731,8 +735,10 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                           color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                         ),
                         isFilled: true,
-                        fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                        // fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
                         borderColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                        // borderColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
+                        fillColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
                         margin: EdgeInsets.zero,
                         contentPadding: EdgeInsets.only(left: 12, bottom: 5),
                         focusedBorderColor: Color(0xff5cbbff),
@@ -822,8 +828,10 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                           color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                         ),
                         isFilled: true,
-                        fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                        // fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
                         borderColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                        // borderColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
+                        fillColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
                         margin: EdgeInsets.zero,
                         contentPadding: EdgeInsets.only(left: 12, bottom: 5),
                         focusedBorderColor: Color(0xff5cbbff),
@@ -895,6 +903,19 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
         SizedBox(
           height: 12,
         ),
+
+        stepSizeWarning(context, screenWidth),
+
+        SizedBox(
+          height: 10,
+        ),
+
+        Padding(
+          padding: const EdgeInsets.only(left: 16, right: 16.0),
+          child: recommendedParameters(),
+        ),
+
+        SizedBox(height: 15),
 
         buildStepsAboveSection(context, screenWidth),
 
@@ -1016,6 +1037,8 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                             .numberOfStepsAboveController.text)))
                             .toStringAsFixed(2);
                       }
+
+                      _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
                       setState((){
 
                       });
@@ -1234,6 +1257,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                         _stateProvider!.ladderCreationParametersScreen3.clpStepSize!
                             .text.length,
                       );
+                      _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
                     },
                     onChanged: (inputStepSize) {
                       List<String> splittedValues =
@@ -1243,6 +1267,8 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                         splittedValues[1],
                         _stateProvider!.stepSizeController.selection.baseOffset,
                       );
+
+                      _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
                       setState((){
 
                       });
@@ -1365,6 +1391,8 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                 double.parse(_stateProvider!.stepSizeController.text.replaceAll(",", ""))))
                 .toString();
           }
+
+          _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
           setState((){
 
           });
@@ -2074,6 +2102,88 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                 )
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget recommendedParameters() {
+    return Container(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            "Recommended Parameters",
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          Switch(
+            value: _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? false,
+            onChanged: (bool value) {
+              // Fluttertoast.showToast(msg: "These feature is currently locked");
+              _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = value;
+
+              print(_stateProvider!.isRecommendedParametersEnabledScreen3);
+
+              if (_stateProvider!.recommendedParametersNotAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? true) {
+                print("hello in the onChanged of the switch 1");
+                Fluttertoast.showToast(
+                    msg: "No Recommended Parameters available");
+              } else {
+
+                if(_stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? false) {
+
+                  if(_stateProvider!.stockRecommendedParametersData[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] != null) {
+
+                    String inputStepSize = _stateProvider!.stockRecommendedParametersData[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.stepsSize!.toString();
+
+                    _stateProvider!.stepSizeController.value = TextEditingValue(
+                      text: inputStepSize.toString(),
+                      selection: TextSelection.fromPosition(TextPosition(
+                          offset: _stateProvider!.stepSizeController.selection.baseOffset)),
+                    );
+
+                    List<String> splittedValues =
+                    doublValueSplitterBydot(_stateProvider!.stepSizeController.text);
+                    _stateProvider!.updateStepSize(
+                      splittedValues[0],
+                      splittedValues[1],
+                      _stateProvider!.stepSizeController.selection.baseOffset,
+                    );
+
+                    if (_stateProvider!.stepSizeController.text != "" &&
+                        _stateProvider!.stepSizeController.text != "0") {
+                      _stateProvider!.numberOfStepsAboveController.text = (_stateProvider!
+                          .calculateFieldNumberOfStepAbove(
+                          double.parse(_stateProvider!.stepSizeController.text.replaceAll(",", ""))))
+                          .toString();
+                    }
+
+                    // List<String> splittedValues =
+                    // doublValueSplitterBydot(inputStepSize);
+                    // _stateProvider!.updateStepSize(
+                    //   splittedValues[0],
+                    //   splittedValues[1],
+                    //   _stateProvider!.stepSizeController.selection.baseOffset,
+                    // );
+                    setState((){
+
+                    });
+                  } else {
+                    _stateProvider!.recommendedParametersNotAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = true;
+                  }
+
+
+
+                }
+                setState(() {
+
+                });
+              }
+            },
           ),
         ],
       ),

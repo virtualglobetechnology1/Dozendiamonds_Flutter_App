@@ -761,7 +761,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                 .searchedStockList[index].tickerId?? 0
                         )];
                         await watchlistProvider
-                            .addToWatchlist(selectedStock);
+                            .addToWatchlist(selectedStock, context);
                         watchlistProvider.searchedStockList[index].isSelected = true;
                         await watchlistProvider.fetchWatchList();
                         await webSocketServiceProvider.disconnect();

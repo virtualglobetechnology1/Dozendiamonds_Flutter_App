@@ -264,6 +264,10 @@ class RestApiService {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken
       });
+      print("below is recommanded parameter data");
+      print(url);
+      print(payload);
+      print(response);
       if (httpStatusChecker(response)) {
         return StockRecommendedParametersResponse.fromJson(
             jsonDecode(response.body));
