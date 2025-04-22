@@ -127,4 +127,9 @@ class TranslationKeys {
 
 
   static const orContinueWith = "or continue with";
+
+  static const almostThere = "Almost There!";
+  static const completeThisShortQuestionnaireToMoveOneStepCloserToUnlockingRealTimeTradingWithUs = "Complete this short questionnaire to move one step closer to unlocking real-time trading with us.";
+  static const responseSubmitted = "Response Submitted";
+  static const noQuestionnaireFound = "No Questionnaire Found";
 }
