@@ -16,6 +16,15 @@ class QuestionnaireProvider extends ChangeNotifier {
 
   final GlobalKey<NavigatorState> navigatorKey;
 
+  bool _noQuestionnaireFound = false;
+
+  bool get noQuestionnaireFound => _noQuestionnaireFound;
+
+  set noQuestionnaireFound(bool value) {
+    _noQuestionnaireFound = value;
+    notifyListeners();
+  }
+
   bool _showSubmitAnswerWidget = false;
 
   bool get showSubmitAnswerWidget => _showSubmitAnswerWidget;
@@ -160,18 +169,28 @@ class QuestionnaireProvider extends ChangeNotifier {
     // ''';
     // final List<dynamic> jsonList = json.decode(data);
     // _questions = jsonList.map((e) => QuestionData.fromJson(e)).toList();
-    QuestionDataResponse? res =
+
+    try {
+      QuestionDataResponse? res =
       await QuestionnaireRestApiService().fetchQuestionnaire();
 
-    if (res.status!) {
-      _questions = res.data ?? [];
-      // otpResponse = res;
-      // Fluttertoast.showToast(msg: res.message ?? "");
+      if (res.status!) {
+        _questions = res.data ?? [];
+        noQuestionnaireFound = false;
+        // otpResponse = res;
+        // Fluttertoast.showToast(msg: res.message ?? "");
 
-    } else {
-      _questions = [];
+      } else {
+        _questions = [];
+        noQuestionnaireFound = true;
+      }
+      notifyListeners();
+    } catch (e) {
+      print("came hrer");
+      noQuestionnaireFound = true;
+      throw e;
     }
-    notifyListeners();
+
   }
 
   void submitAnswer(dynamic response) {

@@ -94,7 +94,8 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                                     height: 10,
                                   ),
 
-                                  (questionnaireProvider.showSubmitAnswerWidget)
+                                  (questionnaireProvider.noQuestionnaireFound)
+                                      ?buildNoQuestionnaireWidget(context, screenWidth):(questionnaireProvider.showSubmitAnswerWidget)
                                       ?buildResponseSubmittedWidget(context, screenWidth)
                                       :Column(
                                         children: [
@@ -503,7 +504,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 ),
 
                 Text(
-                  questionnaireProvider.submitAnswerData.status ?? "Fail",
+                  questionnaireProvider.submitAnswerData.status ?? "Failed",
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 16,
@@ -533,7 +534,9 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 ),
 
                 Text(
-                  questionnaireProvider.submitAnswerData.correctAnswers.toString(),
+                  (questionnaireProvider.submitAnswerData.correctAnswers == null)
+                      ?""
+                      :questionnaireProvider.submitAnswerData.correctAnswers.toString(),
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 16,
@@ -563,7 +566,9 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 ),
 
                 Text(
-                  questionnaireProvider.submitAnswerData.incorrectAnswers.toString(),
+                  (questionnaireProvider.submitAnswerData.incorrectAnswers == null)
+                      ?""
+                      :questionnaireProvider.submitAnswerData.incorrectAnswers.toString(),
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 16,
@@ -571,6 +576,71 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                   ),
                 ),
               ],
+            ),
+
+            SizedBox(
+              height: 10,
+            ),
+
+            CustomContainer(
+              backgroundColor: (themeProvider.defaultTheme)
+                  ?Colors.black
+                  :Color(0xfff0f0f0),
+              borderRadius: 12,
+              paddingEdge: EdgeInsets.zero,
+              margin: EdgeInsets.zero,
+              padding: 0,
+              onTap: () {
+
+                navigationProvider.selectedIndex = navigationProvider.previousSelectedIndex;
+                questionnaireProvider.showSubmitAnswerWidget = false;
+
+              },
+              child: Padding(
+                padding: const EdgeInsets.only(left: 40, right: 40, top: 8, bottom: 8.0),
+                child: Text(
+                  "Okay",
+                  style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 16.5,
+                      color: (themeProvider.defaultTheme)
+                          ?Color(0xfff0f0f0)
+                          :Color(0xff1a1a25)
+                  ),
+                ),
+              ),
+            ),
+
+
+
+
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget buildNoQuestionnaireWidget(BuildContext context, double screenWidth) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.clear,
+              size: 100,
+              color: Colors.red,
+            ),
+
+            Text(
+              TranslationKeys.noQuestionnaireFound,
+              style: GoogleFonts.poppins(
+                fontWeight: FontWeight.w400,
+                fontSize: 22,
+                color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+              ),
             ),
 
             SizedBox(
