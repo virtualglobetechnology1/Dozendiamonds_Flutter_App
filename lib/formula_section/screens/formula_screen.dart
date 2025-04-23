@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:flutter_tex/flutter_tex.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 
 class FormulaScreen extends StatefulWidget {
@@ -38,8 +39,11 @@ class _FormulaScreenState extends State<FormulaScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        height: AppBar().preferredSize.height * 1.5,
+                        height: 45,
                       ),
+                      // SizedBox(
+                      //   height: AppBar().preferredSize.height * 1.5,
+                      // ),
                       Container(
                         margin: EdgeInsets.fromLTRB(10, 0, 5, 0),
                         child: Text(
@@ -172,7 +176,7 @@ class _FormulaScreenState extends State<FormulaScreen> {
                   ),
                 ),
               ),
-              CustomHomeAppBarWithProvider(
+              CustomHomeAppBarWithProviderNew(
                 backButton: true,
                 widthOfWidget: screenWidth,
                 isForPop:

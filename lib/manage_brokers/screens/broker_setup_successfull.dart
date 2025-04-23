@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../stateManagement/manage_brokers_provider.dart';
 
@@ -62,7 +63,7 @@ class BrokerSetupSuccessfull extends StatelessWidget {
               ),
 
 
-              CustomHomeAppBarWithProvider(
+              CustomHomeAppBarWithProviderNew(
                 backButton: false,
                 leadingAction: _triggerDrawer,
                   widthOfWidget: screenWidth

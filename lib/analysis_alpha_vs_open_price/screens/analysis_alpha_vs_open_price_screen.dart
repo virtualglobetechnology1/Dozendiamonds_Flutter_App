@@ -7,6 +7,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
 import '../../ZH_analysisPriceVsNumberOfStocks/stateManagement/analyticsDateProvider.dart';
 import '../../global/widgets/info_icon_display.dart';
@@ -460,40 +461,40 @@ class _AnalysisAlphaVsOpenPriceScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        height: AppBar().preferredSize.height * 1.2,
+                        height: 45,
                       ),
+                      // SizedBox(
+                      //   height: AppBar().preferredSize.height * 1.2,
+                      // ),
+
                       Container(
                         margin:
                             EdgeInsets.symmetric(horizontal: 18, vertical: 5),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: Row(
-                                children: [
-                                  Text(
-                                    "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                                    style: TextStyle(
-                                      fontSize: 20,
-                                    ),
-                                  ),
-
-                                  SizedBox(
-                                    width: 27,
-                                    height: 27,
-                                    child: InfoIconDisplay().infoIconDisplay(
-                                      context,
-                                      widget.userSelectedAnalysis.itemString!,
-                                      widget.userSelectedAnalysis.itemDescription!,
-                                      color: (themeProvider.defaultTheme)
-                                          ? Colors.black
-                                          : Colors.white,
-                                    ),
-                                  )
-                                ],
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
+                            children: [
+                              Text(
+                                "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+                                style: TextStyle(
+                                  fontSize: 20,
+                                ),
                               ),
-                            ),
-                          ],
+
+                              SizedBox(
+                                width: 27,
+                                height: 27,
+                                child: InfoIconDisplay().infoIconDisplay(
+                                  context,
+                                  widget.userSelectedAnalysis.itemString!,
+                                  widget.userSelectedAnalysis.itemDescription!,
+                                  color: (themeProvider.defaultTheme)
+                                      ? Colors.black
+                                      : Colors.white,
+                                ),
+                              )
+                            ],
+                          ),
                         ),
                       ),
                       SizedBox(
@@ -529,7 +530,7 @@ class _AnalysisAlphaVsOpenPriceScreenState
                 ),
               ),
             ),
-            CustomHomeAppBarWithProvider(
+            CustomHomeAppBarWithProviderNew(
               backButton: true,
               widthOfWidget: screenWidth,
               isForPop:

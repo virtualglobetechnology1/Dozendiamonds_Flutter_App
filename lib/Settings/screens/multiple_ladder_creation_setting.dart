@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../models/multiple_ladder_support_request.dart';
 import '../services/settings_rest_api_service.dart';
 
@@ -100,7 +101,8 @@ class _MultipleLadderCreationState extends State<MultipleLadderCreation> {
         child: Stack(
           children: [
             Padding(
-              padding: const EdgeInsets.only(top: 60.0),
+              // padding: const EdgeInsets.only(top: 60.0),
+              padding: const EdgeInsets.only(top: 45.0),
               child: ListView(
                 // crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -123,7 +125,7 @@ class _MultipleLadderCreationState extends State<MultipleLadderCreation> {
                 ],
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProviderNew(backButton: true),
           ],
         ),
       ),

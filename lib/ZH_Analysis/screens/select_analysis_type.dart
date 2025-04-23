@@ -17,11 +17,13 @@ import 'package:dozen_diamond/ZH_analysisUnsettledRecentBuy/screens/analysis_uns
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -645,7 +647,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
         },
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 10, vertical: 15),
-          margin: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+          margin: EdgeInsets.symmetric(horizontal: 0, vertical: 0),
           decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: Colors.grey)),
           ),
@@ -656,7 +658,9 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                   children: [
                     Text(
                       analysisType.itemString!,
-                      style: TextStyle(fontSize: 18),
+                      style: GoogleFonts.poppins(
+                          fontSize: 16
+                      ),
                     ),
 
                     SizedBox(
@@ -712,8 +716,11 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        height: AppBar().preferredSize.height * 1.5,
+                        height: 45,
                       ),
+                      // SizedBox(
+                      //   height: AppBar().preferredSize.height * 1.5,
+                      // ),
 
                       Container(
                         margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
@@ -790,13 +797,13 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               ),
             ),
             MediaQuery.of(context).size.width < 768
-                ? CustomHomeAppBarWithProvider(
+                ? CustomHomeAppBarWithProviderNew(
                     backButton: false,
                     leadingAction: _triggerDrawer,
                     widthOfWidget:
                         screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
                     )
-                : CustomHomeAppBarWithProvider(
+                : CustomHomeAppBarWithProviderNew(
                     backButton: false,
                     leadingAction: _triggerDrawer,
                     widthOfWidget:

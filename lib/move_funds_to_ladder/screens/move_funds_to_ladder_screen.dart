@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/services/num_formatting.dart';
 import '../model/ladder_list_model.dart';
 
@@ -46,8 +47,11 @@ class MoveFundsToLadderScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SizedBox(
-                            height: AppBar().preferredSize.height * 1.5,
+                            height: 45,
                           ),
+                          // SizedBox(
+                          //   height: AppBar().preferredSize.height * 1.5,
+                          // ),
 
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -137,7 +141,7 @@ class MoveFundsToLadderScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                CustomHomeAppBarWithProvider(
+                CustomHomeAppBarWithProviderNew(
                   backButton: true,
                   widthOfWidget: screenWidth,
                   backIndex:

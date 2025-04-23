@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 
 class ThemeScreen extends StatefulWidget {
   const ThemeScreen({super.key});
@@ -30,7 +31,8 @@ class _ThemeScreenState extends State<ThemeScreen> {
         child: Stack(
           children: [
             Padding(
-              padding: const EdgeInsets.only(top: 60.0),
+              // padding: const EdgeInsets.only(top: 60.0),
+              padding: const EdgeInsets.only(top: 45.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -122,7 +124,7 @@ class _ThemeScreenState extends State<ThemeScreen> {
                 ],
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProviderNew(backButton: true),
           ],
         ),
       ),

@@ -1187,6 +1187,8 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
                                     Text(
                                       (details[1].length < 16)
                                           ? details[1]
+                                          .toString()
+                                          .replaceAll("/", "\n/ ")
                                           : details[1]
                                           .toString()
                                           .replaceAll("/", "\n/ "),

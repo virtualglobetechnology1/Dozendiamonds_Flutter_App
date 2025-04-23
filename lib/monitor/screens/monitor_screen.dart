@@ -5,6 +5,7 @@ import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/services/num_formatting.dart';
@@ -69,7 +70,8 @@ class _MonitorScreenState extends State<MonitorScreen> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(top: 60.0),
+              // padding: const EdgeInsets.only(top: 60.0),
+              padding: const EdgeInsets.only(top: 45.0),
               child: SingleChildScrollView(
                 child: Center(
                   child: Container(
@@ -98,7 +100,7 @@ class _MonitorScreenState extends State<MonitorScreen> {
                 ),
               ),
             ),
-            CustomHomeAppBarWithProvider(
+            CustomHomeAppBarWithProviderNew(
                 backButton: false, leadingAction: _triggerDrawer),
           ],
         ),

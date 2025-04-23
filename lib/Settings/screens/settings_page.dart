@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 
 import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
 
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../depositories_verification/screens/depositories_verification_section.dart';
 import '../../formula_section/screens/formula_screen.dart';
 import '../../global/constants/shared_preferences_manager.dart';
@@ -378,7 +379,8 @@ class _SettingPageState extends State<SettingPage> {
                   color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
                   width: screenWidth == 0 ? null : screenWidth,
                   child: Padding(
-                    padding: const EdgeInsets.only(top: 60.0),
+                    // padding: const EdgeInsets.only(top: 60.0),
+                    padding: const EdgeInsets.only(top: 45.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -481,7 +483,7 @@ class _SettingPageState extends State<SettingPage> {
                   ),
                 ),
               ),
-              CustomHomeAppBarWithProvider(
+              CustomHomeAppBarWithProviderNew(
                 backButton: true,
                 widthOfWidget: screenWidth,
                 isForPop:

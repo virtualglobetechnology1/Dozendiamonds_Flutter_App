@@ -10,6 +10,7 @@ import 'package:dozen_diamond/create_ladder_easy/model/ladder_creation_tickers_r
 import 'package:provider/provider.dart';
 
 import '../../Settings/stateManagement/theme_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 
 class LadderCreationOptionScreen extends StatefulWidget {
   final int indexOfLadder;
@@ -356,15 +357,18 @@ class _LadderCreationOptionScreenState
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     SizedBox(
-                      height: AppBar().preferredSize.height * 1.2,
+                      height: 45,
                     ),
+                    // SizedBox(
+                    //   height: AppBar().preferredSize.height * 1.2,
+                    // ),
                     customLadderCreationOption(buildContext),
                   ],
                 ),
               ),
             ),
           ),
-          CustomHomeAppBarWithProvider(
+          CustomHomeAppBarWithProviderNew(
             backButton: true,
             isForPop: true,
           ),

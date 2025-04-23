@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 
 class AverageCostVsNOS extends StatefulWidget {
   const AverageCostVsNOS({super.key});
@@ -25,7 +26,7 @@ class _AverageCostVsNOSState extends State<AverageCostVsNOS> {
               ),
             ),
 
-            CustomHomeAppBarWithProvider(backButton: true, isForPop: true),
+            CustomHomeAppBarWithProviderNew(backButton: true, isForPop: true),
           ],
         ),
       ),

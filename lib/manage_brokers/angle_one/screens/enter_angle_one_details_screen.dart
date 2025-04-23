@@ -9,6 +9,7 @@ import '../../../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../../../global/functions/screenWidthRecoginzer.dart';
 import '../../../../global/widgets/my_text_field.dart';
+import '../../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 
 class EnterAngleOneDetailsScreen extends StatelessWidget {
 
@@ -34,8 +35,11 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        height: AppBar().preferredSize.height * 1.5,
+                        height: 45,
                       ),
+                      // SizedBox(
+                      //   height: AppBar().preferredSize.height * 1.5,
+                      // ),
 
                       Container(
                         margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
@@ -402,7 +406,7 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
               ),
 
 
-              CustomHomeAppBarWithProvider(
+              CustomHomeAppBarWithProviderNew(
                 backButton: true,
                 widthOfWidget: screenWidth,
                 isForPop:

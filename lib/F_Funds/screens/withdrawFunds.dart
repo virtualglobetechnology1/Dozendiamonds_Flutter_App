@@ -2,6 +2,7 @@ import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:flutter/material.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/constants/custom_colors_light.dart';
 
 class WithdrawFunds extends StatelessWidget {
@@ -73,7 +74,8 @@ class WithdrawFunds extends StatelessWidget {
         child: Stack(
           children: [
             Padding(
-              padding: const EdgeInsets.only(top: 60.0),
+              // padding: const EdgeInsets.only(top: 60.0),
+              padding: const EdgeInsets.only(top: 45.0),
               child: ListView(children: [
                 Container(
                   margin: const EdgeInsets.fromLTRB(20, 10, 0, 0),
@@ -211,7 +213,7 @@ class WithdrawFunds extends StatelessWidget {
                 ),
               ]),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProviderNew(backButton: true),
           ],
         ),
       ),

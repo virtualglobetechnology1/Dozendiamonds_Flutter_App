@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
+
 class AnalysisValueVsNumberOfStocks extends StatefulWidget {
   final AnalysisType userSelectedAnalysis;
   final String userSelectedStock;
@@ -304,8 +306,11 @@ class _AnalysisPriceVsNumberOfStocksState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        height: AppBar().preferredSize.height * 1.2,
+                        height: 45,
                       ),
+                      // SizedBox(
+                      //   height: AppBar().preferredSize.height * 1.2,
+                      // ),
                       Container(
                         margin:
                             EdgeInsets.symmetric(horizontal: 18, vertical: 5),
@@ -387,7 +392,7 @@ class _AnalysisPriceVsNumberOfStocksState
                 ),
               ),
             ),
-            CustomHomeAppBarWithProvider(
+            CustomHomeAppBarWithProviderNew(
               backButton: true,
               isForPop: true,
             ),

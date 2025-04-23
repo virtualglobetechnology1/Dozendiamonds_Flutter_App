@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
 import '../../global/models/http_api_exception.dart';
 import '../models/ExtraCashVsPriceDataResponse.dart';
@@ -304,8 +305,11 @@ class _AverageCostVsPriceState extends State<AverageCostVsPrice> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        height: AppBar().preferredSize.height * 1.2,
+                        height: 45,
                       ),
+                      // SizedBox(
+                      //   height: AppBar().preferredSize.height * 1.2,
+                      // ),
 
                       // SizedBox(
                       //   height: 20,
@@ -391,7 +395,7 @@ class _AverageCostVsPriceState extends State<AverageCostVsPrice> {
                 ),
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true, isForPop: true),
+            CustomHomeAppBarWithProviderNew(backButton: true, isForPop: true),
             // TopNavigation.TopBarNavigation(context),
           ],
         ),

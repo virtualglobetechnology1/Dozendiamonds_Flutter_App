@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -12,39 +13,45 @@ class DepositoriesVerificationSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
+    double screenWidth = screenWidthRecognizer(context);
     depositoriesVerificationProvider = Provider.of<DepositoriesVerificationProvider>(context, listen: true);
 
     return Padding(
       padding: const EdgeInsets.only(left: 15, right: 15.0),
       child: Column(
         children: [
-          Row(
-            children: [
-              Text(
-                TranslationKeys.cdslAndNsdlDepositoriesAuthenticationStatus,
-                style: GoogleFonts.poppins(
-                  fontSize: 17,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              children: [
+                Text(
+                  TranslationKeys.cdslAndNsdlDepositoriesAuthenticationStatus,
+                  style: GoogleFonts.poppins(
+                    fontSize: 17,
+                  ),
                 ),
-              ),
 
-              IconButton(
-                onPressed: () {
+                IconButton(
+                  onPressed: () {
 
-                },
-                icon: Icon(Icons.info_outline),
-                iconSize: 20,
-              )
-            ],
+                  },
+                  icon: Icon(Icons.info_outline),
+                  iconSize: 20,
+                )
+              ],
+            ),
           ),
 
 
-          Text(
-            (depositoriesVerificationProvider.depositoriesVerificationStatus == "not_authorized")
-                ?"you are not authorized with any of the depositories (CDSL or NSDL), please authorize your self and then try again, if you are already authorize click on the button below and check you authorization status"
-                :"Our system is checking your CDSL & NSDL authentication status. Please wait till we are checking your status",
-            style: GoogleFonts.poppins(
-              fontSize: 12,
+          Container(
+            width: screenWidth - 32,
+            child: Text(
+              (depositoriesVerificationProvider.depositoriesVerificationStatus == "not_authorized")
+                  ?"you are not authorized with any of the depositories (CDSL or NSDL), please authorize your self and then try again, if you are already authorize click on the button below and check you authorization status"
+                  :"Our system is checking your CDSL & NSDL authentication status. Please wait till we are checking your status",
+              style: GoogleFonts.poppins(
+                fontSize: 12,
+              ),
             ),
           ),
 

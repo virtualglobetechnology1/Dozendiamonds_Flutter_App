@@ -36,7 +36,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
     if(appConfigProvider.appConfigData.welcomeScreenData != null) {
       WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-        // welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
+        welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
       });
 
     }
