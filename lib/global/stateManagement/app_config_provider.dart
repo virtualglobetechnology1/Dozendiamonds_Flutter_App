@@ -34,49 +34,43 @@ class AppConfigProvider extends ChangeNotifier {
     int appBuildNumber = 0;
     bool forceUpdate = true;
 
-    if(Platform.isIOS) {
-      forceUpdate = appConfigData.iosForceUpdate ?? false;
-      updateUrl = appConfigData.iosUpdateUrl ?? "https://apps.apple.com/in/app/dozen-diamonds-kosh/id6739197055";
-      appBuildNumber = appConfigData.iosBuildNumber ?? 0;
+    if (Platform.isIOS) {
+      forceUpdate = appConfigData.data?.iosForceUpdate ?? false;
+      updateUrl = appConfigData.data?.iosUpdateUrl ??
+          "https://apps.apple.com/in/app/dozen-diamonds-kosh/id6739197055";
+      appBuildNumber = appConfigData.data?.iosBuildNumber ?? 0;
     } else {
-      forceUpdate = appConfigData.androidForceUpdate ?? false;
-      updateUrl = appConfigData.androidUpdateUrl ?? "https://play.google.com/store/apps/details?id=com.dozen_diamonds.kosh&hl=en";
-      appBuildNumber = appConfigData.androidBuildNumber ?? 0;
+      forceUpdate = appConfigData.data?.androidForceUpdate ?? false;
+      updateUrl = appConfigData.data?.androidUpdateUrl ??
+          "https://play.google.com/store/apps/details?id=com.dozen_diamonds.kosh&hl=en";
+      appBuildNumber = appConfigData.data?.androidBuildNumber ?? 0;
     }
 
     print(buildNumber);
     print(appBuildNumber);
 
-    if(buildNumber < appBuildNumber){
+    if (buildNumber < appBuildNumber) {
       Utility().showUpdate(context, forceUpdate.toString(), updateUrl);
     }
-
   }
 
   Future<bool> getAppConfig() async {
     print("inside getAppConfig");
     try {
-
-
-      AppConfigResponse? res =
-      await GlobalRestApiService().getAppConfig();
-
-
+      AppConfigResponse? res = await GlobalRestApiService().getAppConfig();
 
       appConfigData = res;
       print("below is dataddd");
-      print(appConfigData.logo?.ddUrl);
-      print(appConfigData.versionServer);
-      print(appConfigData.versionBackend);
-      print(appConfigData.versionFrontend);
-      print(appConfigData.iosUpdateUrl);
-      print(appConfigData.iosBuildNumber);
-      print(appConfigData.androidUpdateUrl);
-      print(appConfigData.androidBuildNumber);
-
+      print(appConfigData.data?.logo?.ddUrl);
+      print(appConfigData.data?.versionServer);
+      print(appConfigData.data?.versionBackend);
+      print(appConfigData.data?.versionFrontend);
+      print(appConfigData.data?.iosUpdateUrl);
+      print(appConfigData.data?.iosBuildNumber);
+      print(appConfigData.data?.androidUpdateUrl);
+      print(appConfigData.data?.androidBuildNumber);
 
       return true;
-
     } on HttpApiException catch (err) {
       print(err.errorSuggestion);
       print(err.errorTitle);
@@ -88,12 +82,9 @@ class AppConfigProvider extends ChangeNotifier {
   Future<bool> checkServerStatus() async {
     print("inside checkServerStatus");
     try {
-
-      bool res =
-      await GlobalRestApiService().checkServerStatus();
+      bool res = await GlobalRestApiService().checkServerStatus();
 
       return res;
-
     } on HttpApiException catch (err) {
       print(err.errorSuggestion);
       print(err.errorTitle);
@@ -101,5 +92,4 @@ class AppConfigProvider extends ChangeNotifier {
       return false;
     }
   }
-
 }

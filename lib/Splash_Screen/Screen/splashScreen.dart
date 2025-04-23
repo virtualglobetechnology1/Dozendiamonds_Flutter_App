@@ -54,7 +54,8 @@ class _SplashScreenState extends State<SplashScreen> {
   late WelcomeScreensProvider welcomeScreensProvider;
   late ConnectivityProvider connectivityProvider;
 
-  late NotificationProvider notificationProvider = Provider.of<NotificationProvider>(context);
+  late NotificationProvider notificationProvider =
+      Provider.of<NotificationProvider>(context);
 
   void initState() {
     super.initState();
@@ -83,10 +84,9 @@ class _SplashScreenState extends State<SplashScreen> {
       checkNavigation();
     });
 
-
-    if(kIsWeb == false){
-      notificationProvider = Provider.of<NotificationProvider>(context, listen: false);
-
+    if (kIsWeb == false) {
+      notificationProvider =
+          Provider.of<NotificationProvider>(context, listen: false);
     }
   }
 
@@ -97,7 +97,7 @@ class _SplashScreenState extends State<SplashScreen> {
     //     connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
     //     connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
     //     connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn)){
-    if(true){
+    if (true) {
       print("inside wifi");
 
       if (value == false) {
@@ -116,16 +116,14 @@ class _SplashScreenState extends State<SplashScreen> {
           // if(pinFocusNode.canRequestFocus){
           //   FocusScope.of(context).requestFocus(pinFocusNode);
           // }
-
         });
         await appConfigProvider.getAppConfig();
-        if(kIsWeb == false) {
-          if(appConfigProvider.appConfigData.welcomeScreenData != null) {
+        if (kIsWeb == false) {
+          if (appConfigProvider.appConfigData.data?.welcomeScreenData != null) {
             print("assigning welcomescreendata");
-            welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
-            setState(() {
-
-            });
+            welcomeScreensProvider.welcomeScreenData =
+                appConfigProvider.appConfigData.data!.welcomeScreenData!;
+            setState(() {});
           }
         }
         // if(appConfigProvider.appConfigData.welcomeScreenData != null) {
@@ -161,19 +159,14 @@ class _SplashScreenState extends State<SplashScreen> {
           // );
         });
       }
-
-
     } else {
-
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
           builder: (context) => NoInternetScreen(),
         ),
       );
-
     }
-
   }
 
   Future<void> callInitialApi() async {

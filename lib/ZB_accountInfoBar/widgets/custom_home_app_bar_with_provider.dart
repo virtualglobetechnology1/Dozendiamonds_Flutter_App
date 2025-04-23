@@ -220,9 +220,10 @@ class _CustomHomeAppBarWithProviderState
                     height: 5,
                   ),
                   Expanded(
-                    child: (appConfigProvider.appConfigData.logo?.ddUrl != null)
+                    child: (appConfigProvider.appConfigData.data?.logo?.ddUrl !=
+                            null)
                         ? Image.network(
-                            "${appConfigProvider.appConfigData.logo?.ddUrl ?? ""}",
+                            "${appConfigProvider.appConfigData.data?.logo?.ddUrl ?? ""}",
                             // "https://gratisography.com/wp-content/uploads/2024/10/gratisography-cool-cat-800x525.jpg",
                             headers: {
                               "Accept": "image/*",
@@ -253,7 +254,7 @@ class _CustomHomeAppBarWithProviderState
                     height: 2,
                   ),
                   Text(
-                    "v${appConfigProvider.appConfigData.versionFrontend ?? customHomeAppBarProvider.frontendVersion}.${appConfigProvider.appConfigData.versionBackend ?? customHomeAppBarProvider.backendVersion}.${appConfigProvider.appConfigData.versionServer ?? customHomeAppBarProvider.databaseVersion}",
+                    "v${appConfigProvider.appConfigData.data?.versionFrontend ?? customHomeAppBarProvider.frontendVersion}.${appConfigProvider.appConfigData.data?.versionBackend ?? customHomeAppBarProvider.backendVersion}.${appConfigProvider.appConfigData.data?.versionServer ?? customHomeAppBarProvider.databaseVersion}",
                     style: TextStyle(
                       color: (themeProvider.defaultTheme)
                           ? Colors.white

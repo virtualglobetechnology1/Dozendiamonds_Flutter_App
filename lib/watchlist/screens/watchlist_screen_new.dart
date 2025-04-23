@@ -195,7 +195,8 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                                     Expanded(
                                       child:
                                           // (watchlistProvider.watchList.isEmpty)
-                                          (webSocketServiceProvider.ddWatchlistStockList.isEmpty)
+                                          (webSocketServiceProvider
+                                                  .ddWatchlistStockList.isEmpty)
                                               ? buildEmptyWatchlistSection(
                                                   context, screenWidth)
                                               : buildWatchlistListSection(
@@ -266,7 +267,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
               fontFamily: 'Britanica',
               fontWeight: FontWeight.w400,
               fontSize: 18,
-              color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+              color: (themeProvider.defaultTheme)
+                  ? Colors.black
+                  : Color(0xfff0f0f0),
             ),
           ),
           Row(
@@ -281,7 +284,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                 child: Icon(
                   Icons.search,
                   size: 24,
-                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)
+                      ? Colors.black
+                      : Color(0xfff0f0f0),
                 ),
               ),
 
@@ -433,7 +438,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
   Widget buildStockCardFromWebSocket(
       BuildContext context, double screenWidth, int index) {
     return CustomContainer(
-      backgroundColor: (themeProvider.defaultTheme)?Colors.white:Color(0xff2c2c31).withOpacity(0.39),
+      backgroundColor: (themeProvider.defaultTheme)
+          ? Colors.white
+          : Color(0xff2c2c31).withOpacity(0.39),
       borderRadius: 0,
       padding: 0,
       margin: EdgeInsets.zero,
@@ -457,7 +464,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                       style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
                         fontSize: 16,
-                        color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                        color: (themeProvider.defaultTheme)
+                            ? Colors.black
+                            : Color(0xfff0f0f0),
                       ),
                     ),
                     CustomContainer(
@@ -491,7 +500,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                     style: GoogleFonts.poppins(
                       fontWeight: FontWeight.w400,
                       fontSize: 14,
-                      color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                      color: (themeProvider.defaultTheme)
+                          ? Colors.black
+                          : Color(0xfff0f0f0),
                     ),
                   ),
                 )
@@ -517,7 +528,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                                 style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w300,
                                   fontSize: 12,
-                                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                                  color: (themeProvider.defaultTheme)
+                                      ? Colors.black
+                                      : Color(0xfff0f0f0),
                                 ),
                               ),
                         Text(
@@ -533,7 +546,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w600,
                             fontSize: 16,
-                            color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                            color: (themeProvider.defaultTheme)
+                                ? Colors.black
+                                : Color(0xfff0f0f0),
                           ),
                         ),
                       ],
@@ -571,7 +586,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                                             "0.0") ??
                                         0) ==
                                     0)
-                                ? (themeProvider.defaultTheme)?Colors.black:Colors.white
+                                ? (themeProvider.defaultTheme)
+                                    ? Colors.black
+                                    : Colors.white
                                 : ((double.tryParse(webSocketServiceProvider
                                                     .ddWatchlistStockList[index]
                                                     .upDownPrice ??
@@ -612,7 +629,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                                             "0.0") ??
                                         0) ==
                                     0)
-                                ? (themeProvider.defaultTheme)?Colors.black:Colors.white
+                                ? (themeProvider.defaultTheme)
+                                    ? Colors.black
+                                    : Colors.white
                                 : ((double.tryParse(webSocketServiceProvider
                                                     .ddWatchlistStockList[index]
                                                     .upDownPercentage ??
@@ -623,14 +642,15 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                                     : Color(0xff00ff89),
                           ),
                         ),
-                        ((double.tryParse(webSocketServiceProvider
-                                            .ddWatchlistStockList[index]
-                                            .upDownPercentage ??
+                        ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ??
                                         "0.0") ??
                                     0) ==
                                 0)
                             ? Icon(Icons.horizontal_rule,
-                                color: (themeProvider.defaultTheme)?Colors.black:Colors.white, size: 12)
+                                color: (themeProvider.defaultTheme)
+                                    ? Colors.black
+                                    : Colors.white,
+                                size: 12)
                             : Icon(
                                 ((double.tryParse(webSocketServiceProvider
                                                     .ddWatchlistStockList[index]
@@ -640,12 +660,10 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                                         0)
                                     ? Icons.arrow_drop_down
                                     : Icons.arrow_drop_up,
-                                color: ((double.tryParse(
-                                                webSocketServiceProvider
-                                                        .ddWatchlistStockList[
-                                                            index]
-                                                        .upDownPercentage ??
-                                                    "0.0") ??
+                                color: ((double.tryParse(webSocketServiceProvider
+                                                    .ddWatchlistStockList[index]
+                                                    .upDownPercentage ??
+                                                "0.0") ??
                                             0) <
                                         0)
                                     ? Colors.redAccent //Color(0xffe21e00)
@@ -690,7 +708,8 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                     // Icons.add_circle_outline,
                     Icons.remove_circle_outline,
                     size: 18,
-                    color: Color(0xff808083), //Colors.grey, //Color(0xff1a94f2),
+                    color:
+                        Color(0xff808083), //Colors.grey, //Color(0xff1a94f2),
                   ),
                 )
               ],
@@ -1001,7 +1020,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
         labelText: '',
         onChanged: (String) {},
         isFilled: true,
-        fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Colors.transparent,
+        fillColor: (themeProvider.defaultTheme)
+            ? Color(0xffDADDE6)
+            : Colors.transparent,
       ),
     );
   }
@@ -1037,7 +1058,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
   Widget buildSearchStockCard(BuildContext context, double screenWidth,
       SearchedStockData stock, int index) {
     return CustomContainer(
-      backgroundColor: (themeProvider.defaultTheme)?Colors.white:Color(0xff2c2c31).withOpacity(0.39),
+      backgroundColor: (themeProvider.defaultTheme)
+          ? Colors.white
+          : Color(0xff2c2c31).withOpacity(0.39),
       borderRadius: 0,
       padding: 0,
       margin: EdgeInsets.zero,
@@ -1059,7 +1082,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                       style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
                         fontSize: 16,
-                        color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                        color: (themeProvider.defaultTheme)
+                            ? Colors.black
+                            : Color(0xfff0f0f0),
                       ),
                     ),
                     CustomContainer(
@@ -1089,7 +1114,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)
+                        ? Colors.black
+                        : Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1097,21 +1124,54 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
             Row(
               children: [
                 (webSocketServiceProvider.ddWatchlistStockList.any((item) =>
-                item.tickerId ==
-                    watchlistProvider
-                        .searchedStockList[index].tickerId) ||
-                    watchlistProvider.searchedStockList[index].isSelected!)
-                // (watchlistProvider.watchList.any((item) =>
-                //             item.wlTickerId ==
-                //             watchlistProvider
-                //                 .searchedStockList[index].tickerId) ||
-                //         watchlistProvider.searchedStockList[index].isSelected!)
-                    ? Icon(
-                        // Icons.add_circle_outline,
-                        // Icons.check_circle_outline,
-                        Icons.bookmark,
-                        size: 22,
-                        color: Color(0xff1a94f2),
+                            item.tickerId ==
+                            watchlistProvider
+                                .searchedStockList[index].tickerId) ||
+                        watchlistProvider.searchedStockList[index].isSelected!)
+                    // (watchlistProvider.watchList.any((item) =>
+                    //             item.wlTickerId ==
+                    //             watchlistProvider
+                    //                 .searchedStockList[index].tickerId) ||
+                    //         watchlistProvider.searchedStockList[index].isSelected!)
+                    ? InkWell(
+                        onTap: () async {
+                          print("tap");
+                          print(watchlistProvider.isButtonClicked);
+                          if (!watchlistProvider.isButtonClicked) {
+                            watchlistProvider.isButtonClicked = true;
+                            // await searchProvider
+                            //     .updateSelectedStockListNew(
+                            //     index, context);
+                            Map<String, dynamic> messageData = {
+                              "add": false,
+                              "tickerIds": [
+                                watchlistProvider
+                                        .searchedStockList[index].tickerId ??
+                                    0
+                              ]
+                            };
+
+                            webSocketServiceProvider.sendMessage(messageData);
+                            watchlistProvider.isButtonClicked = false;
+                            // List<SelectedTickerModel> selectedStock = [SelectedTickerModel(
+                            //     ssTickerId: watchlistProvider
+                            //         .searchedStockList[index].tickerId?? 0
+                            // )];
+                            // await watchlistProvider
+                            //     .addToWatchlist(selectedStock);
+                            // watchlistProvider.searchedStockList[index].isSelected = true;
+                            // await watchlistProvider.fetchWatchList();
+                            // await webSocketServiceProvider.disconnect();
+                            // await webSocketServiceProvider.connect();
+                          }
+                        },
+                        child: Icon(
+                          // Icons.add_circle_outline,
+                          // Icons.check_circle_outline,
+                          Icons.bookmark,
+                          size: 22,
+                          color: Color(0xff1a94f2),
+                        ),
                       )
                     : InkWell(
                         onTap: () async {
