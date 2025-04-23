@@ -3,6 +3,7 @@ import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
 import '../../ZH_analysis/models/sort_toggle_button.dart';
@@ -525,8 +526,11 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        height: AppBar().preferredSize.height * 1.2,
+                        height: 45,
                       ),
+                      // SizedBox(
+                      //   height: AppBar().preferredSize.height * 1.2,
+                      // ),
                       Container(
                         margin:
                             EdgeInsets.symmetric(horizontal: 18, vertical: 5),
@@ -578,7 +582,7 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                 ),
               ),
             ),
-            CustomHomeAppBarWithProvider(
+            CustomHomeAppBarWithProviderNew(
               backButton: true,
               widthOfWidget: screenWidth,
               isForPop: true,

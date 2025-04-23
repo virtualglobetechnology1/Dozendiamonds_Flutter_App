@@ -4,6 +4,7 @@ import 'package:dozen_diamond/run_revert/stateManagement/runRevertProvider.dart'
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/widgets/custom_container.dart';
 
 class RunRevertScreen extends StatefulWidget {
@@ -29,7 +30,8 @@ class _RunRevertScreenState extends State<RunRevertScreen> {
                 child: Container(
                   width: screenWidth,
                   child: Padding(
-                      padding: const EdgeInsets.only(top: 70.0, right: 8),
+                      // padding: const EdgeInsets.only(top: 70.0, right: 8),
+                      padding: const EdgeInsets.only(top: 55.0, right: 8),
                       child: SizedBox(
                           height: MediaQuery.of(context).size.height * 0.8,
                           child: SingleChildScrollView(
@@ -111,7 +113,7 @@ class _RunRevertScreenState extends State<RunRevertScreen> {
                   // ),
                 ),
               ),
-              CustomHomeAppBarWithProvider(
+              CustomHomeAppBarWithProviderNew(
                 backButton: true,
                 widthOfWidget: screenWidth,
                 isForPop: true,

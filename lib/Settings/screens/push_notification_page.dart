@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 
 class PushNotificationPage extends StatefulWidget {
   const PushNotificationPage({super.key});
@@ -178,7 +179,8 @@ class _PushNotificationPageState extends State<PushNotificationPage> {
         child: Stack(
           children: [
             Padding(
-              padding: const EdgeInsets.only(top: 60.0),
+              // padding: const EdgeInsets.only(top: 60.0),
+              padding: const EdgeInsets.only(top: 45.0),
               child: ListView(
                 // crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -233,7 +235,7 @@ class _PushNotificationPageState extends State<PushNotificationPage> {
                 ],
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProviderNew(backButton: true),
           ],
         ),
       ),

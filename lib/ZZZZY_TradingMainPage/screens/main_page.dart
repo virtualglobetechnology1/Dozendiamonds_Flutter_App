@@ -21,6 +21,7 @@ import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../AD_Orders/screens/hidden_order_tab.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
 import '../../AB_ladder/widgets/ladder_csv_confirm_dialog.dart';
 import '../../AD_orders/widgets/order_csv_confirm_dialog.dart';
@@ -1638,7 +1639,8 @@ class _MainPageState extends State<MainPage>
               child: Stack(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: 60.0),
+                    // padding: const EdgeInsets.only(top: 60.0),
+                    padding: const EdgeInsets.only(top: 45.0),
                     child: Center(
                       child: Container(
                         color: (themeProvider.defaultTheme)
@@ -1745,7 +1747,7 @@ class _MainPageState extends State<MainPage>
                   ),
                   if (widget.enableBackButton == false &&
                       widget.enableMenuButton == true)
-                    CustomHomeAppBarWithProvider(
+                    CustomHomeAppBarWithProviderNew(
                       backButton: false,
                       leadingAction:
                       _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
@@ -1767,7 +1769,8 @@ class _MainPageState extends State<MainPage>
               child: Stack(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: 60.0),
+                    // padding: const EdgeInsets.only(top: 60.0),
+                    padding: const EdgeInsets.only(top: 45.0),
                     child: Center(
                       child: Container(
                         color: (themeProvider.defaultTheme)
@@ -1874,7 +1877,7 @@ class _MainPageState extends State<MainPage>
                   ),
                   if (widget.enableBackButton == false &&
                       widget.enableMenuButton == true)
-                    CustomHomeAppBarWithProvider(
+                    CustomHomeAppBarWithProviderNew(
                       backButton: false,
                       leadingAction:
                           _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
@@ -1892,7 +1895,7 @@ class _MainPageState extends State<MainPage>
     return Stack(
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 70.0),
+          padding: const EdgeInsets.only(top: 55.0),
           child: Column(
             children: [
               Container(
@@ -2012,7 +2015,7 @@ class _MainPageState extends State<MainPage>
           ),
         ),
         if (widget.enableBackButton == false && widget.enableMenuButton == true)
-          CustomHomeAppBarWithProvider(
+          CustomHomeAppBarWithProviderNew(
             backButton: false,
             leadingAction:
                 _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.

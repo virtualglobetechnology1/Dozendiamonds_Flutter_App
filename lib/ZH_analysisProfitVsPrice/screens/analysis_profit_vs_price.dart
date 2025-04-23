@@ -6,11 +6,13 @@ import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
 import '../../global/widgets/info_icon_display.dart';
@@ -523,39 +525,38 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(
-                      height: AppBar().preferredSize.height * 1.2,
+                      height: 45,
                     ),
+                    // SizedBox(
+                    //   height: AppBar().preferredSize.height * 1.2,
+                    // ),
                     Container(
                       margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: Row(
-                              children: [
-                                Text(
-                                  "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                  ),
-                                ),
-
-                                SizedBox(
-                                  width: 27,
-                                  height: 27,
-                                  child: InfoIconDisplay().infoIconDisplay(
-                                    context,
-                                    widget.userSelectedAnalysis.itemString!,
-                                    widget.userSelectedAnalysis.itemDescription!,
-                                    color: (themeProvider.defaultTheme)
-                                        ? Colors.black
-                                        : Colors.white,
-                                  ),
-                                )
-                              ],
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          children: [
+                            Text(
+                              "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+                              style: GoogleFonts.poppins(
+                                fontSize: 18,
+                              ),
                             ),
-                          ),
-                        ],
+
+                            SizedBox(
+                              width: 27,
+                              height: 27,
+                              child: InfoIconDisplay().infoIconDisplay(
+                                context,
+                                widget.userSelectedAnalysis.itemString!,
+                                widget.userSelectedAnalysis.itemDescription!,
+                                color: (themeProvider.defaultTheme)
+                                    ? Colors.black
+                                    : Colors.white,
+                              ),
+                            )
+                          ],
+                        ),
                       ),
                     ),
                     SizedBox(
@@ -643,7 +644,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
                 ),
               )),
             ),
-            CustomHomeAppBarWithProvider(
+            CustomHomeAppBarWithProviderNew(
               backButton: true,
               widthOfWidget: screenWidth,
               isForPop:

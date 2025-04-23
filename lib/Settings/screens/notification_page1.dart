@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/Settings/screens/push_notification_page.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../settings/models/settings_content_model.dart';
 import 'package:flutter/material.dart';
 
@@ -112,7 +113,8 @@ class _NotificationPage1State extends State<NotificationPage1> {
         child: Stack(
           children: [
             Padding(
-              padding: const EdgeInsets.only(top: 60.0),
+              // padding: const EdgeInsets.only(top: 60.0),
+              padding: const EdgeInsets.only(top: 45.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -133,7 +135,7 @@ class _NotificationPage1State extends State<NotificationPage1> {
                 ],
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProviderNew(backButton: true),
           ],
         ),
       ),

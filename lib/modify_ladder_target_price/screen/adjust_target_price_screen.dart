@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/services/num_formatting.dart';
@@ -58,8 +59,11 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SizedBox(
-                            height: AppBar().preferredSize.height * 1.5,
+                            height: 45,
                           ),
+                          // SizedBox(
+                          //   height: AppBar().preferredSize.height * 1.5,
+                          // ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -132,7 +136,7 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                CustomHomeAppBarWithProvider(
+                CustomHomeAppBarWithProviderNew(
                   backButton: true,
                   widthOfWidget: screenWidth,
                   backIndex:
