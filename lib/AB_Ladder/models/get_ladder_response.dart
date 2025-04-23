@@ -98,44 +98,45 @@ class LadderData implements ApiRequestResponse {
   int? timeToRecoverInMonth = 0;
   int? noOfTradesPerMonth = 0;
   double? amountAlreadyRecovered = 0.0;
-
-  LadderData({
-    this.ladId,
-    this.ladUserId,
-    this.ladDefinitionId,
-    this.ladPositionId,
-    this.ladTicker,
-    this.ladName,
-    this.ladStatus,
-    this.ladTickerId,
-    this.ladExchange,
-    this.ladTradingMode,
-    this.ladCashAllocated = 0.0,
-    this.ladStepSize = 0.0,
-    this.ladCashGain = 0.0,
-    this.ladCashLeft = 0.0,
-    this.ladLastTradePrice = 0.0,
-    this.ladLastTradeOrderPrice = 0.0,
-    this.ladMinimumPrice = 0.0,
-    this.ladExtraCashGenerated = 0.0,
-    this.ladRealizedProfit = 0.0,
-    this.ladInitialBuyQuantity = 0,
-    this.ladDefaultBuySellQuantity = 0,
-    this.ladTargetPrice = 0.0,
-    this.ladNumOfStepsAbove = 0,
-    this.ladNumOfStepsBelow = 0,
-    this.ladCashNeeded = 0.0,
-    this.ladInitialBuyPrice = 0.0,
-    this.ladCurrentQuantity = 0,
-    this.ladInitialBuyExecuted,
-    this.ladRecentTradeId,
-    this.ladReinvestExtraCash,
-    this.noFollowup = false,
-
-    this.timeToRecoverInMonth = 0,
-    this.noOfTradesPerMonth = 0,
-    this.amountAlreadyRecovered = 0.0,
-  });
+  int? ladExecutedOrders;
+  int? ladOpenOrders;
+  LadderData(
+      {this.ladId,
+      this.ladUserId,
+      this.ladDefinitionId,
+      this.ladPositionId,
+      this.ladTicker,
+      this.ladName,
+      this.ladStatus,
+      this.ladTickerId,
+      this.ladExchange,
+      this.ladTradingMode,
+      this.ladCashAllocated = 0.0,
+      this.ladStepSize = 0.0,
+      this.ladCashGain = 0.0,
+      this.ladCashLeft = 0.0,
+      this.ladLastTradePrice = 0.0,
+      this.ladLastTradeOrderPrice = 0.0,
+      this.ladMinimumPrice = 0.0,
+      this.ladExtraCashGenerated = 0.0,
+      this.ladRealizedProfit = 0.0,
+      this.ladInitialBuyQuantity = 0,
+      this.ladDefaultBuySellQuantity = 0,
+      this.ladTargetPrice = 0.0,
+      this.ladNumOfStepsAbove = 0,
+      this.ladNumOfStepsBelow = 0,
+      this.ladCashNeeded = 0.0,
+      this.ladInitialBuyPrice = 0.0,
+      this.ladCurrentQuantity = 0,
+      this.ladInitialBuyExecuted,
+      this.ladRecentTradeId,
+      this.ladReinvestExtraCash,
+      this.noFollowup = false,
+      this.timeToRecoverInMonth = 0,
+      this.noOfTradesPerMonth = 0,
+      this.amountAlreadyRecovered = 0.0,
+      this.ladExecutedOrders = 0,
+      this.ladOpenOrders = 0});
   @override
   LadderData fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];
@@ -166,7 +167,9 @@ class LadderData implements ApiRequestResponse {
     ladInitialBuyQuantity = json['lad_initial_buy_quantity'];
     ladDefaultBuySellQuantity = json['lad_default_buy_sell_quantity'];
     ladTargetPrice = double.tryParse(json['lad_target_price'] ?? "0.0") ?? 0.0;
-    ladNumOfStepsAbove = double.tryParse(json['lad_num_of_steps_above'].toString() ?? "0") ?? 0.0;
+    ladNumOfStepsAbove =
+        double.tryParse(json['lad_num_of_steps_above'].toString() ?? "0") ??
+            0.0;
     ladNumOfStepsBelow = json['lad_num_of_steps_below'];
     ladCashNeeded = double.tryParse(json['lad_cash_needed'] ?? "0.0") ?? 0.0;
     ladInitialBuyPrice =
@@ -175,6 +178,8 @@ class LadderData implements ApiRequestResponse {
     ladInitialBuyExecuted = json['lad_initial_buy_executed'];
     ladRecentTradeId = json['lad_recent_trade_id'];
     ladReinvestExtraCash = json['lad_reinvest_extra_cash'];
+    ladExecutedOrders = json['lad_executed_orders'];
+    ladOpenOrders = json['lad_open_orders'];
     // noFollowup = json['no_followup'] ?? false;
     noFollowup = (json['order_follow_up'] == "NO_FOLLOW_UP") ? true : false;
 
@@ -224,6 +229,8 @@ class LadderData implements ApiRequestResponse {
     data['lad_recent_trade_id'] = this.ladRecentTradeId;
     data['lad_reinvest_extra_cash'] = this.ladReinvestExtraCash;
     data['no_followup'] = this.noFollowup;
+    data['lad_open_orders'] = this.ladOpenOrders;
+    data['lad_executed_orders'] = this.ladExecutedOrders;
 
     data['time_to_recover_in_month'] = this.timeToRecoverInMonth;
     data['no_of_trades_per_month'] = this.noOfTradesPerMonth;
@@ -232,7 +239,3 @@ class LadderData implements ApiRequestResponse {
     return data;
   }
 }
-
-
-
-

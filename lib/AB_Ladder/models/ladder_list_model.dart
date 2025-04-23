@@ -49,6 +49,8 @@ class Ladder {
   final int ladInitialBuyExecuted;
   final int? ladRecentTradeId;
   bool noFollowup = false;
+  int? ladExecutedOrders = 0;
+  int? ladOpenOrders = 0;
 
   int? timeToRecoverInMonth = 0;
   int? noOfTradesPerMonth = 0;
@@ -90,7 +92,8 @@ class Ladder {
     required this.ladInitialBuyExecuted,
     this.ladRecentTradeId,
     this.noFollowup = false,
-
+    this.ladExecutedOrders = 0,
+    this.ladOpenOrders = 0,
     this.timeToRecoverInMonth = 0,
     this.noOfTradesPerMonth = 0,
     this.amountAlreadyRecovered = 0.0,

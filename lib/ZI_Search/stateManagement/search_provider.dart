@@ -246,7 +246,8 @@ class SearchProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void updateSectorTickerWatchlist(int index, bool isStockSelected, String wlId) {
+  void updateSectorTickerWatchlist(
+      int index, bool isStockSelected, String wlId) {
     print("here is the index value $index");
     sectorTickerList[index].isAddedToWatchList = isStockSelected;
     // sectorTickerList[index].wlId = wlId;
@@ -314,7 +315,7 @@ class SearchProvider extends ChangeNotifier {
       watchList.clear();
 
       WatchListDataResponse? res =
-      await WatchlistRestApiService().fetchWatchList();
+          await WatchlistRestApiService().fetchWatchList();
 
       if (res.message!.toLowerCase() == "success") {
         watchList = res.data ?? [];
@@ -363,7 +364,8 @@ class SearchProvider extends ChangeNotifier {
     try {
       BuySellProvider _buySellProvider =
           Provider.of<BuySellProvider>(context, listen: false);
-      await _buySellProvider.getHistoricalDataOfStock(stockName);
+      await _buySellProvider.getHistoricalDataOfStock(stockName,
+          checkHistorical: true);
       print("await statment is executed");
       return true;
     } on HttpApiException catch (err) {

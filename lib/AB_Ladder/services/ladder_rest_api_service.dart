@@ -245,6 +245,60 @@ class LadderRestApiService {
     }
   }
 
+  Future<StockHistoricalDataResponse?> checkStockHistoricalData(
+      StockHistoricalDataRequest stockData) async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl_v2$userId/past-data-check");
+      var payload = json.encode(stockData.toJson());
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+      print("below is historical data fetch response");
+      print(url);
+      print(payload);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return StockHistoricalDataResponse()
+            .fromJson(jsonDecode(response.body));
+      } else {
+        print("in else part");
+        if (kDebugMode || kIsWeb) {
+          return LadderRestApiServiceDummyData()
+              .loadLadderRestApiServiceDummyData(
+                  stockName: stockData.symbolName!);
+        } else {
+          throw HttpApiException(errorCode: 404);
+        }
+      }
+    } on HttpApiException catch (e) {
+      print("Couldn't find the post 😱");
+
+      if ((kDebugMode || kIsWeb) && e.errorCode != 404) {
+        return LadderRestApiServiceDummyData()
+            .loadLadderRestApiServiceDummyData(
+                stockName: stockData.symbolName!);
+      } else {
+        throw e;
+      }
+    } catch (e) {
+      if (kDebugMode || kIsWeb) {
+        return LadderRestApiServiceDummyData()
+            .loadLadderRestApiServiceDummyData(
+                stockName: stockData.symbolName!);
+      } else {
+        throw e;
+      }
+    }
+  }
+
   Future<StockHistoricalDataResponse?> getStockHistoricalData(
       StockHistoricalDataRequest stockData) async {
     try {

@@ -32,7 +32,6 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../authentication/stateManagement/authenticationProvider.dart';
 import '../../broker_info/stateManagement/broker_info_provider.dart';
-import '../../change_base_url/change_base_url_screen.dart';
 import '../../create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import '../../depositories_verification/stateManagement/depositories_verification_provider.dart';
 import '../../global/services/stock_price_listener.dart';
@@ -90,7 +89,7 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  if(kIsWeb == false) {
+  if (kIsWeb == false) {
     WidgetsFlutterBinding.ensureInitialized();
     await Firebase.initializeApp(); // Initialize Firebase
     // FacebookSdk.sdkInitialize();
@@ -198,13 +197,15 @@ class _MyAppState extends State<MyApp> {
             value: WelcomeScreensProvider(navigatorKey)),
         ChangeNotifierProvider.value(
             value: AuthenticationProvider(navigatorKey)),
-
         ChangeNotifierProvider(create: (_) => NotificationProvider()),
         ChangeNotifierProvider(create: (_) => ConnectivityProvider()),
         ChangeNotifierProvider(create: (_) => ProgressProvider()),
-        ChangeNotifierProvider(create: (_) => DepositoriesVerificationProvider(navigatorKey)),
+        ChangeNotifierProvider(
+            create: (_) => DepositoriesVerificationProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => AuthProvider(navigatorKey)),
-        ChangeNotifierProvider(create: (_) => QuestionnaireProvider(navigatorKey)..loadQuestions()),
+        ChangeNotifierProvider(
+            create: (_) =>
+                QuestionnaireProvider(navigatorKey)..loadQuestions()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(
