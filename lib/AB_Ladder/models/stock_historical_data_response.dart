@@ -16,12 +16,14 @@ class StockHistoricalDataResponse implements ApiRequestResponse {
     success = json['Success'] != null
         ? new Success().fromJson(json['Success'])
         : null;
-    totalCount = json['totalCount'];
+    totalCount = json['totalCount'] ?? 0;
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
         data!.add(new Data().fromJson(v));
       });
+    }else{
+      data = [];
     }
     return this;
   }
