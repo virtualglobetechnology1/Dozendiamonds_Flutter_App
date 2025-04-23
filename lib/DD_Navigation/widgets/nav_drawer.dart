@@ -131,7 +131,6 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         color: Colors.white,
                       ),
                     ),
-
                     SizedBox(
                       width: 1,
                     )
@@ -321,42 +320,44 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                 ],
 
-                // (appConfigProvider.appConfigData.dematInfoEnableDrawer! ==
+                // (appConfigProvider.appConfigData.data?.dematInfoEnableDrawer! ==
                 (false)
                     ? Container()
                     : InkWell(
-                  onTap: () {
-                    Navigator.of(context).pop();
+                        onTap: () {
+                          Navigator.of(context).pop();
 
-                    _navigationProvider.previousSelectedIndex = _navigationProvider.selectedIndex;
-                    _navigationProvider.selectedIndex = 23;
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: value.defaultTheme
-                          ? Colors.white
-                          : Color(0xFF15181F),
-                    ),
-                    child: ListTile(
-                      leading: Icon(
-                        Icons.question_mark,
-                        color: value.defaultTheme
-                            ? Colors.black
-                            : Colors.white70,
-                      ),
-                      title: Text(
-                        "Questionnaire",
-                        style: TextStyle(
-                            fontSize: 15,
+                          _navigationProvider.previousSelectedIndex =
+                              _navigationProvider.selectedIndex;
+                          _navigationProvider.selectedIndex = 23;
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
                             color: value.defaultTheme
-                                ? Colors.black
-                                : Colors.white),
+                                ? Colors.white
+                                : Color(0xFF15181F),
+                          ),
+                          child: ListTile(
+                            leading: Icon(
+                              Icons.question_mark,
+                              color: value.defaultTheme
+                                  ? Colors.black
+                                  : Colors.white70,
+                            ),
+                            title: Text(
+                              "Questionnaire",
+                              style: TextStyle(
+                                  fontSize: 15,
+                                  color: value.defaultTheme
+                                      ? Colors.black
+                                      : Colors.white),
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                ),
 
-                (appConfigProvider.appConfigData.addFundsEnableDrawer! == false)
+                (appConfigProvider.appConfigData.data?.addFundsEnableDrawer! ==
+                        false)
                     ? Container()
                     : Container(
                         decoration: BoxDecoration(
@@ -386,7 +387,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         ),
                       ),
 
-                (appConfigProvider.appConfigData.createLadderEnableDrawer! ==
+                (appConfigProvider
+                            .appConfigData.data?.createLadderEnableDrawer! ==
                         false)
                     ? Container()
                     : Container(
@@ -418,7 +420,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         ),
                       ),
 
-                (appConfigProvider.appConfigData.tradeEnableDrawer! == false)
+                (appConfigProvider.appConfigData.data?.tradeEnableDrawer! ==
+                        false)
                     ? Container()
                     : Container(
                         decoration: BoxDecoration(
@@ -449,7 +452,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         ),
                       ),
 
-                (appConfigProvider.appConfigData.analyticsEnableDrawer! ==
+                (appConfigProvider.appConfigData.data?.analyticsEnableDrawer! ==
                         false)
                     ? Container()
                     : Container(
@@ -481,7 +484,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         ),
                       ),
 
-                (appConfigProvider.appConfigData.dematInfoEnableDrawer! ==
+                (appConfigProvider.appConfigData.data?.dematInfoEnableDrawer! ==
                         false)
                     ? Container()
                     : InkWell(
@@ -518,7 +521,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         ),
                       ),
 
-                (appConfigProvider.appConfigData.monitorEnableDrawer! == false)
+                (appConfigProvider.appConfigData.data?.monitorEnableDrawer! ==
+                        false)
                     ? Container()
                     : InkWell(
                         onTap: () {
@@ -551,7 +555,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         ),
                       ),
 
-                (appConfigProvider.appConfigData.strategiesEnableDrawer! ==
+                (appConfigProvider
+                            .appConfigData.data?.strategiesEnableDrawer! ==
                         false)
                     ? Container()
                     : InkWell(
@@ -586,7 +591,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         ),
                       ),
 
-                (appConfigProvider.appConfigData.settingsEnableDrawer! == false)
+                (appConfigProvider.appConfigData.data?.settingsEnableDrawer! ==
+                        false)
                     ? Container()
                     : InkWell(
                         onTap: () {
@@ -622,7 +628,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         ),
                       ),
 
-                (appConfigProvider.appConfigData
+                (appConfigProvider.appConfigData.data!
                             .resetCompleteSimulationEnableDrawer! ==
                         false)
                     ? Container()
@@ -664,7 +670,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         ),
                       ),
 
-                // (appConfigProvider.appConfigData.resetCompleteSimulationEnableDrawer! == false)
+                // (appConfigProvider.appConfigData.data?.resetCompleteSimulationEnableDrawer! == false)
                 //     ?Container()
                 //     :Container(
                 //   decoration: BoxDecoration(
@@ -696,7 +702,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 //   ),
                 // ),
 
-                (appConfigProvider.appConfigData
+                (appConfigProvider.appConfigData.data!
                             .resetCompleteSimulationEnableDrawer! ==
                         false)
                     ? Container()
@@ -757,19 +763,18 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                 ),
 
-
-
                 Container(
                   decoration: BoxDecoration(
                     color:
-                    value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
                   ),
                   child: ListTile(
                     onTap: () {
                       showDialog(
                         barrierDismissible: true,
                         context: context,
-                        builder: (context) => contactCustomerSupportDialog(context),
+                        builder: (context) =>
+                            contactCustomerSupportDialog(context),
                       );
                     },
                     leading: Icon(
@@ -781,12 +786,13 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       style: TextStyle(
                           fontSize: 15,
                           color:
-                          value.defaultTheme ? Colors.black : Colors.white),
+                              value.defaultTheme ? Colors.black : Colors.white),
                     ),
                   ),
                 ),
 
-                (appConfigProvider.appConfigData.logoutEnableDrawer! == false)
+                (appConfigProvider.appConfigData.data?.logoutEnableDrawer! ==
+                        false)
                     ? Container()
                     : Container(
                         decoration: BoxDecoration(
@@ -1001,9 +1007,11 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 MyTextField(
                     isFilled: true,
                     fillColor: (themeProvider.defaultTheme)
-                        ?Color(0xffCACAD3):Color(0xff2c2c31),
+                        ? Color(0xffCACAD3)
+                        : Color(0xff2c2c31),
                     borderColor: (themeProvider.defaultTheme)
-                        ?Color(0xffCACAD3):Color(0xff2c2c31),
+                        ? Color(0xffCACAD3)
+                        : Color(0xff2c2c31),
                     elevation: 0,
                     isLabelEnabled: false,
                     controller: settingProvider.subjectTextEditingController,
@@ -1023,9 +1031,11 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     controller: settingProvider.messageTextEditingController,
                     isFilled: true,
                     fillColor: (themeProvider.defaultTheme)
-                        ?Color(0xffCACAD3):Color(0xff2c2c31),
+                        ? Color(0xffCACAD3)
+                        : Color(0xff2c2c31),
                     borderColor: (themeProvider.defaultTheme)
-                        ?Color(0xffCACAD3):Color(0xff2c2c31),
+                        ? Color(0xffCACAD3)
+                        : Color(0xff2c2c31),
                     elevation: 0,
                     isLabelEnabled: false,
                     borderWidth: 1,
@@ -1053,10 +1063,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       },
                       child: Text(
                         'Cancel',
-                        style: TextStyle(
-                            fontSize: 16,
-                          color: Colors.black
-                        ),
+                        style: TextStyle(fontSize: 16, color: Colors.black),
                       ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.red,
@@ -1070,15 +1077,15 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     child: ElevatedButton(
                       onPressed: () async {
                         if (settingProvider.subjectTextEditingController.text !=
-                            "" &&
+                                "" &&
                             settingProvider.messageTextEditingController.text !=
                                 "") {
                           final value =
-                          await settingProvider.sendContactSupportMain(
-                              settingProvider
-                                  .subjectTextEditingController.text,
-                              settingProvider
-                                  .messageTextEditingController.text);
+                              await settingProvider.sendContactSupportMain(
+                                  settingProvider
+                                      .subjectTextEditingController.text,
+                                  settingProvider
+                                      .messageTextEditingController.text);
 
                           if (value == "true") {
                             Navigator.pop(context);
@@ -1103,13 +1110,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                           );
                         }
                       },
-                      child: Text(
-                          'Send',
-                          style: TextStyle(
-                              fontSize: 16,
-                            color: Colors.black
-                          )
-                      ),
+                      child: Text('Send',
+                          style: TextStyle(fontSize: 16, color: Colors.black)),
                       style: ElevatedButton.styleFrom(
                         side: BorderSide(color: Colors.blue),
                       ),

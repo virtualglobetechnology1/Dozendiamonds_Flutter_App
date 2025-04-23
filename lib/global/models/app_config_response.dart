@@ -1,6 +1,30 @@
 import '../../welcome_screens/models/welcome_screen_data.dart';
 
 class AppConfigResponse {
+  bool? status;
+  String? message;
+  Data? data;
+
+  AppConfigResponse({this.status, this.message, this.data});
+
+  AppConfigResponse.fromJson(Map<String, dynamic> json) {
+    status = json['status'];
+    message = json['message'];
+    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['status'] = this.status;
+    data['message'] = this.message;
+    if (this.data != null) {
+      data['data'] = this.data!.toJson();
+    }
+    return data;
+  }
+}
+
+class Data {
   String? appName;
   String? versionFrontend;
   String? versionBackend;
@@ -40,7 +64,6 @@ class AppConfigResponse {
   ApiConfig? apiConfig;
   BuildInfo? buildInfo;
 
-
   bool? androidForceUpdate;
   int? androidBuildNumber;
   String? androidUpdateUrl;
@@ -50,57 +73,51 @@ class AppConfigResponse {
 
   List<WelcomeScreenData>? welcomeScreenData;
 
-  AppConfigResponse(
-      {this.appName,
-        this.versionFrontend,
-        this.versionBackend,
-        this.versionServer,
-        this.logo,
-        this.subscriptionEnable = true,
-        this.realTradingEnable = true,
+  Data({
+    this.appName,
+    this.versionFrontend,
+    this.versionBackend,
+    this.versionServer,
+    this.logo,
+    this.subscriptionEnable = true,
+    this.realTradingEnable = true,
+    this.addFundsEnableDrawer = true,
+    this.createLadderEnableDrawer = true,
+    this.tradeEnableDrawer = true,
+    this.analyticsEnableDrawer = true,
+    this.dematInfoEnableDrawer = true,
+    this.monitorEnableDrawer = true,
+    this.strategiesEnableDrawer = true,
+    this.settingsEnableDrawer = true,
+    this.resetCompleteSimulationEnableDrawer = true,
+    this.logoutEnableDrawer = true,
+    this.kycEnable = true,
+    this.themeEnable = true,
+    this.tradingOptionEnable = true,
+    this.countryOptionEnable = true,
+    this.ladderOptionEnable = true,
+    this.manageBrokersEnable = true,
+    this.contactCustomerSupportEnable = true,
+    this.formulaEnable = true,
+    this.addFundsEnableBottomNavBar = true,
+    this.createLadderEnableBottomNavBar = true,
+    this.watchlistEnableBottomNavBar = true,
+    this.tradeEnableBottomNavBar = true,
+    this.analyticsEnableBottomNavBar = true,
+    this.developer,
+    this.features,
+    this.apiConfig,
+    this.buildInfo,
+    this.androidForceUpdate,
+    this.androidBuildNumber,
+    this.androidUpdateUrl,
+    this.iosForceUpdate,
+    this.iosBuildNumber,
+    this.iosUpdateUrl,
+    this.welcomeScreenData,
+  });
 
-        this.addFundsEnableDrawer = true,
-        this.createLadderEnableDrawer = true,
-        this.tradeEnableDrawer = true,
-        this.analyticsEnableDrawer = true,
-        this.dematInfoEnableDrawer = true,
-        this.monitorEnableDrawer = true,
-        this.strategiesEnableDrawer = true,
-        this.settingsEnableDrawer = true,
-        this.resetCompleteSimulationEnableDrawer = true,
-        this.logoutEnableDrawer = true,
-        this.kycEnable = true,
-
-        this.themeEnable = true,
-        this.tradingOptionEnable = true,
-        this.countryOptionEnable = true,
-        this.ladderOptionEnable = true,
-        this.manageBrokersEnable = true,
-        this.contactCustomerSupportEnable = true,
-        this.formulaEnable = true,
-
-        this.addFundsEnableBottomNavBar = true,
-        this.createLadderEnableBottomNavBar = true,
-        this.watchlistEnableBottomNavBar = true,
-        this.tradeEnableBottomNavBar = true,
-        this.analyticsEnableBottomNavBar = true,
-
-        this.developer,
-        this.features,
-        this.apiConfig,
-        this.buildInfo,
-
-        this.androidForceUpdate,
-        this.androidBuildNumber,
-        this.androidUpdateUrl,
-        this.iosForceUpdate,
-        this.iosBuildNumber,
-        this.iosUpdateUrl,
-
-        this.welcomeScreenData,
-      });
-
-  AppConfigResponse.fromJson(Map<String, dynamic> json) {
+  Data.fromJson(Map<String, dynamic> json) {
     appName = json['app_name'];
     versionFrontend = json['version_frontend'];
     versionBackend = json['version_backend'];
@@ -117,7 +134,8 @@ class AppConfigResponse {
     monitorEnableDrawer = json['monitor_enable_drawer'] ?? true;
     strategiesEnableDrawer = json['strategies_enable_drawer'] ?? true;
     settingsEnableDrawer = json['settings_enable_drawer'] ?? true;
-    resetCompleteSimulationEnableDrawer = json['reset_complete_simulation_enable_drawer'] ?? true;
+    resetCompleteSimulationEnableDrawer =
+        json['reset_complete_simulation_enable_drawer'] ?? true;
     logoutEnableDrawer = json['logout_enable_drawer'] ?? true;
 
     themeEnable = json['theme_enable'] ?? true;
@@ -125,15 +143,19 @@ class AppConfigResponse {
     countryOptionEnable = json['country_option_enable'] ?? true;
     ladderOptionEnable = json['ladder_option_enable'] ?? true;
     manageBrokersEnable = json['manage_brokers_enable'] ?? true;
-    contactCustomerSupportEnable = json['contact_customer_support_enable'] ?? true;
+    contactCustomerSupportEnable =
+        json['contact_customer_support_enable'] ?? true;
     formulaEnable = json['formula_enable'] ?? true;
     kycEnable = json['kyc_enable'] ?? true;
 
     addFundsEnableBottomNavBar = json['add_funds_bottom_nav_bar'] ?? true;
-    createLadderEnableBottomNavBar = json['create_ladder_enable_bottom_nav_bar'] ?? true;
-    watchlistEnableBottomNavBar = json['watchlist_enable_bottom_nav_bar'] ?? true;
+    createLadderEnableBottomNavBar =
+        json['create_ladder_enable_bottom_nav_bar'] ?? true;
+    watchlistEnableBottomNavBar =
+        json['watchlist_enable_bottom_nav_bar'] ?? true;
     tradeEnableBottomNavBar = json['trade_enable_bottom_nav_bar'] ?? true;
-    analyticsEnableBottomNavBar = json['analytics_enable_bottom_nav_bar'] ?? true;
+    analyticsEnableBottomNavBar =
+        json['analytics_enable_bottom_nav_bar'] ?? true;
 
     developer = json['developer'] != null
         ? new Developer.fromJson(json['developer'])
@@ -179,30 +201,32 @@ class AppConfigResponse {
     data['real_trading_enable'] = this.realTradingEnable;
 
     data['add_funds_enable_drawer'] = this.addFundsEnableDrawer;
-    data['create_ladder_enable_drawer']= this.createLadderEnableDrawer;
-    data['trade_enable_drawer']= this.tradeEnableDrawer;
-    data['analytics_enable_drawer']= this.analyticsEnableDrawer;
-    data['demat_info_enable_drawer']= this.dematInfoEnableDrawer;
-    data['monitor_enable_drawer']= this.monitorEnableDrawer;
-    data['strategies_enable_drawer']= this.strategiesEnableDrawer;
-    data['settings_enable_drawer']= this.settingsEnableDrawer;
-    data['reset_complete_simulation_enable_drawer']= this.resetCompleteSimulationEnableDrawer;
-    data['logout_enable_drawer']= this.logoutEnableDrawer;
+    data['create_ladder_enable_drawer'] = this.createLadderEnableDrawer;
+    data['trade_enable_drawer'] = this.tradeEnableDrawer;
+    data['analytics_enable_drawer'] = this.analyticsEnableDrawer;
+    data['demat_info_enable_drawer'] = this.dematInfoEnableDrawer;
+    data['monitor_enable_drawer'] = this.monitorEnableDrawer;
+    data['strategies_enable_drawer'] = this.strategiesEnableDrawer;
+    data['settings_enable_drawer'] = this.settingsEnableDrawer;
+    data['reset_complete_simulation_enable_drawer'] =
+        this.resetCompleteSimulationEnableDrawer;
+    data['logout_enable_drawer'] = this.logoutEnableDrawer;
 
-    data['theme_enable']= this.themeEnable;
-    data['trading_option_enable']= this.tradingOptionEnable;
-    data['country_option_enable']= this.countryOptionEnable;
-    data['ladder_option_enable']= this.ladderOptionEnable;
-    data['manage_brokers_enable']= this.manageBrokersEnable;
-    data['contact_customer_support_enable']= this.contactCustomerSupportEnable;
-    data['formula_enable']= this.formulaEnable;
-    data['kyc_enable']= this.kycEnable;
+    data['theme_enable'] = this.themeEnable;
+    data['trading_option_enable'] = this.tradingOptionEnable;
+    data['country_option_enable'] = this.countryOptionEnable;
+    data['ladder_option_enable'] = this.ladderOptionEnable;
+    data['manage_brokers_enable'] = this.manageBrokersEnable;
+    data['contact_customer_support_enable'] = this.contactCustomerSupportEnable;
+    data['formula_enable'] = this.formulaEnable;
+    data['kyc_enable'] = this.kycEnable;
 
-    data['add_funds_bottom_nav_bar']= this.addFundsEnableBottomNavBar;
-    data['create_ladder_enable_bottom_nav_bar']= this.createLadderEnableBottomNavBar;
-    data['watchlist_enable_bottom_nav_bar']= this.watchlistEnableBottomNavBar;
-    data['trade_enable_bottom_nav_bar']= this.tradeEnableBottomNavBar;
-    data['analytics_enable_bottom_nav_bar']= this.analyticsEnableBottomNavBar;
+    data['add_funds_bottom_nav_bar'] = this.addFundsEnableBottomNavBar;
+    data['create_ladder_enable_bottom_nav_bar'] =
+        this.createLadderEnableBottomNavBar;
+    data['watchlist_enable_bottom_nav_bar'] = this.watchlistEnableBottomNavBar;
+    data['trade_enable_bottom_nav_bar'] = this.tradeEnableBottomNavBar;
+    data['analytics_enable_bottom_nav_bar'] = this.analyticsEnableBottomNavBar;
 
     if (this.developer != null) {
       data['developer'] = this.developer!.toJson();
@@ -217,15 +241,16 @@ class AppConfigResponse {
       data['build_info'] = this.buildInfo!.toJson();
     }
 
-    data['android_force_update']= this.androidForceUpdate;
-    data['android_build_number']= this.androidBuildNumber;
-    data['android_update_url']= this.androidUpdateUrl;
-    data['ios_force_update']= this.iosForceUpdate;
-    data['ios_build_number']= this.iosBuildNumber;
-    data['ios_update_url']= this.iosUpdateUrl;
+    data['android_force_update'] = this.androidForceUpdate;
+    data['android_build_number'] = this.androidBuildNumber;
+    data['android_update_url'] = this.androidUpdateUrl;
+    data['ios_force_update'] = this.iosForceUpdate;
+    data['ios_build_number'] = this.iosBuildNumber;
+    data['ios_update_url'] = this.iosUpdateUrl;
 
     if (this.welcomeScreenData != null) {
-      data['welcome_screens_data'] = this.welcomeScreenData!.map((v) => v.toJson()).toList();
+      data['welcome_screens_data'] =
+          this.welcomeScreenData!.map((v) => v.toJson()).toList();
     }
 
     // if (this.welcomeScreenData != null) {

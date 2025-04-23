@@ -60,7 +60,8 @@ Widget showWarningDialog(String message, BuildContext context) {
 
 Widget switchTarding() {
   return Consumer<TradeMainProvider>(builder: (context, value, child) {
-    AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen:  true);
+    AppConfigProvider appConfigProvider =
+        Provider.of<AppConfigProvider>(context, listen: true);
     if (value.tradingOptions == null) {
       return Center(child: CircularProgressIndicator());
     } else {
@@ -82,8 +83,8 @@ Widget switchTarding() {
                         ),
                         Switch(
                           value: value.tradingOptions ==
-                              TradingOptions
-                                  .simulationTradingWithSimulatedPrices
+                                  TradingOptions
+                                      .simulationTradingWithSimulatedPrices
                               ? true
                               : false,
                           onChanged: (value1) => {
@@ -126,7 +127,7 @@ Widget switchTarding() {
                         ),
                         Switch(
                           value: value.tradingOptions ==
-                              TradingOptions.simulationTradingWithRealValues
+                                  TradingOptions.simulationTradingWithRealValues
                               ? true
                               : false,
                           onChanged: (value1) => {
@@ -157,89 +158,96 @@ Widget switchTarding() {
                       ],
                     ),
 
-                    (appConfigProvider.appConfigData.realTradingEnable != null)
-                        ?(appConfigProvider.appConfigData.realTradingEnable! == false)
-                        ?Container():Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Text("Real Trading",
-                              style: TextStyle(fontSize: 16)),
-                        ),
-                        Switch(
-                          value:
-                          value.tradingOptions == TradingOptions.tradingWithRealCash
-                              ? true
-                              : false,
-                          onChanged: (value1) => {
-                            // Fluttertoast.showToast(
-                            //     msg: "Real Market trading is currently locked")
-                            if (value1)
-                              {
-                                showDialog(
-                                  context: context,
-                                  builder: (context) {
-                                    return showConfirmationDialog(
-                                        2, "Real Time Trading", context);
-                                  },
-                                ),
-                              }
-                            else
-                              {
-                                showDialog(
-                                    context: context,
-                                    builder: (context) {
-                                      return showWarningDialog(
-                                          "Real Time Trading", context);
-                                    })
-                              },
-                          },
-                          inactiveTrackColor: Colors.grey,
-                          inactiveThumbColor: Colors.white,
-                          activeColor: const Color(0xFF0099CC),
-                        ),
-                      ],
-                    ):Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Text("Real Trading",
-                              style: TextStyle(fontSize: 16)),
-                        ),
-                        Switch(
-                          value:
-                          value.tradingOptions == TradingOptions.paperCash
-                              ? true
-                              : false,
-                          onChanged: (value1) => {
-                            // Fluttertoast.showToast(
-                            //     msg: "Real Market trading is currently locked")
-                            if (value1)
-                              {
-                                showDialog(
-                                  context: context,
-                                  builder: (context) {
-                                    return showConfirmationDialog(
-                                        2, "Real Time Trading", context);
-                                  },
-                                ),
-                              }
-                            else
-                              {
-                                showDialog(
-                                    context: context,
-                                    builder: (context) {
-                                      return showWarningDialog(
-                                          "Real Time Trading", context);
-                                    })
-                              },
-                          },
-                          inactiveTrackColor: Colors.grey,
-                          inactiveThumbColor: Colors.white,
-                          activeColor: const Color(0xFF0099CC),
-                        ),
-                      ],
-                    ),
+                    (appConfigProvider.appConfigData.data?.realTradingEnable !=
+                            null)
+                        ? (appConfigProvider
+                                    .appConfigData.data?.realTradingEnable! ==
+                                false)
+                            ? Container()
+                            : Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    child: Text("Real Trading",
+                                        style: TextStyle(fontSize: 16)),
+                                  ),
+                                  Switch(
+                                    value: value.tradingOptions ==
+                                            TradingOptions.tradingWithRealCash
+                                        ? true
+                                        : false,
+                                    onChanged: (value1) => {
+                                      // Fluttertoast.showToast(
+                                      //     msg: "Real Market trading is currently locked")
+                                      if (value1)
+                                        {
+                                          showDialog(
+                                            context: context,
+                                            builder: (context) {
+                                              return showConfirmationDialog(2,
+                                                  "Real Time Trading", context);
+                                            },
+                                          ),
+                                        }
+                                      else
+                                        {
+                                          showDialog(
+                                              context: context,
+                                              builder: (context) {
+                                                return showWarningDialog(
+                                                    "Real Time Trading",
+                                                    context);
+                                              })
+                                        },
+                                    },
+                                    inactiveTrackColor: Colors.grey,
+                                    inactiveThumbColor: Colors.white,
+                                    activeColor: const Color(0xFF0099CC),
+                                  ),
+                                ],
+                              )
+                        : Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Text("Real Trading",
+                                    style: TextStyle(fontSize: 16)),
+                              ),
+                              Switch(
+                                value: value.tradingOptions ==
+                                        TradingOptions.paperCash
+                                    ? true
+                                    : false,
+                                onChanged: (value1) => {
+                                  // Fluttertoast.showToast(
+                                  //     msg: "Real Market trading is currently locked")
+                                  if (value1)
+                                    {
+                                      showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          return showConfirmationDialog(
+                                              2, "Real Time Trading", context);
+                                        },
+                                      ),
+                                    }
+                                  else
+                                    {
+                                      showDialog(
+                                          context: context,
+                                          builder: (context) {
+                                            return showWarningDialog(
+                                                "Real Time Trading", context);
+                                          })
+                                    },
+                                },
+                                inactiveTrackColor: Colors.grey,
+                                inactiveThumbColor: Colors.white,
+                                activeColor: const Color(0xFF0099CC),
+                              ),
+                            ],
+                          ),
                   ]),
             ),
           ),

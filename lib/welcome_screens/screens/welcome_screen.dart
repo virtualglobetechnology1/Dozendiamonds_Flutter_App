@@ -14,7 +14,6 @@ import '../../global/widgets/custom_container.dart';
 import '../../navigateAuthentication/screens/navigate_authentication_screen.dart';
 
 class WelcomeScreen extends StatefulWidget {
-
   @override
   State<WelcomeScreen> createState() => _WelcomeScreenState();
 }
@@ -32,13 +31,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    welcomeScreensProvider = Provider.of<WelcomeScreensProvider>(context, listen: true);
+    welcomeScreensProvider =
+        Provider.of<WelcomeScreensProvider>(context, listen: true);
     appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
-    if(appConfigProvider.appConfigData.welcomeScreenData != null) {
+    if (appConfigProvider.appConfigData.data?.welcomeScreenData != null) {
       WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-        welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
+        welcomeScreensProvider.welcomeScreenData =
+            appConfigProvider.appConfigData.data!.welcomeScreenData!;
       });
-
     }
 
     double screenWidth = screenWidthRecognizer(context);
@@ -53,31 +53,33 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               Expanded(
                 flex: 90,
                 child: PageView.builder(
-                  onPageChanged: (index) {
-                    welcomeScreensProvider.selectedPageIndex = index;
-                  },
-                  controller: welcomeScreensProvider.pageController,
-                  itemCount: welcomeScreensProvider.welcomeScreenData.length,
-                  itemBuilder: (context, index) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          flex: 60,
-                          child: topImageSection(context, welcomeScreensProvider.welcomeScreenData[index]),
-                        ),
-
-                        Expanded(
-                          flex: 30,
-                          child: middleTextSection(context, welcomeScreensProvider.welcomeScreenData[index], screenWidth),
-                        ),
-                      ],
-                    );
-                  }
-                ),
+                    onPageChanged: (index) {
+                      welcomeScreensProvider.selectedPageIndex = index;
+                    },
+                    controller: welcomeScreensProvider.pageController,
+                    itemCount: welcomeScreensProvider.welcomeScreenData.length,
+                    itemBuilder: (context, index) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            flex: 60,
+                            child: topImageSection(
+                                context,
+                                welcomeScreensProvider
+                                    .welcomeScreenData[index]),
+                          ),
+                          Expanded(
+                            flex: 30,
+                            child: middleTextSection(
+                                context,
+                                welcomeScreensProvider.welcomeScreenData[index],
+                                screenWidth),
+                          ),
+                        ],
+                      );
+                    }),
               ),
-
-
               Expanded(
                 flex: 8,
                 child: bottomButtonSection(context),
@@ -89,29 +91,33 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     );
   }
 
-  Widget topImageSection(BuildContext context, WelcomeScreenData welcomeScreensData) {
+  Widget topImageSection(
+      BuildContext context, WelcomeScreenData welcomeScreensData) {
     return Container(
       color: Colors.transparent,
       child: Padding(
         padding: const EdgeInsets.only(top: 15.0),
-        child: (kIsWeb == false)?Image.network(
-          welcomeScreensData.imageUrl ?? "",
-          // "https://dozendiamonds.com/app/wellcome_image_1.png",
-          // "lib/welcome_screens/assets/images/wellcome_image_1.png",
-          fit: BoxFit.cover,
-          width: screenWidthRecognizer(context),
-        ):Image.asset(
-          welcomeScreensData.imageUrl ?? "",
-          // "https://dozendiamonds.com/app/wellcome_image_1.png",
-          // "lib/welcome_screens/assets/images/wellcome_image_1.png",
-          fit: BoxFit.cover,
-          width: screenWidthRecognizer(context),
-        ),
+        child: (kIsWeb == false)
+            ? Image.network(
+                welcomeScreensData.imageUrl ?? "",
+                // "https://dozendiamonds.com/app/wellcome_image_1.png",
+                // "lib/welcome_screens/assets/images/wellcome_image_1.png",
+                fit: BoxFit.cover,
+                width: screenWidthRecognizer(context),
+              )
+            : Image.asset(
+                welcomeScreensData.imageUrl ?? "",
+                // "https://dozendiamonds.com/app/wellcome_image_1.png",
+                // "lib/welcome_screens/assets/images/wellcome_image_1.png",
+                fit: BoxFit.cover,
+                width: screenWidthRecognizer(context),
+              ),
       ),
     );
   }
 
-  Widget middleTextSection(BuildContext context, WelcomeScreenData welcomeScreensData, double screenWidth) {
+  Widget middleTextSection(BuildContext context,
+      WelcomeScreenData welcomeScreensData, double screenWidth) {
     return Container(
       child: Padding(
         padding: const EdgeInsets.only(left: 32.0),
@@ -139,10 +145,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 // "Enjoy stress-less, \nautomated trading",
                 // textScaler: TextScaler.linear(1),
                 style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 32 * (screenWidth / 375), //36 * (screenWidth / 375),
-                  fontWeight: FontWeight.w500
-                ),
+                    color: Colors.white,
+                    fontSize:
+                        32 * (screenWidth / 375), //36 * (screenWidth / 375),
+                    fontWeight: FontWeight.w500),
               ),
             )
           ],
@@ -158,14 +164,18 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-
             Row(
               children: welcomeScreensProvider.welcomeScreenData.map((data) {
                 return CustomContainer(
                   height: 15,
                   width: 15,
-                  backgroundColor: (data.id == welcomeScreensProvider.welcomeScreenData[welcomeScreensProvider.selectedPageIndex].id)
-                      ?Color(0xff3065EB):Color(0xffCBCBCB),
+                  backgroundColor: (data.id ==
+                          welcomeScreensProvider
+                              .welcomeScreenData[
+                                  welcomeScreensProvider.selectedPageIndex]
+                              .id)
+                      ? Color(0xff3065EB)
+                      : Color(0xffCBCBCB),
                 );
               }).toList(), // Convert map to list of widgets
             ),
@@ -194,7 +204,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
             Row(
               children: [
-
                 InkWell(
                   onTap: () {
                     Navigator.pushReplacement(
@@ -209,26 +218,22 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     style: TextStyle(
                         color: Colors.grey,
                         fontSize: 14.5,
-                        fontWeight: FontWeight.w500
-                    ),
+                        fontWeight: FontWeight.w500),
                   ),
                 ),
-
-                SizedBox(
-                  width: 20
-                ),
-
+                SizedBox(width: 20),
                 CustomContainer(
                   // backgroundColor: Color(0xff3065EB),
                   backgroundColor: Color(0xffF0F0F0),
                   // backgroundColor: Color(0xff1E1E1E),
                   width: 109,
                   onTap: () {
-                    if(welcomeScreensProvider.selectedPageIndex < welcomeScreensProvider.welcomeScreenData.length-1) {
+                    if (welcomeScreensProvider.selectedPageIndex <
+                        welcomeScreensProvider.welcomeScreenData.length - 1) {
                       welcomeScreensProvider.pageController.animateToPage(
-                          (welcomeScreensProvider.selectedPageIndex + 1),
-                        duration: Duration(milliseconds: 400), curve: Curves.ease,
-
+                        (welcomeScreensProvider.selectedPageIndex + 1),
+                        duration: Duration(milliseconds: 400),
+                        curve: Curves.ease,
                       );
                     } else {
                       Navigator.pushReplacement(
@@ -244,15 +249,19 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(left: 15, right: 15, top: 8, bottom: 8.0),
+                        padding: const EdgeInsets.only(
+                            left: 15, right: 15, top: 8, bottom: 8.0),
                         child: Text(
-                          (welcomeScreensProvider.selectedPageIndex < welcomeScreensProvider.welcomeScreenData.length-1)
-                              ?"Next":"Get Started",
+                          (welcomeScreensProvider.selectedPageIndex <
+                                  welcomeScreensProvider
+                                          .welcomeScreenData.length -
+                                      1)
+                              ? "Next"
+                              : "Get Started",
                           style: TextStyle(
-                            color: Color(0XFF1A1A25),
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w600
-                          ),
+                              color: Color(0XFF1A1A25),
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w600),
                         ),
                       ),
                     ],
