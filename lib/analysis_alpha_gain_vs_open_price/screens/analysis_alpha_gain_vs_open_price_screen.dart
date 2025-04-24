@@ -449,7 +449,14 @@ class _AnalysisAlphaGainVsOpenPriceScreenState
                                     child: CircularProgressIndicator(),
                                   )),
                                 )
-                              : alphaGainVsOpenPriceWidget()
+                              : (analysisAlphaGainVsOpenPriceResponse!.data == null)
+                                  ?Center(
+                                child: Container(
+                                  margin:
+                                  EdgeInsets.only(top: 10, left: 20, right: 20),
+                                  child: Text(warningMessage!),
+                                ),
+                              ):alphaGainVsOpenPriceWidget()
                           : Container(
                               margin:
                                   EdgeInsets.only(top: 10, left: 20, right: 20),

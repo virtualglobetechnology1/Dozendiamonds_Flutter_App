@@ -179,6 +179,9 @@ class LadderRestApiService {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
+      print("below is /ladder-implementation/update-status");
+      print(payload);
+      print(response.body);
       if (httpStatusChecker(response)) {
         return ToggleLadderActivationStatusResponse()
             .fromJson(jsonDecode(response.body));

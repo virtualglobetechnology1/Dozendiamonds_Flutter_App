@@ -18,6 +18,8 @@ import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_au
 import 'package:dozen_diamond/welcome_screens/stateManagement/welcome_screens_provider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -82,12 +84,29 @@ class _SplashScreenState extends State<SplashScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       checkNavigation();
+      getAppVersionInfo();
     });
 
     if (kIsWeb == false) {
       notificationProvider =
           Provider.of<NotificationProvider>(context, listen: false);
     }
+  }
+
+  String version = "1.0.0";
+  String buildNumber = "1";
+  Future<void> getAppVersionInfo() async {
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+
+    // String appName = packageInfo.appName;
+    // String packageName = packageInfo.packageName;
+    version = packageInfo.version; // e.g. "1.0.0"
+    buildNumber = packageInfo.buildNumber; // e.g. "1"
+
+    // print('App Name: $appName');
+    // print('Package Name: $packageName');
+    print('Version: $version');
+    print('Build Number: $buildNumber');
   }
 
   checkNavigation() async {
@@ -215,6 +234,22 @@ class _SplashScreenState extends State<SplashScreen> {
               color: Colors.white,
               height: 400,
               width: 400),
-        ]))));
+        ]))),
+
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.only(bottom: 16.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              "v${version}+${buildNumber}",
+              style: GoogleFonts.poppins(
+
+              ),
+            )
+          ],
+        ),
+      ),
+    );
   }
 }
