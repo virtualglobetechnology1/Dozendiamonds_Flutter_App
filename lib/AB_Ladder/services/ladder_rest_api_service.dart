@@ -270,24 +270,13 @@ class LadderRestApiService {
             .fromJson(jsonDecode(response.body));
       } else {
         print("in else part");
-        if (kDebugMode || kIsWeb) {
-          return LadderRestApiServiceDummyData()
-              .loadLadderRestApiServiceDummyData(
-                  stockName: stockData.symbolName!);
-        } else {
-          throw HttpApiException(errorCode: 404);
-        }
+
+        throw HttpApiException(errorCode: 404);
       }
     } on HttpApiException catch (e) {
       print("Couldn't find the post 😱");
 
-      if ((kDebugMode || kIsWeb) && e.errorCode != 404) {
-        return LadderRestApiServiceDummyData()
-            .loadLadderRestApiServiceDummyData(
-                stockName: stockData.symbolName!);
-      } else {
-        throw e;
-      }
+      throw e;
     } catch (e) {
       if (kDebugMode || kIsWeb) {
         return LadderRestApiServiceDummyData()
