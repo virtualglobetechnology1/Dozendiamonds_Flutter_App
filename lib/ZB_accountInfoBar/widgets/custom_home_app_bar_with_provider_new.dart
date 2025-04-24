@@ -101,6 +101,7 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
 
         Container(
           height: 45,
+          width: screenWidth,
           child: AppBar(
             backgroundColor: Color(0xFF0066C0), // Color(0xff2C2C31),
             leading: (widget.backButton)?IconButton(
