@@ -119,8 +119,10 @@ class _LadderTabState extends State<LadderTab> {
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
       await _customHomeAppBarProvider!.fetchUserAccountDetails();
     } on HttpApiException catch (err) {
-      Navigator.pop(context);
-      print(err);
+      Navigator.canPop(context);
+      print("iside eorrr accestiopn");
+      print(err.errorTitle);
+      print(err.errorSuggestion);
     }
   }
 
