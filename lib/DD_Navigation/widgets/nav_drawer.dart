@@ -633,7 +633,9 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                             .resetCompleteSimulationEnableDrawer! ==
                         false)
                     ? Container()
-                    : Container(
+                    : (tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash)
+                    ?Container()
+                    :Container(
                         decoration: BoxDecoration(
                           color: value.defaultTheme
                               ? Colors.white54
@@ -707,7 +709,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                             .resetCompleteSimulationEnableDrawer! ==
                         false)
                     ? Container()
-                    : Container(
+                    : (tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash)?Container():Container(
                         decoration: BoxDecoration(
                           color: value.defaultTheme
                               ? Colors.white54
