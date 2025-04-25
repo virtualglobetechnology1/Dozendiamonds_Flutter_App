@@ -1066,13 +1066,15 @@ class _LadderTabState extends State<LadderTab> {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
+            backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
             title: Text("Make Ladder Cash Empty"),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
-                    "Making the ladder cash empty will deallocated the funds from the ladder and the ladder will deactive"),
+                    "Making the ladder cash empty will deallocated the funds from the ladder and the ladder will deactive"
+                ),
                 Padding(
                   padding:
                       const EdgeInsets.only(top: 10, left: 20.0, right: 20.0),
