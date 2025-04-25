@@ -341,6 +341,8 @@ class SearchProvider extends ChangeNotifier {
 
       isLoading = false;
 
+      sectorList.clear();
+
       for (var i = 0; i < res!.data!.length; i++) {
         sectorList.add(
           SectorWiseStockListModel(

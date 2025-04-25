@@ -129,7 +129,10 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                               ),
 
                               CustomHomeAppBarWithProviderNew(
-                                  backButton: false, leadingAction: _triggerDrawer),
+                                  backButton: true,
+                                backIndex: navigationProvider.previousSelectedIndex,
+                                leadingAction: _triggerDrawer,
+                              ),
                             ],
                           ))
                   )

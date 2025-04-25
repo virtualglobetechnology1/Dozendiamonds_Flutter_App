@@ -22,6 +22,7 @@ import '../../ZI_Search/screens/search_page_new.dart';
 import '../../ZI_Search/screens/stock_by_sector_page_new.dart';
 import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../ZZZZ_main/stateManagement/notification_provider.dart';
+import '../../access_real_time_trading_otp/screens/access_real_time_trading_otp_screen.dart';
 import '../../create_ladder_detailed/screens/createladderSelectStock_new.dart';
 import '../../create_ladder_detailed/screens/createladder_step2_new.dart';
 import '../../create_ladder_detailed/screens/createladder_step3_new.dart';
@@ -167,6 +168,10 @@ class _CommonScreenState extends State<CommonScreen> {
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
         ), //23
+        AccessRealTimeTradingOtpScreen(
+          updateIndex: navigationProvider.onItemTapped,
+          isAuthenticationPresent: true,
+        ), //24
       ];
 
   @override

@@ -2067,7 +2067,7 @@ class CreateLadderProvider extends ChangeNotifier {
           await RestApiService().addStockRecommendationParameters(request);
 
       // if(res.message!.toLowerCase() == "success") {
-      if (res.status!) {
+      if (res.status! && res.data != null) {
         stockRecommendedParametersDataList = res.data!;
 
         print("inside stockRecommendationParameters");

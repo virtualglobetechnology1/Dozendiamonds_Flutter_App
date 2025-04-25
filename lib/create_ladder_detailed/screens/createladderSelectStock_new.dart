@@ -286,7 +286,12 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                   backButton: false, leadingAction: _triggerDrawer),
                             ],
                           ),
-                          bottomNavigationBar: buildSelectModeBottomSection(context, screenWidth),
+                          bottomNavigationBar: Container(
+                            height: 60,
+                              color: Colors.transparent,
+                              child: buildSelectModeBottomSection(context, screenWidth)
+                          ),
+
                         ),
                       )
                   ),
@@ -453,7 +458,9 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
     return Consumer<CreateLadderProvider>(
         builder: (_, value, __) {
           if (value.ladderCreationScreen1.isEmpty) {
-            return Center(child: Container());
+            return Center(child: Container(
+              height: 1,
+            ));
           }
         return Container(
           decoration: BoxDecoration(
