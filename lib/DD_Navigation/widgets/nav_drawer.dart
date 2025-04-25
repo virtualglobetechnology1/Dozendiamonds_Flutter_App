@@ -771,6 +771,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                   child: ListTile(
                     onTap: () {
+                      settingProvider.subjectTextEditingController.clear();
+                      settingProvider.messageTextEditingController.clear();
                       showDialog(
                         barrierDismissible: true,
                         context: context,
