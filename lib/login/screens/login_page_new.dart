@@ -568,28 +568,28 @@ class _LoginPageNewState extends State<LoginPageNew> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            CustomContainer(
-              onTap: () async {
-                // final success = await authProvider.loginWithFacebook();
-              },
-              height: 50,
-              width: 50,
-              borderRadius: 12,
-              padding: 0,
-              paddingEdge: EdgeInsets.zero,
-              margin: EdgeInsets.zero,
-              backgroundColor: Colors.grey, //Color(0xff4285f4),
-              child: Center(
-                child: Image.asset(
-                  'lib/login/assets/images/facebook_icon.png',
-                  height: 22,
-                ),
-              ),
-            ),
-
-            SizedBox(
-              width: 16,
-            ),
+            // CustomContainer(
+            //   onTap: () async {
+            //     // final success = await authProvider.loginWithFacebook();
+            //   },
+            //   height: 50,
+            //   width: 50,
+            //   borderRadius: 12,
+            //   padding: 0,
+            //   paddingEdge: EdgeInsets.zero,
+            //   margin: EdgeInsets.zero,
+            //   backgroundColor: Colors.grey, //Color(0xff4285f4),
+            //   child: Center(
+            //     child: Image.asset(
+            //       'lib/login/assets/images/facebook_icon.png',
+            //       height: 22,
+            //     ),
+            //   ),
+            // ),
+            //
+            // SizedBox(
+            //   width: 16,
+            // ),
 
             CustomContainer(
               onTap: () async {

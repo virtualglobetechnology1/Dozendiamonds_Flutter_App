@@ -235,7 +235,7 @@ class WatchlistProvider extends ChangeNotifier {
       // AddToWatchlistResponse? res =
       //     await WatchlistRestApiService().addToWatchList(request);
 
-      WebSocketServiceProvider webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(context);
+      WebSocketServiceProvider webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(context, listen: false);
       Map<String, dynamic> messageData = {
         "add": true,
         "tickerIds": dataList,

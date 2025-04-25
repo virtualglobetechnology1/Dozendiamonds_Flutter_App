@@ -330,6 +330,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                           _navigationProvider.previousSelectedIndex =
                               _navigationProvider.selectedIndex;
                           _navigationProvider.selectedIndex = 23;
+                          // _navigationProvider.selectedIndex = 24;
                         },
                         child: Container(
                           decoration: BoxDecoration(

@@ -267,7 +267,7 @@ class RestApiService {
       print("below is recommanded parameter data");
       print(url);
       print(payload);
-      print(response);
+      print(response.body);
       if (httpStatusChecker(response)) {
         return StockRecommendedParametersResponse.fromJson(
             jsonDecode(response.body));

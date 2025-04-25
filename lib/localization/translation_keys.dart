@@ -132,4 +132,8 @@ class TranslationKeys {
   static const completeThisShortQuestionnaireToMoveOneStepCloserToUnlockingRealTimeTradingWithUs = "Complete this short questionnaire to move one step closer to unlocking real-time trading with us.";
   static const responseSubmitted = "Response Submitted";
   static const noQuestionnaireFound = "No Questionnaire Found";
+
+  static const accessRealTimeTrading = "Access real-time trading";
+  static const weSentYourA6DigitVerificationCodeAt = "We sent you a 6-digit verification code at";
+  static const verificationCode = "Verification code";
 }
