@@ -80,7 +80,8 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                               : Color(0xFF15181F),
                           body: Stack(
                             children: [
-                              Column(
+                              ListView(
+                                shrinkWrap: true,
                                 children: [
 
                                   SizedBox(
