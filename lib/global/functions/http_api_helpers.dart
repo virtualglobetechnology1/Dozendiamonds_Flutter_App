@@ -82,7 +82,7 @@ bool httpStatusChecker(Response response) {
                   errorDescription: errSuggestion,
                   request: response.request?.toString(),
                 ),
-                getx.Get.context ?? globalKavigatorKey.currentContext!,
+                getx.Get.context ?? globalNavigatorKey.currentContext!,
                 height: 300
             );
             throw HttpApiException(
@@ -119,7 +119,7 @@ bool httpStatusChecker(Response response) {
                   errorDescription: errSuggestion,
                   request: response.request?.toString(),
                 ),
-                getx.Get.context ?? globalKavigatorKey.currentContext!,
+                getx.Get.context ?? globalNavigatorKey.currentContext!,
                 height: 300
             );
             throw HttpApiException(
@@ -156,7 +156,7 @@ bool httpStatusChecker(Response response) {
                   errorDescription: errSuggestion,
                   request: response.request?.toString(),
                 ),
-                getx.Get.context ?? globalKavigatorKey.currentContext!,
+                getx.Get.context ?? globalNavigatorKey.currentContext!,
                 height: 300
             );
             throw HttpApiException(
@@ -194,7 +194,7 @@ bool httpStatusChecker(Response response) {
                   errorDescription: errSuggestion,
                   request: response.request?.toString(),
                 ),
-                getx.Get.context ?? globalKavigatorKey.currentContext!,
+                getx.Get.context ?? globalNavigatorKey.currentContext!,
                 height: 300
             );
             throw HttpApiException(
@@ -231,7 +231,7 @@ bool httpStatusChecker(Response response) {
                   errorDescription: errSuggestion,
                   request: response.request?.toString(),
                 ),
-                getx.Get.context ?? globalKavigatorKey.currentContext!,
+                getx.Get.context ?? globalNavigatorKey.currentContext!,
                 height: 300
             );
             throw HttpApiException(
@@ -253,7 +253,7 @@ bool httpStatusChecker(Response response) {
                 errorDescription: fiveNotTwoSuggestion,
                 request: response.request?.toString(),
               ),
-              getx.Get.context ?? globalKavigatorKey.currentContext!,
+              getx.Get.context ?? globalNavigatorKey.currentContext!,
               height: 300
           );
           throw HttpApiException(
@@ -286,7 +286,7 @@ bool httpStatusChecker(Response response) {
                   errorDescription: errSuggestion,
                   request: response.request?.toString(),
                 ),
-                getx.Get.context ?? globalKavigatorKey.currentContext!,
+                getx.Get.context ?? globalNavigatorKey.currentContext!,
                 height: 300
             );
             throw HttpApiException(
@@ -323,7 +323,7 @@ bool httpStatusChecker(Response response) {
                   errorDescription: errSuggestion,
                   request: response.request?.toString(),
                 ),
-                getx.Get.context ?? globalKavigatorKey.currentContext! ?? globalKavigatorKey.currentContext!,
+                getx.Get.context ?? globalNavigatorKey.currentContext! ?? globalNavigatorKey.currentContext!,
                 height: 300
             );
             throw HttpApiException(
