@@ -462,6 +462,8 @@ class _SettingPageState extends State<SettingPage> {
                             ? Container()
                             : subscriptionOption(context),
 
+                        subscriptionOption(context),
+
                         (appConfigProvider
                                     .appConfigData.data?.manageBrokersEnable! ==
                                 false)
@@ -943,6 +945,8 @@ class _SettingPageState extends State<SettingPage> {
         children: [
           InkWell(
             onTap: () {
+              settingProvider.subjectTextEditingController.clear();
+              settingProvider.messageTextEditingController.clear();
               showDialog(
                 barrierDismissible: true,
                 context: context,

@@ -1783,17 +1783,6 @@ class _ActivityTabState extends State<ActivityTab> {
                       const SizedBox(
                         height: 5,
                       ),
-                      Container(
-                        // width: MediaQuery.of(context).size.width * 0.8,
-                        child: Text(
-                          "Level ${activity.actLevel?? 1}",
-                          style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.normal,
-                              color: Colors.white
-                          ),
-                        ),
-                      ),
 
                       // const SizedBox(
                       //   height: 5,

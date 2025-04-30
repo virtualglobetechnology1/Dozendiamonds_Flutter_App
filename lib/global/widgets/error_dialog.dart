@@ -1,8 +1,12 @@
 import 'dart:io';
 
+import 'package:dozen_diamond/ZZZZ_main/mainFile/main.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
+import '../../kyc/widgets/custom_bottom_sheets.dart';
+import '../functions/error_message_bottom_sheet.dart';
 
 enum ErrorAction { retry, closeApp, closeDialog }
 
@@ -25,55 +29,66 @@ Future<void> restApiErrorDialog(BuildContext context,
     Function? action,
     ErrorAction? errorAction,
     required ApiStateProvider apiState}) async {
-  await showDialog(
-    barrierDismissible: false,
-    context: context,
-    builder: (context) {
-      return AlertDialog(
-        backgroundColor: Colors.transparent,
-        content: Container(
-          padding: const EdgeInsets.only(
-            top: 20,
-            bottom: 10,
-            left: 20,
-            right: 20,
-          ),
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: Colors.black,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: Colors.white),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                error.errorTitle,
-                style: const TextStyle(color: Colors.white),
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: 5),
-              Text(
-                "${error.errorSuggestion} \n${DateFormat('hh:mm a dd-MM-yyyy').format(DateTime.now())}",
-                style: const TextStyle(color: Colors.white),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              actionWidget(
-                context: context,
-                errAction: errorAction,
-                action: action,
-                apiState: apiState,
-                apiError: error,
-              )
-            ],
-          ),
-        ),
-      );
-    },
-  );
+  // Navigator.canPop(context);
+  // CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+  //     ErrorMessageBottomSheet(
+  //       status: "400",
+  //       errorTitle: error.errorTitle,
+  //       errorDescription: error.errorSuggestion,
+  //       request: DateFormat('hh:mm a dd-MM-yyyy').format(DateTime.now()).toString(),
+  //     ),
+  //     context,
+  //     height: 300
+  // );
+  // await showDialog(
+  //   barrierDismissible: false,
+  //   context: context,
+  //   builder: (context) {
+  //     return AlertDialog(
+  //       backgroundColor: Colors.transparent,
+  //       content: Container(
+  //         padding: const EdgeInsets.only(
+  //           top: 20,
+  //           bottom: 10,
+  //           left: 20,
+  //           right: 20,
+  //         ),
+  //         width: double.infinity,
+  //         decoration: BoxDecoration(
+  //           color: Colors.black,
+  //           borderRadius: BorderRadius.circular(20),
+  //           border: Border.all(color: Colors.white),
+  //         ),
+  //         child: Column(
+  //           mainAxisSize: MainAxisSize.min,
+  //           children: [
+  //             Text(
+  //               error.errorTitle,
+  //               style: const TextStyle(color: Colors.white),
+  //               textAlign: TextAlign.center,
+  //             ),
+  //             SizedBox(height: 5),
+  //             Text(
+  //               "${error.errorSuggestion} \n${DateFormat('hh:mm a dd-MM-yyyy').format(DateTime.now())}",
+  //               style: const TextStyle(color: Colors.white),
+  //               textAlign: TextAlign.center,
+  //             ),
+  //             const SizedBox(
+  //               height: 20,
+  //             ),
+  //             actionWidget(
+  //               context: context,
+  //               errAction: errorAction,
+  //               action: action,
+  //               apiState: apiState,
+  //               apiError: error,
+  //             )
+  //           ],
+  //         ),
+  //       ),
+  //     );
+  //   },
+  // );
 }
 
 Widget actionWidget(
