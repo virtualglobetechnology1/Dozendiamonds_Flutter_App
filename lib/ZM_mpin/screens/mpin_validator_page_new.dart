@@ -125,7 +125,8 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
       ),
     )
         .then((value) {
-      Navigator.of(context).pop();
+      hideBar(context);
+      // Navigator.of(context).pop();
       if (value!.status!) {
         Navigator.pushReplacement(
           context,
@@ -134,7 +135,8 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
       }
     }).catchError((err) {
       textEditingController.clear();
-      Navigator.pop(context);
+      // Navigator.pop(context);
+      hideBar(context);
       if (err is HttpApiException) {
         if (err.errorTitle == "User not found") {
           Fluttertoast.showToast(msg: err.errorTitle);

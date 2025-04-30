@@ -129,9 +129,15 @@ class _SplashScreenState extends State<SplashScreen> {
       } else {
         bool checkIsFirstTime =
             await SharedPreferenceManager.getIsFirstTimeInApp() ?? true;
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          _customHomeAppBarProvider!.callInitialApi();
-          _customHomeAppBarProvider!.getUserAccountDetails;
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          final pref = await SharedPreferences.getInstance();
+          final userId = pref.getInt("reg_id") ?? 0;
+
+          if(userId != 0) {
+            _customHomeAppBarProvider!.callInitialApi();
+            _customHomeAppBarProvider!.getUserAccountDetails;
+          }
+
           // if(pinFocusNode.canRequestFocus){
           //   FocusScope.of(context).requestFocus(pinFocusNode);
           // }

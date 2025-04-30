@@ -3,14 +3,19 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
+late BuildContext loaderContext;
 Future<void> progressbar(BuildContext context) async {
   await showDialog(
     barrierDismissible: false,
-    context: context,
+    context: loaderContext,
     builder: (ctx) => const Center(
       child: CircularProgressIndicator(),
     ),
   );
+}
+
+Future<void> hideBar(BuildContext context) async {
+  Navigator.pop(loaderContext);
 }
 
 double floorToSpecifiedPrecision({required double value, int precision = 2}) {

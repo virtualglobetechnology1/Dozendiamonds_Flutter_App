@@ -1,7 +1,12 @@
 import 'dart:convert';
 
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:get/get.dart' as getx;
 import 'package:http/http.dart';
+
+import '../../ZZZZ_main/mainFile/main.dart';
+import '../widgets/custom_bottom_sheets.dart';
+import 'error_message_bottom_sheet.dart';
 
 bool httpStatusChecker(Response response) {
   //    400
@@ -32,6 +37,11 @@ bool httpStatusChecker(Response response) {
   String fiveNotTwoTitle =
       "Unable to process request:\n Our servers are currently unavailable.";
   String fiveNotTwoSuggestion = "Please try again later!";
+
+  print("inside http_api_helpers");
+  print(response.statusCode);
+  print(response.body);
+  print(response.request);
   try {
     switch (response.statusCode) {
       case 200:
@@ -62,6 +72,19 @@ bool httpStatusChecker(Response response) {
                 errSuggestion = apiResponse['error']['suggestion'];
               }
             }
+
+            print("inside 400 error code");
+
+            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                ErrorMessageBottomSheet(
+                  status: "400",
+                  errorTitle: errTitle,
+                  errorDescription: errSuggestion,
+                  request: response.request?.toString(),
+                ),
+                getx.Get.context ?? globalKavigatorKey.currentContext!,
+                height: 300
+            );
             throw HttpApiException(
                 errorCode: 400,
                 errorTitle: errTitle,
@@ -88,6 +111,17 @@ bool httpStatusChecker(Response response) {
                 errSuggestion = apiResponse['error']['suggestion'];
               }
             }
+
+            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                ErrorMessageBottomSheet(
+                  status: "500",
+                  errorTitle: errTitle,
+                  errorDescription: errSuggestion,
+                  request: response.request?.toString(),
+                ),
+                getx.Get.context ?? globalKavigatorKey.currentContext!,
+                height: 300
+            );
             throw HttpApiException(
                 errorCode: 401,
                 errorTitle: errTitle,
@@ -114,6 +148,17 @@ bool httpStatusChecker(Response response) {
                 errSuggestion = apiResponse['error']['suggestion'];
               }
             }
+
+            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                ErrorMessageBottomSheet(
+                  status: "403",
+                  errorTitle: errTitle,
+                  errorDescription: errSuggestion,
+                  request: response.request?.toString(),
+                ),
+                getx.Get.context ?? globalKavigatorKey.currentContext!,
+                height: 300
+            );
             throw HttpApiException(
                 errorCode: 403,
                 errorTitle: errTitle,
@@ -141,6 +186,17 @@ bool httpStatusChecker(Response response) {
                 errSuggestion = apiResponse['error']['suggestion'];
               }
             }
+
+            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                ErrorMessageBottomSheet(
+                  status: "404",
+                  errorTitle: errTitle,
+                  errorDescription: errSuggestion,
+                  request: response.request?.toString(),
+                ),
+                getx.Get.context ?? globalKavigatorKey.currentContext!,
+                height: 300
+            );
             throw HttpApiException(
                 errorCode: 404,
                 errorTitle: errTitle,
@@ -167,6 +223,17 @@ bool httpStatusChecker(Response response) {
                 errSuggestion = apiResponse['error']['suggestion'];
               }
             }
+
+            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                ErrorMessageBottomSheet(
+                  status: "500",
+                  errorTitle: errTitle,
+                  errorDescription: errSuggestion,
+                  request: response.request?.toString(),
+                ),
+                getx.Get.context ?? globalKavigatorKey.currentContext!,
+                height: 300
+            );
             throw HttpApiException(
                 errorCode: 408,
                 errorTitle: errTitle,
@@ -179,6 +246,16 @@ bool httpStatusChecker(Response response) {
         }
       case 502:
         {
+          CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+              ErrorMessageBottomSheet(
+                status: "502",
+                errorTitle: fiveNotTwoTitle,
+                errorDescription: fiveNotTwoSuggestion,
+                request: response.request?.toString(),
+              ),
+              getx.Get.context ?? globalKavigatorKey.currentContext!,
+              height: 300
+          );
           throw HttpApiException(
               errorCode: 502,
               errorTitle: fiveNotTwoTitle,
@@ -186,6 +263,7 @@ bool httpStatusChecker(Response response) {
         }
       case 500:
         {
+          print("inside case 500");
           try {
             Map<String, dynamic> apiResponse = jsonDecode(response.body);
             String errTitle = fiveHundredTitle;
@@ -200,6 +278,17 @@ bool httpStatusChecker(Response response) {
                 errSuggestion = apiResponse['error']['suggestion'];
               }
             }
+
+            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                ErrorMessageBottomSheet(
+                  status: "500",
+                  errorTitle: errTitle,
+                  errorDescription: errSuggestion,
+                  request: response.request?.toString(),
+                ),
+                getx.Get.context ?? globalKavigatorKey.currentContext!,
+                height: 300
+            );
             throw HttpApiException(
                 errorCode: 500,
                 errorTitle: errTitle,
@@ -226,6 +315,17 @@ bool httpStatusChecker(Response response) {
                 errSuggestion = apiResponse['error']['suggestion'];
               }
             }
+
+            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                ErrorMessageBottomSheet(
+                  status: "500",
+                  errorTitle: errTitle,
+                  errorDescription: errSuggestion,
+                  request: response.request?.toString(),
+                ),
+                getx.Get.context ?? globalKavigatorKey.currentContext! ?? globalKavigatorKey.currentContext!,
+                height: 300
+            );
             throw HttpApiException(
                 errorCode: 500,
                 errorTitle: errTitle,
