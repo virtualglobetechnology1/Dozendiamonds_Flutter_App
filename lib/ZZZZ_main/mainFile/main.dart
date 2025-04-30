@@ -67,6 +67,8 @@ import '../stateManagement/notification_provider.dart';
 
 ThemeManager themeManager = new ThemeManager();
 
+final GlobalKey<NavigatorState> globalNavigatorKey = GlobalKey<NavigatorState>();
+
 class MyHttpOverrides extends HttpOverrides {
   @override
   HttpClient createHttpClient(SecurityContext? context) {
@@ -209,6 +211,7 @@ class _MyAppState extends State<MyApp> {
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(
+          navigatorKey:  globalNavigatorKey,
           builder: (context, child) {
             return MediaQuery(
                 data: MediaQuery.of(context)
