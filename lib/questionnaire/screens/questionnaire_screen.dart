@@ -663,6 +663,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
 
                 navigationProvider.selectedIndex = navigationProvider.previousSelectedIndex;
                 questionnaireProvider.showSubmitAnswerWidget = false;
+                questionnaireProvider.noQuestionnaireFound = false;
 
               },
               child: Padding(
