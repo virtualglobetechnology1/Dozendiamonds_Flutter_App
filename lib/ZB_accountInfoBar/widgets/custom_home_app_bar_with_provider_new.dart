@@ -176,7 +176,10 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
           ),
         ),
 
-        buildExpandedSection(),
+        Container(
+            width: screenWidth,
+            child: buildExpandedSection()
+        ),
       ],
     );
   }
