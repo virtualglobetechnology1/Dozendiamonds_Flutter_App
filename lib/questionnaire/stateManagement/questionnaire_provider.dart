@@ -170,6 +170,8 @@ class QuestionnaireProvider extends ChangeNotifier {
     // final List<dynamic> jsonList = json.decode(data);
     // _questions = jsonList.map((e) => QuestionData.fromJson(e)).toList();
 
+    noQuestionnaireFound = true;
+    showSubmitAnswerWidget = false;
     try {
       QuestionDataResponse? res =
       await QuestionnaireRestApiService().fetchQuestionnaire();
