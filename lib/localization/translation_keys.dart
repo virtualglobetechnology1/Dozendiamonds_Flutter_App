@@ -148,4 +148,6 @@ class TranslationKeys {
   static const broker = "Broker";
   static const joinedOn = "Joined on";
   static const joined = "Joined";
+
+  static const clientCode = "Client Code";
 }

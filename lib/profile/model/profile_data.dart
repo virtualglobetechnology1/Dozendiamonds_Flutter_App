@@ -6,7 +6,10 @@ class ProfileData {
   String? regUserCity;
   String? regCountry;
   String? broker;
-  String? joinedOn;
+  String? regDateTime;
+  String? brokerName;
+  String? clientCode;
+
 
   ProfileData(
       {this.regId,
@@ -16,7 +19,9 @@ class ProfileData {
         this.regUserCity,
         this.regCountry,
         this.broker,
-        this.joinedOn
+        this.regDateTime,
+        this.brokerName,
+        this.clientCode,
       });
 
   ProfileData.fromJson(Map<String, dynamic> json) {
@@ -27,7 +32,9 @@ class ProfileData {
     regUserCity = json['reg_user_city'];
     regCountry = json['reg_country'];
     broker = json['broker'];
-    joinedOn = json['joined_on'] ?? DateTime.now().toString();
+    regDateTime = json['reg_datetime'] ?? DateTime.now().toString();
+    brokerName = json['broker_name'];
+    clientCode = json['client_code'];
   }
 
   Map<String, dynamic> toJson() {
@@ -39,7 +46,9 @@ class ProfileData {
     data['reg_user_city'] = this.regUserCity;
     data['reg_country'] = this.regCountry;
     data['broker'] = this.broker;
-    data['joined_on'] = this.joinedOn;
+    data['reg_datetime'] = this.regDateTime;
+    data['broker_name'] = this.brokerName;
+    data['client_code'] = this.clientCode;
     return data;
   }
 }

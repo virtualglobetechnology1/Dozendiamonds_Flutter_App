@@ -449,7 +449,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Container(
                 width: screenWidth * 0.6,
                 child: Text(
-                  "${DateFormat('dd.MM.yyyy').format(DateTime.parse(profileProvider.profileData.joinedOn ?? DateTime.now().toString()))}",
+                  "${DateFormat('dd.MM.yyyy').format(DateTime.parse(profileProvider.profileData.regDateTime ?? DateTime.now().toString()))}",
                   textAlign: TextAlign.end,
                   style: GoogleFonts.poppins(
                       fontWeight: FontWeight.w500,
@@ -488,7 +488,46 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Container(
                 width: screenWidth * 0.6,
                 child: Text(
-                  profileProvider.profileData.broker ?? "-",
+                  profileProvider.profileData.brokerName ?? "-",
+                  // "Groww",
+                  textAlign: TextAlign.end,
+                  style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 16,
+                      color: (themeProvider.defaultTheme)
+                          ?Color(0xff141414)
+                          :Color(0xfff0f0f0)
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        SizedBox(
+          height: 20,
+        ),
+
+        Padding(
+          padding: const EdgeInsets.only(left: 16, right: 16.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                TranslationKeys.clientCode,
+                style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 16,
+                    color: (themeProvider.defaultTheme)
+                        ?Color(0xff141414)
+                        :Color(0xfff0f0f0)
+                ),
+              ),
+
+              Container(
+                width: screenWidth * 0.6,
+                child: Text(
+                  profileProvider.profileData.clientCode ?? "-",
                   // "Groww",
                   textAlign: TextAlign.end,
                   style: GoogleFonts.poppins(

@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -594,7 +595,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                               Container(
                                 width: screenWidth * 0.4,
                                 child: Text(
-                                  "Joined 31.03.2025",
+                                  "Joined ${DateFormat('dd.MM.yyyy').format(DateTime.parse(profileProvider.profileData.regDateTime ?? DateTime.now().toString()))}",
                                   style: TextStyle(
                                       fontFamily: "Britanica",
                                       fontWeight: FontWeight.w400,
@@ -627,48 +628,48 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                           child: ListView(
                             shrinkWrap: true,
                             children: [
-                              Padding(
-                                padding: const EdgeInsets.only(left: 20, right: 20.0),
-                                child: CustomContainer(
-                                  padding: 0,
-                                  margin: EdgeInsets.zero,
-                                  backgroundColor: Colors.transparent,
-                                  height: 50,
-                                  onTap: () {
-                                    Navigator.of(context).pop();
-
-                                    _navigationProvider.previousSelectedIndex =
-                                        _navigationProvider.selectedIndex;
-                                    _navigationProvider.selectedIndex = 23;
-                                    // _navigationProvider.selectedIndex = 24;
-                                  },
-                                  child: Row(
-                                    children: [
-                                      Icon(
-                                        Icons.question_mark,
-                                        color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0),
-                                        size: 15,
-                                      ),
-
-                                      SizedBox(
-                                        width: 10,
-                                      ),
-
-                                      Container(
-                                        width: screenWidth * 0.5,
-                                        child: Text(
-                                          "Questionnaire",
-                                          style: GoogleFonts.poppins(
-                                            fontWeight: FontWeight.w400,
-                                            fontSize: 15,
-                                            color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
-                                          ),
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                              ),
+                              // Padding(
+                              //   padding: const EdgeInsets.only(left: 20, right: 20.0),
+                              //   child: CustomContainer(
+                              //     padding: 0,
+                              //     margin: EdgeInsets.zero,
+                              //     backgroundColor: Colors.transparent,
+                              //     height: 50,
+                              //     onTap: () {
+                              //       Navigator.of(context).pop();
+                              //
+                              //       _navigationProvider.previousSelectedIndex =
+                              //           _navigationProvider.selectedIndex;
+                              //       _navigationProvider.selectedIndex = 23;
+                              //       // _navigationProvider.selectedIndex = 24;
+                              //     },
+                              //     child: Row(
+                              //       children: [
+                              //         Icon(
+                              //           Icons.question_mark,
+                              //           color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0),
+                              //           size: 15,
+                              //         ),
+                              //
+                              //         SizedBox(
+                              //           width: 10,
+                              //         ),
+                              //
+                              //         Container(
+                              //           width: screenWidth * 0.5,
+                              //           child: Text(
+                              //             "Questionnaire",
+                              //             style: GoogleFonts.poppins(
+                              //               fontWeight: FontWeight.w400,
+                              //               fontSize: 15,
+                              //               color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                              //             ),
+                              //           ),
+                              //         )
+                              //       ],
+                              //     ),
+                              //   ),
+                              // ),
 
                               (appConfigProvider.appConfigData.data?.addFundsEnableDrawer! ==
                                   false)

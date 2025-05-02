@@ -320,42 +320,42 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                 ],
 
-                // (appConfigProvider.appConfigData.data?.dematInfoEnableDrawer! ==
-                (false)
-                    ? Container()
-                    : InkWell(
-                        onTap: () {
-                          Navigator.of(context).pop();
-
-                          _navigationProvider.previousSelectedIndex =
-                              _navigationProvider.selectedIndex;
-                          _navigationProvider.selectedIndex = 23;
-                          // _navigationProvider.selectedIndex = 24;
-                        },
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: value.defaultTheme
-                                ? Colors.white
-                                : Color(0xFF15181F),
-                          ),
-                          child: ListTile(
-                            leading: Icon(
-                              Icons.question_mark,
-                              color: value.defaultTheme
-                                  ? Colors.black
-                                  : Colors.white70,
-                            ),
-                            title: Text(
-                              "Questionnaire",
-                              style: TextStyle(
-                                  fontSize: 15,
-                                  color: value.defaultTheme
-                                      ? Colors.black
-                                      : Colors.white),
-                            ),
-                          ),
-                        ),
-                      ),
+                // // (appConfigProvider.appConfigData.data?.dematInfoEnableDrawer! ==
+                // (false)
+                //     ? Container()
+                //     : InkWell(
+                //         onTap: () {
+                //           Navigator.of(context).pop();
+                //
+                //           _navigationProvider.previousSelectedIndex =
+                //               _navigationProvider.selectedIndex;
+                //           _navigationProvider.selectedIndex = 23;
+                //           // _navigationProvider.selectedIndex = 24;
+                //         },
+                //         child: Container(
+                //           decoration: BoxDecoration(
+                //             color: value.defaultTheme
+                //                 ? Colors.white
+                //                 : Color(0xFF15181F),
+                //           ),
+                //           child: ListTile(
+                //             leading: Icon(
+                //               Icons.question_mark,
+                //               color: value.defaultTheme
+                //                   ? Colors.black
+                //                   : Colors.white70,
+                //             ),
+                //             title: Text(
+                //               "Questionnaire",
+                //               style: TextStyle(
+                //                   fontSize: 15,
+                //                   color: value.defaultTheme
+                //                       ? Colors.black
+                //                       : Colors.white),
+                //             ),
+                //           ),
+                //         ),
+                //       ),
 
                 (appConfigProvider.appConfigData.data?.addFundsEnableDrawer! ==
                         false)

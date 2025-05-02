@@ -473,11 +473,18 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Icon(
-              Icons.check_circle,
-              size: 100,
-              color: Color(0xff1a94f2),
-            ),
+            (questionnaireProvider.submitAnswerData.status == "" || questionnaireProvider.submitAnswerData.status == null)
+                ?Container()
+                :(questionnaireProvider.submitAnswerData.status!.toLowerCase() == "failed")
+                ?Icon(
+                  Icons.clear,
+                  size: 100,
+                  color: Colors.red,
+                ):Icon(
+                  Icons.check_circle,
+                  size: 100,
+                  color: Color(0xff1a94f2),
+                ),
 
             Text(
               TranslationKeys.responseSubmitted,
