@@ -36,6 +36,7 @@ import '../../global/stateManagement/connectivity_provider.dart';
 import '../../global/stateManagement/user_config_provider.dart';
 import '../../monitor/screens/monitor_screen.dart';
 import '../../profile/screens/profile_screen.dart';
+import '../../profile/stateManagement/profile_provider.dart';
 import '../../questionnaire/screens/questionnaire_screen.dart';
 import '../../strategies/screens/strategies_screen.dart';
 import '../../watchlist/screens/watchlist_screen_new.dart';
@@ -248,6 +249,9 @@ class _CommonScreenState extends State<CommonScreen> {
 
       final userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
       userConfigProvider.getUserConfigData();
+
+      final profileProvider = Provider.of<ProfileProvider>(context, listen: false);
+      profileProvider.getProfileData();
 
       if (kIsWeb) {
         notificationProvider =
