@@ -3,7 +3,9 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
+import 'package:provider/provider.dart';
 
+import '../../global/stateManagement/user_config_provider.dart';
 import '../model/answer_data.dart';
 import '../model/question_data.dart';
 import '../model/question_data_response.dart';
@@ -195,7 +197,7 @@ class QuestionnaireProvider extends ChangeNotifier {
 
   }
 
-  void submitAnswer(dynamic response) {
+  void submitAnswer(dynamic response, BuildContext context) {
 
     try {
 
@@ -208,7 +210,7 @@ class QuestionnaireProvider extends ChangeNotifier {
       } else {
         // All questions answered
 
-        _onComplete();
+        _onComplete(context);
       }
       selectedAnswer = "";
       selectOptionAnswer = 100;
@@ -221,7 +223,7 @@ class QuestionnaireProvider extends ChangeNotifier {
 
   }
 
-  Future<void> _onComplete() async {
+  Future<void> _onComplete(BuildContext context) async {
 
     try {
       showSubmitAnswerWidget = true;
@@ -240,6 +242,11 @@ class QuestionnaireProvider extends ChangeNotifier {
       if(res.status!) {
         submitAnswerData = res.data!;
         showSubmitAnswerWidget = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          UserConfigProvider userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
+          userConfigProvider.getUserConfigData();
+        });
+
       } else {
         showSubmitAnswerWidget = true;
       }

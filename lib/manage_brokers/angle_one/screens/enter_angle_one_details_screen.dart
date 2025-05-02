@@ -37,6 +37,10 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
                       SizedBox(
                         height: 45,
                       ),
+
+                      SizedBox(
+                        height: 10,
+                      ),
                       // SizedBox(
                       //   height: AppBar().preferredSize.height * 1.5,
                       // ),
@@ -82,6 +86,7 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
                             Text(
                               "Client Code",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -102,7 +107,7 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -149,7 +154,8 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
                             Text(
                               "Password",
                               style: TextStyle(
-                                  fontSize: 18
+                                  fontSize: 18,
+                                color: Color(0xFFffffff),
                               ),
                             ),
 
@@ -169,7 +175,7 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -215,7 +221,8 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
                             Text(
                               "Api Key",
                               style: TextStyle(
-                                  fontSize: 18
+                                  fontSize: 18,
+                                color: Color(0xFFffffff),
                               ),
                             ),
 
@@ -234,7 +241,7 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -280,7 +287,8 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
                             Text(
                               "TOTP",
                               style: TextStyle(
-                                  fontSize: 18
+                                  fontSize: 18,
+                                color: Color(0xFFffffff),
                               ),
                             ),
 
@@ -299,7 +307,7 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -394,6 +402,9 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
                             child: const Text(
                               'Save Details',
                               textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Color(0xFFffffff),
+                              ),
                             ),
                           ),
                         ],

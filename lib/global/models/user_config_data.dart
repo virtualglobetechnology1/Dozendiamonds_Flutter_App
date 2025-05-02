@@ -1,0 +1,52 @@
+class UserConfigData {
+  int? userConfigurationId;
+  int? regId;
+  String? tradingMode;
+  bool? isQuestionSolvedInRealTrade;
+  int? brokerId;
+  bool? webinarOtpVerified;
+  bool? userSubscriptionVerified;
+  String? subscriptionDate;
+  String? createdAt;
+  String? updatedAt;
+
+  UserConfigData(
+      {this.userConfigurationId,
+        this.regId,
+        this.tradingMode,
+        this.isQuestionSolvedInRealTrade,
+        this.brokerId,
+        this.webinarOtpVerified,
+        this.userSubscriptionVerified,
+        this.subscriptionDate,
+        this.createdAt,
+        this.updatedAt});
+
+  UserConfigData.fromJson(Map<String, dynamic> json) {
+    userConfigurationId = json['user_configuration_id'];
+    regId = json['reg_id'];
+    tradingMode = json['trading_mode'];
+    isQuestionSolvedInRealTrade = (json['isQuestionSolvedInRealTrade'] == 1 || json['isQuestionSolvedInRealTrade'] == true) ? true : false;
+    brokerId = json['broker_id'];
+    webinarOtpVerified = (json['webinar_otp_verified'] == 1 || json['webinar_otp_verified'] == true) ? true : false;
+    userSubscriptionVerified = (json['user_subscription_verified'] == 1 || json['user_subscription_verified'] == true) ? true : false;
+    subscriptionDate = json['subscription_date'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['user_configuration_id'] = this.userConfigurationId;
+    data['reg_id'] = this.regId;
+    data['trading_mode'] = this.tradingMode;
+    data['isQuestionSolvedInRealTrade'] = this.isQuestionSolvedInRealTrade;
+    data['broker_id'] = this.brokerId;
+    data['webinar_otp_verified'] = this.webinarOtpVerified;
+    data['user_subscription_verified'] = this.userSubscriptionVerified;
+    data['subscription_date'] = this.subscriptionDate;
+    data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.updatedAt;
+    return data;
+  }
+}

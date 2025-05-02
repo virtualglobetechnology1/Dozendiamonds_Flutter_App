@@ -9,7 +9,9 @@ import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
+import '../../global/stateManagement/user_config_provider.dart';
 import '../../localization/translation_keys.dart';
+import '../stateManagement/webinar_otp_provider.dart';
 
 class AccessRealTimeTradingOtpScreen extends StatefulWidget {
   final Function updateIndex;
@@ -32,12 +34,13 @@ class _AccessRealTimeTradingOtpScreenState extends State<AccessRealTimeTradingOt
   final GlobalKey<ScaffoldState> _key = GlobalKey();
 
   late NavigationProvider navigationProvider;
+  late WebinarOtpProvider webinarOtpProvider;
+  late UserConfigProvider userConfigProvider;
 
   bool showOtpFieldError = false;
   String otpFieldError = "";
 
   bool _isObscure = true;
-  final textEditingController = TextEditingController();
 
   @override
   void initState() {
@@ -61,6 +64,8 @@ class _AccessRealTimeTradingOtpScreenState extends State<AccessRealTimeTradingOt
 
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
+    webinarOtpProvider = Provider.of<WebinarOtpProvider>(context, listen: true);
+    userConfigProvider = Provider.of<UserConfigProvider>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
 
     return SafeArea(
@@ -215,9 +220,17 @@ class _AccessRealTimeTradingOtpScreenState extends State<AccessRealTimeTradingOt
           ),
           animationDuration:
           const Duration(milliseconds: 300),
-          controller: textEditingController,
+          controller: webinarOtpProvider.webinarOtpTextEditingController,
           onCompleted: (v) async {
             // await _submitUserMpin();
+            await webinarOtpProvider.verifyWebinarOtp().then((value) {
+
+              if(value) {
+                navigationProvider.previousSelectedIndex = navigationProvider.selectedIndex;
+                navigationProvider.selectedIndex = 23;
+                userConfigProvider.getUserConfigData();
+              }
+            });
           },
           onChanged: (value) {
             print(value);

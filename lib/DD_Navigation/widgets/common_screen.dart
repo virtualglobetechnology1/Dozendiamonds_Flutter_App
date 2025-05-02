@@ -20,6 +20,7 @@ import '../../AD_Orders/stateManagement/order_provider.dart';
 import '../../ZI_Search/screens/ladder_intro_screen1.dart';
 import '../../ZI_Search/screens/search_page_new.dart';
 import '../../ZI_Search/screens/stock_by_sector_page_new.dart';
+import '../../ZZZZY_TradingMainPage/screens/main_page_new.dart';
 import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../ZZZZ_main/stateManagement/notification_provider.dart';
 import '../../access_real_time_trading_otp/screens/access_real_time_trading_otp_screen.dart';
@@ -32,7 +33,9 @@ import '../../depositories_verification/screens/not_authorized_dialog.dart';
 import '../../depositories_verification/stateManagement/depositories_verification_provider.dart';
 import '../../global/screens/no_internet_screen.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
+import '../../global/stateManagement/user_config_provider.dart';
 import '../../monitor/screens/monitor_screen.dart';
+import '../../profile/screens/profile_screen.dart';
 import '../../questionnaire/screens/questionnaire_screen.dart';
 import '../../strategies/screens/strategies_screen.dart';
 import '../../watchlist/screens/watchlist_screen_new.dart';
@@ -122,6 +125,14 @@ class _CommonScreenState extends State<CommonScreen> {
           initiallyExpanded: widget.initiallyExpanded,
           selectedTicker: widget.selectedTicker,
         ),
+        // MainPageNew(
+        //   enableBackButton: false,
+        //   enableMenuButton: true,
+        //   updateIndex: navigationProvider.onItemTapped,
+        //   goToIndex: widget.goToIndex,
+        //   initiallyExpanded: widget.initiallyExpanded,
+        //   selectedTicker: widget.selectedTicker,
+        // ),
         SelectAnalysisType(),
         // SearchPage(updateIndex: () {}, refreshProviderState: true),
         SearchPageNew(updateIndex: () {}, refreshProviderState: true),
@@ -172,6 +183,10 @@ class _CommonScreenState extends State<CommonScreen> {
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
         ), //24
+        ProfileScreen(
+          updateIndex: navigationProvider.onItemTapped,
+          isAuthenticationPresent: true,
+        ), //25
       ];
 
   @override
@@ -229,11 +244,19 @@ class _CommonScreenState extends State<CommonScreen> {
         }
       });
 
+      print("came here in common screen initstate");
+
+      final userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
+      userConfigProvider.getUserConfigData();
+
       if (kIsWeb) {
         notificationProvider =
             Provider.of<NotificationProvider>(context, listen: false);
       }
+
+
     });
+
   }
 
   checkIfSuperUser() async {
@@ -264,8 +287,8 @@ class _CommonScreenState extends State<CommonScreen> {
     depositoriesVerificationProvider =
         Provider.of<DepositoriesVerificationProvider>(context, listen: true);
 
-    print(
-        "these is the socketProvider ${webSocketServiceProvider.isBlocked} and ${webSocketServiceProvider.showAnotherLoginButton}");
+    // print(
+    //     "these is the socketProvider ${webSocketServiceProvider.isBlocked} and ${webSocketServiceProvider.showAnotherLoginButton}");
 
     return
         // (connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||

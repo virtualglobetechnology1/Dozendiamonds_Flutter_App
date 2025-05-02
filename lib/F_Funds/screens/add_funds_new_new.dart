@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
@@ -159,7 +160,8 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
                 width: screenWidth,
                 child: Scaffold(
                   drawer:
-                  NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                  // NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                  NavDrawerNew(updateIndex: widget.updateIndex),
                   key: _key,
                   // backgroundColor: Colors.red,
                   backgroundColor: (themeProvider.defaultTheme)
@@ -1154,7 +1156,7 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
                                         Row(
                                           children: [
                                             Text(
-                                              details[0],
+                                              details[0].toString().replaceAll("/", "\n/ "),
                                               style: GoogleFonts.poppins(
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.w400,

@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:razorpay_flutter/razorpay_flutter.dart';
 
 import '../../global/models/http_api_exception.dart';
 import '../models/generate_order_data.dart';
@@ -9,12 +12,23 @@ import '../models/subscribe_data_response.dart';
 import '../models/subscription_plan_data.dart';
 import '../models/subscription_plan_data_response.dart';
 import '../models/verify_payment_response.dart';
+import '../models/verify_subscription_payment_response.dart';
 import '../service/subscription_rest_api_service.dart';
 
 class SubscriptionProvider extends ChangeNotifier {
-  SubscriptionProvider(this.navigatorKey);
+  // SubscriptionProvider(
+  //     this.navigatorKey);
 
   final GlobalKey<NavigatorState> navigatorKey;
+
+  Map<String, bool> _isPaymentLoading = {};
+
+  Map<String, bool> get isPaymentLoading => _isPaymentLoading;
+
+  set isPaymentLoading(Map<String, bool> value) {
+    _isPaymentLoading = value;
+    notifyListeners();
+  }
 
   List<SubscriptionPlanData> _subscriptionList = [];
 
@@ -25,6 +39,18 @@ class SubscriptionProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  SubscriptionPlanData _selectedSubscribeData = SubscriptionPlanData();
+
+  SubscriptionPlanData get selectedSubscribeData => _selectedSubscribeData;
+
+  set selectedSubscribeData(SubscriptionPlanData value) {
+    _selectedSubscribeData = value;
+    notifyListeners();
+
+  }
+
+  late Razorpay _razorpay;
+
   GenerateOrderData _generateOrderData = GenerateOrderData();
 
   GenerateOrderData get generateOrderData => _generateOrderData;
@@ -33,7 +59,37 @@ class SubscriptionProvider extends ChangeNotifier {
     _generateOrderData = value;
     notifyListeners();
 
-  } // List<Map<String, dynamic>> subscriptionList = [
+  }
+
+  SubscriptionProvider(this.navigatorKey) {
+    _razorpay = Razorpay();
+    _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
+    _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
+    _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
+  }
+
+  void _handlePaymentSuccess(PaymentSuccessResponse response) {
+    print(response.toString());
+    print(
+        "Payment successful: ${response.orderId} ${response.paymentId} ${response.signature}");
+    // verifyPayment(
+    //     response.orderId, response.paymentId, response.signature);
+    verifySubscription(subscribeData.id);
+    // Handle successful subscription activation here.
+  }
+
+  void _handlePaymentError(PaymentFailureResponse response) {
+    // Your logic on error
+    isPaymentLoading[subscribeData.planId.toString()] = false;
+  }
+
+  void _handleExternalWallet(ExternalWalletResponse response) {
+    // Your logic on external wallet
+    isPaymentLoading[subscribeData.planId.toString()] = false;
+  }
+
+
+  // List<Map<String, dynamic>> subscriptionList = [
     // {
     //   'plan_id': 'plan_PHwnUTiSs9Vctk',
     //   "subscription_name" : "Basic Plan", //"Rs. 1000 per month",
@@ -67,6 +123,12 @@ class SubscriptionProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
+  void dispose() {
+    _razorpay.clear();
+    super.dispose();
+  }
+
   Future<bool> subscribe(String planId) async {
     try {
 
@@ -77,8 +139,22 @@ class SubscriptionProvider extends ChangeNotifier {
       SubscribeDataResponse? res =
       await SubscriptionRestApiService().subscribe(request);
 
-      if(res.status!) {
+      if(res.status! && res.data != null) {
         subscribeData = res.data!;
+
+        // 2. Open Razorpay Checkout for authentication transaction
+        final options = {
+          // 'key': 'rzp_test_q7aB5O2oetukBz',
+          'key': 'rzp_live_obtwaSdefyy35Y', // Replace with your Razorpay live key
+          'subscription_id': subscribeData.id,
+          'name': 'Dozen Diamonds',
+          'description': selectedSubscribeData.subscriptionPlanDescription,
+          // 'prefill': {
+          //   'contact': 'user_phone',
+          //   'email': 'user_email',
+          // },
+        };
+        _razorpay.open(options);
         return true;
       } else {
         return false;
@@ -184,6 +260,39 @@ class SubscriptionProvider extends ChangeNotifier {
       }
 
     } on HttpApiException catch (err) {
+      print(err.errorSuggestion);
+      print(err.errorTitle);
+      print(err.errorCode);
+      Fluttertoast.showToast(msg: err.errorTitle);
+      return false;
+    }
+  }
+
+  Future<bool> verifySubscription(String? subscriptionId) async {
+    print("in verifyPayment");
+    print(subscriptionId);
+
+    try {
+
+      Map<String, dynamic> request = {
+        'subscription_id': subscriptionId,
+      };
+
+      VerifySubscriptionPaymentResponse? res =
+      await SubscriptionRestApiService().verifySubscription(request);
+
+      if(res.status == 'success') {
+
+        Fluttertoast.showToast(msg: res.message ?? "Payment successfully done");
+        isPaymentLoading[subscribeData.planId.toString()] = false;
+        return true;
+      } else {
+        isPaymentLoading[subscribeData.planId.toString()] = false;
+        return false;
+      }
+
+    } on HttpApiException catch (err) {
+      isPaymentLoading[subscribeData.planId.toString()] = false;
       print(err.errorSuggestion);
       print(err.errorTitle);
       print(err.errorCode);

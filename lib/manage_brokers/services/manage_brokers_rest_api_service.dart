@@ -11,6 +11,7 @@ import 'package:http/http.dart' as http;
 
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
+import '../models/brokers_data_response.dart';
 
 class ManageBrokersRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -27,6 +28,31 @@ class ManageBrokersRestApiService {
     final pref = await SharedPreferences.getInstance();
     final userId = pref.getInt("reg_id") ?? 0;
     return userId;
+  }
+
+  Future<BrokersDataResponse> getBrokers() async {
+
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await getUserID();
+      var url = Uri.parse("${baseUrl}${userId}/brokerList");
+
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      print(url);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return BrokersDataResponse.fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
   }
 
 }

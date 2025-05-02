@@ -30,6 +30,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../access_real_time_trading_otp/stateManagement/webinar_otp_provider.dart';
 import '../../authentication/stateManagement/authenticationProvider.dart';
 import '../../broker_info/stateManagement/broker_info_provider.dart';
 import '../../create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
@@ -41,6 +42,7 @@ import 'dart:io';
 import '../../global/stateManagement/app_config_provider.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
 import '../../global/stateManagement/progress_provider.dart';
+import '../../global/stateManagement/user_config_provider.dart';
 import '../../kyc/provider/kyc_provider.dart';
 import '../../login/stateManagement/auth_provider.dart';
 import '../../manage_brokers/5paisa/stateManagement/5paisa_broker_provider.dart';
@@ -54,6 +56,7 @@ import '../../manage_brokers/upstox/stateManagement/upstox_broker_provider.dart'
 import '../../merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
 import '../../modify_ladder_target_price/stateManagment/modifyLadderTargetPriceProvider.dart';
 import '../../move_funds_to_ladder/stateManagement/move_funds_to_ladder_provider.dart';
+import '../../profile/stateManagement/profile_provider.dart';
 import '../../questionnaire/stateManagement/questionnaire_provider.dart';
 import '../../replicate_or_reduce/stateManagement/replicate_or_reduce_provider.dart';
 import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
@@ -208,6 +211,9 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(
             create: (_) =>
                 QuestionnaireProvider(navigatorKey)..loadQuestions()),
+        ChangeNotifierProvider(create: (_) => ProfileProvider(navigatorKey)),
+        ChangeNotifierProvider(create: (_) => UserConfigProvider(navigatorKey)),
+        ChangeNotifierProvider(create: (_) => WebinarOtpProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

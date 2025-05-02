@@ -13,12 +13,26 @@ import '../5paisa/screens/enter_paach_paisa_details_screen.dart';
 import '../ICICISecurities/screens/enter_icici_security_details_screen.dart';
 import '../IIFL/screens/iifl_enter_client_id_and_secret_key_screen.dart';
 import '../kotak_neo/screens/enter_kotak_neo_details_screen.dart';
+import '../models/broker_data.dart';
 import '../motilal_oswal/screens/enter_motilal_oswal_details_screen.dart';
 import '../smc/screens/enter_smc_details_screen.dart';
 import '../upstox/screens/upstox_enter_client_id_and_secret_key_screen.dart';
 
-class BrokerList extends StatelessWidget {
+class BrokerList extends StatefulWidget {
+  @override
+  State<BrokerList> createState() => _BrokerListState();
+}
+
+class _BrokerListState extends State<BrokerList> {
   late ManageBrokersProvider manageBrokersProvider;
+
+  @override
+  void initState() {
+    super.initState();
+
+    manageBrokersProvider = Provider.of<ManageBrokersProvider>(context, listen: false);
+    manageBrokersProvider.fetchBrokers();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +101,7 @@ class BrokerList extends StatelessWidget {
     );
   }
 
-  Widget analysisButton(Map<String, dynamic> broker, BuildContext context) {
+  Widget analysisButton(BrokerData broker, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 8, right: 8.0, bottom: 0),
       child: CustomContainer(
@@ -104,49 +118,49 @@ class BrokerList extends StatelessWidget {
             //   Fluttertoast.showToast(msg: 'Logout from other broker');
             // } else {
 
-              if (broker['broker_name'] == "Upstox") {
+              if (broker.brokerName == "Upstox") {
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => UpstoxEnterClientIdAndSecretKey(),
                   ),
                 );
-              } else if (broker['broker_name'] == "IIFL") {
+              } else if (broker.brokerName == "IIFL") {
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => IiflEnterClientIdAndSecretKey(),
                   ),
                 );
-              } else if (broker['broker_name'] == "ICICI Securities") {
+              } else if (broker.brokerName == "ICICI Securities") {
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => EnterIciciSecurityDetailsScreen(),
                   ),
                 );
-              } else if (broker['broker_name'] == "Kotak Neo") {
+              } else if (broker.brokerName == "Kotak Neo") {
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => EnterKotakNeoDetailsScreen(),
                   ),
                 );
-              } else if (broker['broker_name'] == "SMC") {
+              } else if (broker.brokerName == "SMC") {
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => EnterSmcDetailsScreen(),
                   ),
                 );
-              } else if (broker['broker_name'] == "5Paisa") {
+              } else if (broker.brokerName == "5Paisa") {
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => EnterPaachPaisaDetailsScreen(),
                   ),
                 );
-              }  else if (broker['broker_name'] == "Angel One") {
+              }  else if (broker.brokerName == "Angel One") {
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => EnterAngleOneDetailsScreen(),
                   ),
                 );
-              } else if (broker['broker_name'] == "Motilal Oswal") {
+              } else if (broker.brokerName == "Motilal Oswal") {
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => EnterMotilalOswalDetailsScreen(),
@@ -177,7 +191,7 @@ class BrokerList extends StatelessWidget {
                   Row(
                     children: [
                       Image.asset(
-                        broker['broker_image'],
+                        broker.brokerImage ?? "-",
                         // (broker == "Upstox")
                         //     ?"lib/manage_brokers/assets/upstox.jpeg"
                         //     :(broker == "ICICI Securities")
@@ -194,7 +208,7 @@ class BrokerList extends StatelessWidget {
                       ),
                       SizedBox(width: 10),
                       Text(
-                        broker['broker_name'],
+                        broker.brokerName ?? "-",
                         style: TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w500,
@@ -202,7 +216,7 @@ class BrokerList extends StatelessWidget {
                       ),
                     ],
                   ),
-                  (broker['is_login'])?GestureDetector(
+                  (broker.isLoggedIn!)?GestureDetector(
                     onTap: () {
                       Fluttertoast.showToast(msg: 'Logout successfully');
                     },

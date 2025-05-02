@@ -201,7 +201,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 leading: Radio<String>(
                   value: opt,
                   groupValue: null,
-                  onChanged: (val) => provider.submitAnswer(val),
+                  onChanged: (val) => provider.submitAnswer(val, context),
                 ),
               ))
                   .toList(),
@@ -218,7 +218,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 ElevatedButton(
                   child: Text('Next'),
                   onPressed: () =>
-                      provider.submitAnswer(controller.text.trim()),
+                      provider.submitAnswer(controller.text.trim(), context),
                 ),
               ],
             );
@@ -432,7 +432,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
           padding: 0,
           onTap: () {
             if(questionnaireProvider.selectedAnswer != ""){
-              questionnaireProvider.submitAnswer(questionnaireProvider.selectedAnswer);
+              questionnaireProvider.submitAnswer(questionnaireProvider.selectedAnswer, context);
               progressProvider.updateProgress(questionnaireProvider.currentIndex/questionnaireProvider.questions.length);
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
@@ -508,7 +508,7 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                 ),
 
                 Text(
-                  questionnaireProvider.submitAnswerData.status ?? "Failed",
+                  questionnaireProvider.submitAnswerData.status ?? "-",
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 16,
@@ -596,7 +596,8 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
               padding: 0,
               onTap: () {
 
-                navigationProvider.selectedIndex = navigationProvider.previousSelectedIndex;
+                navigationProvider.previousSelectedIndex = navigationProvider.selectedIndex;
+                navigationProvider.selectedIndex = 0;
                 questionnaireProvider.showSubmitAnswerWidget = false;
 
               },

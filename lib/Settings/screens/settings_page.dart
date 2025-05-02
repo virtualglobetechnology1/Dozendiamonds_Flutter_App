@@ -28,6 +28,7 @@ import '../../login/services/login_rest_api_service.dart';
 import '../../manage_brokers/screens/broker_list.dart';
 import '../../navigateAuthentication/screens/navigate_authentication_screen.dart';
 import '../../navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
+import '../../subscriptions/screens/subscribed_screen.dart';
 import '../../subscriptions/screens/subscriptions_list_screen.dart';
 import '../../subscriptions/stateManagement/subscription_provider.dart';
 
@@ -462,8 +463,6 @@ class _SettingPageState extends State<SettingPage> {
                             ? Container()
                             : subscriptionOption(context),
 
-                        subscriptionOption(context),
-
                         (appConfigProvider
                                     .appConfigData.data?.manageBrokersEnable! ==
                                 false)
@@ -497,11 +496,13 @@ class _SettingPageState extends State<SettingPage> {
                   ),
                 ),
               ),
-              CustomHomeAppBarWithProviderNew(
-                backButton: true,
-                widthOfWidget: screenWidth,
-                isForPop:
-                    true, //these leadingAction button is not working, I have tired making it work, but it isn't.
+              Center(
+                child: CustomHomeAppBarWithProviderNew(
+                  backButton: true,
+                  widthOfWidget: screenWidth,
+                  isForPop:
+                      true, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                ),
               )
             ],
           ),
@@ -858,6 +859,13 @@ class _SettingPageState extends State<SettingPage> {
                   builder: (context) => SubscriptionsListScreen(),
                 ),
               );
+
+              // Navigator.of(context).push(
+              //   MaterialPageRoute(
+              //     builder: (context) => SubscribedScreen(),
+              //   ),
+              // );
+
             },
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
