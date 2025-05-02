@@ -23,6 +23,7 @@ import '../../formula_section/screens/formula_screen.dart';
 import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/helper.dart';
 import '../../global/stateManagement/app_config_provider.dart';
+import '../../global/stateManagement/user_config_provider.dart';
 import '../../kyc/screens/verify_aadhaar_screen.dart';
 import '../../login/services/login_rest_api_service.dart';
 import '../../manage_brokers/screens/broker_list.dart';
@@ -51,10 +52,17 @@ class _SettingPageState extends State<SettingPage> {
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
   //
   late CurrencyConstants currencyConstants;
+
+  @override
   void initState() {
     super.initState();
     _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      UserConfigProvider userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
+      userConfigProvider.getUserConfigData();
+    });
   }
 
   void callInitialApi() async {
