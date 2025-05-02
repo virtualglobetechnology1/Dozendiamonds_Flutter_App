@@ -44,6 +44,10 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                       SizedBox(
                         height: 45,
                       ),
+
+                      SizedBox(
+                        height: 10,
+                      ),
                       // SizedBox(
                       //   height: AppBar().preferredSize.height * 1.5,
                       // ),
@@ -89,6 +93,7 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                             Text(
                               "Client Id/Email ID",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -109,7 +114,7 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -156,6 +161,7 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                             Text(
                               "Api Key",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -176,7 +182,7 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -222,6 +228,7 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                             Text(
                               "TOTP",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -244,7 +251,7 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -290,6 +297,7 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                             Text(
                               "PIN",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -312,7 +320,7 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -363,6 +371,11 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                               ),
                             ),
                             onPressed: () async {
+
+                              paachPaisaBrokersProvider.paachPaisaKeyTextController == TextEditingController(text: "");
+                              paachPaisaBrokersProvider.paachPaisaEncryKeyTextController == TextEditingController(text: "");
+                              paachPaisaBrokersProvider.paachPaisaUserIdTextController == TextEditingController(text: "");
+
                               // showDialog(
                               //   context: context,
                               //   barrierDismissible: false,
@@ -419,6 +432,9 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                             child: const Text(
                               'Save Details',
                               textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Color(0xFFffffff),
+                              ),
                             ),
                           ),
                         ],
@@ -489,6 +505,7 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
+                      color: Color(0xFFffffff),
                     ),
                   ),
                 ),
@@ -513,7 +530,8 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                       Text(
                         "Key",
                         style: TextStyle(
-                            fontSize: 18
+                            fontSize: 18,
+                          color: Color(0xFFffffff),
                         ),
                       ),
 
@@ -533,7 +551,7 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                             elevation: 0,
                             isLabelEnabled: false,
                             borderWidth: 1,
-                            fillColor: Colors.transparent,
+                            fillColor: Color(0xff2c2c31),// Colors.transparent,
                             contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                             onChanged: (value) {
@@ -579,6 +597,7 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                       Text(
                         "Encryption Key",
                         style: TextStyle(
+                            color: Color(0xFFffffff),
                             fontSize: 18
                         ),
                       ),
@@ -599,7 +618,7 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                             elevation: 0,
                             isLabelEnabled: false,
                             borderWidth: 1,
-                            fillColor: Colors.transparent,
+                            fillColor: Color(0xff2c2c31),// Colors.transparent,
                             contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                             onChanged: (value) {
@@ -645,7 +664,8 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                       Text(
                         "5Paisa User Id",
                         style: TextStyle(
-                            fontSize: 18
+                            fontSize: 18,
+                          color: Color(0xFFffffff),
                         ),
                       ),
 
@@ -665,7 +685,7 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                             elevation: 0,
                             isLabelEnabled: false,
                             borderWidth: 1,
-                            fillColor: Colors.transparent,
+                            fillColor: Color(0xff2c2c31),// Colors.transparent,
                             contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                             onChanged: (value) {
@@ -754,6 +774,9 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                   child: const Text(
                     'Submit Details',
                     textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Color(0xFFffffff),
+                    ),
                   ),
                 ),
 

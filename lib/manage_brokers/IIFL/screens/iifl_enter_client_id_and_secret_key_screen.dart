@@ -37,6 +37,11 @@ class IiflEnterClientIdAndSecretKey extends StatelessWidget {
                       SizedBox(
                         height: 45,
                       ),
+
+                      SizedBox(
+                        height: 10,
+                      ),
+
                       // SizedBox(
                       //   height: AppBar().preferredSize.height * 1.5,
                       // ),
@@ -82,6 +87,7 @@ class IiflEnterClientIdAndSecretKey extends StatelessWidget {
                             Text(
                               "Client Id",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                 fontSize: 18
                               ),
                             ),
@@ -102,7 +108,7 @@ class IiflEnterClientIdAndSecretKey extends StatelessWidget {
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -149,6 +155,7 @@ class IiflEnterClientIdAndSecretKey extends StatelessWidget {
                             Text(
                               "Secret Key",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -169,7 +176,7 @@ class IiflEnterClientIdAndSecretKey extends StatelessWidget {
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -215,6 +222,7 @@ class IiflEnterClientIdAndSecretKey extends StatelessWidget {
                             Text(
                               "Code",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -234,7 +242,7 @@ class IiflEnterClientIdAndSecretKey extends StatelessWidget {
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -324,6 +332,9 @@ class IiflEnterClientIdAndSecretKey extends StatelessWidget {
                             child: const Text(
                               'Save Details',
                               textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Color(0xFFffffff),
+                              ),
                             ),
                           ),
                         ],

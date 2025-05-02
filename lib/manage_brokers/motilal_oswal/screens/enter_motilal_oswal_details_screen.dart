@@ -57,6 +57,10 @@ class _EnterMotilalOswalDetailsScreenState extends State<EnterMotilalOswalDetail
                       SizedBox(
                         height: 45,
                       ),
+
+                      SizedBox(
+                        height: 10,
+                      ),
                       // SizedBox(
                       //   height: AppBar().preferredSize.height * 1.5,
                       // ),
@@ -102,6 +106,7 @@ class _EnterMotilalOswalDetailsScreenState extends State<EnterMotilalOswalDetail
                             Text(
                               "User Id",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -122,7 +127,7 @@ class _EnterMotilalOswalDetailsScreenState extends State<EnterMotilalOswalDetail
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -169,6 +174,7 @@ class _EnterMotilalOswalDetailsScreenState extends State<EnterMotilalOswalDetail
                             Text(
                               "Password",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -189,7 +195,7 @@ class _EnterMotilalOswalDetailsScreenState extends State<EnterMotilalOswalDetail
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -235,6 +241,7 @@ class _EnterMotilalOswalDetailsScreenState extends State<EnterMotilalOswalDetail
                             Text(
                               "Two FA",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -257,7 +264,7 @@ class _EnterMotilalOswalDetailsScreenState extends State<EnterMotilalOswalDetail
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
                                   keyboardType: TextInputType.number,
                                   onChanged: (value) {
@@ -303,6 +310,7 @@ class _EnterMotilalOswalDetailsScreenState extends State<EnterMotilalOswalDetail
                             Text(
                               "Api Key",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -323,7 +331,7 @@ class _EnterMotilalOswalDetailsScreenState extends State<EnterMotilalOswalDetail
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
                                   // keyboardType: TextInputType.number,
                                   onChanged: (value) {
@@ -374,6 +382,8 @@ class _EnterMotilalOswalDetailsScreenState extends State<EnterMotilalOswalDetail
                               ),
                             ),
                             onPressed: () async {
+
+                              motilalOswalBrokersProvider.motilalOswalOtpTextController = TextEditingController(text: "");
 
                               if(motilalOswalBrokersProvider.motilalOswalUserIdTextController.text == "") {
                                 motilalOswalBrokersProvider.motilalOswalUserIdFieldError = "Please enter User Id";
@@ -430,6 +440,9 @@ class _EnterMotilalOswalDetailsScreenState extends State<EnterMotilalOswalDetail
                             child: const Text(
                               'Save Details',
                               textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Color(0xFFffffff),
+                              ),
                             ),
                           ),
                         ],
@@ -500,6 +513,7 @@ class _EnterMotilalOswalDetailsScreenState extends State<EnterMotilalOswalDetail
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
+                      color: Color(0xFFffffff),
                     ),
                   ),
                 ),
@@ -516,13 +530,16 @@ class _EnterMotilalOswalDetailsScreenState extends State<EnterMotilalOswalDetail
                   mainAxisSize: MainAxisSize.min, children: [
 
                 PinCodeTextField(
-                  focusNode: pinFocusNode,
+                  // focusNode: pinFocusNode,
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly
                   ],
                   length: 4,
                   obscureText: false,
                   animationType: AnimationType.fade,
+                  textStyle: TextStyle(
+                    color: Color(0xFFffffff),
+                  ),
                   pinTheme: PinTheme(
                     shape: PinCodeFieldShape.box,
                     activeColor: Colors.blue,
@@ -593,6 +610,9 @@ class _EnterMotilalOswalDetailsScreenState extends State<EnterMotilalOswalDetail
                   child: const Text(
                     'Submit OTP',
                     textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Color(0xFFffffff),
+                    ),
                   ),
                 ),
 

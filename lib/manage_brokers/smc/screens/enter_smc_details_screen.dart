@@ -57,6 +57,10 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
                       SizedBox(
                         height: 45,
                       ),
+
+                      SizedBox(
+                        height: 10,
+                      ),
                       // SizedBox(
                       //   height: AppBar().preferredSize.height * 1.5,
                       // ),
@@ -102,6 +106,7 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
                             Text(
                               "Client Id",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -122,7 +127,7 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -169,6 +174,7 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
                             Text(
                               "Password",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -189,7 +195,7 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -235,6 +241,7 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
                             Text(
                               "Api Key",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -257,7 +264,7 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
                                   keyboardType: TextInputType.number,
                                   onChanged: (value) {
@@ -308,7 +315,7 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
                               ),
                             ),
                             onPressed: () async {
-
+                              smcBrokersProvider.smcOtpTextController = TextEditingController(text: "");
                               if(smcBrokersProvider.smcClientIdTextController.text == "") {
                                 smcBrokersProvider.smcClientIdFieldError = "Please enter Client Id";
                               }
@@ -359,6 +366,9 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
                             child: const Text(
                               'Save Details',
                               textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Color(0xFFffffff),
+                              ),
                             ),
                           ),
                         ],
@@ -584,6 +594,7 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
+                      color: Color(0xFFffffff),
                     ),
                   ),
                 ),
@@ -600,11 +611,14 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
                   mainAxisSize: MainAxisSize.min, children: [
 
                 PinCodeTextField(
-                  focusNode: pinFocusNode,
+                  // focusNode: pinFocusNode,
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly
                   ],
                   length: 6,
+                  textStyle: TextStyle(
+                    color: Color(0xFFffffff),
+                  ),
                   obscureText: false,
                   animationType: AnimationType.fade,
                   pinTheme: PinTheme(
@@ -680,6 +694,9 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
                   child: const Text(
                     'Submit OTP',
                     textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Color(0xFFffffff),
+                    ),
                   ),
                 ),
 
