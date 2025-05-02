@@ -136,4 +136,16 @@ class TranslationKeys {
   static const accessRealTimeTrading = "Access real-time trading";
   static const weSentYourA6DigitVerificationCodeAt = "We sent you a 6-digit verification code at";
   static const verificationCode = "Verification code";
+
+  static const myProfile = "My Profile";
+  static const edit = "Edit";
+  static const saveChanges = "Save changes";
+  static const name = "Name";
+  static const email = "Email";
+  static const phoneNumber = "Phone number";
+  static const phone = "Phone";
+  static const brokerDetails = "Broker details";
+  static const broker = "Broker";
+  static const joinedOn = "Joined on";
+  static const joined = "Joined";
 }

@@ -4,10 +4,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../create_ladder_easy/widgets/custom_container.dart';
@@ -28,6 +30,7 @@ class SubscriptionsListScreen extends StatefulWidget {
 class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
   late SubscriptionProvider subscriptionProvider;
   late CurrencyConstants currencyConstantsProvider;
+  late ThemeProvider themeProvider;
 
   late Razorpay _razorpay;
 
@@ -79,8 +82,8 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
     // };
 
     var options = {
-      'key': 'rzp_test_q7aB5O2oetukBz',
-      // 'key': 'rzp_live_asEhMW1JKqF44m', // Replace with your Razorpay live key
+      // 'key': 'rzp_test_q7aB5O2oetukBz',
+      'key': 'rzp_live_obtwaSdefyy35Y', // Replace with your Razorpay live key
       'amount':
           subscriptionProvider.generateOrderData.amount, // Amount in paise
       'currency': subscriptionProvider.generateOrderData.currency,
@@ -140,7 +143,11 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
         Provider.of<SubscriptionProvider>(context, listen: true);
     currencyConstantsProvider =
         Provider.of<CurrencyConstants>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Scaffold(
+      backgroundColor: (themeProvider.defaultTheme)
+          ? Color(0xfff0f0f0) //Color(0XFFF5F5F5)
+          : Color(0xFF15181F),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Stack(
@@ -154,6 +161,10 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                       SizedBox(
                         height: 45,
                       ),
+
+                      SizedBox(
+                        height: 10,
+                      ),
                       // SizedBox(
                       //   height: AppBar().preferredSize.height * 1.5,
                       // ),
@@ -163,9 +174,10 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                         child: Text(
                           "Subscription",
                           style: TextStyle(
-                              fontSize: 25,
-                              color: Color(0xFFffffff),
-                              fontWeight: FontWeight.w500),
+                              fontSize: 22,
+                              fontFamily: 'Britanica',
+                              color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xFFffffff),
+                              fontWeight: FontWeight.w400),
                         ),
                       ),
 
@@ -184,7 +196,8 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                       ...(subscriptionProvider.subscriptionList.isNotEmpty)
                           ? subscriptionProvider.subscriptionList
                               .map((subscription) =>
-                                  subscriptionCard(subscription, context))
+                                  // subscriptionCard(subscription, context))
+                                  subscriptionCardNew(subscription, context))
                               .toList()
                           : [],
                     ],
@@ -258,7 +271,9 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                   Text.rich(TextSpan(text: '', children: <InlineSpan>[
                     TextSpan(
                       text:
-                          "${currencyConstantsProvider.currency}${subscription.subscriptionPlanAmount} ",
+                        (subscription.subscriptionPlanAmount == null)
+                            ?"-"
+                            :"${currencyConstantsProvider.currency}${(subscription.subscriptionPlanAmount!.toDouble() / 100)} ",
                       style: TextStyle(fontSize: 25, color: Colors.white),
                     ),
                     TextSpan(
@@ -277,39 +292,182 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                     height: 40,
                     backgroundColor: Color(0xff3b3b3d),
                     onTap: () async {
-                      // final value = await subscriptionProvider.subscribe(subscription.subscriptionPlanId.toString());
-                      final value = await subscriptionProvider.createOrder(
-                          subscription.subscriptionPlanId.toString());
+                      subscriptionProvider.isPaymentLoading[subscription.planId.toString()] = true;
+                      setState(() {
 
-                      print("below is vlaue");
-                      print(value);
-                      if (value) {
-                        // if(subscriptionProvider.subscribeData.id != null){
-                        //   openCheckout(subscriptionProvider.subscribeData.id!);
-                        // } else {
-                        //   Fluttertoast.showToast(msg: "Something When Wrong");
-                        // }
-
-                        if (subscriptionProvider.generateOrderData.id != null) {
-                          openCheckout(
-                              subscriptionProvider.generateOrderData.id!);
-                        } else {
-                          Fluttertoast.showToast(msg: "Something When Wrong");
-                        }
-                      } else {
-                        // Fluttertoast.showToast(msg: "Something When Wrong");
-                      }
+                      });
+                      final value = await subscriptionProvider.subscribe(subscription.planId.toString());
+                      // final value = await subscriptionProvider.createOrder(
+                      //     subscription.subscriptionPlanId.toString());
+                      //
+                      // print("below is vlaue");
+                      // print(value);
+                      // if (value) {
+                      //   // if(subscriptionProvider.subscribeData.id != null){
+                      //   //   openCheckout(subscriptionProvider.subscribeData.id!);
+                      //   // } else {
+                      //   //   Fluttertoast.showToast(msg: "Something When Wrong");
+                      //   // }
+                      //
+                      //   if (subscriptionProvider.generateOrderData.id != null) {
+                      //     openCheckout(
+                      //         subscriptionProvider.generateOrderData.id!);
+                      //   } else {
+                      //     Fluttertoast.showToast(msg: "Something When Wrong");
+                      //   }
+                      // } else {
+                      //   // Fluttertoast.showToast(msg: "Something When Wrong");
+                      // }
                     },
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          "Subscribe & Pay",
-                          style: TextStyle(fontSize: 15, color: Colors.white),
-                        ),
+                        (subscriptionProvider.isPaymentLoading[subscription.planId.toString()] == true)
+                            ?CircularProgressIndicator()
+                            :Text(
+                              "Subscribe & Pay",
+                              style: TextStyle(fontSize: 15, color: Colors.white),
+                            ),
                       ],
                     ),
                   )
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget subscriptionCardNew(SubscriptionPlanData subscription, BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 12, right: 12.0, bottom: 0),
+      child: CustomContainer(
+        borderRadius: 15,
+        // backgroundColor: Color(0xff28282a),
+        backgroundColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Column(
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${subscription.subscriptionPlanName ?? "-"}',
+                        // "Basic Plan",
+                        style: GoogleFonts.poppins(
+                            color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Container(
+                        width: screenWidthRecognizer(context) * 0.7,
+                        child: Text(
+                          '${subscription.subscriptionPlanDescription ?? "-"}',
+                          // "You will get full app access with paper trading in this plan.",
+
+                          style: TextStyle(
+                            color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xffa2b0bc), //Color(0xff545455),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400
+                            // Optional: limits the text to 2 lines
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                  // Icon(
+                  //   CupertinoIcons.cube_box,
+                  //   color: Colors.white,
+                  //   size: 20,
+                  // )
+                ],
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text.rich(TextSpan(text: '', children: <InlineSpan>[
+                        TextSpan(
+                          text:
+                          (subscription.subscriptionPlanAmount == null)
+                              ?"-"
+                              :"${currencyConstantsProvider.currency}${(subscription.subscriptionPlanAmount!.toDouble() / 100)} ",
+                          style: TextStyle(
+                              fontSize: 16,
+                              color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                            fontWeight: FontWeight.w700
+                          ),
+                        ),
+                        TextSpan(
+                          text: "/month",
+                          style: TextStyle(
+                              fontSize: 16,
+                              color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                              fontWeight: FontWeight.w700
+                          ),
+                        )
+                      ])),
+
+                      CustomContainer(
+                        paddingEdge: EdgeInsets.zero,
+                        margin: EdgeInsets.zero,
+                        padding: 0,
+                        borderRadius: 10,
+                        backgroundColor: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xffffffff),
+                        onTap: () async {
+                          // final value = await subscriptionProvider.subscribe(subscription.planId.toString());
+                          final value = await subscriptionProvider.createOrder(
+                              subscription.subscriptionPlanId.toString());
+
+                          print("below is vlaue");
+                          print(value);
+                          if (value) {
+                            // if(subscriptionProvider.subscribeData.id != null){
+                            //   openCheckout(subscriptionProvider.subscribeData.id!);
+                            // } else {
+                            //   Fluttertoast.showToast(msg: "Something When Wrong");
+                            // }
+
+                            if (subscriptionProvider.generateOrderData.id != null) {
+                              openCheckout(
+                                  subscriptionProvider.generateOrderData.id!);
+                            } else {
+                              Fluttertoast.showToast(msg: "Something When Wrong");
+                            }
+                          } else {
+                            // Fluttertoast.showToast(msg: "Something When Wrong");
+                          }
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 10, right: 10, top: 6, bottom: 6.0),
+                          child: Text(
+                            // "Subscribe & Pay",
+                            "Subscribe",
+                            style: GoogleFonts.poppins(
+                                fontSize: 15,
+                                color: (themeProvider.defaultTheme)?Color(0xff1a94f2):Color(0xff141414),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      )
+
+                    ],
+                  ),
+
                 ],
               )
             ],

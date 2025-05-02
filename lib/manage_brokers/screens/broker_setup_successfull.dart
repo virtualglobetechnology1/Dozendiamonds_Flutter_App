@@ -5,12 +5,27 @@ import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
+import '../../global/stateManagement/user_config_provider.dart';
 import '../stateManagement/manage_brokers_provider.dart';
 
-class BrokerSetupSuccessfull extends StatelessWidget {
+class BrokerSetupSuccessfull extends StatefulWidget {
+  @override
+  State<BrokerSetupSuccessfull> createState() => _BrokerSetupSuccessfullState();
+}
+
+class _BrokerSetupSuccessfullState extends State<BrokerSetupSuccessfull> {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
 
   late ManageBrokersProvider manageBrokersProvider;
+  late UserConfigProvider userConfigProvider;
+
+  @override
+  void initState() {
+    super.initState();
+
+    userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
+    userConfigProvider.getUserConfigData();
+  }
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();

@@ -14,6 +14,7 @@ import 'package:http/http.dart' as http;
 
 import '../models/subscription_plan_data_response.dart';
 import '../models/verify_payment_response.dart';
+import '../models/verify_subscription_payment_response.dart';
 
 class SubscriptionRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -124,6 +125,32 @@ class SubscriptionRestApiService {
       print(response.body);
       if (httpStatusChecker(response)) {
         return VerifyPaymentResponse.fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<VerifySubscriptionPaymentResponse> verifySubscription(
+      Map<String, dynamic>? requestBody) async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await getUserID();
+      var url = Uri.parse("$baseUrl_v2$userId/verfiysubscribe");
+      var payload = json.encode(requestBody);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      print(url);
+      print(payload);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return VerifySubscriptionPaymentResponse.fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

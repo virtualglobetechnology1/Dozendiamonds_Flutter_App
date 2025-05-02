@@ -1,20 +1,41 @@
+import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
+import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../global/stateManagement/app_config_provider.dart';
+import '../../global/stateManagement/user_config_provider.dart';
+import '../../manage_brokers/screens/broker_list.dart';
+import '../stateManagement/theme_provider.dart';
 
 Widget showConfirmationDialog(
     int indexValue, String message, BuildContext context) {
+  ThemeProvider themeProvider = Provider.of<ThemeProvider>(context, listen: true);
   return AlertDialog(
-    backgroundColor: const Color(0xFF15181F),
-    title: const Text("Are you sure"),
-    content: Text("Are You sure, you want to switch to $message"),
+    backgroundColor: (themeProvider.defaultTheme)?Color(0xfff0f0f0):Color(0xFF15181F),
+    title: Text(
+        "Are you sure",
+      style: TextStyle(
+        color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
+      ),
+    ),
+    content: Text(
+        "Are You sure, you want to switch to $message",
+      style: TextStyle(
+        color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
+      ),
+    ),
     actions: [
       Consumer<TradeMainProvider>(builder: (context, value, child) {
         return ElevatedButton(
-          child: const Text("Confirm"),
+          child: Text(
+              "Confirm",
+            style: TextStyle(
+              color: (themeProvider.defaultTheme)?Color(0xFFf0f0f0):Color(0xFFf0f0f0),
+            ),
+          ),
           onPressed: () {
             if (indexValue == 0) {
               value.tradingOptions =
@@ -33,7 +54,12 @@ Widget showConfirmationDialog(
         );
       }),
       ElevatedButton(
-        child: const Text("Cancel"),
+        child: Text(
+            "Cancel",
+          style: TextStyle(
+            color: (themeProvider.defaultTheme)?Color(0xFFf0f0f0):Color(0xFFf0f0f0),
+          ),
+        ),
         onPressed: () {
           Navigator.pop(context);
         },
@@ -182,13 +208,8 @@ Widget switchTarding() {
                                       //     msg: "Real Market trading is currently locked")
                                       if (value1)
                                         {
-                                          showDialog(
-                                            context: context,
-                                            builder: (context) {
-                                              return showConfirmationDialog(2,
-                                                  "Real Time Trading", context);
-                                            },
-                                          ),
+                                          handleRealTrading(context),
+
                                         }
                                       else
                                         {
@@ -224,13 +245,9 @@ Widget switchTarding() {
                                   //     msg: "Real Market trading is currently locked")
                                   if (value1)
                                     {
-                                      showDialog(
-                                        context: context,
-                                        builder: (context) {
-                                          return showConfirmationDialog(
-                                              2, "Real Time Trading", context);
-                                        },
-                                      ),
+
+                                      handleRealTrading(context),
+
                                     }
                                   else
                                     {
@@ -255,4 +272,215 @@ Widget switchTarding() {
       );
     }
   });
+}
+
+void handleRealTrading(context) {
+
+  UserConfigProvider userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
+
+  print("inside handleRealTrading");
+  print(userConfigProvider.userConfigData.webinarOtpVerified == false);
+
+  if(userConfigProvider.userConfigData.brokerId == null) {
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return integrateBrokerDialog(context);
+      },
+    );
+
+  } else if(userConfigProvider.userConfigData.webinarOtpVerified == null || userConfigProvider.userConfigData.webinarOtpVerified == false) {
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return webinarVerifyOtpDialog(context);
+      },
+    );
+
+  } else if(userConfigProvider.userConfigData.isQuestionSolvedInRealTrade == null || userConfigProvider.userConfigData.isQuestionSolvedInRealTrade == false) {
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return solveQuestionnaireDialog(context);
+      },
+    );
+
+  } else {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return showConfirmationDialog(
+            2, "Real Time Trading", context);
+      },
+    );
+  }
+
+}
+
+Widget integrateBrokerDialog(BuildContext context) {
+  ThemeProvider themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+  return AlertDialog(
+    backgroundColor: (themeProvider.defaultTheme)?Color(0xfff0f0f0):Color(0xFF15181F),
+    title: Text(
+      "Integrate Broker",
+      style: TextStyle(
+        color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
+      ),
+    ),
+    content: Text(
+      "You have not integrated any broker on our platform, first integrate broker then proceed",
+      style: TextStyle(
+        color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
+      ),
+    ),
+    actions: [
+      Consumer<TradeMainProvider>(builder: (context, value, child) {
+        return ElevatedButton(
+          child: Text(
+            "Proceed",
+            style: TextStyle(
+              color: (themeProvider.defaultTheme)?Color(0xFFf0f0f0):Color(0xFFf0f0f0),
+            ),
+          ),
+          onPressed: () {
+            Navigator.pop(context);
+
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => BrokerList(),
+              ),
+            );
+
+
+          },
+        );
+      }),
+      ElevatedButton(
+        child: Text(
+          "Cancel",
+          style: TextStyle(
+            color: (themeProvider.defaultTheme)?Color(0xFFf0f0f0):Color(0xFFf0f0f0),
+          ),
+        ),
+        onPressed: () {
+          Navigator.pop(context);
+        },
+      )
+    ],
+  );
+}
+
+Widget webinarVerifyOtpDialog(BuildContext context) {
+  ThemeProvider themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+  return AlertDialog(
+    backgroundColor: (themeProvider.defaultTheme)?Color(0xfff0f0f0):Color(0xFF15181F),
+    title: Text(
+      "Webinar Verification",
+      style: TextStyle(
+        color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
+      ),
+    ),
+    content: Text(
+      "Enter otp you get from webinar and verify you webinar and then proceed",
+      style: TextStyle(
+        color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
+      ),
+    ),
+    actions: [
+      Consumer<TradeMainProvider>(builder: (context, value, child) {
+        return ElevatedButton(
+          child: Text(
+            "Proceed",
+            style: TextStyle(
+              color: (themeProvider.defaultTheme)?Color(0xFFf0f0f0):Color(0xFFf0f0f0),
+            ),
+          ),
+          onPressed: () {
+            Navigator.pop(context);
+            NavigationProvider navigationProvider = Provider.of<NavigationProvider>(context, listen: false);
+            navigationProvider.previousSelectedIndex = navigationProvider.selectedIndex;
+            // navigationProvider.selectedIndex = 23;
+            navigationProvider.selectedIndex = 24;
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => CommonScreen(),
+              ),
+            );
+
+
+          },
+        );
+      }),
+      ElevatedButton(
+        child: Text(
+          "Cancel",
+          style: TextStyle(
+            color: (themeProvider.defaultTheme)?Color(0xFFf0f0f0):Color(0xFFf0f0f0),
+          ),
+        ),
+        onPressed: () {
+          Navigator.pop(context);
+        },
+      )
+    ],
+  );
+}
+
+Widget solveQuestionnaireDialog(BuildContext context) {
+  ThemeProvider themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+  return AlertDialog(
+    backgroundColor: (themeProvider.defaultTheme)?Color(0xfff0f0f0):Color(0xFF15181F),
+    title: Text(
+      "Solve Questionnaire",
+      style: TextStyle(
+        color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
+      ),
+    ),
+    content: Text(
+      "Pass our questionnaire to enable real time trading",
+      style: TextStyle(
+        color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
+      ),
+    ),
+    actions: [
+      Consumer<TradeMainProvider>(builder: (context, value, child) {
+        return ElevatedButton(
+          child: Text(
+            "Proceed",
+            style: TextStyle(
+              color: (themeProvider.defaultTheme)?Color(0xFFf0f0f0):Color(0xFFf0f0f0),
+            ),
+          ),
+          onPressed: () {
+            Navigator.pop(context);
+            NavigationProvider navigationProvider = Provider.of<NavigationProvider>(context, listen: false);
+            navigationProvider.previousSelectedIndex = navigationProvider.selectedIndex;
+            navigationProvider.selectedIndex = 23;
+            // navigationProvider.selectedIndex = 24;
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => CommonScreen(),
+              ),
+            );
+
+
+          },
+        );
+      }),
+      ElevatedButton(
+        child: Text(
+          "Cancel",
+          style: TextStyle(
+            color: (themeProvider.defaultTheme)?Color(0xFFf0f0f0):Color(0xFFf0f0f0),
+          ),
+        ),
+        onPressed: () {
+          Navigator.pop(context);
+        },
+      )
+    ],
+  );
 }

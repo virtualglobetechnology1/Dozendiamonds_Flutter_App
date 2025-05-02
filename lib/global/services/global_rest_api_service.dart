@@ -11,6 +11,7 @@ import '../../global/models/http_api_exception.dart';
 import 'package:http/http.dart' as http;
 
 import '../models/app_config_response.dart';
+import '../models/user_config_data_response.dart';
 
 class GlobalRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -74,6 +75,32 @@ class GlobalRestApiService {
     } catch (e) {
       // throw e;
       return false;
+    }
+  }
+
+  Future<UserConfigDataResponse> getUserConfigData() async {
+
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await getUserID();
+      var url = Uri.parse("${baseUrl}$userId/getUserConfig");
+      // var url = Uri.parse("https://2fw8x25q-3000.inc1.devtunnels.ms/api/v1/user/723/watchlist/fetch");
+
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      print(url);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return UserConfigDataResponse.fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
     }
   }
 }

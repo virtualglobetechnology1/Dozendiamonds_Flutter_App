@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../global/models/http_api_exception.dart';
+import '../models/broker_data.dart';
+import '../models/brokers_data_response.dart';
 import '../services/manage_brokers_rest_api_service.dart';
 
 class ManageBrokersProvider extends ChangeNotifier {
@@ -21,77 +23,122 @@ class ManageBrokersProvider extends ChangeNotifier {
   //   "Zerodha",
   // ];
 
-  List<Map<String, dynamic>> brokerList = [
-    {
-      "broker_name" : "Upstox",
-      "broker_image": "lib/manage_brokers/assets/upstox.jpeg",
-      "is_login": true,
-    },
-    {
-      "broker_name" : "ICICI Securities",
-      "broker_image": "lib/manage_brokers/assets/icici.png",
-      "is_login": false,
-    },
-    {
-      "broker_name" : "Kotak Neo",
-      "broker_image": "lib/manage_brokers/assets/kotak_neo.png",
-      "is_login": false,
-    },
-    {
-      "broker_name" : "SMC",
-      "broker_image": "lib/manage_brokers/assets/smc_logo.png",
-      "is_login": false,
-    },
-    {
-      "broker_name" : "5Paisa",
-      "broker_image": "lib/manage_brokers/assets/paach_paisa_logo.png",
-      "is_login": false,
-    },
-    {
-      "broker_name" : "IIFL",
-      "broker_image": "lib/manage_brokers/assets/iifl.png",
-      "is_login": false,
-    },
-    {
-      "broker_name" : "Angel One",
-      "broker_image": "lib/manage_brokers/assets/angel_one.png",
-      "is_login": false,
-    },
-    {
-      "broker_name" : "Motilal Oswal",
-      "broker_image": "lib/manage_brokers/assets/motilal_oswal.jpg",
-      "is_login": false,
-    },
-    {
-      "broker_name" : "Zerodha",
-      "broker_image": "lib/manage_brokers/assets/zerodha.jpeg",
-      "is_login": false,
-    },
-    {
-      "broker_name" : "Sharekhan",
-      "broker_image": "lib/manage_brokers/assets/sherkhan.jpg",
-      "is_login": false,
-    },
+  List<BrokerData> _brokerList = [
+    // BrokerData(
+    //   brokerListId: 1,
+    //   brokerName: "Upstox",
+    //   brokerImage: "lib/manage_brokers/assets/upstox.jpeg",
+    //   isIntegratedIntoSystem: false,
+    //   isLoggedIn: false,
+    // ),
+    // BrokerData(
+    //   brokerListId: 2,
+    //   brokerName: "ICICI Securities",
+    //   brokerImage: "lib/manage_brokers/assets/icici.png",
+    //   isIntegratedIntoSystem: false,
+    //   isLoggedIn: false,
+    // ),
+    // BrokerData(
+    //   brokerListId: 3,
+    //   brokerName: "Kotak Neo",
+    //   brokerImage: "lib/manage_brokers/assets/kotak_neo.png",
+    //   isIntegratedIntoSystem: false,
+    //   isLoggedIn: false,
+    // ),
+    // BrokerData(
+    //   brokerListId: 4,
+    //   brokerName: "SMC",
+    //   brokerImage: "lib/manage_brokers/assets/smc_logo.png",
+    //   isIntegratedIntoSystem: false,
+    //   isLoggedIn: false,
+    // ),
+    // BrokerData(
+    //   brokerListId: 5,
+    //   brokerName: "5Paisa",
+    //   brokerImage: "lib/manage_brokers/assets/paach_paisa_logo.png",
+    //   isIntegratedIntoSystem: false,
+    //   isLoggedIn: false,
+    // ),
+    // BrokerData(
+    //   brokerListId: 6,
+    //   brokerName: "IIFL",
+    //   brokerImage: "lib/manage_brokers/assets/iifl.png",
+    //   isIntegratedIntoSystem: false,
+    //   isLoggedIn: false,
+    // ),
+    // BrokerData(
+    //   brokerListId: 7,
+    //   brokerName: "Angel One",
+    //   brokerImage: "lib/manage_brokers/assets/angel_one.png",
+    //   isIntegratedIntoSystem: false,
+    //   isLoggedIn: false,
+    // ),
+    // BrokerData(
+    //   brokerListId: 8,
+    //   brokerName: "Motilal Oswal",
+    //   brokerImage: "lib/manage_brokers/assets/motilal_oswal.jpg",
+    //   isIntegratedIntoSystem: false,
+    //   isLoggedIn: false,
+    // ),
+    // BrokerData(
+    //   brokerListId: 9,
+    //   brokerName: "Zerodha",
+    //   brokerImage: "lib/manage_brokers/assets/zerodha.jpeg",
+    //   isIntegratedIntoSystem: false,
+    //   isLoggedIn: false,
+    // ),
+    // BrokerData(
+    //   brokerListId: 10,
+    //   brokerName: "Sharekhan",
+    //   brokerImage: "lib/manage_brokers/assets/sherkhan.jpg",
+    //   isIntegratedIntoSystem: false,
+    //   isLoggedIn: false,
+    // ),
 
   ];
 
-  List<Map<String, dynamic>> _searchedBrokerList = [];
+  List<BrokerData> get brokerList => _brokerList;
 
-  List<Map<String, dynamic>> get searchedBrokerList => _searchedBrokerList;
+  set brokerList(List<BrokerData> value) {
+    _brokerList = value;
+    notifyListeners();
+  }
 
-  set searchedBrokerList(List<Map<String, dynamic>> value) {
+  List<BrokerData> _searchedBrokerList = [];
+
+  List<BrokerData> get searchedBrokerList => _searchedBrokerList;
+
+  set searchedBrokerList(List<BrokerData> value) {
     _searchedBrokerList = value;
     notifyListeners();
   }
 
   void searchBrokers(String query) {
     final filtered = brokerList.where((broker) {
-      final brokerName = broker['broker_name']?.toLowerCase() ?? '';
+      final brokerName = broker.brokerName?.toLowerCase() ?? '';
       final input = query.toLowerCase();
       return brokerName.contains(input);
     }).toList();
 
     searchedBrokerList = filtered;
+  }
+
+  Future<bool> fetchBrokers() async {
+    try {
+      BrokersDataResponse? res = await ManageBrokersRestApiService()
+          .getBrokers();
+      if (res.status == true && res.data != null) {
+
+        brokerList = res.data ?? brokerList;
+
+        notifyListeners();
+        return true;
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
   }
 
 }

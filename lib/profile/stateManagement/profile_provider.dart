@@ -1,0 +1,133 @@
+import 'dart:convert';
+
+import 'package:dozen_diamond/profile/model/update_profile_data_response.dart';
+import 'package:flutter/material.dart';
+
+import '../../ZL_Register/constants/countryCodeFlags.dart';
+import '../../ZL_Register/models/mobile_number_codes_model.dart';
+import '../model/profile_data.dart';
+import '../model/profile_data_response.dart';
+import '../services/profile_api_service.dart';
+
+class ProfileProvider extends ChangeNotifier {
+  ProfileProvider(this.navigatorKey);
+
+  final GlobalKey<NavigatorState> navigatorKey;
+
+  bool _isEditProfileEnable = false;
+
+  bool get isEditProfileEnable => _isEditProfileEnable;
+
+  set isEditProfileEnable(bool value) {
+    _isEditProfileEnable = value;
+    notifyListeners();
+  }
+
+  ProfileData _profileData = ProfileData();
+
+  ProfileData get profileData => _profileData;
+
+  set profileData(ProfileData value) {
+    _profileData = value;
+    notifyListeners();
+  }
+
+  bool _isProfileLoading = false;
+
+  bool get isProfileLoading => _isProfileLoading;
+
+  set isProfileLoading(bool value) {
+    _isProfileLoading = value;
+    notifyListeners();
+  }
+
+  TextEditingController nameTextEditingController = TextEditingController();
+  // TextEditingController emailTextEditingController = TextEditingController();
+  TextEditingController phoneTextEditingController = TextEditingController();
+
+  MobileNumberCodeModel _countryCode = mobileNumberCodes[0];
+
+  MobileNumberCodeModel get countryCode => _countryCode;
+
+  set countryCode(MobileNumberCodeModel value) {
+    _countryCode = value;
+    notifyListeners();
+  }
+
+  void fillDataInTextField() {
+    nameTextEditingController.text = profileData.regUsername ?? "";
+    // emailTextEditingController.text = profileData.regEmail ?? "";
+    if(profileData.regMobile != null) {
+      if(profileData.regMobile!.split("-").length > 1) {
+        phoneTextEditingController.text = profileData.regMobile!.split("-")[1];
+      } else {
+        phoneTextEditingController.text = profileData.regMobile ?? "";
+      }
+    }
+
+    countryCode = mobileNumberCodes[0];
+  }
+
+  void resetDataInTextField() {
+    nameTextEditingController.text = "";
+    // emailTextEditingController.text = "";
+    phoneTextEditingController.text = "";
+    isEditProfileEnable = false;
+    isProfileLoading = false;
+  }
+
+  Future<void> updateProfile() async {
+
+    isProfileLoading = true;
+    try {
+
+      Map<String, dynamic> request = {
+        "reg_username": nameTextEditingController.text,
+        // "dob": "",
+        "reg_mobile": "${countryCode.countryCode}-${phoneTextEditingController.text}",
+        // "reg_user_city": "",
+        // "reg_country": "",
+      };
+
+      UpdateProfileDataResponse? res =
+      await ProfileRestApiService().updateProfileData(request);
+
+      if(res.status!) {
+        isProfileLoading = false;
+        profileData = res.data!;
+        fillDataInTextField();
+      } else {
+        isProfileLoading = false;
+
+      }
+    } catch (e) {
+      isProfileLoading = false;
+      throw e;
+    }
+
+  }
+
+  Future<void> getProfileData() async {
+
+    isProfileLoading = true;
+    try {
+
+      ProfileDataResponse? res =
+      await ProfileRestApiService().getProfileData();
+
+      if(res.status!) {
+        isProfileLoading = false;
+        profileData = res.data!;
+      } else {
+
+        isProfileLoading = false;
+      }
+    } catch (e) {
+      isProfileLoading = false;
+      throw e;
+    }
+
+  }
+
+
+}
