@@ -797,7 +797,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Container(
                 width: screenWidth * 0.7,
                 child: Text(
-                  "${DateFormat('dd.MM.yyyy').format(DateTime.now())}",
+                  "${DateFormat('dd.MM.yyyy').format(DateTime.parse(profileProvider.profileData.regDateTime ?? DateTime.now().toString()))}",
                   textAlign: TextAlign.end,
                   style: GoogleFonts.poppins(
                       fontWeight: FontWeight.w500,
@@ -885,7 +885,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Container(
                 width: screenWidth * 0.7,
                 child: Text(
-                  "-",
+                  profileProvider.profileData.brokerName ?? "-",
                   textAlign: TextAlign.end,
                   style: GoogleFonts.poppins(
                       fontWeight: FontWeight.w500,
