@@ -10,6 +10,7 @@ import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../ladder_add_or_withdraw_cash/models/withdrawCashResponse.dart';
 import '../models/add_funds_to_user_account_request.dart';
 import '../models/add_funds_to_user_account_response.dart';
 
@@ -116,5 +117,54 @@ class FundsRestApiService {
           "Error in the getAccountCashDetails function in the funds rest api service $err");
     }
     return null;
+  }
+
+  Future<WithdrawCashResponse> withdrawExtraCash(Map<String, dynamic>? requestBody) async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl_v2$userId/withdrawFunds/extra-cash");
+      var payload = json.encode(requestBody);
+
+      print(url);
+      print(payload);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return WithdrawCashResponse()
+            .fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<WithdrawCashResponse> withdrawAvailableCash(Map<String, dynamic>? requestBody) async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl_v2$userId/withdrawFunds/available-cash");
+      var payload = json.encode(requestBody);
+      print(url);
+      print(payload);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return WithdrawCashResponse()
+            .fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
   }
 }
