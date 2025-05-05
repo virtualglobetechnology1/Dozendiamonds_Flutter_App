@@ -222,6 +222,7 @@ class _CommonScreenState extends State<CommonScreen> {
           Provider.of<TradeMainProvider>(context, listen: false);
       depositoriesVerificationProvider =
           Provider.of<DepositoriesVerificationProvider>(context, listen: false);
+      tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
       depositoriesVerificationProvider
           .getDepositoriesVerificationStatus()
           .then((onValue) {
@@ -229,6 +230,8 @@ class _CommonScreenState extends State<CommonScreen> {
         //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
         //   appConfigProvider.handleAppUpdate(context);
         // }
+
+
 
         if (depositoriesVerificationProvider.depositoriesVerificationStatus !=
             "authorized") {

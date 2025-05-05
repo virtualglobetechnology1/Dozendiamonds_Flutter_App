@@ -62,6 +62,7 @@ class _SettingPageState extends State<SettingPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       UserConfigProvider userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
       userConfigProvider.getUserConfigData();
+      callInitialApi();
     });
   }
 
