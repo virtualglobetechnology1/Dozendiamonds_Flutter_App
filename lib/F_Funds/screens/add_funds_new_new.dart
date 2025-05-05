@@ -27,6 +27,7 @@ import '../models/add_funds_to_user_account_request.dart';
 import '../services/funds_rest_api_service.dart';
 import '../stateManagement/funds_provider.dart';
 import '../widgets/withdrawal_option.dart';
+import '../widgets/withdrawal_option_new.dart';
 
 class AddFundsNewNew extends StatefulWidget {
   final Function updateIndex;
@@ -150,6 +151,7 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
     appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
     tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: true);
+    _fundsProvider = Provider.of<FundsProvider>(context, listen: true);
 
     return SafeArea(
       child: Center(
@@ -593,8 +595,14 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
                       onTap: () {
                         showDialog(
                           context: context,
-                          builder: (context) => const WithdrawalOptionDialogBox(),
-                        );
+                          // builder: (context) => const WithdrawalOptionDialogBox(),
+                          builder: (context) => const WithdrawalOptionNew(),
+                        ).then((onValue) {
+                          print("after closing popup");
+                          setState(() {
+
+                          });
+                        });
                       },
                       child: Row(
                         children: [
@@ -881,7 +889,7 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
       ],
       [
         "Extra cash(c)left/(d)generated",
-        "${amountToInrFormat(context, double.tryParse(_fundsProvider.accountCashDetails?.data?.accountExtraCashGenerated ?? "0.0")) ?? "N/A"}/${amountToInrFormat(context, double.tryParse(_fundsProvider.accountCashDetails?.data?.accountExtraCashLeft ?? "0.0")) ?? "N/A"}",
+        "${amountToInrFormat(context, double.tryParse(_fundsProvider.accountCashDetails?.data?.accountExtraCashLeft ?? "0.0")) ?? "N/A"}/${amountToInrFormat(context, double.tryParse(_fundsProvider.accountCashDetails?.data?.accountExtraCashGenerated ?? "0.0")) ?? "N/A"}",
         _customHomeAppBarProvider
             ?.accountInfoBarFieldVisibility.showExtraCash ??
             false,

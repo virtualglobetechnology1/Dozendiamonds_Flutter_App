@@ -57,6 +57,10 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                       SizedBox(
                         height: 45,
                       ),
+
+                      SizedBox(
+                        height: 10,
+                      ),
                       // SizedBox(
                       //   height: AppBar().preferredSize.height * 1.5,
                       // ),
@@ -102,6 +106,7 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                             Text(
                               "Client Id",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -122,7 +127,7 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -169,6 +174,7 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                             Text(
                               "Client Password",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -189,7 +195,7 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                                   onChanged: (value) {
@@ -235,6 +241,7 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                             Text(
                               "Client Number",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -257,7 +264,7 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),//  Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
                                   keyboardType: TextInputType.number,
                                   onChanged: (value) {
@@ -303,6 +310,7 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                             Text(
                               "c URL",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -323,7 +331,7 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),// Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
                                   // keyboardType: TextInputType.number,
                                   onChanged: (value) {
@@ -369,6 +377,7 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                             Text(
                               "Client Api Password",
                               style: TextStyle(
+                                  color: Color(0xFFffffff),
                                   fontSize: 18
                               ),
                             ),
@@ -389,7 +398,7 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                                   elevation: 0,
                                   isLabelEnabled: false,
                                   borderWidth: 1,
-                                  fillColor: Colors.transparent,
+                                  fillColor: Color(0xff2c2c31),//  Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
                                   onChanged: (value) {
 
@@ -439,6 +448,8 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                               ),
                             ),
                             onPressed: () async {
+
+                              kotakNeoBrokersProvider.kotakNeoOtpTextController = TextEditingController(text: "");
 
                               if(kotakNeoBrokersProvider.kotakNeoClientIdTextController.text == "") {
                                 kotakNeoBrokersProvider.kotakNeoClientIdFieldError = "Please enter Client Id";
@@ -500,6 +511,9 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                             child: const Text(
                               'Save Details',
                               textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Color(0xFFffffff),
+                              ),
                             ),
                           ),
                         ],
@@ -568,6 +582,7 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                   child: const Text(
                     "Enter OTP",
                     style: TextStyle(
+                      color: Color(0xFFffffff),
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -586,13 +601,16 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                   mainAxisSize: MainAxisSize.min, children: [
 
                 PinCodeTextField(
-                  focusNode: pinFocusNode,
+                  // focusNode: pinFocusNode,
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly
                   ],
                   length: 4,
                   obscureText: false,
                   animationType: AnimationType.fade,
+                  textStyle: TextStyle(
+                    color: Color(0xFFffffff),
+                  ),
                   pinTheme: PinTheme(
                     shape: PinCodeFieldShape.box,
                     activeColor: Colors.blue,
@@ -663,6 +681,9 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                   child: const Text(
                     'Submit OTP',
                     textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Color(0xFFffffff),
+                    ),
                   ),
                 ),
 
