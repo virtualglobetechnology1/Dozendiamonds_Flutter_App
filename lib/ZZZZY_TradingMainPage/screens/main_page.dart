@@ -175,18 +175,20 @@ class _MainPageState extends State<MainPage>
     print("inside checkIfSuperUser");
     bool isSuperUser = await SharedPreferenceManager.getIsSuper() ?? false;
 
-
     print(isSuperUser);
     _orderProvider!.isSuperUser = isSuperUser;
     print("below is init state isSuperUser");
     print(_orderProvider!.isSuperUser);
-    _tabController = (_orderProvider!.isSuperUser)?TabController(
-        length: 6, vsync: this, initialIndex: _tradeMainProvider!.tabBarIndex)
-        :TabController(
-        length: 5, vsync: this, initialIndex: _tradeMainProvider!.tabBarIndex);
-    setState(() {
-
-    });
+    _tabController = (_orderProvider!.isSuperUser)
+        ? TabController(
+            length: 6,
+            vsync: this,
+            initialIndex: _tradeMainProvider!.tabBarIndex)
+        : TabController(
+            length: 5,
+            vsync: this,
+            initialIndex: _tradeMainProvider!.tabBarIndex);
+    setState(() {});
   }
 
   String email = "-";
@@ -600,9 +602,8 @@ class _MainPageState extends State<MainPage>
               )
             : _tradeMainProvider?.tradingStatus == true
                 ? Container(
-                  width: screenWidthRecognizer(context) * 0.28,
-                  child: ElevatedButton(
-
+                    width: screenWidthRecognizer(context) * 0.28,
+                    child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.red,
                         textStyle: const TextStyle(
@@ -623,7 +624,7 @@ class _MainPageState extends State<MainPage>
                           textAlign: TextAlign.center,
                           style: TextStyle(color: Colors.white)),
                     ),
-                )
+                  )
                 : !_tradeMainProvider!.singleLadderExist
                     ? const SizedBox()
                     : _tradeMainProvider?.singleActiveLadderStatus ?? false
@@ -980,36 +981,40 @@ class _MainPageState extends State<MainPage>
                             return; // Prevent further actions during delay
                           }
 
-
                           _isWaiting =
                               true; // Set the flag to true to indicate waiting state
-                          await Future.delayed(
-                              Duration(seconds: 2)); // Add the delay
-                          _isWaiting = false;
-                          if (_tradeMainProvider!
-                                      .selectedTickerForSimulation.ticker !=
-                                  "Select ticker" &&
-                              _tradeMainProvider?.simulationVisibility ==
-                                  true) {
-                            await Future.delayed(Duration(seconds: 2));
-                            double multiplierValue =
-                                double.tryParse(_multiplierController.text) ??
-                                    1;
-                            await simulation(
-                                multiplierValue,
-                                _tradeMainProvider!
-                                    .selectedTickerForSimulation.tickerId,
-                                context);
-                            refreshDataAtSimulation();
-                            tradeMainState.getActiveLadderTickers(context,
-                                fromSimulationButtonUPAndDown: true);
-                            Fluttertoast.showToast(
-                                msg: "Price increased",
-                                backgroundColor: Colors.green);
-                          } else {
-                            Fluttertoast.showToast(
-                                msg:
-                                    "Please select ticker from dropdown for simulation");
+                          // await Future.delayed(
+                          //     Duration(seconds: 2)); // Add the delay
+                          try {
+                            if (_tradeMainProvider!
+                                        .selectedTickerForSimulation.ticker !=
+                                    "Select ticker" &&
+                                _tradeMainProvider?.simulationVisibility ==
+                                    true) {
+                              // await Future.delayed(Duration(seconds: 2));
+                              double multiplierValue =
+                                  double.tryParse(_multiplierController.text) ??
+                                      1;
+                              await simulation(
+                                  multiplierValue,
+                                  _tradeMainProvider!
+                                      .selectedTickerForSimulation.tickerId,
+                                  context);
+                              refreshDataAtSimulation();
+                              tradeMainState.getActiveLadderTickers(context,
+                                  fromSimulationButtonUPAndDown: true);
+                              Fluttertoast.showToast(
+                                  msg: "Price increased",
+                                  backgroundColor: Colors.green);
+                            } else {
+                              Fluttertoast.showToast(
+                                  msg:
+                                      "Please select ticker from dropdown for simulation");
+                            }
+                          } catch (error) {
+                            print("Here is the error: ${error}");
+                          } finally {
+                            _isWaiting = false;
                           }
                         },
                         backgroundColor:
@@ -1081,39 +1086,42 @@ class _MainPageState extends State<MainPage>
                     child: threeDButton(
                         height: 20,
                         onTap: () async {
-
                           if (_isWaiting) {
                             return; // Prevent further actions during delay
                           }
 
-
                           _isWaiting =
-                          true; // Set the flag to true to indicate waiting state
-                          await Future.delayed(
-                              Duration(seconds: 2)); // Add the delay
-                          _isWaiting = false;
+                              true; // Set the flag to true to indicate waiting state
+                          // await Future.delayed(
+                          //     Duration(seconds: 2)); // Add the delay
 
-                          if (_tradeMainProvider!
-                                  .selectedTickerForSimulation.ticker !=
-                              "Select ticker") {
-                            double multiplierValue =
-                                double.tryParse(_multiplierController.text) ??
-                                    1;
-                            await simulation(
-                                -multiplierValue,
-                                _tradeMainProvider!
-                                    .selectedTickerForSimulation.tickerId,
-                                context);
-                            refreshDataAtSimulation();
-                            tradeMainState.getActiveLadderTickers(context,
-                                fromSimulationButtonUPAndDown: true);
-                            Fluttertoast.showToast(
-                                msg: "Price dropped",
-                                backgroundColor: Colors.red);
-                          } else {
-                            Fluttertoast.showToast(
-                                msg:
-                                    "Please select ticker from dropdown for simulation");
+                          try {
+                            if (_tradeMainProvider!
+                                    .selectedTickerForSimulation.ticker !=
+                                "Select ticker") {
+                              double multiplierValue =
+                                  double.tryParse(_multiplierController.text) ??
+                                      1;
+                              await simulation(
+                                  -multiplierValue,
+                                  _tradeMainProvider!
+                                      .selectedTickerForSimulation.tickerId,
+                                  context);
+                              refreshDataAtSimulation();
+                              tradeMainState.getActiveLadderTickers(context,
+                                  fromSimulationButtonUPAndDown: true);
+                              Fluttertoast.showToast(
+                                  msg: "Price dropped",
+                                  backgroundColor: Colors.red);
+                            } else {
+                              Fluttertoast.showToast(
+                                  msg:
+                                      "Please select ticker from dropdown for simulation");
+                            }
+                          } catch (error) {
+                            print("Error in the body: ${error}");
+                          } finally {
+                            _isWaiting = false;
                           }
                         },
                         backgroundColor:
@@ -1170,15 +1178,69 @@ class _MainPageState extends State<MainPage>
                     // ),
                     ),
               SizedBox(
+                width: 20,
+              ),
+              if (_tradeMainProvider?.simulationVisibility == true)
+                Container(
+                  height: 30,
+                  width: 30,
+                  child: threeDButton(
+                      height: 20,
+                      onTap: () async {
+                        if (_isWaiting) {
+                          return; // Prevent further actions during delay
+                        }
+
+                        _isWaiting =
+                            true; // Set the flag to true to indicate waiting state
+                        // await Future.delayed(
+                        //     Duration(seconds: 2)); // Add the delay
+                        try {
+                          if (_tradeMainProvider!
+                                      .selectedTickerForSimulation.ticker !=
+                                  "Select ticker" &&
+                              _tradeMainProvider?.simulationVisibility ==
+                                  true) {
+                            // await Future.delayed(Duration(seconds: 2));
+                            double multiplierValue = 0;
+                            await simulation(
+                                multiplierValue,
+                                _tradeMainProvider!
+                                    .selectedTickerForSimulation.tickerId,
+                                context);
+                            refreshDataAtSimulation();
+                            tradeMainState.getActiveLadderTickers(context,
+                                fromSimulationButtonUPAndDown: true);
+                            Fluttertoast.showToast(
+                                msg: "New Price updated",
+                                backgroundColor: Colors.blue);
+                          } else {
+                            Fluttertoast.showToast(
+                                msg:
+                                    "Please select ticker from dropdown for simulation");
+                          }
+                        } catch (error) {
+                          print("Here is the error: ${error}");
+                        } finally {
+                          _isWaiting = false;
+                        }
+                      },
+                      backgroundColor: Colors.blue,
+                      child: Container(
+                        height: 30,
+                        width: 30,
+                      )),
+                ),
+              SizedBox(
                 width: 60,
               ),
               _tradeMainProvider!.selectedTickerForSimulation.ticker !=
                       "Select ticker"
                   ? Container(
-                width: screenWidthRecognizer(context) * 0.18,
-                    child: Text(
-                        "${((tradeMainState.ladCurrentPrice - tradeMainState.firstLadderInitialBuyPrice) / tradeMainState.ladStepSize).toStringAsFixed(2)} / ${(tradeMainState.ladCurrentPrice - tradeMainState.firstLadderInitialBuyPrice).toStringAsFixed(2)}"),
-                  )
+                      width: screenWidthRecognizer(context) * 0.18,
+                      child: Text(
+                          "${((tradeMainState.ladCurrentPrice - tradeMainState.firstLadderInitialBuyPrice) / tradeMainState.ladStepSize).toStringAsFixed(2)} / ${(tradeMainState.ladCurrentPrice - tradeMainState.firstLadderInitialBuyPrice).toStringAsFixed(2)}"),
+                    )
                   : SizedBox(),
             ],
           ),
@@ -1305,31 +1367,30 @@ class _MainPageState extends State<MainPage>
   }
 
   Widget tradeTabBarBtnWidget() {
-
-    if(_orderProvider!.isSuperUser) {
+    if (_orderProvider!.isSuperUser) {
       tabsButtonVisibility = [
-            () {
+        () {
           _ladderProvider?.defaultVisibilitySOfLadderBtns = 0;
         },
-            () {
+        () {
           if (_tradesProvider!.trades != null) {
             _tradesProvider?.defaultVisibilitySOfTradesBtns =
                 _tradesProvider!.trades!.data!.length;
           }
         },
-            () {
+        () {
           if (_orderProvider!.orders != null) {
             _orderProvider?.defaultVisibilitySOfOrderBtns =
                 _orderProvider!.orders!.data!.length;
           }
         },
-            () {
+        () {
           if (_orderProvider!.orders != null) {
             _orderProvider?.defaultVisibilitySOfHiddenOrderBtns =
                 _orderProvider!.hiddenOrders!.data!.length;
           }
         },
-            () {
+        () {
           if (_positionProvider!.positions != null) {
             _positionProvider?.defaultVisibilitySOfPositionBtns =
                 _positionProvider!.positions!.data!.length;
@@ -1338,16 +1399,16 @@ class _MainPageState extends State<MainPage>
       ];
     } else {
       tabsButtonVisibility = [
-            () {
+        () {
           _ladderProvider?.defaultVisibilitySOfLadderBtns = 0;
         },
-            () {
+        () {
           if (_tradesProvider!.trades != null) {
             _tradesProvider?.defaultVisibilitySOfTradesBtns =
                 _tradesProvider!.trades!.data!.length;
           }
         },
-            () {
+        () {
           if (_orderProvider!.orders != null) {
             _orderProvider?.defaultVisibilitySOfOrderBtns =
                 _orderProvider!.orders!.data!.length;
@@ -1361,7 +1422,6 @@ class _MainPageState extends State<MainPage>
         },
       ];
     }
-
 
     return TabBar(
       isScrollable: true,
@@ -1384,136 +1444,155 @@ class _MainPageState extends State<MainPage>
       // isScrollable: true,
       controller: _tabController,
       // tabs: _tabs,
-      tabs: (_orderProvider!.isSuperUser)?[
-        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
-          return Container(
-              margin: EdgeInsets.all(10),
-              child: Text("Ladders",
-                  style: TextStyle(
-                      color: (tradeMainProvider.tabBarIndex == 0)
-                          ? Colors.blue
-                          : value.defaultTheme
-                              ? Colors.black
-                              : Colors.white)));
-        })),
-        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
-          return Container(
-              margin: const EdgeInsets.all(10),
-              child: Text("Trades",
-                  style: TextStyle(
-                      color: (tradeMainProvider.tabBarIndex == 1)
-                          ? Colors.blue
-                          : value.defaultTheme
-                              ? Colors.black
-                              : Colors.white)));
-        })),
-        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
-          return Container(
-              margin: const EdgeInsets.all(10),
-              child: Text("Orders",
-                  style: TextStyle(
-                      color: (tradeMainProvider.tabBarIndex == 2)
-                          ? Colors.blue
-                          : value.defaultTheme
-                              ? Colors.black
-                              : Colors.white)));
-        })),
-        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
-          return Container(
-              margin: const EdgeInsets.all(10),
-              child: Text("Hidden Orders",
-                  style: TextStyle(
-                      color: (_orderProvider!.isSuperUser && tradeMainProvider.tabBarIndex == 3 )
-                          ? Colors.blue
-                          : (_orderProvider!.isSuperUser == false && tradeMainProvider.tabBarIndex == 2)
-                          ? Colors.blue
-                          : value.defaultTheme
-                          ? Colors.black
-                          : Colors.white)));
-        })),
-        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
-          return Container(
-              margin: const EdgeInsets.all(10),
-              child: Text("Positions",
-                  style: TextStyle(
-                      color: (_orderProvider!.isSuperUser && tradeMainProvider.tabBarIndex == 4 )
-                          ? Colors.blue
-                              : (_orderProvider!.isSuperUser == false && tradeMainProvider.tabBarIndex == 3)
-                          ? Colors.blue
-                          : value.defaultTheme
-                              ? Colors.black
-                              : Colors.white)));
-        })),
-        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
-          return Container(
-              margin: const EdgeInsets.all(10),
-              child: Text("Activity",
-                  style: TextStyle(
-                      color: (_orderProvider!.isSuperUser && tradeMainProvider.tabBarIndex == 5 )
-                          ? Colors.blue
-                          : (_orderProvider!.isSuperUser == false && tradeMainProvider.tabBarIndex == 4)
-                          ? Colors.blue
-                          : value.defaultTheme
-                              ? Colors.black
-                              : Colors.white)));
-        })),
-      ]:[
-        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
-          return Container(
-              margin: EdgeInsets.all(10),
-              child: Text("Ladders",
-                  style: TextStyle(
-                      color: (tradeMainProvider.tabBarIndex == 0)
-                          ? Colors.blue
-                          : value.defaultTheme
-                          ? Colors.black
-                          : Colors.white)));
-        })),
-        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
-          return Container(
-              margin: const EdgeInsets.all(10),
-              child: Text("Trades",
-                  style: TextStyle(
-                      color: (tradeMainProvider.tabBarIndex == 1)
-                          ? Colors.blue
-                          : value.defaultTheme
-                          ? Colors.black
-                          : Colors.white)));
-        })),
-        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
-          return Container(
-              margin: const EdgeInsets.all(10),
-              child: Text("Orders",
-                  style: TextStyle(
-                      color: (tradeMainProvider.tabBarIndex == 2)
-                          ? Colors.blue
-                          : value.defaultTheme
-                          ? Colors.black
-                          : Colors.white)));
-        })),
-        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
-          return Container(
-              margin: const EdgeInsets.all(10),
-              child: Text("Positions",
-                  style: TextStyle(
-                      color: (tradeMainProvider.tabBarIndex == 3)
-                          ? Colors.blue
-                          : value.defaultTheme
-                          ? Colors.black
-                          : Colors.white)));
-        })),
-        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
-          return Container(
-              margin: const EdgeInsets.all(10),
-              child: Text("Activity",
-                  style: TextStyle(
-                      color: (tradeMainProvider.tabBarIndex == 4)
-                          ? Colors.blue
-                          : value.defaultTheme
-                          ? Colors.black
-                          : Colors.white)));
-        })),
-      ],
+      tabs: (_orderProvider!.isSuperUser)
+          ? [
+              Tab(child:
+                  Consumer<ThemeProvider>(builder: (context, value, child) {
+                return Container(
+                    margin: EdgeInsets.all(10),
+                    child: Text("Ladders",
+                        style: TextStyle(
+                            color: (tradeMainProvider.tabBarIndex == 0)
+                                ? Colors.blue
+                                : value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white)));
+              })),
+              Tab(child:
+                  Consumer<ThemeProvider>(builder: (context, value, child) {
+                return Container(
+                    margin: const EdgeInsets.all(10),
+                    child: Text("Trades",
+                        style: TextStyle(
+                            color: (tradeMainProvider.tabBarIndex == 1)
+                                ? Colors.blue
+                                : value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white)));
+              })),
+              Tab(child:
+                  Consumer<ThemeProvider>(builder: (context, value, child) {
+                return Container(
+                    margin: const EdgeInsets.all(10),
+                    child: Text("Orders",
+                        style: TextStyle(
+                            color: (tradeMainProvider.tabBarIndex == 2)
+                                ? Colors.blue
+                                : value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white)));
+              })),
+              Tab(child:
+                  Consumer<ThemeProvider>(builder: (context, value, child) {
+                return Container(
+                    margin: const EdgeInsets.all(10),
+                    child: Text("Hidden Orders",
+                        style: TextStyle(
+                            color: (_orderProvider!.isSuperUser &&
+                                    tradeMainProvider.tabBarIndex == 3)
+                                ? Colors.blue
+                                : (_orderProvider!.isSuperUser == false &&
+                                        tradeMainProvider.tabBarIndex == 2)
+                                    ? Colors.blue
+                                    : value.defaultTheme
+                                        ? Colors.black
+                                        : Colors.white)));
+              })),
+              Tab(child:
+                  Consumer<ThemeProvider>(builder: (context, value, child) {
+                return Container(
+                    margin: const EdgeInsets.all(10),
+                    child: Text("Positions",
+                        style: TextStyle(
+                            color: (_orderProvider!.isSuperUser &&
+                                    tradeMainProvider.tabBarIndex == 4)
+                                ? Colors.blue
+                                : (_orderProvider!.isSuperUser == false &&
+                                        tradeMainProvider.tabBarIndex == 3)
+                                    ? Colors.blue
+                                    : value.defaultTheme
+                                        ? Colors.black
+                                        : Colors.white)));
+              })),
+              Tab(child:
+                  Consumer<ThemeProvider>(builder: (context, value, child) {
+                return Container(
+                    margin: const EdgeInsets.all(10),
+                    child: Text("Activity",
+                        style: TextStyle(
+                            color: (_orderProvider!.isSuperUser &&
+                                    tradeMainProvider.tabBarIndex == 5)
+                                ? Colors.blue
+                                : (_orderProvider!.isSuperUser == false &&
+                                        tradeMainProvider.tabBarIndex == 4)
+                                    ? Colors.blue
+                                    : value.defaultTheme
+                                        ? Colors.black
+                                        : Colors.white)));
+              })),
+            ]
+          : [
+              Tab(child:
+                  Consumer<ThemeProvider>(builder: (context, value, child) {
+                return Container(
+                    margin: EdgeInsets.all(10),
+                    child: Text("Ladders",
+                        style: TextStyle(
+                            color: (tradeMainProvider.tabBarIndex == 0)
+                                ? Colors.blue
+                                : value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white)));
+              })),
+              Tab(child:
+                  Consumer<ThemeProvider>(builder: (context, value, child) {
+                return Container(
+                    margin: const EdgeInsets.all(10),
+                    child: Text("Trades",
+                        style: TextStyle(
+                            color: (tradeMainProvider.tabBarIndex == 1)
+                                ? Colors.blue
+                                : value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white)));
+              })),
+              Tab(child:
+                  Consumer<ThemeProvider>(builder: (context, value, child) {
+                return Container(
+                    margin: const EdgeInsets.all(10),
+                    child: Text("Orders",
+                        style: TextStyle(
+                            color: (tradeMainProvider.tabBarIndex == 2)
+                                ? Colors.blue
+                                : value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white)));
+              })),
+              Tab(child:
+                  Consumer<ThemeProvider>(builder: (context, value, child) {
+                return Container(
+                    margin: const EdgeInsets.all(10),
+                    child: Text("Positions",
+                        style: TextStyle(
+                            color: (tradeMainProvider.tabBarIndex == 3)
+                                ? Colors.blue
+                                : value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white)));
+              })),
+              Tab(child:
+                  Consumer<ThemeProvider>(builder: (context, value, child) {
+                return Container(
+                    margin: const EdgeInsets.all(10),
+                    child: Text("Activity",
+                        style: TextStyle(
+                            color: (tradeMainProvider.tabBarIndex == 4)
+                                ? Colors.blue
+                                : value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white)));
+              })),
+            ],
     );
   }
 
@@ -1553,64 +1632,66 @@ class _MainPageState extends State<MainPage>
         controller: _tabController,
         physics: NeverScrollableScrollPhysics(),
         dragStartBehavior: DragStartBehavior.down,
-        children: (_orderProvider!.isSuperUser)?[
-          LadderTab(
-              initiallyExpanded: tradeMainState.expandWidget,
-              ladderlist: ladderlist1,
-              ladderDataRequest: getLadderDataRequest,
-              selectedTicker: selectedTickerSimulation != "Select ticker"
-                  ? selectedTickerSimulation
-                  : null),
-          TradesTab(
-              toggleReturnPrice: _toggledOption,
-              selectedTicker: selectedTickerSimulation != "Select ticker"
-                  ? selectedTickerSimulation
-                  : null),
-          OrdersTab(
-              selectedTicker: selectedTickerSimulation != "Select ticker"
-                  ? selectedTickerSimulation
-                  : null),
+        children: (_orderProvider!.isSuperUser)
+            ? [
+                LadderTab(
+                    initiallyExpanded: tradeMainState.expandWidget,
+                    ladderlist: ladderlist1,
+                    ladderDataRequest: getLadderDataRequest,
+                    selectedTicker: selectedTickerSimulation != "Select ticker"
+                        ? selectedTickerSimulation
+                        : null),
+                TradesTab(
+                    toggleReturnPrice: _toggledOption,
+                    selectedTicker: selectedTickerSimulation != "Select ticker"
+                        ? selectedTickerSimulation
+                        : null),
+                OrdersTab(
+                    selectedTicker: selectedTickerSimulation != "Select ticker"
+                        ? selectedTickerSimulation
+                        : null),
 
-          HiddenOrdersTab(
-              selectedTicker: selectedTickerSimulation != "Select ticker"
-                  ? selectedTickerSimulation
-                  : null),
+                HiddenOrdersTab(
+                    selectedTicker: selectedTickerSimulation != "Select ticker"
+                        ? selectedTickerSimulation
+                        : null),
 
-          PositionsTab(
-              selectedTicker: selectedTickerSimulation != "Select ticker"
-                  ? selectedTickerSimulation
-                  : null),
+                PositionsTab(
+                    selectedTicker: selectedTickerSimulation != "Select ticker"
+                        ? selectedTickerSimulation
+                        : null),
 
-          const ActivityTab(),
+                const ActivityTab(),
 
-          // const FavoriteTab()
-        ]:[
-          LadderTab(
-              initiallyExpanded: tradeMainState.expandWidget,
-              ladderlist: ladderlist1,
-              ladderDataRequest: getLadderDataRequest,
-              selectedTicker: selectedTickerSimulation != "Select ticker"
-                  ? selectedTickerSimulation
-                  : null),
-          TradesTab(
-              toggleReturnPrice: _toggledOption,
-              selectedTicker: selectedTickerSimulation != "Select ticker"
-                  ? selectedTickerSimulation
-                  : null),
-          OrdersTab(
-              selectedTicker: selectedTickerSimulation != "Select ticker"
-                  ? selectedTickerSimulation
-                  : null),
+                // const FavoriteTab()
+              ]
+            : [
+                LadderTab(
+                    initiallyExpanded: tradeMainState.expandWidget,
+                    ladderlist: ladderlist1,
+                    ladderDataRequest: getLadderDataRequest,
+                    selectedTicker: selectedTickerSimulation != "Select ticker"
+                        ? selectedTickerSimulation
+                        : null),
+                TradesTab(
+                    toggleReturnPrice: _toggledOption,
+                    selectedTicker: selectedTickerSimulation != "Select ticker"
+                        ? selectedTickerSimulation
+                        : null),
+                OrdersTab(
+                    selectedTicker: selectedTickerSimulation != "Select ticker"
+                        ? selectedTickerSimulation
+                        : null),
 
-          PositionsTab(
-              selectedTicker: selectedTickerSimulation != "Select ticker"
-                  ? selectedTickerSimulation
-                  : null),
+                PositionsTab(
+                    selectedTicker: selectedTickerSimulation != "Select ticker"
+                        ? selectedTickerSimulation
+                        : null),
 
-          const ActivityTab(),
+                const ActivityTab(),
 
-          // const FavoriteTab()
-        ],
+                // const FavoriteTab()
+              ],
       ),
     );
   }
@@ -1628,265 +1709,281 @@ class _MainPageState extends State<MainPage>
         return buildTradeForDesktop(context);
       } else {
         return (_orderProvider!.isSuperUser)
-            ?DefaultTabController(
-          length: 6,
-          child: Scaffold(
-            key: _key,
-            drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-            floatingActionButtonLocation:
-            FloatingActionButtonLocation.miniEndFloat,
-            body: SafeArea(
-              child: Stack(
-                children: [
-                  Padding(
-                    // padding: const EdgeInsets.only(top: 60.0),
-                    padding: const EdgeInsets.only(top: 45.0),
-                    child: Center(
-                      child: Container(
-                        color: (themeProvider.defaultTheme)
-                            ? Color(0XFFF5F5F5)
-                            : Colors.transparent,
-                        width: screenWidth,
-                        child: Column(
-                          children: [
-                            Container(
-                              margin: const EdgeInsets.only(
-                                  left: 20, right: 20, top: 0, bottom: 0),
-                              child: Row(
-                                mainAxisAlignment:
-                                MainAxisAlignment.spaceBetween,
+            ? DefaultTabController(
+                length: 6,
+                child: Scaffold(
+                  key: _key,
+                  drawer:
+                      NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                  floatingActionButtonLocation:
+                      FloatingActionButtonLocation.miniEndFloat,
+                  body: SafeArea(
+                    child: Stack(
+                      children: [
+                        Padding(
+                          // padding: const EdgeInsets.only(top: 60.0),
+                          padding: const EdgeInsets.only(top: 45.0),
+                          child: Center(
+                            child: Container(
+                              color: (themeProvider.defaultTheme)
+                                  ? Color(0XFFF5F5F5)
+                                  : Colors.transparent,
+                              width: screenWidth,
+                              child: Column(
                                 children: [
-                                  downloadCsv,
-                                  if (_tabController.index == 0 &&
-                                      state.singleLadderExist)
-                                    Consumer<ThemeProvider>(
-                                        builder: (context, value, child) {
-                                          return Row(
-                                            children: [
-                                              expandCollapseLadderValueButton(
-                                                  value.defaultTheme),
-                                              expandCollapseLadderButton(
-                                                  value.defaultTheme),
-                                            ],
-                                          );
-                                        }),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              margin: const EdgeInsets.only(
-                                  left: 20, right: 10, top: 0, bottom: 0),
-                              child: Row(
-                                mainAxisAlignment:
-                                MainAxisAlignment.spaceBetween,
-                                children: [
-                                  if (_tradeMainProvider!.singleLadderExist &&
-                                      !_tradeMainProvider!.simulationVisibility)
-                                    _tradeMainProvider?.singleActiveLadderStatus ??
-                                        false
-                                        ? ElevatedButton(
-                                        style: ButtonStyle(
-                                            backgroundColor:
-                                            MaterialStatePropertyAll(
-                                                Colors.purple)),
-                                        onPressed: () {
-                                          activateAllLadderDialog(
-                                              context, true);
-                                        },
-                                        child: Text("Deactivate All the Ladders",
-                                            style: TextStyle(
-                                                color: (themeProvider.defaultTheme)
-                                                    ? Colors.white
-                                                    : Colors.white)))
-                                        : ElevatedButton(
-                                        style: ButtonStyle(
-                                            backgroundColor:
-                                            MaterialStatePropertyAll(
-                                                Colors.green)),
-                                        onPressed: () {
-                                          activateAllLadderDialog(
-                                              context, false);
-                                          _tradeMainProvider!
-                                              .getTradeMenuButtonsVisibilityStatus();
-                                        },
-                                        child: Text("Activate All the Ladders",
-                                            style: TextStyle(
-                                                color: (themeProvider.defaultTheme)
-                                                    ? Colors.white
-                                                    : Colors.white))),
-                                  if (_tradeMainProvider?.tradingOptions ==
-                                      TradingOptions
-                                          .simulationTradingWithSimulatedPrices &&
-                                      _tradeMainProvider!.singleLadderExist &&
-                                      _tradeMainProvider!.simulationVisibility)
-                                    increDecreStockPriceBtn(
-                                        tradeMainState: state),
-                                  Column(
-                                    children: [
-                                      if (state.singleLadderExist)
-                                        startStopTradingBtn(),
-                                      if (_tabController.index == 1 &&
-                                          state.singleLadderExist &&
-                                          _tradesProvider!.trades != null &&
-                                          _tradesProvider!
-                                              .trades!.data!.isNotEmpty)
-                                        togglePriceAboveTradeReturnBtn(),
-                                    ],
+                                  Container(
+                                    margin: const EdgeInsets.only(
+                                        left: 20, right: 20, top: 0, bottom: 0),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        downloadCsv,
+                                        if (_tabController.index == 0 &&
+                                            state.singleLadderExist)
+                                          Consumer<ThemeProvider>(
+                                              builder: (context, value, child) {
+                                            return Row(
+                                              children: [
+                                                expandCollapseLadderValueButton(
+                                                    value.defaultTheme),
+                                                expandCollapseLadderButton(
+                                                    value.defaultTheme),
+                                              ],
+                                            );
+                                          }),
+                                      ],
+                                    ),
                                   ),
+                                  Container(
+                                    margin: const EdgeInsets.only(
+                                        left: 20, right: 10, top: 0, bottom: 0),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        if (_tradeMainProvider!.singleLadderExist &&
+                                            !_tradeMainProvider!
+                                                .simulationVisibility)
+                                          _tradeMainProvider
+                                                      ?.singleActiveLadderStatus ??
+                                                  false
+                                              ? ElevatedButton(
+                                                  style: ButtonStyle(
+                                                      backgroundColor:
+                                                          MaterialStatePropertyAll(
+                                                              Colors.purple)),
+                                                  onPressed: () {
+                                                    activateAllLadderDialog(
+                                                        context, true);
+                                                  },
+                                                  child: Text(
+                                                      "Deactivate All the Ladders",
+                                                      style: TextStyle(
+                                                          color: (themeProvider
+                                                                  .defaultTheme)
+                                                              ? Colors.white
+                                                              : Colors.white)))
+                                              : ElevatedButton(
+                                                  style: ButtonStyle(
+                                                      backgroundColor:
+                                                          MaterialStatePropertyAll(
+                                                              Colors.green)),
+                                                  onPressed: () {
+                                                    activateAllLadderDialog(
+                                                        context, false);
+                                                    _tradeMainProvider!
+                                                        .getTradeMenuButtonsVisibilityStatus();
+                                                  },
+                                                  child: Text(
+                                                      "Activate All the Ladders",
+                                                      style: TextStyle(color: (themeProvider.defaultTheme) ? Colors.white : Colors.white))),
+                                        if (_tradeMainProvider
+                                                    ?.tradingOptions ==
+                                                TradingOptions
+                                                    .simulationTradingWithSimulatedPrices &&
+                                            _tradeMainProvider!
+                                                .singleLadderExist &&
+                                            _tradeMainProvider!
+                                                .simulationVisibility)
+                                          increDecreStockPriceBtn(
+                                              tradeMainState: state),
+                                        Column(
+                                          children: [
+                                            if (state.singleLadderExist)
+                                              startStopTradingBtn(),
+                                            if (_tabController.index == 1 &&
+                                                state.singleLadderExist &&
+                                                _tradesProvider!.trades !=
+                                                    null &&
+                                                _tradesProvider!
+                                                    .trades!.data!.isNotEmpty)
+                                              togglePriceAboveTradeReturnBtn(),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  tradeTabBarBtnWidget(),
+                                  tradeTabBarChildrenWidget(
+                                      tradeMainState: state),
+
+                                  // floatingActionBtnWidget(),
                                 ],
                               ),
                             ),
-                            tradeTabBarBtnWidget(),
-                            tradeTabBarChildrenWidget(tradeMainState: state),
-
-                            // floatingActionBtnWidget(),
-                          ],
+                          ),
                         ),
-                      ),
+                        if (widget.enableBackButton == false &&
+                            widget.enableMenuButton == true)
+                          CustomHomeAppBarWithProviderNew(
+                            backButton: false,
+                            leadingAction:
+                                _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                          ),
+                      ],
                     ),
                   ),
-                  if (widget.enableBackButton == false &&
-                      widget.enableMenuButton == true)
-                    CustomHomeAppBarWithProviderNew(
-                      backButton: false,
-                      leadingAction:
-                      _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
-                    ),
-                ],
-              ),
-            ),
-          ),
-        )
-            :DefaultTabController(
-          // length: (_orderProvider!.isSuperUser)?6:5,
-          length: 5,
-          child: Scaffold(
-            key: _key,
-            drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-            floatingActionButtonLocation:
-                FloatingActionButtonLocation.miniEndFloat,
-            body: SafeArea(
-              child: Stack(
-                children: [
-                  Padding(
-                    // padding: const EdgeInsets.only(top: 60.0),
-                    padding: const EdgeInsets.only(top: 45.0),
-                    child: Center(
-                      child: Container(
-                        color: (themeProvider.defaultTheme)
-                            ? Color(0XFFF5F5F5)
-                            : Colors.transparent,
-                        width: screenWidth,
-                        child: Column(
-                          children: [
-                            Container(
-                              margin: const EdgeInsets.only(
-                                  left: 20, right: 20, top: 0, bottom: 0),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                ),
+              )
+            : DefaultTabController(
+                // length: (_orderProvider!.isSuperUser)?6:5,
+                length: 5,
+                child: Scaffold(
+                  key: _key,
+                  drawer:
+                      NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                  floatingActionButtonLocation:
+                      FloatingActionButtonLocation.miniEndFloat,
+                  body: SafeArea(
+                    child: Stack(
+                      children: [
+                        Padding(
+                          // padding: const EdgeInsets.only(top: 60.0),
+                          padding: const EdgeInsets.only(top: 45.0),
+                          child: Center(
+                            child: Container(
+                              color: (themeProvider.defaultTheme)
+                                  ? Color(0XFFF5F5F5)
+                                  : Colors.transparent,
+                              width: screenWidth,
+                              child: Column(
                                 children: [
-                                  downloadCsv,
-                                  if (_tabController.index == 0 &&
-                                      state.singleLadderExist)
-                                    Consumer<ThemeProvider>(
-                                        builder: (context, value, child) {
-                                      return Row(
-                                        children: [
-                                          expandCollapseLadderValueButton(
-                                              value.defaultTheme),
-                                          expandCollapseLadderButton(
-                                              value.defaultTheme),
-                                        ],
-                                      );
-                                    }),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              margin: const EdgeInsets.only(
-                                  left: 20, right: 10, top: 0, bottom: 0),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  if (_tradeMainProvider!.singleLadderExist &&
-                                      !_tradeMainProvider!.simulationVisibility)
-                                    _tradeMainProvider?.singleActiveLadderStatus ??
-                                            false
-                                        ? ElevatedButton(
-                                            style: ButtonStyle(
-                                                backgroundColor:
-                                                    MaterialStatePropertyAll(
-                                                        Colors.purple)),
-                                            onPressed: () {
-                                              activateAllLadderDialog(
-                                                  context, true);
-                                            },
-                                            child: Text("Deactivate All the Ladders",
-                                                style: TextStyle(
-                                                    color: (themeProvider.defaultTheme)
-                                                        ? Colors.white
-                                                        : Colors.white)))
-                                        : ElevatedButton(
-                                            style: ButtonStyle(
-                                                backgroundColor:
-                                                    MaterialStatePropertyAll(
-                                                        Colors.green)),
-                                            onPressed: () {
-                                              activateAllLadderDialog(
-                                                  context, false);
-                                              _tradeMainProvider!
-                                                  .getTradeMenuButtonsVisibilityStatus();
-                                            },
-                                            child: Text("Activate All the Ladders",
-                                                style: TextStyle(
-                                                    color: (themeProvider.defaultTheme)
-                                                        ? Colors.white
-                                                        : Colors.white))),
-                                  if (_tradeMainProvider?.tradingOptions ==
-                                          TradingOptions
-                                              .simulationTradingWithSimulatedPrices &&
-                                      _tradeMainProvider!.singleLadderExist &&
-                                      _tradeMainProvider!.simulationVisibility)
-                                    increDecreStockPriceBtn(
-                                        tradeMainState: state),
-                                  Column(
-                                    children: [
-                                      if (state.singleLadderExist)
-                                        startStopTradingBtn(),
-                                      if (_tabController.index == 1 &&
-                                          state.singleLadderExist &&
-                                          _tradesProvider!.trades != null &&
-                                          _tradesProvider!
-                                              .trades!.data!.isNotEmpty)
-                                        togglePriceAboveTradeReturnBtn(),
-                                    ],
+                                  Container(
+                                    margin: const EdgeInsets.only(
+                                        left: 20, right: 20, top: 0, bottom: 0),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        downloadCsv,
+                                        if (_tabController.index == 0 &&
+                                            state.singleLadderExist)
+                                          Consumer<ThemeProvider>(
+                                              builder: (context, value, child) {
+                                            return Row(
+                                              children: [
+                                                expandCollapseLadderValueButton(
+                                                    value.defaultTheme),
+                                                expandCollapseLadderButton(
+                                                    value.defaultTheme),
+                                              ],
+                                            );
+                                          }),
+                                      ],
+                                    ),
                                   ),
+                                  Container(
+                                    margin: const EdgeInsets.only(
+                                        left: 20, right: 10, top: 0, bottom: 0),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        if (_tradeMainProvider!.singleLadderExist &&
+                                            !_tradeMainProvider!
+                                                .simulationVisibility)
+                                          _tradeMainProvider
+                                                      ?.singleActiveLadderStatus ??
+                                                  false
+                                              ? ElevatedButton(
+                                                  style: ButtonStyle(
+                                                      backgroundColor:
+                                                          MaterialStatePropertyAll(
+                                                              Colors.purple)),
+                                                  onPressed: () {
+                                                    activateAllLadderDialog(
+                                                        context, true);
+                                                  },
+                                                  child: Text(
+                                                      "Deactivate All the Ladders",
+                                                      style: TextStyle(
+                                                          color: (themeProvider
+                                                                  .defaultTheme)
+                                                              ? Colors.white
+                                                              : Colors.white)))
+                                              : ElevatedButton(
+                                                  style: ButtonStyle(
+                                                      backgroundColor:
+                                                          MaterialStatePropertyAll(
+                                                              Colors.green)),
+                                                  onPressed: () {
+                                                    activateAllLadderDialog(
+                                                        context, false);
+                                                    _tradeMainProvider!
+                                                        .getTradeMenuButtonsVisibilityStatus();
+                                                  },
+                                                  child: Text(
+                                                      "Activate All the Ladders",
+                                                      style: TextStyle(color: (themeProvider.defaultTheme) ? Colors.white : Colors.white))),
+                                        if (_tradeMainProvider
+                                                    ?.tradingOptions ==
+                                                TradingOptions
+                                                    .simulationTradingWithSimulatedPrices &&
+                                            _tradeMainProvider!
+                                                .singleLadderExist &&
+                                            _tradeMainProvider!
+                                                .simulationVisibility)
+                                          increDecreStockPriceBtn(
+                                              tradeMainState: state),
+                                        Column(
+                                          children: [
+                                            if (state.singleLadderExist)
+                                              startStopTradingBtn(),
+                                            if (_tabController.index == 1 &&
+                                                state.singleLadderExist &&
+                                                _tradesProvider!.trades !=
+                                                    null &&
+                                                _tradesProvider!
+                                                    .trades!.data!.isNotEmpty)
+                                              togglePriceAboveTradeReturnBtn(),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  tradeTabBarBtnWidget(),
+                                  tradeTabBarChildrenWidget(
+                                      tradeMainState: state),
+
+                                  // floatingActionBtnWidget(),
                                 ],
                               ),
                             ),
-                            tradeTabBarBtnWidget(),
-                            tradeTabBarChildrenWidget(tradeMainState: state),
-
-                            // floatingActionBtnWidget(),
-                          ],
+                          ),
                         ),
-                      ),
+                        if (widget.enableBackButton == false &&
+                            widget.enableMenuButton == true)
+                          CustomHomeAppBarWithProviderNew(
+                            backButton: false,
+                            leadingAction:
+                                _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                          ),
+                      ],
                     ),
                   ),
-                  if (widget.enableBackButton == false &&
-                      widget.enableMenuButton == true)
-                    CustomHomeAppBarWithProviderNew(
-                      backButton: false,
-                      leadingAction:
-                          _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
-                    ),
-                ],
-              ),
-            ),
-          ),
-        );
+                ),
+              );
       }
     });
   }
@@ -1917,100 +2014,99 @@ class _MainPageState extends State<MainPage>
                   ],
                 ),
               ),
-              (_orderProvider!.isSuperUser)?Row(children: [
-                Expanded(
-                  flex: 4,
-                  child: LadderTab(
-                      initiallyExpanded: tradeMainProvider.expandWidget,
-                      ladderlist: ladderlist1,
-                      ladderDataRequest: getLadderDataRequest,
-                      selectedTicker:
-                          selectedTickerSimulation != "Select ticker"
-                              ? selectedTickerSimulation
-                              : null),
-                ),
-                Expanded(
-                  flex: 2,
-                  child: TradesTab(
-                      toggleReturnPrice: _toggledOption,
-                      selectedTicker:
-                          selectedTickerSimulation != "Select ticker"
-                              ? selectedTickerSimulation
-                              : null),
-                ),
-                Expanded(
-                  flex: 3,
-                  child: OrdersTab(
-                      selectedTicker:
-                          selectedTickerSimulation != "Select ticker"
-                              ? selectedTickerSimulation
-                              : null),
-                ),
-
-                Expanded(
-                  flex: 3,
-                  child: HiddenOrdersTab(
-                      selectedTicker:
-                      selectedTickerSimulation != "Select ticker"
-                          ? selectedTickerSimulation
-                          : null),
-                ),
-                Expanded(
-                  flex: 2,
-                  child: PositionsTab(
-                      selectedTicker:
-                          selectedTickerSimulation != "Select ticker"
-                              ? selectedTickerSimulation
-                              : null),
-                ),
-                Expanded(
-                  flex: 3,
-                  child: const ActivityTab(),
-                ),
-              ]):Row(children: [
-                Expanded(
-                  flex: 4,
-                  child: LadderTab(
-                      initiallyExpanded: tradeMainProvider.expandWidget,
-                      ladderlist: ladderlist1,
-                      ladderDataRequest: getLadderDataRequest,
-                      selectedTicker:
-                      selectedTickerSimulation != "Select ticker"
-                          ? selectedTickerSimulation
-                          : null),
-                ),
-                Expanded(
-                  flex: 2,
-                  child: TradesTab(
-                      toggleReturnPrice: _toggledOption,
-                      selectedTicker:
-                      selectedTickerSimulation != "Select ticker"
-                          ? selectedTickerSimulation
-                          : null),
-                ),
-                Expanded(
-                  flex: 3,
-                  child: OrdersTab(
-                      selectedTicker:
-                      selectedTickerSimulation != "Select ticker"
-                          ? selectedTickerSimulation
-                          : null),
-                ),
-
-
-                Expanded(
-                  flex: 2,
-                  child: PositionsTab(
-                      selectedTicker:
-                      selectedTickerSimulation != "Select ticker"
-                          ? selectedTickerSimulation
-                          : null),
-                ),
-                Expanded(
-                  flex: 3,
-                  child: const ActivityTab(),
-                ),
-              ]),
+              (_orderProvider!.isSuperUser)
+                  ? Row(children: [
+                      Expanded(
+                        flex: 4,
+                        child: LadderTab(
+                            initiallyExpanded: tradeMainProvider.expandWidget,
+                            ladderlist: ladderlist1,
+                            ladderDataRequest: getLadderDataRequest,
+                            selectedTicker:
+                                selectedTickerSimulation != "Select ticker"
+                                    ? selectedTickerSimulation
+                                    : null),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: TradesTab(
+                            toggleReturnPrice: _toggledOption,
+                            selectedTicker:
+                                selectedTickerSimulation != "Select ticker"
+                                    ? selectedTickerSimulation
+                                    : null),
+                      ),
+                      Expanded(
+                        flex: 3,
+                        child: OrdersTab(
+                            selectedTicker:
+                                selectedTickerSimulation != "Select ticker"
+                                    ? selectedTickerSimulation
+                                    : null),
+                      ),
+                      Expanded(
+                        flex: 3,
+                        child: HiddenOrdersTab(
+                            selectedTicker:
+                                selectedTickerSimulation != "Select ticker"
+                                    ? selectedTickerSimulation
+                                    : null),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: PositionsTab(
+                            selectedTicker:
+                                selectedTickerSimulation != "Select ticker"
+                                    ? selectedTickerSimulation
+                                    : null),
+                      ),
+                      Expanded(
+                        flex: 3,
+                        child: const ActivityTab(),
+                      ),
+                    ])
+                  : Row(children: [
+                      Expanded(
+                        flex: 4,
+                        child: LadderTab(
+                            initiallyExpanded: tradeMainProvider.expandWidget,
+                            ladderlist: ladderlist1,
+                            ladderDataRequest: getLadderDataRequest,
+                            selectedTicker:
+                                selectedTickerSimulation != "Select ticker"
+                                    ? selectedTickerSimulation
+                                    : null),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: TradesTab(
+                            toggleReturnPrice: _toggledOption,
+                            selectedTicker:
+                                selectedTickerSimulation != "Select ticker"
+                                    ? selectedTickerSimulation
+                                    : null),
+                      ),
+                      Expanded(
+                        flex: 3,
+                        child: OrdersTab(
+                            selectedTicker:
+                                selectedTickerSimulation != "Select ticker"
+                                    ? selectedTickerSimulation
+                                    : null),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: PositionsTab(
+                            selectedTicker:
+                                selectedTickerSimulation != "Select ticker"
+                                    ? selectedTickerSimulation
+                                    : null),
+                      ),
+                      Expanded(
+                        flex: 3,
+                        child: const ActivityTab(),
+                      ),
+                    ]),
             ],
           ),
         ),
