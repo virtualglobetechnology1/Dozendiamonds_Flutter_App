@@ -168,15 +168,26 @@ class AdjustStepSizeScreen extends StatelessWidget {
                 controller:
                     modifyLadderTargetPriceProvider.modifiedStepSizeController,
                 borderRadius: 5,
-                currencyFormat: true,
+                currencyFormat: false,
                 isFilled: true,
+                leading: Text(
+                    "${currencyConstantsProvider.currency}",
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: (themeProvider.defaultTheme)
+                            ? Colors.black
+                            : Colors.white)
+                ),
                 elevation: 0,
                 isLabelEnabled: false,
                 borderWidth: 1,
-                fillColor: Colors.transparent,
+                fillColor: (themeProvider.defaultTheme)
+                    ? Color(0xffCACAD3)
+                    : Color(0xff2c2c31), // Colors.transparent,
                 contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
                 textInputFormatters: <TextInputFormatter>[
-                  FilteringTextInputFormatter.digitsOnly
+                  // FilteringTextInputFormatter.digitsOnly
+                  FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
                 ],
                 // textInputFormatters: [
                 //   CurrencyInputFormatter(), // Apply the custom currency formatter
