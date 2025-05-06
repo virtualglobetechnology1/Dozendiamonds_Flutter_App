@@ -44,6 +44,7 @@ class Ladder {
   final int ladCurrentQuantity;
   final int ladInitialBuyExecuted;
   final int? ladRecentTradeId;
+  final String? ladCashAssigned;
 
   Ladder({
     this.isVisible = true, // Default value for visibility
@@ -75,6 +76,7 @@ class Ladder {
     required this.ladInitialBuyPrice,
     required this.ladCurrentQuantity,
     required this.ladInitialBuyExecuted,
+    required this.ladCashAssigned,
     this.ladRecentTradeId,
   });
 }

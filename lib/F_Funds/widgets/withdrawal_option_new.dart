@@ -50,6 +50,11 @@ class _WithdrawalOptionNewState extends State<WithdrawalOptionNew> {
     // ),
   ];
 
+  double parseAndTrim(String? value) {
+    if (value == null || value.isEmpty) return 0.0;
+    return double.tryParse(value.trim()) ?? 0.0;
+  }
+
   @override
   Widget build(BuildContext context) {
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
@@ -59,6 +64,14 @@ class _WithdrawalOptionNewState extends State<WithdrawalOptionNew> {
     double screenWidth = screenWidthRecognizer(context);
 
     return Consumer<ThemeProvider>(builder: (context, value, child) {
+
+      double totalCash = parseAndTrim(
+          fundsProvider.accountCashDetails?.data?.accountUnallocatedCash) +
+          parseAndTrim(
+              fundsProvider.accountCashDetails?.data?.accountExtraCashLeft) +
+          parseAndTrim(fundsProvider
+              .accountCashDetails?.data?.accountCashNeededForActiveLadders);
+
       return Dialog(
         backgroundColor: value.defaultTheme ? Colors.white : Color(0xff1c1c1c),
         child: Container(
@@ -154,6 +167,7 @@ class _WithdrawalOptionNewState extends State<WithdrawalOptionNew> {
                           subtitle: Padding(
                             padding: const EdgeInsets.only(top: 4.0),
                             child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   e.optionDiscription,
@@ -167,28 +181,20 @@ class _WithdrawalOptionNewState extends State<WithdrawalOptionNew> {
                                 // SizedBox(
                                 //   height: 5,
                                 // ),
-                                // Row(
-                                //   children: [
-                                //     Icon(
-                                //       Icons.warning,
-                                //       color: Colors.yellow,
-                                //       size: 15,
-                                //     ),
-                                //     SizedBox(
-                                //       width: 5,
-                                //     ),
-                                //     Container(
-                                //       width: MediaQuery.of(context).size.width * 0.3,
-                                //       child: Text(
-                                //         "This service is unavailable",
-                                //         style: TextStyle(
-                                //           color: Colors.yellow,
-                                //           fontSize: 16,
-                                //         ),
-                                //       ),
-                                //     ),
-                                //   ],
-                                // ),
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    ((e.optionName.toLowerCase() == "withdraw extra cash"))
+                                        ?"Extra Cash: ${amountToInrFormat(context, double.tryParse(fundsProvider.accountCashDetails?.data?.accountExtraCashLeft ?? "0.0")) ?? "N/A"}"
+                                        :"Available Cash: ${amountToInrFormat(context, totalCash)}",
+                                    style: TextStyle(
+                                      color: value.defaultTheme
+                                          ? Color(0xff1c1c1c)
+                                          : Colors.white54,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                ),
                               ],
                             ),
                           ),

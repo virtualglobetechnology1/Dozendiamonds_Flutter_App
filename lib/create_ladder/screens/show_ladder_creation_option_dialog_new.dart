@@ -567,6 +567,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                   );
                 }
                 widget.createLadderEasyProvider.updateCheckbox = false;
+                widget.createLadderEasyProvider.stockRecommendedParametersDataEasyLadderCreate = createLadderProvider.stockRecommendedParametersData;
                 widget.navigationProvider.selectedIndex = 4;
                 await Future.delayed(const Duration(seconds: 1));
                 // Navigate to Easy Ladder Creation Option

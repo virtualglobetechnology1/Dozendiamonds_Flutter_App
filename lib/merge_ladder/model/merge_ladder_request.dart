@@ -53,6 +53,7 @@ class MergeLadderData implements ApiRequestResponse {
   int? ladUnsoldStockCashGain;
   double? targetPriceMultiplier;
   int? continueTradingAfterHittingTargetPrice;
+  String? ladCashAssigned;
 
   MergeLadderData(
       {this.ladPositionId,
@@ -82,7 +83,9 @@ class MergeLadderData implements ApiRequestResponse {
       this.ladReinvestExtraCash,
       this.ladUnsoldStockCashGain,
       this.targetPriceMultiplier,
-      this.continueTradingAfterHittingTargetPrice});
+      this.continueTradingAfterHittingTargetPrice,
+        this.ladCashAssigned
+      });
 
   MergeLadderData fromJson(Map<String, dynamic> json) {
     ladPositionId = json['lad_position_id'];
@@ -112,8 +115,8 @@ class MergeLadderData implements ApiRequestResponse {
     ladReinvestExtraCash = json['lad_reinvest_extra_cash'];
     ladUnsoldStockCashGain = json['lad_unsold_stock_cash_gain'];
     targetPriceMultiplier = json['target_price_multiplier'];
-    continueTradingAfterHittingTargetPrice =
-        json['continue_trading_after_hitting_target_price'];
+    continueTradingAfterHittingTargetPrice = json['continue_trading_after_hitting_target_price'];
+    ladCashAssigned = json['lad_cash_assigned'].toString();
     return this;
   }
 
@@ -146,8 +149,8 @@ class MergeLadderData implements ApiRequestResponse {
     data['lad_reinvest_extra_cash'] = this.ladReinvestExtraCash;
     data['lad_unsold_stock_cash_gain'] = this.ladUnsoldStockCashGain;
     data['target_price_multiplier'] = this.targetPriceMultiplier;
-    data['continue_trading_after_hitting_target_price'] =
-        this.continueTradingAfterHittingTargetPrice;
+    data['continue_trading_after_hitting_target_price'] = this.continueTradingAfterHittingTargetPrice;
+    data['lad_cash_assigned'] = this.ladCashAssigned;
     return data;
   }
 }

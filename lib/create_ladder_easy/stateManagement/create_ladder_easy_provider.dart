@@ -2,6 +2,7 @@ import 'package:dozen_diamond/create_ladder_detailed/stateManagement/optimal_cal
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
+import '../../create_ladder_detailed/models/stock_recommended_parameters_response.dart';
 import '../../global/models/http_api_exception.dart';
 import '../model/create_ladder_request.dart';
 import '../model/create_ladder_response.dart';
@@ -154,6 +155,7 @@ class CreateLadderEasyProvider extends ChangeNotifier {
 
   set targetPriceMultiplierValue(double value) {
     _targetPriceMultiplierValue = value;
+
     notifyListeners();
   }
 
@@ -244,6 +246,7 @@ class CreateLadderEasyProvider extends ChangeNotifier {
 
   set stepSizeValue(double value) {
     _stepSizeValue = value;
+
     notifyListeners();
   }
 
@@ -327,6 +330,38 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  Map<String, StockRecommendedParametersData> _stockRecommendedParametersDataEasyLadderCreate = {};
+
+  Map<String, StockRecommendedParametersData>
+  get stockRecommendedParametersDataEasyLadderCreate => _stockRecommendedParametersDataEasyLadderCreate;
+
+  set stockRecommendedParametersDataEasyLadderCreate(
+      Map<String, StockRecommendedParametersData> value) {
+    _stockRecommendedParametersDataEasyLadderCreate = value;
+    notifyListeners();
+  }
+
+  Map<String, bool> _isRecommendedParametersEnabledTargetPriceMultiplier = {};
+
+  Map<String, bool> get isRecommendedParametersEnabledTargetPriceMultiplier =>
+      _isRecommendedParametersEnabledTargetPriceMultiplier;
+
+  set isRecommendedParametersEnabledTargetPriceMultiplier(
+      Map<String, bool> value) {
+    _isRecommendedParametersEnabledTargetPriceMultiplier = value;
+    notifyListeners();
+  }
+
+  Map<String, bool> _isRecommendedParametersEnabledStepSize = {};
+
+  Map<String, bool> get isRecommendedParametersEnabledStepSize =>
+      _isRecommendedParametersEnabledStepSize;
+
+  set isRecommendedParametersEnabledStepSize(Map<String, bool> value) {
+    _isRecommendedParametersEnabledStepSize = value;
+    notifyListeners();
+  }
+
   void resetValue() {
     initialBuyQuantityValue = 0;
     numberOfStepAboveForSlider = 0;
@@ -334,6 +369,8 @@ class CreateLadderEasyProvider extends ChangeNotifier {
   }
 
   void validateTargetPriceMultiplierValue(value) {
+
+    // isRecommendedParametersEnabledTargetPriceMultiplier[ticker] = false;
     if (value != "") {
 
       if ((double.parse(value) >= 1.2) &&
@@ -368,6 +405,8 @@ class CreateLadderEasyProvider extends ChangeNotifier {
   }
 
   void validateStepSizeValue(value) {
+
+    // isRecommendedParametersEnabledStepSize[ticker] = false;
     if (value != "") {
 
       if ((double.parse(value) > (((double.tryParse(targetTextEditingController.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(initialBuyPrice.toString().replaceAll(",", "")) ?? 0.0)) / (double.tryParse(initialBuyQuantityTextEditingController.text.replaceAll(",", "")) ?? 0.0))) &&
