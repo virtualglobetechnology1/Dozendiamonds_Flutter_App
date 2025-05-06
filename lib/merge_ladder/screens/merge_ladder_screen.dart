@@ -259,7 +259,9 @@ class MergeLadderScreen extends StatelessWidget {
                           ladInitialBuyQuantity:
                               mergeLadderProvider.initialQuantity3,
                           ladTicker:
-                              mergeLadderProvider.selectedLadderL1.ladTicker)),
+                              mergeLadderProvider.selectedLadderL1.ladTicker,
+                        ladCashAssigned: (double.parse(mergeLadderProvider.selectedLadderL1.ladCashAssigned ?? "0") + double.parse(mergeLadderProvider.selectedLadderL2.ladCashAssigned ?? "0")).toString()
+                      )),
                   context);
             } else {
               ScaffoldMessenger.of(context).showSnackBar(

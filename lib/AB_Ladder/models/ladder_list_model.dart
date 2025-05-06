@@ -56,6 +56,8 @@ class Ladder {
   int? noOfTradesPerMonth = 0;
   double? amountAlreadyRecovered = 0.0;
 
+  String ladCashAssigned = "0";
+
   Ladder({
     this.isVisible = true, // Default value for visibility
     this.isAllValueVisible = true,
@@ -97,5 +99,6 @@ class Ladder {
     this.timeToRecoverInMonth = 0,
     this.noOfTradesPerMonth = 0,
     this.amountAlreadyRecovered = 0.0,
+    this.ladCashAssigned = "0"
   });
 }

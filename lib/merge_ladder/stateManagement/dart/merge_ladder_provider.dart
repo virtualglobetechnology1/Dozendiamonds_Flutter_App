@@ -84,6 +84,7 @@ class MergeLadderProvider extends ChangeNotifier {
     ladInitialBuyPrice: '',
     ladCurrentQuantity: 0,
     ladInitialBuyExecuted: 0,
+      ladCashAssigned: "0"
   );
 
   Ladder get selectedLadderL1 => _selectedLadderL1;
@@ -120,6 +121,7 @@ class MergeLadderProvider extends ChangeNotifier {
     ladInitialBuyPrice: '',
     ladCurrentQuantity: 0,
     ladInitialBuyExecuted: 0,
+    ladCashAssigned: "0"
   );
 
   Ladder get selectedLadderL2 => _selectedLadderL2;
@@ -159,6 +161,7 @@ class MergeLadderProvider extends ChangeNotifier {
       ladInitialBuyPrice: '4282.00',
       ladCurrentQuantity: 77,
       ladInitialBuyExecuted: 1,
+      ladCashAssigned: '494571.00',
     ),
     Ladder(
       ladId: 371,
@@ -189,6 +192,7 @@ class MergeLadderProvider extends ChangeNotifier {
       ladInitialBuyPrice: '4282.00',
       ladCurrentQuantity: 62,
       ladInitialBuyExecuted: 1,
+      ladCashAssigned: '398226.00',
     ),
   ];
 

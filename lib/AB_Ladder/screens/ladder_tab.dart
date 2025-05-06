@@ -1403,6 +1403,7 @@ class _LadderTabState extends State<LadderTab> {
       ladInitialBuyPrice: ladderData.ladInitialBuyPrice.toString(),
       ladCurrentQuantity: ladderData.ladCurrentQuantity,
       ladInitialBuyExecuted: ladderData.ladInitialBuyExecuted,
+        ladCashAssigned: ladderData.ladCashAssigned
     );
   }
 
@@ -1441,6 +1442,7 @@ class _LadderTabState extends State<LadderTab> {
         ladInitialBuyPrice: ladderDataList[i].ladInitialBuyPrice.toString(),
         ladCurrentQuantity: ladderDataList[i].ladCurrentQuantity,
         ladInitialBuyExecuted: ladderDataList[i].ladInitialBuyExecuted,
+          ladCashAssigned: ladderDataList[i].ladCashAssigned
       ));
     }
   }
