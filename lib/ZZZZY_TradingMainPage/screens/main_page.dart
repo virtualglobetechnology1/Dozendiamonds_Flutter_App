@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
-import 'package:dozen_diamond/AB_Ladder/models/toggle_laddder_activation_status_request.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
@@ -9,16 +8,15 @@ import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
-import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:dozen_diamond/ZS_simulate/models/simulate_ticker_list.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/toggle_all_ladder_activation_status_request.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
-import 'package:dozen_diamond/global/constants/device_aspect_ration.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/create_ladder_detailed/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/create_ladder_detailed/widgets/info_icon_display.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../AD_Orders/screens/hidden_order_tab.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
@@ -44,7 +42,6 @@ import '../../AA_positions/screens/position_tab.dart';
 import '../../AC_trades/screens/trade_tab.dart';
 import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/widgets/3d_button.dart';
-import '../models/start_stop_smart_api_websocket_response.dart';
 import '../models/start_trading_request.dart';
 import '../services/trade_main_rest_api_service.dart';
 
@@ -1227,9 +1224,15 @@ class _MainPageState extends State<MainPage>
                       },
                       backgroundColor: Colors.blue,
                       child: Container(
-                        height: 30,
-                        width: 30,
-                      )),
+                          height: 30,
+                          width: 30,
+                          child: Center(
+                            child: Icon(
+                              CupertinoIcons.arrow_left_right,
+                              color: Colors.white,
+                              size: 15,
+                            ),
+                          ))),
                 ),
               SizedBox(
                 width: 60,
