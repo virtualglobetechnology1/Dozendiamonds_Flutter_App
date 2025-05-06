@@ -492,11 +492,20 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                 SizedBox(
                   height: 3,
                 ),
-                Container(
+                (webSocketServiceProvider.ddWatchlistStockList[index]
+                    .updatedAt ==
+                    null ||
+                    webSocketServiceProvider
+                        .ddWatchlistStockList[index]
+                        .updatedAt ==
+                        "null")
+                    ? Container()
+                    : Container(
                   width: screenWidth * 0.3,
                   child: Text(
                     // "NTPC Limited",
-                    '${webSocketServiceProvider.ddWatchlistStockList[index].issuerName ?? ""}',
+                    // '${webSocketServiceProvider.ddWatchlistStockList[index].issuerName ?? ""}',
+                    "${DateFormat('hh:mm:ss a').format(DateTime.parse(webSocketServiceProvider.ddWatchlistStockList[index].updatedAt ?? DateTime.now().toString()))} ",
                     style: GoogleFonts.poppins(
                       fontWeight: FontWeight.w400,
                       fontSize: 14,
@@ -515,24 +524,24 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                   children: [
                     Row(
                       children: [
-                        (webSocketServiceProvider.ddWatchlistStockList[index]
-                                        .updatedAt ==
-                                    null ||
-                                webSocketServiceProvider
-                                        .ddWatchlistStockList[index]
-                                        .updatedAt ==
-                                    "null")
-                            ? Container()
-                            : Text(
-                                "${DateFormat('hh:mm:ss a').format(DateTime.parse(webSocketServiceProvider.ddWatchlistStockList[index].updatedAt ?? DateTime.now().toString()))} ",
-                                style: GoogleFonts.poppins(
-                                  fontWeight: FontWeight.w300,
-                                  fontSize: 12,
-                                  color: (themeProvider.defaultTheme)
-                                      ? Colors.black
-                                      : Color(0xfff0f0f0),
-                                ),
-                              ),
+                        // (webSocketServiceProvider.ddWatchlistStockList[index]
+                        //                 .updatedAt ==
+                        //             null ||
+                        //         webSocketServiceProvider
+                        //                 .ddWatchlistStockList[index]
+                        //                 .updatedAt ==
+                        //             "null")
+                        //     ? Container()
+                        //     : Text(
+                        //         "${DateFormat('hh:mm:ss a').format(DateTime.parse(webSocketServiceProvider.ddWatchlistStockList[index].updatedAt ?? DateTime.now().toString()))} ",
+                        //         style: GoogleFonts.poppins(
+                        //           fontWeight: FontWeight.w300,
+                        //           fontSize: 12,
+                        //           color: (themeProvider.defaultTheme)
+                        //               ? Colors.black
+                        //               : Color(0xfff0f0f0),
+                        //         ),
+                        //       ),
                         Text(
                           (webSocketServiceProvider.ddWatchlistStockList[index]
                                           .tickerPrice ==
@@ -542,7 +551,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                                           .tickerPrice ==
                                       "null")
                               ? "-"
-                              : "| ${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice ?? "0.0"))}",
+                              : "${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice ?? "0.0"))}",
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w600,
                             fontSize: 16,
@@ -559,6 +568,34 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
+
+                        ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ??
+                            "0.0") ??
+                            0) ==
+                            0)
+                            ? Icon(Icons.horizontal_rule,
+                            color: (themeProvider.defaultTheme)
+                                ? Colors.black
+                                : Colors.white,
+                            size: 12)
+                            : Icon(
+                            ((double.tryParse(webSocketServiceProvider
+                                .ddWatchlistStockList[index]
+                                .upDownPercentage ??
+                                "0.0") ??
+                                0) <
+                                0)
+                                ? Icons.arrow_drop_down
+                                : Icons.arrow_drop_up,
+                            color: ((double.tryParse(webSocketServiceProvider
+                                .ddWatchlistStockList[index]
+                                .upDownPercentage ??
+                                "0.0") ??
+                                0) <
+                                0)
+                                ? Colors.redAccent //Color(0xffe21e00)
+                                : Color(0xff00ff89)),
+
                         Text(
                           // "+3.09 ",
                           (webSocketServiceProvider.ddWatchlistStockList[index]
@@ -642,32 +679,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                                     : Color(0xff00ff89),
                           ),
                         ),
-                        ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ??
-                                        "0.0") ??
-                                    0) ==
-                                0)
-                            ? Icon(Icons.horizontal_rule,
-                                color: (themeProvider.defaultTheme)
-                                    ? Colors.black
-                                    : Colors.white,
-                                size: 12)
-                            : Icon(
-                                ((double.tryParse(webSocketServiceProvider
-                                                    .ddWatchlistStockList[index]
-                                                    .upDownPercentage ??
-                                                "0.0") ??
-                                            0) <
-                                        0)
-                                    ? Icons.arrow_drop_down
-                                    : Icons.arrow_drop_up,
-                                color: ((double.tryParse(webSocketServiceProvider
-                                                    .ddWatchlistStockList[index]
-                                                    .upDownPercentage ??
-                                                "0.0") ??
-                                            0) <
-                                        0)
-                                    ? Colors.redAccent //Color(0xffe21e00)
-                                    : Color(0xff00ff89))
+
                       ],
                     )
                   ],
@@ -1153,6 +1165,8 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
 
                             webSocketServiceProvider.sendMessage(messageData);
                             watchlistProvider.isButtonClicked = false;
+                            watchlistProvider.showSearchPage = false;
+                            watchlistProvider.searchedStockNameTextController.clear();
                             // List<SelectedTickerModel> selectedStock = [SelectedTickerModel(
                             //     ssTickerId: watchlistProvider
                             //         .searchedStockList[index].tickerId?? 0
@@ -1193,6 +1207,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
 
                             webSocketServiceProvider.sendMessage(messageData);
                             watchlistProvider.isButtonClicked = false;
+
+                            watchlistProvider.showSearchPage = false;
+                            watchlistProvider.searchedStockNameTextController.clear();
                             // List<SelectedTickerModel> selectedStock = [SelectedTickerModel(
                             //     ssTickerId: watchlistProvider
                             //         .searchedStockList[index].tickerId?? 0
