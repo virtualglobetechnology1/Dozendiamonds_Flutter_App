@@ -862,7 +862,7 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
             .accountCashDetails?.data?.accountCashNeededForActiveLadders);
     List<List<dynamic>> totalCashItems = [
       [
-        "(a)Unallocated Cash",
+        "(a)Un-alloc Cash",
         amountToInrFormat(
             context,
             double.tryParse(_fundsProvider
@@ -875,7 +875,8 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
         "Unallocated Cash refers to the cash that has not yet been utilized in creating any ladder. This amount remains accessible and can be allocated towards future ladder creation or cash withdrawal.",
       ],
       [
-        "(b)Cash Needed for ladders",
+        // "(b)Cash Needed for ladders",
+        "(b)Cash Need for lad",
         amountToInrFormat(
             context,
             double.tryParse(_fundsProvider.accountCashDetails?.data
@@ -899,7 +900,8 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
     ];
     List<List<dynamic>> accountDetailsStrings = [
       [
-        "Cash for new ladders(a+c)",
+        // "Cash for new ladders(a+c)",
+        "Cash for new lad(a+c)",
         amountToInrFormat(
             context,
             double.tryParse(_fundsProvider
@@ -1050,10 +1052,10 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
           children: [
             Text(
               "Total cash available",
-              style: TextStyle(
-                fontFamily: 'Britanica',
+              style: GoogleFonts.poppins(
+                // fontFamily: 'Britanica',
                 fontWeight: FontWeight.w400,
-                fontSize: 16,
+                fontSize: 14,
                 color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
               ),
             ),
@@ -1077,7 +1079,8 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
         ),
         IntrinsicHeight(
             child: Padding(
-                padding: const EdgeInsets.only(left: 15.0),
+                // padding: const EdgeInsets.only(left: 15.0),
+                padding: const EdgeInsets.only(left: 5.0),
                 child: Row(children: [
                   Padding(
                     padding: const EdgeInsets.only(bottom: 16.5),
@@ -1166,7 +1169,7 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
                                             Text(
                                               details[0].toString().replaceAll("/", "\n/ "),
                                               style: GoogleFonts.poppins(
-                                                fontSize: 12,
+                                                fontSize: 14,
                                                 fontWeight: FontWeight.w400,
                                                 // color: Color(0xfff0f0f0),
                                                 color: (details[2])
@@ -1204,7 +1207,7 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
                                           .replaceAll("/", "\n/ "),
                                       textAlign: TextAlign.end,
                                       style: GoogleFonts.poppins(
-                                        fontSize: 12,
+                                        fontSize: 14,
                                         fontWeight: FontWeight.w500,
                                         // color: Color(0xfff0f0f0)
                                         color: (details[2])

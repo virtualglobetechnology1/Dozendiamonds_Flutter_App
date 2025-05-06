@@ -325,13 +325,16 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                 width: 10,
               ),
 
-              Text(
-                TranslationKeys.reviewAndCustomizeYourLadderSetup.tr,
-                style: TextStyle(
-                  fontFamily: 'Britanica',
-                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                  fontWeight: FontWeight.w400,
-                  fontSize: 18,
+              Container(
+                width: screenWidth * 0.8,
+                child: Text(
+                  TranslationKeys.reviewAndCustomizeYourLadderSetup.tr,
+                  style: TextStyle(
+                    fontFamily: 'Britanica',
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                    fontWeight: FontWeight.w400,
+                    fontSize: 18,
+                  ),
                 ),
               )
             ],

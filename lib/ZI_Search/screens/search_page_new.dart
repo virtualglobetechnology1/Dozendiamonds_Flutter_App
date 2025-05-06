@@ -8,6 +8,7 @@ import 'package:showcaseview/showcaseview.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../create_ladder_detailed/stateManagement/create_ladder_provider.dart';
@@ -280,7 +281,8 @@ class _SearchPageNewState extends State<SearchPageNew> {
                         // ],
                       builder: (context) {
                         return Scaffold(
-                          drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                          // drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                            drawer: NavDrawerNew(updateIndex: widget.updateIndex),
                           key: _key,
                           // backgroundColor: Colors.red,
                           backgroundColor: (themeProvider.defaultTheme)
@@ -1864,23 +1866,27 @@ class _SearchPageNewState extends State<SearchPageNew> {
                               width: 6,
                             ),
 
-                            Text(
-                              "$e",
-                              style: GoogleFonts.poppins(
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 16,
-                                color: e == 'Select stocks by Sector' ||
-                                    e == "Select stocks by Name/Ticker"
-                                    ? (themeProvider.defaultTheme)
-                                    ? Colors.black
-                                    : Colors.white
-                                    : Colors.grey,
+                            Container(
+                              width: screenWidth * 0.85,
+                              child: Text(
+                                "$e",
+                                maxLines: 1,
+                                style: GoogleFonts.poppins(
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 16,
+                                  color: e == 'Select stocks by Sector' ||
+                                      e == "Select stocks by Name/Ticker"
+                                      ? (themeProvider.defaultTheme)
+                                      ? Colors.black
+                                      : Colors.white
+                                      : Colors.grey,
+                                ),
                               ),
                             )
                           ],
                         ),
                         const SizedBox(
-                          height: 25,
+                          height: 20,
                         ),
                                             ],
                                           ),

@@ -254,6 +254,117 @@ class _SettingPageState extends State<SettingPage> {
     ]);
   }
 
+  Widget buildFontSizeSection() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 15.0, right: 15, bottom: 15, top: 10),
+      child: Column(
+        children: [
+          GestureDetector(
+            onTap: () {
+              // settingProvider.isThemeExpanded =
+              // !settingProvider.isThemeExpanded;
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.font_download,
+                      size: 20,
+                    ),
+                    SizedBox(width: 8),
+                    Text(
+                      "Font Size",
+                      style: TextStyle(fontSize: 17),
+                    ),
+                  ],
+                ),
+                Icon(Icons.arrow_forward_ios,
+                    size: 15,
+                    color: (settingProvider.isThemeExpanded)
+                        ? Colors.blue
+                        : Colors.white)
+              ],
+            ),
+          ),
+          SizedBox(
+            height: 5,
+          ),
+          (true)
+              ? Row(
+            children: [
+              Row(
+                children: [
+                  Consumer<ThemeProvider>(
+                      builder: (context, value, child) {
+                        return Radio<TextScaleFactorController>(
+                            value: TextScaleFactorController.Small,
+                            groupValue: value.textScaleFactorController,
+                            onChanged: (value) {
+                              _themeProvider?.textScaleFactorController = value!;
+                              _themeProvider?.textScaleFactor = 0.9;
+                              _themeProvider?.saveScaleFactor();
+
+                            });
+                      }),
+                  Text("Small", style: checkerFont),
+                ],
+              ),
+              SizedBox(
+                width: 10,
+              ),
+              Row(
+                children: [
+                  Consumer<ThemeProvider>(
+                      builder: (context, value, child) {
+                        return Radio<TextScaleFactorController>(
+                            value: TextScaleFactorController.Medium,
+                            groupValue: value.textScaleFactorController,
+                            onChanged: (value) {
+                              _themeProvider?.textScaleFactorController = value!;
+
+                              _themeProvider?.textScaleFactor = 1;
+                              _themeProvider?.saveScaleFactor();
+                            });
+                      }),
+                  Text("Medium", style: checkerFont),
+                ],
+              ),
+              SizedBox(
+                width: 10,
+              ),
+              Row(
+                children: [
+                  Consumer<ThemeProvider>(
+                      builder: (context, value, child) {
+                        return Radio<TextScaleFactorController>(
+                            value: TextScaleFactorController.Large,
+                            groupValue: value.textScaleFactorController,
+                            onChanged: (value) {
+                              _themeProvider?.textScaleFactorController = value!;
+
+                              _themeProvider?.textScaleFactor = 1.1;
+                              _themeProvider?.saveScaleFactor();
+                            });
+                      }),
+                  Text("Large", style: checkerFont),
+                ],
+              ),
+            ],
+          )
+              : Container(),
+          SizedBox(
+            height: 5,
+          ),
+          Divider(
+            height: 10,
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget multipleLadder() {
     Widget header(String title) {
       return Container(
@@ -431,6 +542,10 @@ class _SettingPageState extends State<SettingPage> {
                         (false)
                             ? Container()
                             : DepositoriesVerificationSection(),
+
+                        (false)
+                            ? Container()
+                            : buildFontSizeSection(),
 
                         (appConfigProvider
                                     .appConfigData.data?.tradingOptionEnable! ==

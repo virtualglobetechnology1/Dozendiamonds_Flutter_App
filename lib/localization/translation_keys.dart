@@ -9,7 +9,8 @@ class TranslationKeys {
 
   static const reviewAndCustomizeYourLadderSetup = "Review & Customize Your Ladder Setup";
   static const setYourStockOrderAndCashAllocationBeforeFinalizingYourLadder = "Set your stock order and cash allocation before finalizing your ladder.";
-  static const unallocatedCashForNewLadders = "Unallocated cash for new ladders";
+  // static const unallocatedCashForNewLadders = "Unallocated cash for new ladders";
+  static const unallocatedCashForNewLadders = "Un-alloc cash for new lad";
   static const extraCashGeneratedLeft = "Extra cash generated/left";
   static const unassignedCash = "Unassigned cash";
   static const cashAllocated = "Cash allocated";
@@ -120,7 +121,8 @@ class TranslationKeys {
   static const calculatedStepSizeDescription = "It is the step size calculated by the system where step size is difference of points to buy or sell units";
   static const orderSizeDescription = "The number of units of a stock bought or sold at every step.";
   static const stepsAbove = "Steps Above";
-  static const suggestedByUser = "Suggested by user";
+  // static const suggestedByUser = "Suggested by user";
+  static const suggestedByUser = "Sugg. by user";
   static const stepsAboveDescription = "The number of steps between initial price and maximum price. Here 'step' refers to the step size.";
   static const stepSizeDescription = "It is the size at which if the stock price increases or decreases, buy or sell activity is executed";
   static const stepSizeWarning = "Suggested values by user are used to guide the calculated values and may not be accepted exactly by the app";
