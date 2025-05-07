@@ -3,10 +3,25 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 enum ThemeController { Dark, Light }
 
+enum TextScaleFactorController {Small, Medium, Large}
+
 class ThemeProvider extends ChangeNotifier {
   bool _defaultTheme = false;
   final String _themeKey = 'defaultTheme';
   final String _themeControllerKey = 'themeController';
+
+
+
+
+  TextScaleFactorController _textScaleFactorController = TextScaleFactorController.Small;
+
+  TextScaleFactorController get textScaleFactorController =>
+      _textScaleFactorController;
+
+  set textScaleFactorController(TextScaleFactorController value) {
+    _textScaleFactorController = value;
+    notifyListeners();
+  }
 
   ThemeController _themeController = ThemeController.Dark;
   //enum created themeController
@@ -24,6 +39,21 @@ class ThemeProvider extends ChangeNotifier {
 
   ThemeProvider() {
     _loadTheme();
+    _loadScaleFactor(); // load saved scale on init
+  }
+
+  void _loadScaleFactor() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    textScaleFactor = prefs.getDouble('textScaleFactor') ?? 0.9;
+
+    if(textScaleFactor == 1.1) {
+      textScaleFactorController = TextScaleFactorController.Large;
+    } else if(textScaleFactor == 1.0) {
+      textScaleFactorController = TextScaleFactorController.Medium;
+    } else {
+      textScaleFactorController = TextScaleFactorController.Small;
+    }
+    notifyListeners();
   }
 
   ThemeController get themeController => _themeController;
@@ -45,6 +75,11 @@ class ThemeProvider extends ChangeNotifier {
   Future<void> _saveTheme() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_themeKey, _defaultTheme);
+  }
+
+  void saveScaleFactor() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setDouble('textScaleFactor', textScaleFactor);
   }
 
   Future<bool> isDefaultTheme() async {
@@ -74,5 +109,14 @@ class ThemeProvider extends ChangeNotifier {
     return ThemeController.values.firstWhere(
         (e) => e.toString().split('.').last == themeControllerString,
         orElse: () => ThemeController.Dark);
+  }
+
+  double _textScaleFactor = 0.9;
+
+  double get textScaleFactor => _textScaleFactor;
+
+  set textScaleFactor(double value) {
+    _textScaleFactor = value;
+    notifyListeners();
   }
 }
