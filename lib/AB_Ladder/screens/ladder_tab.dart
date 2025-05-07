@@ -35,6 +35,7 @@ import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_
 
 import '../../global/services/num_formatting.dart';
 import '../services/ladder_rest_api_service.dart';
+import 'package:auto_size_text/auto_size_text.dart';
 
 class LadderTab extends StatefulWidget {
   LadderTab(
@@ -1526,7 +1527,24 @@ class _LadderTabState extends State<LadderTab> {
                             ),
                             Row(
                               children: [
-                                InkWell(
+                                Text(
+                                  "CSV : ",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: themeProvider.defaultTheme
+                                        ? Colors.black
+                                        : Colors.white,
+                                  ),
+                                ),
+                                CustomContainer(
+                                  padding: 0,
+                                  margin: EdgeInsets.zero,
+                                  backgroundColor: Colors.blue,
+                                  // backgroundColor: themeProvider.defaultTheme
+                                  //     ? Colors.blue
+                                  //     : Color(0xFF0099CC),
+                                  borderRadius: 50,
+                                  width: 60,
                                   onTap: () {
                                     showDialog(
                                         context: context,
@@ -1628,16 +1646,160 @@ class _LadderTabState extends State<LadderTab> {
                                           );
                                         });
                                   },
-                                  child: Text(
-                                    "Exc. Orders CSV",
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      color: themeProvider.defaultTheme
-                                          ? Colors.blue
-                                          : Color(0xFF0099CC),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(5.0),
+                                    child: FittedBox(
+                                      child: AutoSizeText(
+                                        "Exc. Orders",
+                                        textAlign: TextAlign.center,
+                                        maxLines: 1,
+                                        style: TextStyle(
+                                            color: Colors.white
+                                          // color: themeProvider.defaultTheme
+                                          //     ? Colors.blue
+                                          //     : Color(0xFF0099CC),
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
+                                Text(
+                                  " / ",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: themeProvider.defaultTheme
+                                        ? Colors.black
+                                        : Colors.white,
+                                  ),
+                                ),
+                                CustomContainer(
+                                  padding: 0,
+                                  margin: EdgeInsets.zero,
+                                  backgroundColor: Colors.blue,
+                                  // backgroundColor: themeProvider.defaultTheme
+                                  //     ? Colors.blue
+                                  //     : Color(0xFF0099CC),
+                                  borderRadius: 50,
+                                  width: 60,
+                                  onTap: () {
+                                    showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          return AlertDialog(
+                                            title: Text(
+                                              "Are you sure you want to download All orders ?",
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                            ),
+                                            content: Container(
+                                              child: Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Text(
+                                                    "* An email containing a CSV document will be sent to the registered email ID.",
+                                                    style: TextStyle(
+                                                        color:
+                                                        Colors.greenAccent),
+                                                  )
+                                                ],
+                                              ),
+                                            ),
+                                            actions: [
+                                              Row(
+                                                children: [
+                                                  SizedBox(
+                                                    width: 5,
+                                                  ),
+                                                  Expanded(
+                                                    child: ElevatedButton(
+                                                      onPressed: () async {
+                                                        Map<String, dynamic>
+                                                        data = {
+                                                          "lad_id": ladderData
+                                                              .ladId ??
+                                                              "",
+                                                          "stock_name":
+                                                          stockData
+                                                              .stockName
+                                                        };
+                                                        LadderRestApiService()
+                                                            .userLadderAllOrderDownloadCsv(
+                                                            data)
+                                                            .then((value) {
+                                                          Navigator.pop(
+                                                              context);
+                                                          Fluttertoast.showToast(
+                                                              msg: "success");
+                                                        }).catchError((err) {
+                                                          Navigator.pop(
+                                                              context);
+                                                          print(err);
+                                                        });
+                                                      },
+                                                      child: Text('OK',
+                                                          style: TextStyle(
+                                                              fontSize: 18)),
+                                                    ),
+                                                  ),
+                                                  SizedBox(
+                                                    width: 10,
+                                                  ),
+                                                  Expanded(
+                                                    child: OutlinedButton(
+                                                      onPressed: () {
+                                                        Navigator.pop(context);
+                                                      },
+                                                      child: Text('Cancel',
+                                                          style: TextStyle(
+                                                              fontSize: 18)),
+                                                      style: OutlinedButton
+                                                          .styleFrom(
+                                                        side: BorderSide(
+                                                            color: Colors.blue),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  SizedBox(
+                                                    width: 5,
+                                                  ),
+                                                ],
+                                              )
+                                            ],
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                              BorderRadius.circular(7),
+                                              side: const BorderSide(
+                                                color: Colors.white,
+                                                width: 1,
+                                              ),
+                                            ),
+                                            actionsAlignment:
+                                            MainAxisAlignment.center,
+                                            backgroundColor:
+                                            const Color(0xFF15181F),
+                                          );
+                                        });
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(5.0),
+                                    child: FittedBox(
+                                      child: AutoSizeText(
+                                        " All Orders ",
+                                        textAlign: TextAlign.center,
+                                        maxLines: 1,
+                                        style: TextStyle(
+                                          color: Colors.white
+                                          // color: themeProvider.defaultTheme
+                                          //     ? Colors.blue
+                                          //     : Color(0xFF0099CC),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+
                                 InkWell(
                                   onTap: () {
                                     print("icon tapped");
