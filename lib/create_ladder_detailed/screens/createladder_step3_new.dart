@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/stateManagement/progress_provider.dart';
@@ -98,7 +99,8 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
               child: Container(
                   width: screenWidth,
                 child: Scaffold(
-                  drawer: const NavigationDrawerWidget(),
+                  // drawer: const NavigationDrawerWidget(),
+                    drawer: NavDrawerNew(),
                   key: _key,
                   backgroundColor: (themeProvider.defaultTheme)
                       ? Color(0XFFF0F0F0)
@@ -182,13 +184,16 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
                 width: 8,
               ),
 
-              Text(
-                "${TranslationKeys.selectInitialBuy} (${_stateProvider!.ladderCreationParametersScreen1.clpTicker})",
-                style: TextStyle(
-                  fontFamily: "Britannica",
-                  fontWeight: FontWeight.w400,
-                  fontSize: 18,
-                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+              SizedBox(
+                width: screenWidth * 0.5,
+                child: Text(
+                  "${TranslationKeys.selectInitialBuy} (${_stateProvider!.ladderCreationParametersScreen1.clpTicker})",
+                  style: TextStyle(
+                    fontFamily: "Britannica",
+                    fontWeight: FontWeight.w400,
+                    fontSize: 18,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                  ),
                 ),
               )
             ],

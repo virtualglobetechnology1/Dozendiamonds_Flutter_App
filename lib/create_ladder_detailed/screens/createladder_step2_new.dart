@@ -18,6 +18,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../create_ladder/screens/show_ladder_creation_option_dialog_new.dart';
@@ -28,6 +29,7 @@ import '../../global/widgets/my_text_field.dart';
 import '../../global/widgets/progress_bar.dart';
 import '../../kyc/widgets/custom_bottom_sheets.dart';
 import '../../localization/translation_keys.dart';
+import 'package:auto_size_text/auto_size_text.dart';
 
 class CreateLadder2New extends StatefulWidget {
   const CreateLadder2New({super.key});
@@ -170,7 +172,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
               child: Container(
                 width: screenWidth,
                 child: Scaffold(
-                  drawer: const NavigationDrawerWidget(),
+                  // drawer: const NavigationDrawerWidget(),
+                  drawer: NavDrawerNew(),
                   key: _key,
                   backgroundColor: (themeProvider.defaultTheme)
                       ? Color(0XFFF0F0F0)
@@ -250,15 +253,15 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                   await _stateProvider!.changeCashAllocated();
 
                   CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                    LadderCreationOptionScreenNew(
-                      indexOfLadder: _stateProvider!.index,
-                      message: "Choose your ladder creation option",
-                      navigationProvider: _navigationProvider,
-                      createLadderEasyProvider: createLadderEasyProvider,
-                      value: _stateProvider, // Replace with the correct value object
-                    ),
-                    context,
-                    height: 500
+                      LadderCreationOptionScreenNew(
+                        indexOfLadder: _stateProvider!.index,
+                        message: "Choose your ladder creation option",
+                        navigationProvider: _navigationProvider,
+                        createLadderEasyProvider: createLadderEasyProvider,
+                        value: _stateProvider, // Replace with the correct value object
+                      ),
+                      context,
+                      height: 500
                   );
 
                   _navigationProvider.selectedIndex = 4;
@@ -275,13 +278,16 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 width: 8,
               ),
 
-              Text(
-                "${TranslationKeys.selectPrice} (${_stateProvider!.ladderCreationParametersScreen1.clpTicker})",
-                style: TextStyle(
-                  fontFamily: "Britannica",
-                  fontWeight: FontWeight.w400,
-                  fontSize: 18,
-                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+              SizedBox(
+                width: screenWidth * 0.5,
+                child: Text(
+                  "${TranslationKeys.selectPrice} (${_stateProvider!.ladderCreationParametersScreen1.clpTicker})",
+                  style: TextStyle(
+                    fontFamily: "Britannica",
+                    fontWeight: FontWeight.w400,
+                    fontSize: 18,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                  ),
                 ),
               )
             ],
