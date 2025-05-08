@@ -25,6 +25,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import '../../AB_Ladder/widgets/review_ladder_dialog_new.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../create_ladder/screens/show_ladder_creation_option_dialog_new.dart';
 import '../../global/stateManagement/progress_provider.dart';
@@ -129,7 +130,8 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
               child: Container(
                 width: screenWidth,
                 child: Scaffold(
-                  drawer: const NavigationDrawerWidget(),
+                  // drawer: const NavigationDrawerWidget(),
+                  drawer: NavDrawerNew(),
                   key: _key,
                   backgroundColor: (themeProvider.defaultTheme)
                       ? Color(0XFFF0F0F0)
@@ -227,13 +229,16 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                 width: 8,
               ),
 
-              Text(
-                "${TranslationKeys.selectLadderStepSize} (${_stateProvider!.ladderCreationParametersScreen1.clpTicker})",
-                style: TextStyle(
-                  fontFamily: "Britannica",
-                  fontWeight: FontWeight.w400,
-                  fontSize: 18,
-                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+              SizedBox(
+                width: screenWidth * 0.5,
+                child: Text(
+                  "${TranslationKeys.selectLadderStepSize} (${_stateProvider!.ladderCreationParametersScreen1.clpTicker})",
+                  style: TextStyle(
+                    fontFamily: "Britannica",
+                    fontWeight: FontWeight.w400,
+                    fontSize: 18,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                  ),
                 ),
               )
             ],
@@ -1226,7 +1231,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                       FilteringTextInputFormatter.allow(
                         RegExp(r'^[0-9,\.]+$'),
                       ),
-                      NumberToCurrencyFormatter()
+                      // NumberToCurrencyFormatter()
                     ],
                     keyboardType: TextInputType.number,
                     textStyle: GoogleFonts.poppins(
