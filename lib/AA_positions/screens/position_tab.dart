@@ -409,6 +409,28 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
+                          "Actual Brokerage: ${amountToInrFormat(context, position.actualBrokerageCost)}",
+                          style: TextStyle(
+                            fontSize: 16,
+                            // color: Colors.white,
+                            color: (themeProvider.defaultTheme)
+                                ? Colors.black
+                                : Colors.yellow[200],
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
+                        Text(
+                          "Other Charges: ${amountToInrFormat(context, position.otherBrokerageCharges)}",
+                          style: TextStyle(
+                            fontSize: 16,
+                            // color: Colors.white,
+                            color: (themeProvider.defaultTheme)
+                                ? Colors.black
+                                : Colors.yellow[200],
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
+                        Text(
                           "Extra cash generated: ${amountToInrFormat(context, position.postnExtraCashGenerated)}",
                           style: TextStyle(
                             fontSize: 16,

@@ -311,6 +311,12 @@ class _OrdersTabState extends State<OrdersTab> {
                                         color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]),
                                   ),
                                   Text(
+                                    "Estimated Brokerage: ${amountToInrFormat(context, orderData.estimatedBrokerageCost ?? 0.0)}",
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]),
+                                  ),
+                                  Text(
                                     "Ticket# :  ${orderData.orderId}",
                                     style: TextStyle(
                                         fontSize: 16,
@@ -324,6 +330,12 @@ class _OrdersTabState extends State<OrdersTab> {
                                 children: [
                                   Text(
                                     "Order return: ${amountToInrFormat(context, orderData.orderOpenPrice * (-orderData.orderUnits))}",
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]),
+                                  ),
+                                  Text(
+                                    "Estimated Brokerage: ${amountToInrFormat(context, orderData.estimatedBrokerageCost ?? 0.0)}",
                                     style: TextStyle(
                                         fontSize: 16,
                                         color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]),

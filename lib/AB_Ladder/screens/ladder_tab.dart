@@ -25,6 +25,7 @@ import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
 import '../../global/functions/helper.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/my_text_field.dart';
+import '../../global/widgets/shimmer_loading_view.dart';
 import '../../ladder_add_or_withdraw_cash/stateManagement/ladder_add_or_withdraw_cash_provider.dart';
 import '../../move_funds_to_ladder/stateManagement/move_funds_to_ladder_provider.dart';
 import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
@@ -2202,6 +2203,36 @@ class _LadderTabState extends State<LadderTab> {
                               ],
                             ),
                           ),
+
+                          Container(
+                            alignment: Alignment.topLeft,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "Actual Brokerage/Other Charges",
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: !value.defaultTheme
+                                        ? Colors.white
+                                        : Colors.black,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                ),
+                                Text(
+                                  "${amountToInrFormat(context, ladderData.actualBrokerageCost)}/${amountToInrFormat(context, ladderData.otherBrokerageCharges)}",
+                                  // "${ladderData.amountAlreadyRecovered}",
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: !value.defaultTheme
+                                        ? Colors.white
+                                        : Colors.black,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ],
                       )
                     : Container()
@@ -2601,10 +2632,11 @@ class _LadderTabState extends State<LadderTab> {
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     webSocketServiceProvider =
         Provider.of<WebSocketServiceProvider>(context, listen: true);
+    double screenWidth = screenWidthRecognizer(context);
     return Consumer<ThemeProvider>(builder: (context, value, child) {
       return Consumer<LadderProvider>(builder: (_, state, __) {
         return state.isLoading
-            ? Center(child: Text("N/A"))
+            ? buildLadderLoadingWidget(context, screenWidth) //Center(child: Text("N/A"))
             : state.stockLadders.isEmpty
                 ? Center(
                     child: Text(
@@ -2733,5 +2765,143 @@ class _LadderTabState extends State<LadderTab> {
     } on HttpApiException catch (err) {
       print(err);
     }
+  }
+
+  Widget buildLadderLoadingWidget(BuildContext context, double screenWidth) {
+    return ListView.builder(
+        itemCount: 5,
+        itemBuilder: (context, stockIndex) {
+          return Padding(
+            padding: EdgeInsets.only(bottom: 12),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    (themeProvider.defaultTheme)
+                        ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.6, 25)
+                        :ShimmerLoadingView.loadingContainer(
+                        screenWidth * 0.6, 25
+                    ),
+
+                    Row(
+                      children: [
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(60, 25)
+                            :ShimmerLoadingView.loadingContainer(60, 25),
+
+                        SizedBox(
+                            width: 5
+                        ),
+
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(60, 25)
+                            :ShimmerLoadingView.loadingContainer(60, 25),
+                      ],
+                    )
+
+
+
+
+                  ],
+                ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    (themeProvider.defaultTheme)
+                        ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.4, 25)
+                        :ShimmerLoadingView.loadingContainer(
+                        screenWidth * 0.4, 25
+                    ),
+
+                    Row(
+                      children: [
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(40, 25)
+                            :ShimmerLoadingView.loadingContainer(40, 25),
+
+                        SizedBox(
+                            width: 5
+                        ),
+
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(60, 25)
+                            :ShimmerLoadingView.loadingContainer(60, 25),
+                      ],
+                    )
+
+
+
+
+                  ],
+                ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    (themeProvider.defaultTheme)
+                        ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.3, 25)
+                        :ShimmerLoadingView.loadingContainer(
+                        screenWidth * 0.3, 25
+                    ),
+
+                    Row(
+                      children: [
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(50, 25)
+                            :ShimmerLoadingView.loadingContainer(50, 25),
+
+                        SizedBox(
+                            width: 5
+                        ),
+
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(10, 25)
+                            :ShimmerLoadingView.loadingContainer(10, 25),
+                      ],
+                    )
+
+
+
+
+                  ],
+                ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    (themeProvider.defaultTheme)
+                        ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.3, 25)
+                        :ShimmerLoadingView.loadingContainer(
+                        screenWidth * 0.3, 25
+                    ),
+
+                    Row(
+                      children: [
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(50, 25)
+                            :ShimmerLoadingView.loadingContainer(50, 25),
+
+                        SizedBox(
+                            width: 5
+                        ),
+
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(50, 25)
+                            :ShimmerLoadingView.loadingContainer(50, 25),
+                      ],
+                    )
+
+
+
+
+                  ],
+                ),
+              ],
+            ),
+          );
+        }
+    );
   }
 }
