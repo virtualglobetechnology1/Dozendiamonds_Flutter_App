@@ -31,6 +31,7 @@ import '../../create_ladder_easy/screens/create_ladder_easy_screen_new.dart';
 import '../../depositories_verification/screens/in_progress_dialog.dart';
 import '../../depositories_verification/screens/not_authorized_dialog.dart';
 import '../../depositories_verification/stateManagement/depositories_verification_provider.dart';
+import '../../global/functions/utils.dart';
 import '../../global/screens/no_internet_screen.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
 import '../../global/stateManagement/user_config_provider.dart';
@@ -251,7 +252,16 @@ class _CommonScreenState extends State<CommonScreen> {
       print("came here in common screen initstate");
 
       final userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
-      userConfigProvider.getUserConfigData();
+      userConfigProvider.getUserConfigData().then((onValue) {
+
+
+        if(tradeMainProvider.tradingOptions ==
+            TradingOptions.tradingWithRealCash) {
+          if(userConfigProvider.userConfigData.brokerExpired ?? false) {
+            Utility().showEnterBrokerOtpPopUp(context);
+          }
+        }
+      });;
 
       final profileProvider = Provider.of<ProfileProvider>(context, listen: false);
       profileProvider.getProfileData();

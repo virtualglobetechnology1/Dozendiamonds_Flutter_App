@@ -1,9 +1,14 @@
 import 'dart:io';
 
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../create_ladder_easy/widgets/custom_container.dart';
+import '../stateManagement/user_config_provider.dart';
 
 class Utility {
 
@@ -160,6 +165,187 @@ class Utility {
                     )
                   ],
                 ),
+              ),
+            ),
+          );
+        });
+  }
+
+  Future<dynamic> showEnterBrokerOtpPopUp(BuildContext context) {
+    UserConfigProvider userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
+    return showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (BuildContext context) {
+          double screenWidth = screenWidthRecognizer(context);
+          return Dialog(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            child: Container(
+              padding: const EdgeInsets.only(bottom: 5),
+              width: screenWidth,
+              decoration: BoxDecoration(
+                color: Color(
+                    0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: Colors.white54,
+                ),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+
+                      // Padding(
+                      //   padding: const EdgeInsets.only(left: 8.0),
+                      //   child: InkWell(
+                      //     onTap: () {
+                      //       Navigator.of(context).pop();
+                      //     },
+                      //     child: Icon(
+                      //         Icons.clear,
+                      //         color: Colors.white
+                      //     ),
+                      //   ),
+                      // ),
+
+                      Container(
+                        margin: const EdgeInsets.symmetric(
+                          vertical: 20,
+                          horizontal: 10,
+                        ),
+                        child: const Text(
+                          "Enter Broker TOTP",
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFFffffff),
+                          ),
+                        ),
+                      ),
+
+                      SizedBox(
+                          width: 10
+                      ),
+
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 10.0, right: 10),
+                    child: Column(
+                        mainAxisSize: MainAxisSize.min, children: [
+
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+
+                            // Text(
+                            //   "TOTP",
+                            //   style: TextStyle(
+                            //     fontSize: 18,
+                            //     color: Color(0xFFffffff),
+                            //   ),
+                            // ),
+
+                            SizedBox(
+                              height: 5,
+                            ),
+
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                PinCodeTextField(
+                                  // focusNode: pinFocusNode,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly
+                                  ],
+                                  length: 6,
+                                  obscureText: false,
+                                  animationType: AnimationType.fade,
+                                  textStyle: TextStyle(
+                                    color: Color(0xFFffffff),
+                                  ),
+                                  keyboardType: TextInputType.number,
+                                  pinTheme: PinTheme(
+                                    shape: PinCodeFieldShape.box,
+                                    activeColor: Colors.blue,
+                                    activeFillColor: Colors.blue,
+                                    disabledColor: Colors.white,
+                                    errorBorderColor: Colors.white,
+                                    inactiveColor: Colors.white,
+                                    inactiveFillColor: Colors.white,
+                                    selectedColor: Colors.white,
+                                    selectedFillColor: Colors.white,
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
+                                  animationDuration: const Duration(milliseconds: 300),
+                                  controller: userConfigProvider.brokerTotpController,
+                                  onCompleted: (v) async {
+
+                                  },
+                                  onChanged: (value) {
+                                    print(value);
+                                  },
+                                  beforeTextPaste: (text) {
+                                    print("Allowing to paste $text");
+                                    return true;
+                                  },
+                                  appContext: context,
+                                ),
+                                (userConfigProvider.brokerTotpError == "")
+                                    ? Container()
+                                    : Text(userConfigProvider.brokerTotpError,
+                                    style: TextStyle(color: Colors.red))
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      SizedBox(
+                        height: 10,
+                      ),
+
+                      ElevatedButton(
+                        style: OutlinedButton.styleFrom(
+                          padding: EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          side: const BorderSide(
+                            color: Color(0xFF0099CC),
+                          ),
+                        ),
+                        onPressed: () async {
+                          if(userConfigProvider.brokerTotpController.text == "") {
+                            // userConfigProvider.brokerTotp Error = "Enter Valid TOTP";
+                          } else {
+                            userConfigProvider.brokerTotpError = "";
+                            userConfigProvider.submitBrokerTotp(context);
+
+
+                          }
+
+                        },
+                        child: const Text(
+                          'Submit',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Color(0xFFffffff),
+                          ),
+                        ),
+                      ),
+
+                      SizedBox(
+                        height: 10,
+                      )
+                    ]),
+                  ),
+                ],
               ),
             ),
           );

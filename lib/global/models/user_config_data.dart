@@ -7,6 +7,7 @@ class UserConfigData {
   bool? webinarOtpVerified;
   bool? userSubscriptionVerified;
   String? subscriptionDate;
+  bool? brokerExpired;
   String? createdAt;
   String? updatedAt;
 
@@ -19,6 +20,7 @@ class UserConfigData {
         this.webinarOtpVerified,
         this.userSubscriptionVerified,
         this.subscriptionDate,
+        this.brokerExpired,
         this.createdAt,
         this.updatedAt});
 
@@ -31,6 +33,7 @@ class UserConfigData {
     webinarOtpVerified = (json['webinar_otp_verified'] == 1 || json['webinar_otp_verified'] == true) ? true : false;
     userSubscriptionVerified = (json['user_subscription_verified'] == 1 || json['user_subscription_verified'] == true) ? true : false;
     subscriptionDate = json['subscription_date'];
+    brokerExpired = (json['broker_expired'] == 1 || json['broker_expired'] == true) ? true : false;
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
   }
@@ -45,6 +48,7 @@ class UserConfigData {
     data['webinar_otp_verified'] = this.webinarOtpVerified;
     data['user_subscription_verified'] = this.userSubscriptionVerified;
     data['subscription_date'] = this.subscriptionDate;
+    data['broker_expired'] = this.brokerExpired;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     return data;
