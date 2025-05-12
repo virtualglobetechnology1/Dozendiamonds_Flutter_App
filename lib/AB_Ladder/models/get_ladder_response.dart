@@ -101,6 +101,10 @@ class LadderData implements ApiRequestResponse {
   int? ladExecutedOrders;
   int? ladOpenOrders;
   String? ladCashAssigned = "0";
+
+  double? actualBrokerageCost = 0.0;
+  double? otherBrokerageCharges = 0.0;
+
   LadderData(
       {this.ladId,
       this.ladUserId,
@@ -139,6 +143,8 @@ class LadderData implements ApiRequestResponse {
       this.ladExecutedOrders = 0,
       this.ladOpenOrders = 0,
         this.ladCashAssigned = "0",
+        this.actualBrokerageCost = 0.0,
+        this.otherBrokerageCharges = 0.0,
       });
   @override
   LadderData fromJson(Map<String, dynamic> json) {
@@ -196,6 +202,9 @@ class LadderData implements ApiRequestResponse {
         ? double.parse(json['amount_already_recovered'].toString())
         : 0.0;
     ladCashAssigned = json['lad_cash_assigned'] ?? "0";
+
+    actualBrokerageCost = (json['actual_brokerage_cost'] == null)?0.0:double.tryParse(json['actual_brokerage_cost'].toString()) ?? 0.0;
+    otherBrokerageCharges = (json['other_brokerage_charges'] == null)?0.0:double.tryParse(json['other_brokerage_charges'].toString()) ?? 0.0;
     return this;
   }
 
@@ -241,6 +250,9 @@ class LadderData implements ApiRequestResponse {
     data['amount_already_recovered'] = this.amountAlreadyRecovered;
 
     data['lad_cash_assigned'] = this.ladCashAssigned;
+
+    data['actual_brokerage_cost'] = this.actualBrokerageCost;
+    data['other_brokerage_charges'] = this.otherBrokerageCharges;
 
     return data;
   }

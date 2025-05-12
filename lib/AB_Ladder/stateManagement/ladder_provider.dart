@@ -223,7 +223,9 @@ class LadderProvider extends ChangeNotifier {
                 timeToRecoverInMonth: j.timeToRecoverInMonth ?? 0,
                 noOfTradesPerMonth: j.noOfTradesPerMonth ?? 0,
                 amountAlreadyRecovered: j.amountAlreadyRecovered ?? 0.0,
-                ladCashAssigned: j.ladCashAssigned ?? '0'
+                ladCashAssigned: j.ladCashAssigned ?? '0',
+                actualBrokerageCost: j.actualBrokerageCost ?? 0.0,
+                otherBrokerageCharges: j.otherBrokerageCharges ?? 0.0,
               ));
               print("test 1");
             }

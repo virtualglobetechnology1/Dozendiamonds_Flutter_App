@@ -58,6 +58,9 @@ class Ladder {
 
   String ladCashAssigned = "0";
 
+  double? actualBrokerageCost = 0.0;
+  double? otherBrokerageCharges = 0.0;
+
   Ladder({
     this.isVisible = true, // Default value for visibility
     this.isAllValueVisible = true,
@@ -99,6 +102,8 @@ class Ladder {
     this.timeToRecoverInMonth = 0,
     this.noOfTradesPerMonth = 0,
     this.amountAlreadyRecovered = 0.0,
-    this.ladCashAssigned = "0"
+    this.ladCashAssigned = "0",
+    this.actualBrokerageCost = 0.0,
+    this.otherBrokerageCharges = 0.0,
   });
 }

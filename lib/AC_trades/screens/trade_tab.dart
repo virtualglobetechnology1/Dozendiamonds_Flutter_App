@@ -448,6 +448,34 @@ class _TradesTabState extends State<TradesTab> {
                         Container(
                           margin: const EdgeInsets.only(
                             left: 0,
+                          ),
+                          child: Text(
+                            "Actual Brokerage : ${amountToInrFormat(context, tradeData.actualBrokerageCost ?? 0.0)}",
+                            style: const TextStyle(
+                              // color: Colors.white,
+                              color: Colors.green,
+                              fontWeight: FontWeight.normal,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.only(
+                            left: 0,
+                          ),
+                          child: Text(
+                            "Other Charges: ${amountToInrFormat(context, tradeData.otherBrokerageCharges ?? 0.0)}",
+                            style: const TextStyle(
+                              // color: Colors.white,
+                              color: Colors.green,
+                              fontWeight: FontWeight.normal,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.only(
+                            left: 0,
                             // bottom: 5,
                           ),
                           child: Text(

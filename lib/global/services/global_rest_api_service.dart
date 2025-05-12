@@ -11,6 +11,7 @@ import '../../global/models/http_api_exception.dart';
 import 'package:http/http.dart' as http;
 
 import '../models/app_config_response.dart';
+import '../models/broker_totp_response.dart';
 import '../models/user_config_data_response.dart';
 
 class GlobalRestApiService {
@@ -96,6 +97,34 @@ class GlobalRestApiService {
       print(response.body);
       if (httpStatusChecker(response)) {
         return UserConfigDataResponse.fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<BrokerTotpResponse> submitBrokerTotp(
+      Map<String, dynamic>? requestBody) async {
+    // String tempbaseUrl_v2 = "https://2fw8x25q-3000.inc1.devtunnels.ms/api/v1/user/";
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await getUserID();
+      var url = Uri.parse("$baseUrl_v2$userId/BrokerReLogin");
+      // var url = Uri.parse("$tempbaseUrl_v2$userId/smcTradeCustomerAccessToken");
+      var payload = json.encode(requestBody);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      print(url);
+      print(payload);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return BrokerTotpResponse.fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

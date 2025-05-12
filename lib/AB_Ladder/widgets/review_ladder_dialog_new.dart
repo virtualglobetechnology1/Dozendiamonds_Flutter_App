@@ -660,9 +660,13 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   height: 20,
                 ),
 
-                buildBottomButtonSection(context, screenWidth),
+                (widget.inTradePage)
+                    ?Container()
+                    :buildBottomButtonSection(context, screenWidth),
 
-                SizedBox(
+                (widget.inTradePage)
+                    ?Container()
+                    :SizedBox(
                   height: 20,
                 ),
 
