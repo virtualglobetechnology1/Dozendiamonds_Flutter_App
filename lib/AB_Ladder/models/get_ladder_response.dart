@@ -105,47 +105,47 @@ class LadderData implements ApiRequestResponse {
   double? actualBrokerageCost = 0.0;
   double? otherBrokerageCharges = 0.0;
 
-  LadderData(
-      {this.ladId,
-      this.ladUserId,
-      this.ladDefinitionId,
-      this.ladPositionId,
-      this.ladTicker,
-      this.ladName,
-      this.ladStatus,
-      this.ladTickerId,
-      this.ladExchange,
-      this.ladTradingMode,
-      this.ladCashAllocated = 0.0,
-      this.ladStepSize = 0.0,
-      this.ladCashGain = 0.0,
-      this.ladCashLeft = 0.0,
-      this.ladLastTradePrice = 0.0,
-      this.ladLastTradeOrderPrice = 0.0,
-      this.ladMinimumPrice = 0.0,
-      this.ladExtraCashGenerated = 0.0,
-      this.ladRealizedProfit = 0.0,
-      this.ladInitialBuyQuantity = 0,
-      this.ladDefaultBuySellQuantity = 0,
-      this.ladTargetPrice = 0.0,
-      this.ladNumOfStepsAbove = 0,
-      this.ladNumOfStepsBelow = 0,
-      this.ladCashNeeded = 0.0,
-      this.ladInitialBuyPrice = 0.0,
-      this.ladCurrentQuantity = 0,
-      this.ladInitialBuyExecuted,
-      this.ladRecentTradeId,
-      this.ladReinvestExtraCash,
-      this.noFollowup = false,
-      this.timeToRecoverInMonth = 0,
-      this.noOfTradesPerMonth = 0,
-      this.amountAlreadyRecovered = 0.0,
-      this.ladExecutedOrders = 0,
-      this.ladOpenOrders = 0,
-        this.ladCashAssigned = "0",
-        this.actualBrokerageCost = 0.0,
-        this.otherBrokerageCharges = 0.0,
-      });
+  LadderData({
+    this.ladId,
+    this.ladUserId,
+    this.ladDefinitionId,
+    this.ladPositionId,
+    this.ladTicker,
+    this.ladName,
+    this.ladStatus,
+    this.ladTickerId,
+    this.ladExchange,
+    this.ladTradingMode,
+    this.ladCashAllocated = 0.0,
+    this.ladStepSize = 0.0,
+    this.ladCashGain = 0.0,
+    this.ladCashLeft = 0.0,
+    this.ladLastTradePrice = 0.0,
+    this.ladLastTradeOrderPrice = 0.0,
+    this.ladMinimumPrice = 0.0,
+    this.ladExtraCashGenerated = 0.0,
+    this.ladRealizedProfit = 0.0,
+    this.ladInitialBuyQuantity = 0,
+    this.ladDefaultBuySellQuantity = 0,
+    this.ladTargetPrice = 0.0,
+    this.ladNumOfStepsAbove = 0,
+    this.ladNumOfStepsBelow = 0,
+    this.ladCashNeeded = 0.0,
+    this.ladInitialBuyPrice = 0.0,
+    this.ladCurrentQuantity = 0,
+    this.ladInitialBuyExecuted,
+    this.ladRecentTradeId,
+    this.ladReinvestExtraCash,
+    this.noFollowup = false,
+    this.timeToRecoverInMonth = 0,
+    this.noOfTradesPerMonth = 0,
+    this.amountAlreadyRecovered = 0.0,
+    this.ladExecutedOrders = 0,
+    this.ladOpenOrders = 0,
+    this.ladCashAssigned = "0",
+    this.actualBrokerageCost = 0.0,
+    this.otherBrokerageCharges = 0.0,
+  });
   @override
   LadderData fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];
@@ -203,8 +203,12 @@ class LadderData implements ApiRequestResponse {
         : 0.0;
     ladCashAssigned = json['lad_cash_assigned'] ?? "0";
 
-    actualBrokerageCost = (json['actual_brokerage_cost'] == null)?0.0:double.tryParse(json['actual_brokerage_cost'].toString()) ?? 0.0;
-    otherBrokerageCharges = (json['other_brokerage_charges'] == null)?0.0:double.tryParse(json['other_brokerage_charges'].toString()) ?? 0.0;
+    actualBrokerageCost = (json['actual_brokerage_cost'] == null)
+        ? 0.0
+        : double.tryParse(json['actual_brokerage_cost'].toString()) ?? 0.0;
+    otherBrokerageCharges = (json['total_tax_cost'] == null)
+        ? 0.0
+        : double.tryParse(json['total_tax_cost'].toString()) ?? 0.0;
     return this;
   }
 
@@ -252,7 +256,7 @@ class LadderData implements ApiRequestResponse {
     data['lad_cash_assigned'] = this.ladCashAssigned;
 
     data['actual_brokerage_cost'] = this.actualBrokerageCost;
-    data['other_brokerage_charges'] = this.otherBrokerageCharges;
+    data['total_tax_cost'] = this.otherBrokerageCharges;
 
     return data;
   }

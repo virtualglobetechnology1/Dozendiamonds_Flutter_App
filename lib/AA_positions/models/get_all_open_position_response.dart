@@ -58,33 +58,32 @@ class Data implements ApiRequestResponse {
   double? actualBrokerageCost = 0.0;
   double? otherBrokerageCharges = 0.0;
 
-  Data(
-      {this.postnId,
-      this.postnTotalQuantity = 0,
-      this.postnTicker,
-      this.postnUserId,
-      this.postnPositionStatus,
-      this.postnExchange,
-      this.postnTradingMode,
-      this.postnCashAllocated = 0.0,
-      this.postnAveragePurchasePrice = 0.0,
-      this.postnCashLeft = 0.0,
-      this.postnAutomated,
-      this.postnCashGain = 0.0,
-      this.postnRealizedProfit = 0.0,
-      this.postnUnsoldStockCashGain = 0.0,
-      this.postnCashNeeded = 0.0,
-      this.postnExtraCashGenerated = 0.0,
-      this.postnNumberOfLadders,
-      this.postnTickerId,
-      this.createdAt,
-      this.currentPrice = 0.0,
-      this.updatedAt,
-      this.noFollowup = false,
-
-        this.actualBrokerageCost = 0.0,
-        this.otherBrokerageCharges = 0.0,
-      });
+  Data({
+    this.postnId,
+    this.postnTotalQuantity = 0,
+    this.postnTicker,
+    this.postnUserId,
+    this.postnPositionStatus,
+    this.postnExchange,
+    this.postnTradingMode,
+    this.postnCashAllocated = 0.0,
+    this.postnAveragePurchasePrice = 0.0,
+    this.postnCashLeft = 0.0,
+    this.postnAutomated,
+    this.postnCashGain = 0.0,
+    this.postnRealizedProfit = 0.0,
+    this.postnUnsoldStockCashGain = 0.0,
+    this.postnCashNeeded = 0.0,
+    this.postnExtraCashGenerated = 0.0,
+    this.postnNumberOfLadders,
+    this.postnTickerId,
+    this.createdAt,
+    this.currentPrice = 0.0,
+    this.updatedAt,
+    this.noFollowup = false,
+    this.actualBrokerageCost = 0.0,
+    this.otherBrokerageCharges = 0.0,
+  });
   @override
   Data fromJson(Map<String, dynamic> json) {
     postnId = json['postn_id'];
@@ -118,8 +117,12 @@ class Data implements ApiRequestResponse {
     // noFollowup = json['no_followup'] ?? false;
     noFollowup = (json['order_follow_up'] == "NO_FOLLOW_UP") ? true : false;
 
-    actualBrokerageCost = (json['actual_brokerage_cost'] == null)?0.0:double.tryParse(json['actual_brokerage_cost'].toString()) ?? 0.0;
-    otherBrokerageCharges = (json['other_brokerage_charges'] == null)?0.0:double.tryParse(json['other_brokerage_charges'].toString()) ?? 0.0;
+    actualBrokerageCost = (json['actual_brokerage_cost'] == null)
+        ? 0.0
+        : double.tryParse(json['actual_brokerage_cost'].toString()) ?? 0.0;
+    otherBrokerageCharges = (json['total_tax_cost'] == null)
+        ? 0.0
+        : double.tryParse(json['total_tax_cost'].toString()) ?? 0.0;
     return this;
   }
 
@@ -150,7 +153,7 @@ class Data implements ApiRequestResponse {
     data['no_followup'] = this.noFollowup;
 
     data['actual_brokerage_cost'] = this.actualBrokerageCost;
-    data['other_brokerage_charges'] = this.otherBrokerageCharges;
+    data['total_tax_cost'] = this.otherBrokerageCharges;
     return data;
   }
 }
