@@ -13,6 +13,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../Settings/stateManagement/theme_provider.dart';
+import '../../global/functions/utils.dart';
 import '../functions/graphical_view_functions.dart';
 
 class LineChartSample4 extends StatefulWidget {
@@ -411,7 +412,18 @@ class _LineChartSample4State extends State<LineChartSample4> {
       _lineChartBarDatashowDots(
         flSpotsCurrentStockPrice,
       ),
+
+
     ];
+
+    List<double> executedPrice = [];
+    for(int index=0; index<flSpotsCurrentStockPrice.length; index++) {
+      executedPrice.add(flSpotsCurrentStockPrice[index].x);
+    }
+
+    _buySellProvider?.totalBrokerage = Utility().findBrokeragePerExeOrder(widget.defaultBuySellQty.toDouble() ,executedPrice);
+    _buySellProvider?.averageBrokerage = ((_buySellProvider?.totalBrokerage ?? 2) / executedPrice.length);
+
     _loadingHistoricalData = false;
     _updateState();
     return LineChartData(

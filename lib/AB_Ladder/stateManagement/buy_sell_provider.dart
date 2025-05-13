@@ -4,6 +4,9 @@ import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_response.da
 import 'package:dozen_diamond/AB_Ladder/services/ladder_rest_api_service.dart';
 import 'package:flutter/material.dart';
 
+import '../models/filtered_historical_data_with_given_interval.dart';
+import '../models/ladder_steps_for_plot.dart';
+
 class BuySellProvider with ChangeNotifier {
   int _sharesBoughtSoldPerTrade = 10;
   int _buyInSimulation = 0;
@@ -23,6 +26,24 @@ class BuySellProvider with ChangeNotifier {
   double get extraCashInSimulation => _extraCashInSimulation;
   int get netShareQty => _netShareQty;
   String get simulationDuration => _simulationDuration;
+
+  double _totalBrokerage = 2.0;
+
+  double get totalBrokerage => _totalBrokerage;
+
+  set totalBrokerage(double value) {
+    _totalBrokerage = value;
+    notifyListeners();
+  }
+
+  double _averageBrokerage = 2.0;
+
+  double get averageBrokerage => _averageBrokerage;
+
+  set averageBrokerage(double value) {
+    _averageBrokerage = value;
+    notifyListeners();
+  }
 
   void resetAllVariable() {
     _buyInSimulation = 0;

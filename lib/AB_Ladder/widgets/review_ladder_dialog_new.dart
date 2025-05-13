@@ -8,6 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
+import '../../global/functions/utils.dart';
 import '../../global/services/num_formatting.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../localization/translation_keys.dart';
@@ -1458,6 +1459,60 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
 
                     Text(
                       "${amountToInrFormat(context, stateProvider.extraCashInSimulation)} (${amountToInrFormat(context, (_defaultBuySellQty * _stepSize) / 2)})",
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 14,
+                        color: Color(0xfff0f0f0),
+                      ),
+                    )
+                  ],
+                ),
+
+                SizedBox(
+                  height: 8,
+                ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Estimated total brokerage",
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 14,
+                        color: Color(0xfff0f0f0),
+                      ),
+                    ),
+
+                    Text(
+                      "${amountToInrFormat(context, _buySellProvider!.totalBrokerage)}",
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 14,
+                        color: Color(0xfff0f0f0),
+                      ),
+                    )
+                  ],
+                ),
+
+                SizedBox(
+                  height: 8,
+                ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Estimated Brokerage per exec order",
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 14,
+                        color: Color(0xfff0f0f0),
+                      ),
+                    ),
+
+                    Text(
+                      "${amountToInrFormat(context, _buySellProvider!.averageBrokerage)}",
                       style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w500,
                         fontSize: 14,

@@ -351,4 +351,32 @@ class Utility {
           );
         });
   }
+
+  double findBrokeragePerExeOrder(double orderSize, List<double> executedPrice){
+    try{
+      double totalCalculatedBrokerage = 0.0;
+      double averageCalculatedBrokerage = 0.0;
+
+      for(int i=0; i<executedPrice.length; i++) {
+        double orderExecutionCost = orderSize * executedPrice[i];
+        double calculatedBrokerage = orderExecutionCost * 0.1/100;
+        if(calculatedBrokerage > 20){
+          calculatedBrokerage = 20.00;
+        }else if(calculatedBrokerage<2){
+          calculatedBrokerage = 2.0;
+        }else{
+          calculatedBrokerage = calculatedBrokerage;
+        }
+        totalCalculatedBrokerage = totalCalculatedBrokerage + calculatedBrokerage;
+      }
+
+      // averageCalculatedBrokerage = totalCalculatedBrokerage/executedPrice.length;
+
+      return totalCalculatedBrokerage;
+    }catch(error){
+      print("Error in the find Brokerage per exe order: ${error}");
+      return 2.0;
+      // throw error;
+    }
+  }
 }
