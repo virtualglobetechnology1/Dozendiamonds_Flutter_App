@@ -10,9 +10,11 @@ import '../../AA_positions/models/close_position_request.dart';
 import 'package:flutter/material.dart';
 
 import '../../Settings/stateManagement/theme_provider.dart';
+import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/services/num_formatting.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/my_text_field.dart';
+import '../../global/widgets/shimmer_loading_view.dart';
 import '../models/get_all_open_position_response.dart';
 import '../services/positions_rest_api_service.dart';
 
@@ -551,10 +553,13 @@ class _PositionsTabState extends State<PositionsTab> {
   Widget build(BuildContext context) {
     positionProvider = Provider.of<PositionProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+
+    double screenWidth = screenWidthRecognizer(context);
+
     return Consumer<PositionProvider>(builder: (_, state, __) {
       // Checking if loading is required
       if (state.isLoading) {
-        return Center(child: Text("N/A"));
+        return buildPositionLoadingWidget(context, screenWidth); // Center(child: Text("N/A"));
       } else {
         // If not loading, display positions or "No positions" message
         return state.positions!.data!.isEmpty
@@ -575,5 +580,143 @@ class _PositionsTabState extends State<PositionsTab> {
               );
       }
     });
+  }
+
+  Widget buildPositionLoadingWidget(BuildContext context, double screenWidth) {
+    return ListView.builder(
+        itemCount: 5,
+        itemBuilder: (context, stockIndex) {
+          return Padding(
+            padding: EdgeInsets.only(bottom: 12),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    (themeProvider.defaultTheme)
+                        ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.6, 25)
+                        :ShimmerLoadingView.loadingContainer(
+                        screenWidth * 0.6, 25
+                    ),
+
+                    Row(
+                      children: [
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(60, 25)
+                            :ShimmerLoadingView.loadingContainer(60, 25),
+
+                        SizedBox(
+                            width: 5
+                        ),
+
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(60, 25)
+                            :ShimmerLoadingView.loadingContainer(60, 25),
+                      ],
+                    )
+
+
+
+
+                  ],
+                ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    (themeProvider.defaultTheme)
+                        ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.4, 25)
+                        :ShimmerLoadingView.loadingContainer(
+                        screenWidth * 0.4, 25
+                    ),
+
+                    Row(
+                      children: [
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(40, 25)
+                            :ShimmerLoadingView.loadingContainer(40, 25),
+
+                        SizedBox(
+                            width: 5
+                        ),
+
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(60, 25)
+                            :ShimmerLoadingView.loadingContainer(60, 25),
+                      ],
+                    )
+
+
+
+
+                  ],
+                ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    (themeProvider.defaultTheme)
+                        ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.3, 25)
+                        :ShimmerLoadingView.loadingContainer(
+                        screenWidth * 0.3, 25
+                    ),
+
+                    Row(
+                      children: [
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(50, 25)
+                            :ShimmerLoadingView.loadingContainer(50, 25),
+
+                        SizedBox(
+                            width: 5
+                        ),
+
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(10, 25)
+                            :ShimmerLoadingView.loadingContainer(10, 25),
+                      ],
+                    )
+
+
+
+
+                  ],
+                ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    (themeProvider.defaultTheme)
+                        ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.3, 25)
+                        :ShimmerLoadingView.loadingContainer(
+                        screenWidth * 0.3, 25
+                    ),
+
+                    Row(
+                      children: [
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(50, 25)
+                            :ShimmerLoadingView.loadingContainer(50, 25),
+
+                        SizedBox(
+                            width: 5
+                        ),
+
+                        (themeProvider.defaultTheme)
+                            ?ShimmerLoadingView.loadingContainerDark(50, 25)
+                            :ShimmerLoadingView.loadingContainer(50, 25),
+                      ],
+                    )
+
+
+
+
+                  ],
+                ),
+              ],
+            ),
+          );
+        }
+    );
   }
 }
