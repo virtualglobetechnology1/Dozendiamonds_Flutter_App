@@ -116,8 +116,12 @@ class Data implements ApiRequestResponse {
     // noFollowup = json['no_followup'] ?? false;
     noFollowup = (json['order_follow_up'] == "NO_FOLLOW_UP") ? true : false;
 
-    estimatedBrokerageCost = (json['estimated_brokerage_cost'] == null)?0.0:double.tryParse(json['estimated_brokerage_cost'].toString()) ?? 0.0;
-    estimatedTotalTax = (json['estimated_total_tax'] == null)?0.0:double.tryParse(json['estimated_total_tax'].toString()) ?? 0.0;
+    estimatedBrokerageCost = (json['estimated_brokerage_cost'] == null)
+        ? 0.0
+        : double.tryParse(json['estimated_brokerage_cost'].toString()) ?? 0.0;
+    estimatedTotalTax = (json['estimated_total_tax_cost'] == null)
+        ? 0.0
+        : double.tryParse(json['estimated_total_tax_cost'].toString()) ?? 0.0;
     return this;
   }
 
@@ -149,7 +153,7 @@ class Data implements ApiRequestResponse {
     data['no_followup'] = this.noFollowup;
 
     data['estimated_brokerage_cost'] = this.estimatedBrokerageCost;
-    data['estimated_total_tax'] = this.estimatedTotalTax;
+    data['estimated_total_tax_cost'] = this.estimatedTotalTax;
     return data;
   }
 }
