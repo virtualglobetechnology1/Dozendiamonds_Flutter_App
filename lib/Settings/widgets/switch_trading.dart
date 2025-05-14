@@ -88,6 +88,7 @@ Widget switchTarding() {
   return Consumer<TradeMainProvider>(builder: (context, value, child) {
     AppConfigProvider appConfigProvider =
         Provider.of<AppConfigProvider>(context, listen: true);
+    UserConfigProvider userConfigProvider = Provider.of<UserConfigProvider>(context, listen: true);
     if (value.tradingOptions == null) {
       return Center(child: CircularProgressIndicator());
     } else {
@@ -184,11 +185,9 @@ Widget switchTarding() {
                       ],
                     ),
 
-                    (appConfigProvider.appConfigData.data?.realTradingEnable !=
-                            null)
-                        ? (appConfigProvider
-                                    .appConfigData.data?.realTradingEnable! ==
-                                false)
+                    (appConfigProvider.appConfigData.data?.realTradingEnable != null)
+                        ? (appConfigProvider.appConfigData.data?.realTradingEnable! == false  ||
+                            userConfigProvider.userConfigData.realTradingEnable == false)
                             ? Container()
                             : Row(
                                 mainAxisAlignment:

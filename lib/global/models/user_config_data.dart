@@ -8,6 +8,7 @@ class UserConfigData {
   bool? userSubscriptionVerified;
   String? subscriptionDate;
   bool? brokerExpired;
+  bool? realTradingEnable;
   String? createdAt;
   String? updatedAt;
 
@@ -21,6 +22,7 @@ class UserConfigData {
         this.userSubscriptionVerified,
         this.subscriptionDate,
         this.brokerExpired,
+        this.realTradingEnable = true,
         this.createdAt,
         this.updatedAt});
 
@@ -34,6 +36,7 @@ class UserConfigData {
     userSubscriptionVerified = (json['user_subscription_verified'] == 1 || json['user_subscription_verified'] == true) ? true : false;
     subscriptionDate = json['subscription_date'];
     brokerExpired = (json['broker_expired'] == 1 || json['broker_expired'] == true) ? true : false;
+    realTradingEnable = (json['is_real_trading_enable'] == 1 || json['is_real_trading_enable'] == true) ? true : false;
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
   }
@@ -49,6 +52,7 @@ class UserConfigData {
     data['user_subscription_verified'] = this.userSubscriptionVerified;
     data['subscription_date'] = this.subscriptionDate;
     data['broker_expired'] = this.brokerExpired;
+    data['is_real_trading_enable'] = this.realTradingEnable;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     return data;
