@@ -122,6 +122,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 print(value);
                 print(_stateProvider!.isRecommendedParametersEnabledScreen1);
                 _stateProvider!.isRecommendedParametersEnabledScreen1[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = value;
+                _stateProvider!.updateRecommendedParameter();
                 print("after changing value");
                 print(_stateProvider!.isRecommendedParametersEnabledScreen1);
                 setState(() {
