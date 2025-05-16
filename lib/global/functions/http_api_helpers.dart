@@ -187,16 +187,21 @@ bool httpStatusChecker(Response response) {
               }
             }
 
-            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                ErrorMessageBottomSheet(
-                  status: "404",
-                  errorTitle: errTitle,
-                  errorDescription: errSuggestion,
-                  request: response.request?.toString(),
-                ),
-                getx.Get.context ?? globalNavigatorKey.currentContext!,
-                height: 300
-            );
+            if(response.request!.toString().contains("past-data-check") || response.request!.toString().contains("past-data")) {
+
+            } else {
+              CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                  ErrorMessageBottomSheet(
+                    status: "404",
+                    errorTitle: errTitle,
+                    errorDescription: errSuggestion,
+                    request: response.request?.toString(),
+                  ),
+                  getx.Get.context ?? globalNavigatorKey.currentContext!,
+                  height: 300
+              );
+            }
+
             throw HttpApiException(
                 errorCode: 404,
                 errorTitle: errTitle,
