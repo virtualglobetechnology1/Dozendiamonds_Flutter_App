@@ -30,7 +30,9 @@ class _StockAddQueryDialogState extends State<StockAddQueryDialog> {
                 onPressed: () {
                   Navigator.pop(context, true);
                 },
-                child: Text('Proceed', style: TextStyle(fontSize: 16)),
+                child: Text(
+                    'Proceed',
+                    style: TextStyle(fontSize: 16, color: Colors.white)),
                 style: ElevatedButton.styleFrom(
                   side: BorderSide(color: Colors.blue),
                 ),
@@ -46,7 +48,7 @@ class _StockAddQueryDialogState extends State<StockAddQueryDialog> {
                 },
                 child: Text(
                   'Cancel',
-                  style: TextStyle(fontSize: 16),
+                  style: TextStyle(fontSize: 16, color: Colors.white),
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red,
