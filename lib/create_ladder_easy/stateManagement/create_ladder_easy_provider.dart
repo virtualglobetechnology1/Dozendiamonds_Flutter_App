@@ -804,4 +804,122 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     targetPriceMultiplierValue = 0.0;
 
   }
+
+  bool checkforBrokerkerage() {
+    int orderSize = int.parse(buySellQuantityValue.toString());
+    double stepSize = stepSizeValue;
+    double currentPrice = initialBuyPrice;
+
+    double brokerage = findBrokeragePerExeOrder(orderSize, currentPrice);
+    final charges = {
+      'ST': 0.1, // 0.1%
+      'Transaction_Charges': {'NSE': 0.00297}, // 0.05%
+      'SEBI_Chargers': 0.00001, // 0.0001%
+      'GST': 18, // 18%
+      'IPFT': 0.0001, // 0.001%
+      "Stamp_Duty":0.015, // 0.003%
+    };
+
+
+    final taxes = calculateCharges(
+      units: orderSize,
+      price: currentPrice,
+      charges: charges,
+      isBuy: true,
+      brokerage: brokerage,
+    );
+
+    double totalCharges = brokerage + (taxes["total"] ?? 0.0);
+    bool showPopUp = extraCashCheckWithBrokerage(
+      orderSize,
+      stepSize,
+      totalCharges,
+    );
+    print("Are we going to showPopUp: ${showPopUp}");
+
+    return showPopUp;
+  }
+
+  double findBrokeragePerExeOrder(int orderSize, double currentPrice) {
+    try {
+      double orderExecutionCost = orderSize * currentPrice;
+      double calculatedBrokerage = orderExecutionCost * 0.1 / 100;
+      if (calculatedBrokerage > 20) {
+        return 20;
+      } else if (calculatedBrokerage < 2) {
+        return 2;
+      } else {
+        return calculatedBrokerage;
+      }
+    } catch (error) {
+      print("Error in the find Brokerage per exe order: ${error}");
+      throw error;
+    }
+  }
+
+  bool extraCashCheckWithBrokerage(
+      int orderSize,
+      double stepSize,
+      double brokerage,
+      ) {
+    try {
+      bool isBrokerageMoreThan40Percent = false;
+      double extraCashPerExeOrder = (orderSize * stepSize) / 2;
+
+      double percentage = (brokerage / extraCashPerExeOrder * 100);
+
+      if (percentage > 40) {
+        isBrokerageMoreThan40Percent = true;
+      }
+
+      return isBrokerageMoreThan40Percent;
+    } catch (error) {
+      return false;
+      throw error;
+    }
+  }
+
+
+  double twoDecimal(double value) {
+    return double.parse(value.toStringAsFixed(2));
+  }
+
+  Map<String, double> calculateCharges({
+    required int units,
+    required double price,
+    required Map<String, dynamic> charges,
+    required bool isBuy,
+    double brokerage = 0,
+  }) {
+    final cost = units * price;
+
+    final stt = twoDecimal((cost * charges['ST']) / 100);
+    final transactionCharges = twoDecimal(
+      (cost * charges['Transaction_Charges']['NSE']) / 100,
+    );
+    final sebiCharges = twoDecimal((cost * charges['SEBI_Chargers']) / 100);
+
+    final gstBase =
+        ((brokerage + transactionCharges + sebiCharges) * charges['GST']) / 100;
+    final extraGst = isBuy ? 0 : (20 * 18) / 100; // GST on DP Charges for sell
+    final gst = twoDecimal(gstBase + extraGst);
+
+    final ipft = twoDecimal((cost * charges['IPFT']) / 100);
+    final stampOrDpCharges = twoDecimal(
+      isBuy ? (cost * charges['Stamp_Duty']) / 100 : 20,
+    );
+
+    final total = twoDecimal(
+      stt + transactionCharges + sebiCharges + gst + ipft + stampOrDpCharges,
+    );
+    return {
+      'stt': stt,
+      'transactionCharges': transactionCharges,
+      'sebiCharges': sebiCharges,
+      'gst': gst,
+      'ipft': ipft,
+      'stampOrDpCharges': stampOrDpCharges,
+      'total': total,
+    };
+  }
 }

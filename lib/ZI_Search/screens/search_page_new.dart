@@ -492,7 +492,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
         ),
 
         (!searchProvider.isLoading)
-            ? searchedStockPaginationBtns()
+            ? searchedStockPaginationBtns(screenWidth)
             : Container(),
 
       ],
@@ -1142,6 +1142,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                             case "Select stocks by Name/Ticker":
                               {
                                 Navigator.pop(context);
+                                _navigationProvider.selectedIndex = 3;
                                 break;
                               }
                             default:
@@ -1627,7 +1628,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
     );
   }
 
-  Widget searchedStockPaginationBtns() {
+  Widget searchedStockPaginationBtns(double screenWidth) {
     return Container(
       decoration: BoxDecoration(
           // border: Border(
@@ -1672,7 +1673,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                     ),
                   ),
                 ),
-              )
+              ),
               // Container(
               //   margin: const EdgeInsets.only(left: 40, bottom: 0),
               //   child: InkWell(
@@ -1695,8 +1696,39 @@ class _SearchPageNewState extends State<SearchPageNew> {
               //     },
               //   ),
               // )
-            else
-              const SizedBox(),
+            // else
+            //   const SizedBox(),
+
+            Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 8, left: 12),
+              child: CustomContainer(
+                paddingEdge: EdgeInsets.zero,
+                margin: EdgeInsets.zero,
+                padding: 0,
+                backgroundColor: Colors.transparent,
+                // borderColor: (themeProvider.defaultTheme)
+                //     ?Color(0xff1a94f2)
+                //     :Color(0xfff0f0f0),
+                borderColor: Colors.transparent,
+                borderRadius: 50,
+                onTap: () {
+                  CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                      buildFilterBottomSheet(context, screenWidth),
+                      context,
+                      height: 350
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(0.0),
+                  child: Icon(
+                    Icons.filter_list,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0), // Color(0xff1a94f2),
+                    size: 24,
+                  ),
+                ),
+              ),
+            ),
+
             if (searchProvider.tickerList.length >= 50)
               Padding(
                 padding: const EdgeInsets.only(top: 8, bottom: 8, right: 12.0),
@@ -1834,6 +1866,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                             case "Select stocks by Name/Ticker":
                               {
                                 Navigator.pop(context);
+                                _navigationProvider.selectedIndex = 3;
                                 break;
                               }
                             default:

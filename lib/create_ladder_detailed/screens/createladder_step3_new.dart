@@ -1096,6 +1096,26 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
           height: 10,
         ),
 
+        Padding(
+          padding: const EdgeInsets.only(left: 22, right: 22.0),
+          child: Row(
+            children: [
+              Text(
+                "Selected Value: ${_stateProvider!.initialBuyQtyController.text}",
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        SizedBox(
+            height: 5
+        ),
+
         buildBuyQuantitySlider(context, screenWidth),
 
         SizedBox(

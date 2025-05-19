@@ -9,7 +9,7 @@ class LadderCreationScreen1 {
   String? clpExchange;
   String? currentPrice;
   TextEditingController? clpInitialPurchasePrice;
-  TextEditingController? targetPriceMultiplier;
+  Map<String, TextEditingController?> targetPriceMultiplier;
   TextEditingController? clpTargetPrice;
   TextEditingController? clpMinimumPrice;
   LadderCreationScreen1({

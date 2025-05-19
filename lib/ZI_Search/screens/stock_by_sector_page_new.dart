@@ -11,6 +11,7 @@ import '../../create_ladder_detailed/stateManagement/create_ladder_provider.dart
 import '../../create_ladder_easy/widgets/custom_container.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
+import '../../global/widgets/custom_bottom_sheets.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../../watchlist/stateManagement/watchlist_provider.dart';
@@ -279,7 +280,7 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
         ),
 
         (!searchProvider.isLoading)
-            ? searchedSectorStockPaginationBtns()
+            ? searchedSectorStockPaginationBtns(screenWidth)
             : Container(),
 
       ],
@@ -387,57 +388,57 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
             Row(
               children: [
 
-                (searchProvider
-                    .sectorTickerList[index].isAddedToWatchList)
-                    ? InkWell(
-                  onTap: () async {
-                    searchProvider.updateSectorTickerWatchlist(index, false, searchProvider.sectorTickerList[index].wlId);
-
-                    await watchlistProvider.removeWatchList(searchProvider
-                        .sectorTickerList[index].wlId, searchProvider
-                        .sectorTickerList[index].tickerId.toString());
-                    await searchProvider.fetchWatchList();
-
-                    searchProvider.sectorTickerList = await searchProvider.determineSelectedAndUnselectedTickers(
-                        searchProvider.sectorTickerList, searchProvider.selectedStockList.data ?? []);
-
-                  },
-                  child: Icon(
-                    // Icons.add_circle_outline,
-                    // Icons.check_circle_outline,
-                    Icons.bookmark,
-                    size: 22,
-                    color: (themeProvider.defaultTheme)
-                        ?Color(0xff808083):Color(0xfff0f0f0), //Color(0xfff0f0f0), //Color(0xff1a94f2),
-                  ),
-                ) : InkWell(
-                  onTap: () async {
-
-                    searchProvider.updateTickerWatchlist(index, true, searchProvider.tickerList[index].wlId);
-                    List<SelectedTickerModel>? data = [
-                      SelectedTickerModel(
-                        ssTickerId: searchProvider
-                            .sectorTickerList[index].tickerId,
-                      )
-                    ];
-                    await watchlistProvider.addToWatchlist(data, context);
-                    await searchProvider.fetchWatchList();
-                    searchProvider.sectorTickerList = await searchProvider.determineSelectedAndUnselectedTickers(
-                        searchProvider.sectorTickerList, searchProvider.selectedStockList.data ?? []);
-                  },
-                  child: Icon(
-                    // Icons.add_circle_outline,
-                    // Icons.add_circle_outline,
-                    Icons.bookmark_border,
-                    size: 22,
-                    color: (themeProvider.defaultTheme)
-                        ?Colors.black:Color(0xfff0f0f0), // Color(0xfff0f0f0), // Color(0xff808083), //Color(0xff1a94f2),
-                  ),
-                ),
-
-                SizedBox(
-                  width: 10,
-                ),
+                // (searchProvider
+                //     .sectorTickerList[index].isAddedToWatchList)
+                //     ? InkWell(
+                //   onTap: () async {
+                //     searchProvider.updateSectorTickerWatchlist(index, false, searchProvider.sectorTickerList[index].wlId);
+                //
+                //     await watchlistProvider.removeWatchList(searchProvider
+                //         .sectorTickerList[index].wlId, searchProvider
+                //         .sectorTickerList[index].tickerId.toString());
+                //     await searchProvider.fetchWatchList();
+                //
+                //     searchProvider.sectorTickerList = await searchProvider.determineSelectedAndUnselectedTickers(
+                //         searchProvider.sectorTickerList, searchProvider.selectedStockList.data ?? []);
+                //
+                //   },
+                //   child: Icon(
+                //     // Icons.add_circle_outline,
+                //     // Icons.check_circle_outline,
+                //     Icons.bookmark,
+                //     size: 22,
+                //     color: (themeProvider.defaultTheme)
+                //         ?Color(0xff808083):Color(0xfff0f0f0), //Color(0xfff0f0f0), //Color(0xff1a94f2),
+                //   ),
+                // ) : InkWell(
+                //   onTap: () async {
+                //
+                //     searchProvider.updateTickerWatchlist(index, true, searchProvider.tickerList[index].wlId);
+                //     List<SelectedTickerModel>? data = [
+                //       SelectedTickerModel(
+                //         ssTickerId: searchProvider
+                //             .sectorTickerList[index].tickerId,
+                //       )
+                //     ];
+                //     await watchlistProvider.addToWatchlist(data, context);
+                //     await searchProvider.fetchWatchList();
+                //     searchProvider.sectorTickerList = await searchProvider.determineSelectedAndUnselectedTickers(
+                //         searchProvider.sectorTickerList, searchProvider.selectedStockList.data ?? []);
+                //   },
+                //   child: Icon(
+                //     // Icons.add_circle_outline,
+                //     // Icons.add_circle_outline,
+                //     Icons.bookmark_border,
+                //     size: 22,
+                //     color: (themeProvider.defaultTheme)
+                //         ?Colors.black:Color(0xfff0f0f0), // Color(0xfff0f0f0), // Color(0xff808083), //Color(0xff1a94f2),
+                //   ),
+                // ),
+                //
+                // SizedBox(
+                //   width: 10,
+                // ),
 
                 searchProvider
                     .sectorTickerList[index].isSelected
@@ -472,7 +473,7 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
     );
   }
 
-  Widget searchedSectorStockPaginationBtns() {
+  Widget searchedSectorStockPaginationBtns(double screenWidth) {
     return Container(
       decoration: BoxDecoration(
         // border: Border(
@@ -516,7 +517,7 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                     ),
                   ),
                 ),
-              )
+              ),
             // Container(
             //   margin: const EdgeInsets.only(left: 40, bottom: 0),
             //   child: InkWell(
@@ -539,8 +540,39 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
             //     },
             //   ),
             // )
-            else
-              const SizedBox(),
+            // else
+            //   const SizedBox(),
+
+            Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 8, left: 12),
+              child: CustomContainer(
+                paddingEdge: EdgeInsets.zero,
+                margin: EdgeInsets.zero,
+                padding: 0,
+                backgroundColor: Colors.transparent,
+                // borderColor: (themeProvider.defaultTheme)
+                //     ?Color(0xff1a94f2)
+                //     :Color(0xfff0f0f0),
+                borderColor: Colors.transparent,
+                borderRadius: 50,
+                onTap: () {
+                  CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                      buildFilterBottomSheet(context, screenWidth),
+                      context,
+                      height: 350
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(0.0),
+                  child: Icon(
+                    Icons.filter_list,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0), // Color(0xff1a94f2),
+                    size: 24,
+                  ),
+                ),
+              ),
+            ),
+
             if (searchProvider.sectorTickerList.length >= 50)
               Padding(
                 padding: const EdgeInsets.only(top: 8, bottom: 8, right: 12.0),
@@ -685,34 +717,34 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                     ),
                   ),
 
-                  Row(
+                  Column(
                     children: [
-                      Container(
-                        margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
-                        height: 27,
-                        alignment: Alignment.centerLeft,
-                        child: ElevatedButton(
-                            onPressed: () async {
-                              watchlistProvider
-                                  .addToWatchlist(searchProvider.selectedStockList.data!, context);
-                            },
-                            style: OutlinedButton.styleFrom(
-                              backgroundColor: Colors.green,
-                              // shape: RoundedRectangleBorder(
-                              //   borderRadius: BorderRadius.circular(5),
-                              // ),
-                              // side: const BorderSide(
-                              //   color: Color(0xFF0099CC),
-                              // ),
-                            ),
-                            // style: ElevatedButton.styleFrom().copyWith(
-                            //   backgroundColor: MaterialStateProperty<Color?>?.green,
-                            // ),
-                            child: Text('Add to Watchlist',
-                                style: TextStyle(color: Colors.white)
-                              // style: TextStyle(fontSize: 17)
-                            )),
-                      ),
+                      // Container(
+                      //   margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
+                      //   height: 27,
+                      //   alignment: Alignment.centerLeft,
+                      //   child: ElevatedButton(
+                      //       onPressed: () async {
+                      //         watchlistProvider
+                      //             .addToWatchlist(searchProvider.selectedStockList.data!, context);
+                      //       },
+                      //       style: OutlinedButton.styleFrom(
+                      //         backgroundColor: Colors.green,
+                      //         // shape: RoundedRectangleBorder(
+                      //         //   borderRadius: BorderRadius.circular(5),
+                      //         // ),
+                      //         // side: const BorderSide(
+                      //         //   color: Color(0xFF0099CC),
+                      //         // ),
+                      //       ),
+                      //       // style: ElevatedButton.styleFrom().copyWith(
+                      //       //   backgroundColor: MaterialStateProperty<Color?>?.green,
+                      //       // ),
+                      //       child: Text('Add to Watchlist',
+                      //           style: TextStyle(color: Colors.white)
+                      //         // style: TextStyle(fontSize: 17)
+                      //       )),
+                      // ),
 
                       CustomContainer(
                         padding: 0,
@@ -756,6 +788,43 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                           padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
                           child: Text(
                               "Assign cash",
+                              style: GoogleFonts.poppins(
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w500,
+                                color: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
+                                    ?Color(0xfff0f0f0)
+                                    :(themeProvider.defaultTheme)
+                                    ?Color(0xfff0f0f0)
+                                    :Color(0xff000000),
+                              )
+                          ),
+                        ),
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      CustomContainer(
+                        padding: 0,
+                        paddingEdge: EdgeInsets.zero,
+                        margin: EdgeInsets.zero,
+                        borderRadius: 12,
+                        backgroundColor: (searchProvider.selectedStockList.data == null || searchProvider.selectedStockList.data!.isEmpty)
+                            ?Color(0xffa8a8a8):(themeProvider.defaultTheme)
+                            ?Colors.black
+                            :Color(0xfff0f0f0),
+                        onTap: () {
+
+                          watchlistProvider
+                              .addToWatchlist(searchProvider.selectedStockList.data!, context);
+
+
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
+                          child: Text(
+                              "Add To Watchlist",
                               style: GoogleFonts.poppins(
                                 fontSize: 14.5,
                                 fontWeight: FontWeight.w500,
@@ -900,5 +969,340 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
         ),
       );
     }).toList();
+  }
+
+  Widget buildFilterBottomSheet(BuildContext context, double screenWidth) {
+    return Container(
+      width: screenWidth,
+      decoration: BoxDecoration(
+        color: (themeProvider.defaultTheme)
+            ?Color(0xfff0f0f0)
+            :Color(0xff2c2c31),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+
+      child: Padding(
+        padding: const EdgeInsets.only(left: 16, right: 16.0),
+        child: Column(
+            children: [
+
+              SizedBox(
+                height: 15,
+              ),
+
+              Row(
+                  children: [
+                    Icon(
+                      Icons.filter_list,
+                    ),
+
+                    SizedBox(
+                      width: 10,
+                    ),
+
+                    Text(
+                      "Filters",
+                      style: TextStyle(
+                          fontWeight: FontWeight.w400,
+                          fontSize: 18,
+                          fontFamily: "Britanica",
+                          color: (themeProvider.defaultTheme)
+                              ?Colors.black
+                              :Color(0xfff0f0f0)
+                      ),
+                    )
+                  ]
+              ),
+
+              SizedBox(
+                height: 12,
+              ),
+
+              Divider(
+                thickness: 1,
+                color: (themeProvider.defaultTheme)
+                    ?Colors.black
+                    :Color(0xfff0f0f0),
+              ),
+
+              SizedBox(
+                height: 18,
+              ),
+
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: searchProvider.filterList
+                    .map(
+                      (e) => InkWell(
+                    onTap: () {
+                      switch (e) {
+                        case "Select stocks by Sector":
+                          {
+                            Navigator.pop(context);
+                            showDialog(
+                                context: context,
+                                builder: (ctx) =>
+                                    sectorListDialogBox());
+                            break;
+                          }
+
+                        case "Select stocks by Name/Ticker":
+                          {
+                            Navigator.pop(context);
+                            _navigationProvider.selectedIndex = 3;
+                            break;
+                          }
+                        default:
+                          {
+                            Fluttertoast.showToast(
+                                msg: 'This feature will unlock soon!');
+                          }
+                      }
+                    },
+                    child: Column(
+                      children: [
+                        Row(
+                          children: [
+                            // Icon(
+                            //   Icons.circle_outlined,
+                            //   color: Color(0xfff0f0f0),
+                            // ),
+                            Icon(
+                              e == 'Select stocks by Sector' ||
+                                  e == "Select stocks by Name/Ticker"
+                                  ? Icons.arrow_forward_ios_rounded
+                                  : Icons.lock,
+                              size: 18,
+                              color: themeProvider.defaultTheme
+                                  ? Colors.black
+                                  : Colors.white,
+                            ),
+
+                            SizedBox(
+                              width: 6,
+                            ),
+
+                            Container(
+                              width: screenWidth * 0.85,
+                              child: Text(
+                                "$e",
+                                maxLines: 1,
+                                style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 16,
+                                  color: e == 'Select stocks by Sector' ||
+                                      e == "Select stocks by Name/Ticker"
+                                      ? (themeProvider.defaultTheme)
+                                      ? Colors.black
+                                      : Colors.white
+                                      : Colors.grey,
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+                    .toList(),
+              ),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  // InkWell(
+                  //   onTap: () {
+                  //     Navigator.pop(context);
+                  //   },
+                  //   child: Text(
+                  //     "Close",
+                  //     style: GoogleFonts.poppins(
+                  //         fontWeight: FontWeight.w500,
+                  //         fontSize: 16.5,
+                  //         color: Color(0xfff0f0f0)
+                  //     ),
+                  //   ),
+                  // ),
+                  //
+                  SizedBox(
+                    width: 18,
+                  ),
+                  //
+                  CustomContainer(
+                    backgroundColor: (themeProvider.defaultTheme)
+                        ?Colors.black
+                        :Color(0xfff0f0f0),
+                    borderRadius: 12,
+                    paddingEdge: EdgeInsets.zero,
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 32, right: 32, top: 8, bottom: 8.0),
+                      child: Text(
+                        "Close",
+                        style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16.5,
+                            color: (themeProvider.defaultTheme)
+                                ?Color(0xfff0f0f0)
+                                :Color(0xff1a1a25)
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  SizedBox(
+                    width: 18,
+                  ),
+                ],
+              ),
+
+
+            ]
+        ),
+      ),
+    );
+  }
+
+  Widget sectorListDialogBox() {
+    double screenWidth = screenWidthRecognizer(context);
+    return StatefulBuilder(
+      builder: (context, _localState) {
+        if (searchProvider.sectorList.isEmpty) {
+          searchProvider.getSectorList().then((value) {
+            _localState(() {});
+          });
+        }
+
+        return Dialog(
+          shape:
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          backgroundColor: (themeProvider.defaultTheme)
+              ? const Color(0xff1c1c1c)
+              : const Color(0xff1c1c1c),
+          child: Container(
+            width: screenWidth,
+            decoration: BoxDecoration(
+              color: (themeProvider.defaultTheme)
+                  ? const Color(0xff1c1c1c)
+                  : const Color(0xff1c1c1c),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: Colors.white54,
+              ),
+            ),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    IconButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      icon: Icon(Icons.arrow_back, color: Colors.white),
+                    ),
+                    Container(
+                      margin: const EdgeInsets.symmetric(
+                        vertical: 20,
+                        horizontal: 10,
+                      ),
+                      child: const InkWell(
+                        focusColor: Colors.amber,
+                        hoverColor: Colors.green,
+                        highlightColor: Colors.blue,
+                        child: Text(
+                          "Select Sector To Continue",
+                          style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Flexible(
+                  child: searchProvider.sectorList.isEmpty
+                      ? Center(
+                      child:
+                      const Text("N/A", style: TextStyle(fontSize: 20)))
+                      : ClipRRect(
+                    borderRadius: BorderRadius.vertical(
+                        bottom: Radius.circular(20)),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: searchProvider.sectorList
+                            .map(
+                              (e) => Column(
+                            children: [
+                              Container(
+                                margin: EdgeInsets.zero,
+                                color: Colors.transparent,
+                                child: ListTile(
+                                  dense: true,
+                                  trailing: const Icon(
+                                    Icons.arrow_forward_ios_rounded,
+                                    size: 18,
+                                  ),
+                                  title: Text(
+                                    e.stockName,
+                                    style: TextStyle(
+                                        color: (themeProvider.defaultTheme)
+                                            ? Colors.white
+                                            : Colors.white,
+                                        fontSize: 16),
+                                  ),
+                                  onTap: () async {
+                                    Navigator.pop(context);
+                                    searchProvider.currentPage = 0;
+                                    searchProvider.isLoading = true;
+                                    searchProvider.selectedSector =
+                                        e.stockName;
+                                    _navigationProvider
+                                        .selectedIndex = 9;
+                                    searchProvider.callInitialApi(
+                                        searchProvider.selectedSector, _currencyConstantsProvider!);
+                                    // await Navigator.of(context).push(
+                                    //   MaterialPageRoute(
+                                    //     builder: (_) {
+                                    //       return StockBySectorPage(
+                                    //         refreshProviderState:
+                                    //             true,
+                                    //       );
+                                    //     },
+                                    //   ),
+                                    // );
+                                    // searchProvider.getSelectedStockList().then((value) {
+                                    //   searchProvider.searchingStocKByName(
+                                    //       searchProvider.currentPage);
+                                    // });
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
+                            .toList(),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 }
