@@ -2125,7 +2125,7 @@ class _LadderTabState extends State<LadderTab> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  "Time To Recover In Month",
+                                  "Time To Recover Investment In Years",
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: !value.defaultTheme
@@ -2135,7 +2135,37 @@ class _LadderTabState extends State<LadderTab> {
                                   ),
                                 ),
                                 Text(
-                                  "${ladderData.timeToRecoverInMonth}",
+                                  (ladderData.timeToRecoverLossesInYears! <= 0)
+                                      ?"NA":"${ladderData.timeToRecoverLossesInYears}",
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: !value.defaultTheme
+                                        ? Colors.white
+                                        : Colors.black,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            alignment: Alignment.topLeft,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "Time To Recover Losses In Days",
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: !value.defaultTheme
+                                        ? Colors.white
+                                        : Colors.black,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                ),
+                                Text(
+                                  (ladderData.timeToRecoverInvestmentInDays! <= 0)
+                                      ?"NA":"${ladderData.timeToRecoverInvestmentInDays}",
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: !value.defaultTheme

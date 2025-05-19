@@ -52,7 +52,10 @@ class Ladder {
   int? ladExecutedOrders = 0;
   int? ladOpenOrders = 0;
 
-  int? timeToRecoverInMonth = 0;
+  // int? timeToRecoverInMonth = 0;
+  int? timeToRecoverInvestmentInDays = 0;
+  double? timeToRecoverLossesInYears = 0.0;
+
   int? noOfTradesPerMonth = 0;
   double? amountAlreadyRecovered = 0.0;
 
@@ -99,7 +102,8 @@ class Ladder {
     this.noFollowup = false,
     this.ladExecutedOrders = 0,
     this.ladOpenOrders = 0,
-    this.timeToRecoverInMonth = 0,
+    this.timeToRecoverInvestmentInDays = 0,
+    this.timeToRecoverLossesInYears = 0.0,
     this.noOfTradesPerMonth = 0,
     this.amountAlreadyRecovered = 0.0,
     this.ladCashAssigned = "0",
