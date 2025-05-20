@@ -86,6 +86,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
       print(_stateProvider!.recommendedParametersNotAvailable);
       print(_stateProvider!.recommendedParametersNotAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]);
 
+      // _stateProvider!.updateRecommendedParameter();
+
     });
   }
 
@@ -99,7 +101,9 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            "Recommended Parameters",
+            (_stateProvider!.recommendedParametersNotAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? true)
+                ?"Recommended Parameters (Not Available)"
+                :"Recommended Parameters",
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -116,6 +120,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
               if (_stateProvider!.recommendedParametersNotAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? true) {
                 print("hello in the onChanged of the switch 1");
                 Fluttertoast.showToast(
+                  timeInSecForIosWeb: 3,
                     msg: "No Recommended Parameters available");
               } else {
                 print("is recommended stock else part");
@@ -757,7 +762,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 width: screenWidth * 0.3,
                 child: MyTextField(
                   controller:
-                  _stateProvider!.targetPriceMultiplierController,labelText: "",
+                  _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""],
+                  labelText: "",
                   isEnabled: true,
                   maxLength: 6,
                   elevation: 0,
@@ -785,9 +791,9 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                   onTap: () {
                     _stateProvider!.updateTargetPriceMultiplier(
                       _stateProvider!.ladderCreationParametersScreen1
-                          .targetPriceMultiplier!.text,
+                          .targetPriceMultiplier[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text,
                       _stateProvider!.ladderCreationParametersScreen1
-                          .targetPriceMultiplier!.text.length,
+                          .targetPriceMultiplier[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text.length,
                     );
                     _stateProvider!.isRecommendedParametersEnabledScreen1[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
                     setState((){
@@ -799,18 +805,18 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                   hintText: '',
                   onChanged: (onChangeValue) {
                     // _stateProvider!.targetPriceMultiplierController = onChangeValue;
-                    _stateProvider!.targetPriceMultiplierController.value =
+                    _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.value =
                         TextEditingValue(
                           text: onChangeValue,
                           selection: TextSelection.fromPosition(TextPosition(
                               offset: _stateProvider!
-                                  .targetPriceMultiplierController
+                                  .targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!
                                   .selection
                                   .baseOffset)),
                         );
                     _stateProvider!.updateTargetPriceMultiplier(
                       onChangeValue,
-                      _stateProvider!.targetPriceMultiplierController
+                      _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!
                           .selection.baseOffset,
                     );
                     _stateProvider!.isRecommendedParametersEnabledScreen1[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
@@ -830,6 +836,26 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
 
         SizedBox(
           height: 10,
+        ),
+
+        Padding(
+          padding: const EdgeInsets.only(left: 22, right: 22.0),
+          child: Row(
+            children: [
+              Text(
+                "Selected Value: ${_stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text}",
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        SizedBox(
+          height: 5,
         ),
 
         buildTargetPriceMultiplierSlider(context, screenWidth),
@@ -852,6 +878,15 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 ),
               ),
 
+              // Text(
+              //   "Selected Value ${_stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text}",
+              //   style: GoogleFonts.poppins(
+              //     fontSize: 14,
+              //     fontWeight: FontWeight.w400,
+              //     color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+              //   ),
+              // ),
+
               Text(
                 "50",
                 style: GoogleFonts.poppins(
@@ -873,35 +908,36 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
       child: Slider(
         inactiveColor: Color(0xff2c2c31),
         activeColor: Color(0xff47b2ff),
-        value: (_stateProvider!.targetPriceMultiplierController.text == "" || _stateProvider!.targetPriceMultiplierController.text == ".")
+        value: (_stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text == "" || _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text == ".")
             ? 2
             : (double.parse(
-            _stateProvider!.targetPriceMultiplierController.text) >
+            _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) >
             50)
             ? 50
             : (double.parse(_stateProvider!
-            .targetPriceMultiplierController.text) <
+            .targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) <
             2)
             ? 2
             : double.parse(
-            _stateProvider!.targetPriceMultiplierController.text),
+            _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text),
         max: 50,
         divisions: 50 - 2,
         min: 2,
-        label: _stateProvider!.targetPriceMultiplierController.text,
+
+        label: _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text,
         onChanged: (double value) {
-          _stateProvider!.targetPriceMultiplierController.value =
+          _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.value =
               TextEditingValue(
                 text: value.toString(),
                 selection: TextSelection.fromPosition(TextPosition(
                     offset: _stateProvider!
-                        .targetPriceMultiplierController.selection.baseOffset)),
+                        .targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.selection.baseOffset)),
               );
           // _stateProvider!.targetPriceMultiplierController.text = value.toString();
 
           _stateProvider!.updateTargetPriceMultiplier(
-            _stateProvider!.targetPriceMultiplierController.text,
-            _stateProvider!.targetPriceMultiplierController.selection.baseOffset,
+            _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text,
+            _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.selection.baseOffset,
           );
           _stateProvider!.isRecommendedParametersEnabledScreen1[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
           setState((){
@@ -1214,6 +1250,26 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
           height: 10,
         ),
 
+        Padding(
+          padding: const EdgeInsets.only(left: 22, right: 22.0),
+          child: Row(
+            children: [
+              Text(
+                "Selected Value: ${_stateProvider!.targetPriceController.text}",
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        SizedBox(
+          height: 5
+        ),
+
         buildTargetPriceSlider(context, screenWidth),
 
         SizedBox(
@@ -1336,8 +1392,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                       if (_stateProvider!.minimumPriceWarning.length == 0 &&
                           _stateProvider!.targetPriceWarning.length == 0) {
                         _isBtnClicked = true;
-                        _navigationProvider.previousSelectedIndex =
-                            _navigationProvider.selectedIndex;
+                        // _navigationProvider.previousSelectedIndex =
+                        //     _navigationProvider.selectedIndex;
                         _navigationProvider.selectedIndex = 6;
                         // Navigator.of(context).push(MaterialPageRoute(builder: (context) {
                         //   _isBtnClicked = false;

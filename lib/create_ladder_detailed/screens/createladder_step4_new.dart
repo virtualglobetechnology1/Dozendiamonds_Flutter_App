@@ -89,6 +89,8 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
       progressProvider = Provider.of(context, listen: false);
       progressProvider.updateProgress(0.8);
 
+      _stateProvider!.updateRecommendedParameterScreen3();
+
     });
   }
 
@@ -906,13 +908,13 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
         ),
 
         SizedBox(
-          height: 12,
+          height: 5,
         ),
 
         stepSizeWarning(context, screenWidth),
 
         SizedBox(
-          height: 10,
+          height: 5,
         ),
 
         Padding(
@@ -1062,6 +1064,26 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
             height: 10,
           ),
 
+          Padding(
+            padding: const EdgeInsets.only(left: 22, right: 22.0),
+            child: Row(
+              children: [
+                Text(
+                  "Selected Value: ${_stateProvider!.numberOfStepsAboveController.text}",
+                  style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          SizedBox(
+              height: 5
+          ),
+
           buildStepsAboveSlider(context, screenWidth),
 
           SizedBox(
@@ -1158,6 +1180,8 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                 _stateProvider!.numberOfStepsAboveController.text)))
                 .toStringAsFixed(2);
           }
+
+          _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
           setState((){
 
           });
@@ -1292,6 +1316,26 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
             height: 10,
           ),
 
+          Padding(
+            padding: const EdgeInsets.only(left: 22, right: 22.0),
+            child: Row(
+              children: [
+                Text(
+                  "Selected Value: ${_stateProvider!.stepSizeController.text}",
+                  style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          SizedBox(
+              height: 5
+          ),
+
           buildStepSizeSlider(context, screenWidth),
 
           SizedBox(
@@ -1412,26 +1456,26 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Icon(
-                Icons.warning,
-                color: Color(0xffffb300),
-                size: 15,
-              ),
-              SizedBox(
-                width: 5,
-              ),
-              Text(
-                TranslationKeys.warning,
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w500,
-                  fontSize: 12,
-                  color: Color(0xffffb300),
-                ),
-              )
-            ],
-          ),
+          // Row(
+          //   children: [
+          //     Icon(
+          //       Icons.warning,
+          //       color: Color(0xffffb300),
+          //       size: 15,
+          //     ),
+          //     SizedBox(
+          //       width: 5,
+          //     ),
+          //     Text(
+          //       TranslationKeys.warning,
+          //       style: GoogleFonts.poppins(
+          //         fontWeight: FontWeight.w500,
+          //         fontSize: 12,
+          //         color: Color(0xffffb300),
+          //       ),
+          //     )
+          //   ],
+          // ),
 
           (_stateProvider!.numberOfStepsAboveWarning == "")?Container():SizedBox(
             height: 8,
@@ -1440,9 +1484,9 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
           (_stateProvider!.numberOfStepsAboveWarning == "")?Container():Container(
             width: screenWidth - 32,
             child: Text(
-              _stateProvider!.numberOfStepsAboveWarning,
+              "${TranslationKeys.warning}: ${_stateProvider!.numberOfStepsAboveWarning}",
               style: GoogleFonts.poppins(
-                fontWeight: FontWeight.w300,
+                fontWeight: FontWeight.w500,
                 fontSize: 12,
                 color: Color(0xffffb300),
               ),
@@ -1456,7 +1500,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
           (_stateProvider!.buySellQtyWarning == "")?Container():Container(
             width: screenWidth - 32,
             child: Text(
-              _stateProvider!.buySellQtyWarning,
+              "${TranslationKeys.warning}: ${_stateProvider!.buySellQtyWarning}",
               style: GoogleFonts.poppins(
                 fontWeight: FontWeight.w300,
                 fontSize: 12,
@@ -1473,7 +1517,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
           (_stateProvider!.stepSizeWarning == "")?Container():Container(
             width: screenWidth - 32,
             child: Text(
-              _stateProvider!.stepSizeWarning,
+              "${TranslationKeys.warning}: ${_stateProvider!.stepSizeWarning}",
               style: GoogleFonts.poppins(
                 fontWeight: FontWeight.w300,
                 fontSize: 12,
@@ -1489,7 +1533,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
           Container(
             width: screenWidth - 32,
             child: Text(
-              TranslationKeys.stepSizeWarning,
+              "${TranslationKeys.warning}: ${TranslationKeys.stepSizeWarning}",
               style: GoogleFonts.poppins(
                 fontWeight: FontWeight.w300,
                 fontSize: 12,
@@ -1561,121 +1605,133 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                     if (!_isBtnClicked) {
                       _isBtnClicked = true;
 
-                      CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                        ReviewLadderDialogNew(
-                          stockName: _stateProvider!
-                              .ladderCreationParametersScreen1.clpTicker!,
-                          tickerId: _stateProvider!
-                              .ladderCreationParametersScreen1.clpTickerId!,
-                          initialyProvidedTargetPrice:
-                          _stateProvider?.targetPrice ?? 0.0,
-                          initialPurchasePrice:
-                          _stateProvider!.initialBuyPrice.toString(),
-                          currentStockPrice:
-                          _stateProvider!.initialBuyPrice.toString(),
-                          allocatedCash: double.parse(
-                              _stateProvider!.actualCashAllocated.toString()),
-                          cashNeeded: _stateProvider!.cashNeeded,
-                          isMarketOrder: true,
-                          minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
-                          setDefaultBuySellQty: _stateProvider!.buySellQty,
-                          newLadder: true,
-                          symSecurityCode: _stateProvider!
-                              .ladderCreationParametersScreen1.clpTickerId,
-                          stepSize: _stateProvider!.calculatedStepSize,
-                          numberOfStepsAbove:
-                          _stateProvider!.calculatedNumberOfStepsAbove,
-                          numberOfStepsBelow: _stateProvider!.numberOfStepsBelow,
-                          initialBuyQty: int.tryParse((_stateProvider!
-                              .ladderCreationParametersScreen3
-                              .clpInitialBuyQuantity
-                              .text
-                              .replaceAll(",", "")
-                              .split(".")[0])) ??
-                              0,
-                          actualCashAllocated: _stateProvider!.actualCashAllocated,
-                          actualInitialBuyCash: _stateProvider!.actualInitialBuyCash,
-                          ladTargetPriceMultiplier:
-                          _stateProvider!.targetPriceMultiplier,
-                          // assignedCash: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0,
-                          assignedCash: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
-                        ),
-                        context,
-                        height: 850,
-
-                      ).then((dialogBoxResponse) async {
+                      bool showBrokeragePopUp = await _stateProvider!.checkforBrokerkerage();
+                      if(showBrokeragePopUp) {
                         _isBtnClicked = false;
-                        refreshLadderActivities(currencyConstantsProvider);
-                        print("Dialog $dialogBoxResponse");
+                        showDialog(
+                          context: context,
+                          builder: (context) {
+                            return brokeragePopup("You have set you ladder parameters in such that you that brokerage is more then 40% of your extra cash!");
+                          },
+                        );
+                      } else {
+                        CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                          ReviewLadderDialogNew(
+                            stockName: _stateProvider!
+                                .ladderCreationParametersScreen1.clpTicker!,
+                            tickerId: _stateProvider!
+                                .ladderCreationParametersScreen1.clpTickerId!,
+                            initialyProvidedTargetPrice:
+                            _stateProvider?.targetPrice ?? 0.0,
+                            initialPurchasePrice:
+                            _stateProvider!.initialBuyPrice.toString(),
+                            currentStockPrice:
+                            _stateProvider!.initialBuyPrice.toString(),
+                            allocatedCash: double.parse(
+                                _stateProvider!.actualCashAllocated.toString()),
+                            cashNeeded: _stateProvider!.cashNeeded,
+                            isMarketOrder: true,
+                            minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
+                            setDefaultBuySellQty: _stateProvider!.buySellQty,
+                            newLadder: true,
+                            symSecurityCode: _stateProvider!
+                                .ladderCreationParametersScreen1.clpTickerId,
+                            stepSize: _stateProvider!.calculatedStepSize,
+                            numberOfStepsAbove:
+                            _stateProvider!.calculatedNumberOfStepsAbove,
+                            numberOfStepsBelow: _stateProvider!.numberOfStepsBelow,
+                            initialBuyQty: int.tryParse((_stateProvider!
+                                .ladderCreationParametersScreen3
+                                .clpInitialBuyQuantity
+                                .text
+                                .replaceAll(",", "")
+                                .split(".")[0])) ??
+                                0,
+                            actualCashAllocated: _stateProvider!.actualCashAllocated,
+                            actualInitialBuyCash: _stateProvider!.actualInitialBuyCash,
+                            ladTargetPriceMultiplier:
+                            _stateProvider!.targetPriceMultiplier,
+                            // assignedCash: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0,
+                            assignedCash: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+                          ),
+                          context,
+                          height: 850,
 
-                        if (dialogBoxResponse == "ladderCreated") {
-                          if (_stateProvider!.index ==
-                              _stateProvider!.ladderCreationScreen3.length - 1) {
-                            if (_stateProvider!.index == 0) {
+                        ).then((dialogBoxResponse) async {
+                          _isBtnClicked = false;
+                          refreshLadderActivities(currencyConstantsProvider);
+                          print("Dialog $dialogBoxResponse");
+
+                          if (dialogBoxResponse == "ladderCreated") {
+                            if (_stateProvider!.index ==
+                                _stateProvider!.ladderCreationScreen3.length - 1) {
+                              if (_stateProvider!.index == 0) {
+                                _tradeMainProvider!.updateTabBarIndex = 0;
+                                print("hello from the if statement");
+                                _navigationProvider.selectedIndex = 1;
+                              }
                               _tradeMainProvider!.updateTabBarIndex = 0;
-                              print("hello from the if statement");
                               _navigationProvider.selectedIndex = 1;
+                            } else {
+                              // if (_stateProvider!.index == 0) {
+                              //   Navigator.pop(context);
+                              // }
+                              _stateProvider!.index = _stateProvider!.index + 1;
+                              // Navigator.push(
+                              //   context,
+                              //   MaterialPageRoute(
+                              //     builder: (context) => LadderCreationOptionScreen(
+                              //       indexOfLadder: _stateProvider!.index,
+                              //       message: "Choose your ladder creation option",
+                              //       navigationProvider: _navigationProvider,
+                              //       createLadderEasyProvider: createLadderEasyProvider,
+                              //       value:
+                              //           _stateProvider, // Replace with the correct value object
+                              //     ),
+                              //   ),
+                              // );
+
+                              CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                                  LadderCreationOptionScreenNew(
+                                    indexOfLadder: _stateProvider!.index,
+                                    message: "Choose your ladder creation option",
+                                    navigationProvider: _navigationProvider,
+                                    createLadderEasyProvider: createLadderEasyProvider,
+                                    value:
+                                    _stateProvider, // Replace with the correct value object
+                                  ),
+                                  context,
+                                  height: 500
+                              );
+
+                              _navigationProvider.selectedIndex = 5;
+                              // showDialog(
+                              //     context: context,
+                              //     barrierDismissible: false,
+                              //     builder: (context) {
+                              //       return showLadderCreationOptionDialog(
+                              //         _stateProvider!.index,
+                              //           "Select Ladder creation option",
+                              //           context,
+                              //           value,
+                              //           _navigationProvider,
+                              //           createLadderEasyProvider);
+                              //     },
+                              //   );
+
+                              // Navigator.of(context).pushReplacement(
+                              //   MaterialPageRoute(
+                              //     builder: (context) => CreateLadder4(),
+                              //   ),
+                              // );
                             }
-                            _tradeMainProvider!.updateTabBarIndex = 0;
-                            _navigationProvider.selectedIndex = 1;
-                          } else {
-                            // if (_stateProvider!.index == 0) {
-                            //   Navigator.pop(context);
-                            // }
-                            _stateProvider!.index = _stateProvider!.index + 1;
-                            // Navigator.push(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //     builder: (context) => LadderCreationOptionScreen(
-                            //       indexOfLadder: _stateProvider!.index,
-                            //       message: "Choose your ladder creation option",
-                            //       navigationProvider: _navigationProvider,
-                            //       createLadderEasyProvider: createLadderEasyProvider,
-                            //       value:
-                            //           _stateProvider, // Replace with the correct value object
-                            //     ),
-                            //   ),
-                            // );
-
-                            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                                LadderCreationOptionScreenNew(
-                                  indexOfLadder: _stateProvider!.index,
-                                  message: "Choose your ladder creation option",
-                                  navigationProvider: _navigationProvider,
-                                  createLadderEasyProvider: createLadderEasyProvider,
-                                  value:
-                                  _stateProvider, // Replace with the correct value object
-                                ),
-                                context,
-                                height: 500
-                            );
-
-                            _navigationProvider.selectedIndex = 5;
-                            // showDialog(
-                            //     context: context,
-                            //     barrierDismissible: false,
-                            //     builder: (context) {
-                            //       return showLadderCreationOptionDialog(
-                            //         _stateProvider!.index,
-                            //           "Select Ladder creation option",
-                            //           context,
-                            //           value,
-                            //           _navigationProvider,
-                            //           createLadderEasyProvider);
-                            //     },
-                            //   );
-
-                            // Navigator.of(context).pushReplacement(
-                            //   MaterialPageRoute(
-                            //     builder: (context) => CreateLadder4(),
-                            //   ),
-                            // );
                           }
-                        }
-                      }).catchError((err) {
-                        _isBtnClicked = false;
-                        print(err);
-                      });
+                        }).catchError((err) {
+                          _isBtnClicked = false;
+                          print(err);
+                        });
+                      }
+
 
                       // showDialog(
                       //   context: context,
@@ -2119,7 +2175,10 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            "Recommended Parameters",
+            // "Recommended Parameters",
+            (_stateProvider!.recommendedParametersNotAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? true)
+                ?"Recommended Parameters (Not Available)"
+                :"Recommended Parameters",
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -2136,59 +2195,98 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
               if (_stateProvider!.recommendedParametersNotAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? true) {
                 print("hello in the onChanged of the switch 1");
                 Fluttertoast.showToast(
+                  timeInSecForIosWeb: 3,
                     msg: "No Recommended Parameters available");
               } else {
 
-                if(_stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? false) {
-
-                  if(_stateProvider!.stockRecommendedParametersData[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] != null) {
-
-                    String inputStepSize = _stateProvider!.stockRecommendedParametersData[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.stepsSize!.toString();
-
-                    _stateProvider!.stepSizeController.value = TextEditingValue(
-                      text: inputStepSize.toString(),
-                      selection: TextSelection.fromPosition(TextPosition(
-                          offset: _stateProvider!.stepSizeController.selection.baseOffset)),
-                    );
-
-                    List<String> splittedValues =
-                    doublValueSplitterBydot(_stateProvider!.stepSizeController.text);
-                    _stateProvider!.updateStepSize(
-                      splittedValues[0],
-                      splittedValues[1],
-                      _stateProvider!.stepSizeController.selection.baseOffset,
-                    );
-
-                    if (_stateProvider!.stepSizeController.text != "" &&
-                        _stateProvider!.stepSizeController.text != "0") {
-                      _stateProvider!.numberOfStepsAboveController.text = (_stateProvider!
-                          .calculateFieldNumberOfStepAbove(
-                          double.parse(_stateProvider!.stepSizeController.text.replaceAll(",", ""))))
-                          .toString();
-                    }
-
-                    // List<String> splittedValues =
-                    // doublValueSplitterBydot(inputStepSize);
-                    // _stateProvider!.updateStepSize(
-                    //   splittedValues[0],
-                    //   splittedValues[1],
-                    //   _stateProvider!.stepSizeController.selection.baseOffset,
-                    // );
-                    setState((){
-
-                    });
-                  } else {
-                    _stateProvider!.recommendedParametersNotAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = true;
-                  }
-
-
-
-                }
+                _stateProvider!.updateRecommendedParameterScreen3();
                 setState(() {
 
                 });
               }
             },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget brokeragePopup(String msg) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: (themeProvider.defaultTheme)
+                  ?Color(0XFFF5F5F5)
+                  :Colors.black,
+              borderRadius: BorderRadius.circular(
+                20,
+              ),
+              border: Border.all(
+                color: (themeProvider.defaultTheme)
+                    ?Colors.black
+                    :Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  msg,
+                  style: TextStyle(
+                    color: (themeProvider.defaultTheme)
+                        ?Colors.black
+                        :Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    TextButton(
+                      onPressed: () async {
+                        Navigator.of(context).pop();
+                        // createLadderRequest();
+                      },
+                      child: Text(
+                        "Change Parameter",
+                        style: TextStyle(
+                          color: Colors.blue,
+                          // color: (themeProvider.defaultTheme)
+                          //     ?Colors.black
+                          //     :Colors.white,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        _navigationProvider.previousSelectedIndex = 3;
+                        _navigationProvider.selectedIndex = 4;
+                      },
+                      child: const Text(
+                        "Cancel",
+                        style: TextStyle(
+                          color: Colors.red,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
           ),
         ],
       ),

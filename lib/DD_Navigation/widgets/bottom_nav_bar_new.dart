@@ -37,7 +37,8 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
           navigationProvider.selectedIndex == 5 ||
           navigationProvider.selectedIndex == 6 ||
           navigationProvider.selectedIndex == 7 ||
-          navigationProvider.selectedIndex == 8)
+          navigationProvider.selectedIndex == 8 ||
+          navigationProvider.selectedIndex == 9)
           ?(themeProvider.defaultTheme)?Color(0xfff5f5f5):Color(0xff454545)
           :(themeProvider.defaultTheme)?Color(0xfff0f0f0):Colors.transparent,
       child: Stack(

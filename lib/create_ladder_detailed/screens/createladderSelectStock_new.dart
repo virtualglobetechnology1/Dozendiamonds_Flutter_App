@@ -114,9 +114,12 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
 
   Future<void> callInitialApi() async {
     try {
+
       searchProvider = Provider.of(context, listen: false);
       await stateProvider!.stockRecommendationParameters(searchProvider!.selectedStockList.data!);
+
       bool stockListEmpty = await stateProvider!.getUserStockAndLadder();
+
       if (stockListEmpty) {
         print("inside shtiss");
 
@@ -124,6 +127,9 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
         Fluttertoast.showToast(msg: "Empty selected stock");
         Navigator.canPop(context);
 
+      } else {
+        stateProvider!.updateRecommendedParameter();
+        // stateProvider!.updateRecommendedParameterScreen3();
       }
     } on HttpApiException catch (err) {
       print("something gone wrong");
@@ -312,7 +318,10 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
             children: [
               InkWell(
                 onTap: () {
-                  _navigationProvider.selectedIndex = _navigationProvider.previousSelectedIndex;
+                  print("below is previouse index");
+                  print(_navigationProvider.previousSelectedIndex);
+                  // _navigationProvider.selectedIndex = _navigationProvider.previousSelectedIndex;
+                  _navigationProvider.selectedIndex = 3; //_navigationProvider.previousSelectedIndex;
                 },
                 child: Icon(
                   Icons.arrow_back,
@@ -555,6 +564,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                         );
                       } else {
                         print("help is here ${value.ladderCreationScreen1.length}");
+
                         await stateProvider!.changeCashAllocated();
 
                       // String ladderCreationType =
@@ -983,21 +993,26 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
 
 
 
-                  InkWell(
-                    onTap: () {
-                      if (listofData.length == 1) {
-                        stateProvider!
-                            .removeSingleStockAndLadders(stockListIndex);
-                        _navigationProvider.selectedIndex = 3;
-                      } else {
-                        stateProvider!
-                            .removeSingleStockAndLadders(stockListIndex);
-                      }
-                    },
-                    child: Icon(
-                      Icons.close,
-                      size: 18,
-                      color: Color(0xffa2b0bc),
+                  Padding(
+                    padding: (kIsWeb)
+                        ?EdgeInsets.only(right: 25.0, bottom: 5)
+                        :EdgeInsets.only(right: 0.0),
+                    child: InkWell(
+                      onTap: () {
+                        if (listofData.length == 1) {
+                          stateProvider!
+                              .removeSingleStockAndLadders(stockListIndex);
+                          _navigationProvider.selectedIndex = 3;
+                        } else {
+                          stateProvider!
+                              .removeSingleStockAndLadders(stockListIndex);
+                        }
+                      },
+                      child: Icon(
+                        Icons.close,
+                        size: 18,
+                        color: Color(0xffa2b0bc),
+                      ),
                     ),
                   )
                 ],

@@ -146,6 +146,7 @@ class CreateLadderProvider extends ChangeNotifier {
 
     _isRecommendedParametersEnabledScreen1 = value;
     notifyListeners();
+    print("before calling recommended param");
     updateRecommendedParameter();
 
     // getUserStockAndLadder();
@@ -211,7 +212,7 @@ class CreateLadderProvider extends ChangeNotifier {
 
   double get targetPriceMultiplier =>
       double.tryParse(
-          ladderCreationParametersScreen1.targetPriceMultiplier!.text) ??
+          ladderCreationParametersScreen1.targetPriceMultiplier[ladderCreationParametersScreen1.clpTicker ?? ""]!.text) ??
       0.0;
 
   double get targetPrice =>
@@ -279,8 +280,8 @@ class CreateLadderProvider extends ChangeNotifier {
   TextEditingController get initialBuyPriceController =>
       ladderCreationParametersScreen1.clpInitialPurchasePrice!;
 
-  TextEditingController get targetPriceMultiplierController =>
-      ladderCreationParametersScreen1.targetPriceMultiplier!;
+  Map<String, TextEditingController?> get targetPriceMultiplierController =>
+      ladderCreationParametersScreen1.targetPriceMultiplier; //[ladderCreationParametersScreen1.clpTicker ?? ""]!;
 
   TextEditingController get targetPriceController =>
       ladderCreationParametersScreen1.clpTargetPrice!;
@@ -706,12 +707,12 @@ class CreateLadderProvider extends ChangeNotifier {
           0.0;
 
       // new code starts from here
-      ladderCreationParametersScreen1.targetPriceMultiplier!.text = targetPriceMultiplier.toString();
+      ladderCreationParametersScreen1.targetPriceMultiplier[ladderCreationParametersScreen1.clpTicker ?? ""]!.text = targetPriceMultiplier.toString();
       updateTargetPriceMultiplier(
         ladderCreationParametersScreen1
-            .targetPriceMultiplier!.text,
+            .targetPriceMultiplier[ladderCreationParametersScreen1.clpTicker ?? ""]!.text,
         ladderCreationParametersScreen1
-            .targetPriceMultiplier!.text.length,
+            .targetPriceMultiplier[ladderCreationParametersScreen1.clpTicker ?? ""]!.text.length,
       );
 
       //step size code start here
@@ -750,12 +751,12 @@ class CreateLadderProvider extends ChangeNotifier {
       _isRecommendedParametersEnabledScreen1[ladderCreationParametersScreen1.clpTicker ?? ""] = false;
       _isRecommendedParametersEnabledScreen3[ladderCreationParametersScreen1.clpTicker ?? ""] = false;
       targetPriceMultiplier = 2;
-      ladderCreationParametersScreen1.targetPriceMultiplier!.text = targetPriceMultiplier.toString();
+      ladderCreationParametersScreen1.targetPriceMultiplier[ladderCreationParametersScreen1.clpTicker ?? ""]!.text = targetPriceMultiplier.toString();
       updateTargetPriceMultiplier(
         ladderCreationParametersScreen1
-            .targetPriceMultiplier!.text,
+            .targetPriceMultiplier[ladderCreationParametersScreen1.clpTicker ?? ""]!.text,
         ladderCreationParametersScreen1
-            .targetPriceMultiplier!.text.length,
+            .targetPriceMultiplier[ladderCreationParametersScreen1.clpTicker ?? ""]!.text.length,
       );
     }
 
@@ -1119,7 +1120,7 @@ class CreateLadderProvider extends ChangeNotifier {
         );
         break;
       case StockValueType.targetPriceMultiplier:
-        _ladderCreationScreen1[index].targetPriceMultiplier!.value =
+        _ladderCreationScreen1[index].targetPriceMultiplier[ladderCreationParametersScreen1.clpTicker ?? ""]!.value =
             TextEditingValue(
           text: value ?? "1.1",
           selection: TextSelection.fromPosition(
@@ -1194,7 +1195,7 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   void _calculateTargetPriceMultiplier() {
-    _ladderCreationScreen1[index].targetPriceMultiplier!.text =
+    _ladderCreationScreen1[index].targetPriceMultiplier[ladderCreationParametersScreen1.clpTicker ?? ""]!.text =
         (targetPrice / initialBuyPrice).toStringAsFixed(2);
   }
 
@@ -1598,6 +1599,7 @@ class CreateLadderProvider extends ChangeNotifier {
       // double actualInitialBuyCash = initialBuyQty * initialBuyPrice;
       double actualInitialBuyCash = initialBuyQty * initialBuyPriceValue;
       print("Actual Initial Buy Cash for Index $i: $actualInitialBuyCash");
+      print(_ladderCreationScreen3[i].numberOfStepsAbove!.text);
 
       // Debugging buy/sell quantity calculations
       int buySellQty = (initialBuyQty /
@@ -1682,12 +1684,12 @@ class CreateLadderProvider extends ChangeNotifier {
             0.0;
 
         // new code starts from here
-        ladderCreationParametersScreen1.targetPriceMultiplier!.text = targetPriceMultiplier.toString();
+        ladderCreationParametersScreen1.targetPriceMultiplier[ladderCreationParametersScreen1.clpTicker ?? ""]!.text = targetPriceMultiplier.toString();
         updateTargetPriceMultiplier(
           ladderCreationParametersScreen1
-              .targetPriceMultiplier!.text,
+              .targetPriceMultiplier[ladderCreationParametersScreen1.clpTicker ?? ""]!.text,
           ladderCreationParametersScreen1
-              .targetPriceMultiplier!.text.length,
+              .targetPriceMultiplier[ladderCreationParametersScreen1.clpTicker ?? ""]!.text.length,
         );
 
         // new code end here
@@ -1707,10 +1709,59 @@ class CreateLadderProvider extends ChangeNotifier {
 
   }
 
+  updateRecommendedParameterScreen3() {
+    if(isRecommendedParametersEnabledScreen3[ladderCreationParametersScreen1.clpTicker ?? ""] ?? false) {
+
+      if(stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""] != null) {
+
+        String inputStepSize = stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]!.stepsSize!.toString();
+
+        stepSizeController.value = TextEditingValue(
+          text: inputStepSize.toString(),
+          selection: TextSelection.fromPosition(TextPosition(
+              offset: stepSizeController.selection.baseOffset)),
+        );
+
+        List<String> splittedValues =
+        doublValueSplitterBydot(stepSizeController.text);
+        updateStepSize(
+          splittedValues[0],
+          splittedValues[1],
+          stepSizeController.selection.baseOffset,
+        );
+        print(stepSizeController.text);
+
+        if (stepSizeController.text != "" &&
+            stepSizeController.text != "0") {
+          numberOfStepsAboveController.text = (calculateFieldNumberOfStepAbove(
+              double.parse(stepSizeController.text.replaceAll(",", ""))))
+              .toString();
+        }
+
+        print("-----------inside recommended parameter screen 3 -------------");
+        print(numberOfStepsAboveController.text);
+        print(stepSizeController.text);
+
+        // List<String> splittedValues =
+        // doublValueSplitterBydot(inputStepSize);
+        // _stateProvider!.updateStepSize(
+        //   splittedValues[0],
+        //   splittedValues[1],
+        //   _stateProvider!.stepSizeController.selection.baseOffset,
+        // );
+      } else {
+        recommendedParametersNotAvailable[ladderCreationParametersScreen1.clpTicker ?? ""] = true;
+      }
+
+
+
+    }
+  }
+
   Future<bool> getUserStockAndLadder(
       {bool cashAllocatedChanged = false}) async {
 
-    try {
+    // try {
 
       LadderCreationTickerResponse? value = await RestApiService()
           .fetchLadderCreationTickers(cashAllocatedControllerListOld,
@@ -1738,7 +1789,7 @@ class CreateLadderProvider extends ChangeNotifier {
         for (var tickerAndLadderData in value.data!.ladderCreationTickerList!) {
           print("calculated which values inputs $tickerAndLadderData");
           int numberOfStepsAbove = 40;
-          double targetPriceMultiplier;
+          Map<String, double> targetPriceMultiplier = {};
           // _isRecommendedParametersEnabledScreen1 = true;
           print("here here here");
           print(stockRecommendedParametersData);
@@ -1759,19 +1810,20 @@ class CreateLadderProvider extends ChangeNotifier {
             if(stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""] != null) {
               recommendedParametersNotAvailable[ladderCreationParametersScreen1.clpTicker ?? ""] = false;
               _isRecommendedParametersEnabledScreen1[ladderCreationParametersScreen1.clpTicker ?? ""] = true;
+              _isRecommendedParametersEnabledScreen3[ladderCreationParametersScreen1.clpTicker ?? ""] = true;
               // _isRecommendedParametersEnabledScreen3 = true;
-              targetPriceMultiplier = double.tryParse(
+              targetPriceMultiplier[tickerAndLadderData.ssTicker ?? ""] = double.tryParse(
                   stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]?.targetPriceMultipler ??
                       "") ??
                   0.0;
 
               // new code starts from here
-              ladderCreationParametersScreen1.targetPriceMultiplier!.text = targetPriceMultiplier.toString();
+              ladderCreationParametersScreen1.targetPriceMultiplier[ladderCreationParametersScreen1.clpTicker ?? ""]!.text = targetPriceMultiplier[tickerAndLadderData.ssTicker ?? ""].toString();
               updateTargetPriceMultiplier(
                 ladderCreationParametersScreen1
-                    .targetPriceMultiplier!.text,
+                    .targetPriceMultiplier[ladderCreationParametersScreen1.clpTicker ?? ""]!.text,
                 ladderCreationParametersScreen1
-                    .targetPriceMultiplier!.text.length,
+                    .targetPriceMultiplier[ladderCreationParametersScreen1.clpTicker ?? ""]!.text.length,
               );
 
               // String inputStepSize = stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]!.stepsSize!.toString();
@@ -1802,7 +1854,8 @@ class CreateLadderProvider extends ChangeNotifier {
 
               _recommendedParametersNotAvailable[ladderCreationParametersScreen1.clpTicker ?? ""] = true;
               _isRecommendedParametersEnabledScreen1[ladderCreationParametersScreen1.clpTicker ?? ""] = false;
-              targetPriceMultiplier = 2;
+              _isRecommendedParametersEnabledScreen3[ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+              targetPriceMultiplier[tickerAndLadderData.ssTicker ?? ""] = 2;
             }
 
           } else if(stockRecommendedParametersData[value.data!.ladderCreationTickerList![index].ssTicker ?? ""]?.ddSrpId != null) {
@@ -1810,7 +1863,8 @@ class CreateLadderProvider extends ChangeNotifier {
             _recommendedParametersNotAvailable[value.data!.ladderCreationTickerList![index].ssTicker ?? ""] = false;
             print("inside here else");
             _isRecommendedParametersEnabledScreen1[value.data!.ladderCreationTickerList![index].ssTicker!] = true;
-            targetPriceMultiplier = double.tryParse(
+            _isRecommendedParametersEnabledScreen3[value.data!.ladderCreationTickerList![index].ssTicker!] = true;
+            targetPriceMultiplier[tickerAndLadderData.ssTicker ?? ""] = double.tryParse(
                 stockRecommendedParametersData[value.data!.ladderCreationTickerList![index].ssTicker ?? ""]?.targetPriceMultipler ??
                     "") ??
                 0.0;
@@ -1819,15 +1873,16 @@ class CreateLadderProvider extends ChangeNotifier {
             print("hello in the onChanged of the 1415");
             _recommendedParametersNotAvailable[value.data!.ladderCreationTickerList![index].ssTicker ?? ""] = true;
             _isRecommendedParametersEnabledScreen1[value.data!.ladderCreationTickerList![index].ssTicker!] = false;
-            targetPriceMultiplier = 2;
+            _isRecommendedParametersEnabledScreen3[value.data!.ladderCreationTickerList![index].ssTicker!] = false;
+            targetPriceMultiplier[tickerAndLadderData.ssTicker ?? ""] = 2;
           } else {
-            targetPriceMultiplier = 2;
+            targetPriceMultiplier[tickerAndLadderData.ssTicker ?? ""] = 2;
           }
           double initialBuyPrice =
               double.tryParse(tickerAndLadderData.ssCurrentPrice ?? "0.0") ??
                   0.0;
           double minimumPrice = 0.0;
-          double targetPrice = (targetPriceMultiplier * (initialBuyPrice));
+          double targetPrice = (targetPriceMultiplier[tickerAndLadderData.ssTicker ?? ""]! * (initialBuyPrice));
           double k = targetPrice / initialBuyPrice;
           print("cashAllocated is here ${tickerAndLadderData.ssCashAllocated}");
           double cashAllocated = double.tryParse(
@@ -1885,7 +1940,7 @@ class CreateLadderProvider extends ChangeNotifier {
           int buySellQty = (initialBuyQty / numberOfStepsAbove).ceil();
           double cashNeeded = buySellQty *
               numberOfStepsBelow *
-              (initialBuyPrice / targetPriceMultiplier);
+              (initialBuyPrice / targetPriceMultiplier[tickerAndLadderData.ssTicker ?? ""]!);
           double cashLeft = cashAllocated - initialBuyQty * initialBuyPrice;
           double actualCashAllocated =
               (initialBuyQty * initialBuyPrice) + cashNeeded;
@@ -1908,6 +1963,7 @@ class CreateLadderProvider extends ChangeNotifier {
               "actualCashAllocated: $actualCashAllocated");
 
           // Create LadderCreationScreen1 instance
+
           LadderCreationScreen1 screen1 = LadderCreationScreen1(
             clpTickerId: tickerAndLadderData.ssTickerId,
             clpTicker: tickerAndLadderData.ssTicker,
@@ -1938,14 +1994,21 @@ class CreateLadderProvider extends ChangeNotifier {
             clpInitialPurchasePrice: TextEditingController(
                 text: amountStringSplittedFormatted(
                     tickerAndLadderData.ssCurrentPrice)),
-            targetPriceMultiplier: TextEditingController(
-                text: targetPriceMultiplier.toStringAsFixed(2)),
+            targetPriceMultiplier: targetPriceMultiplier.map((key, value) {
+              return MapEntry(key, TextEditingController(text: value.toString()));
+            }),
+            // targetPriceMultiplier: {
+            //   tickerAndLadderData.ssTicker ?? "":
+            //   TextEditingController(
+            //       text: targetPriceMultiplier[tickerAndLadderData.ssTicker ?? ""]!.toStringAsFixed(2))
+            // },
             clpTargetPrice: TextEditingController(
                 text: amountStringSplittedFormatted(
                     targetPrice.toStringAsFixed(2))),
             clpMinimumPrice: TextEditingController(
                 text: amountStringSplittedFormatted(minimumPrice.toString())),
           );
+
           // Create LadderCreationScreen2 instance
           LadderCreationScreen2 screen2 = LadderCreationScreen2(
             initialPurchasePrice: TextEditingController(
@@ -1956,7 +2019,7 @@ class CreateLadderProvider extends ChangeNotifier {
                 text: amountStringSplittedFormatted(
                     targetPrice.toStringAsFixed(2))),
             targetPriceMultiplier: TextEditingController(
-                text: targetPriceMultiplier.toStringAsFixed(2)),
+                text: targetPriceMultiplier[tickerAndLadderData.ssTicker ?? ""]!.toStringAsFixed(2)),
             clpCashAllocated: TextEditingController(
                 text: amountStringSplittedFormatted(
                     (tickerAndLadderData.ssCashAllocated!)
@@ -2023,11 +2086,11 @@ class CreateLadderProvider extends ChangeNotifier {
       }
 
 
-    } catch (e) {
-      print("error caught in the getUserStockAndLadder api");
-      print(e);
-      throw e;
-    }
+    // } catch (e) {
+    //   print("error caught in the getUserStockAndLadder api");
+    //   print(e);
+    //   throw e;
+    // }
   }
 
   double calculateFieldStepSize(double numberOfStepsAboveValue) {
@@ -2089,4 +2152,123 @@ class CreateLadderProvider extends ChangeNotifier {
       return false;
     }
   }
+
+  bool checkforBrokerkerage() {
+    int orderSize = int.parse(buySellQtyController.text);
+    double stepSize = calculatedStepSize;
+    double currentPrice = initialBuyPrice;
+
+    double brokerage = findBrokeragePerExeOrder(orderSize, currentPrice);
+    final charges = {
+      'ST': 0.1, // 0.1%
+      'Transaction_Charges': {'NSE': 0.00297}, // 0.05%
+      'SEBI_Chargers': 0.00001, // 0.0001%
+      'GST': 18, // 18%
+      'IPFT': 0.0001, // 0.001%
+      "Stamp_Duty":0.015, // 0.003%
+    };
+
+
+    final taxes = calculateCharges(
+      units: orderSize,
+      price: currentPrice,
+      charges: charges,
+      isBuy: true,
+      brokerage: brokerage,
+    );
+
+    double totalCharges = brokerage + (taxes["total"] ?? 0.0);
+    bool showPopUp = extraCashCheckWithBrokerage(
+      orderSize,
+      stepSize,
+      totalCharges,
+    );
+    print("Are we going to showPopUp: ${showPopUp}");
+
+    return showPopUp;
+  }
+
+  double findBrokeragePerExeOrder(int orderSize, double currentPrice) {
+    try {
+      double orderExecutionCost = orderSize * currentPrice;
+      double calculatedBrokerage = orderExecutionCost * 0.1 / 100;
+      if (calculatedBrokerage > 20) {
+        return 20;
+      } else if (calculatedBrokerage < 2) {
+        return 2;
+      } else {
+        return calculatedBrokerage;
+      }
+    } catch (error) {
+      print("Error in the find Brokerage per exe order: ${error}");
+      throw error;
+    }
+  }
+
+  bool extraCashCheckWithBrokerage(
+      int orderSize,
+      double stepSize,
+      double brokerage,
+      ) {
+    try {
+      bool isBrokerageMoreThan40Percent = false;
+      double extraCashPerExeOrder = (orderSize * stepSize) / 2;
+
+      double percentage = (brokerage / extraCashPerExeOrder * 100);
+
+      if (percentage > 40) {
+        isBrokerageMoreThan40Percent = true;
+      }
+
+      return isBrokerageMoreThan40Percent;
+    } catch (error) {
+      return false;
+      throw error;
+    }
+  }
+
+
+  double twoDecimal(double value) {
+    return double.parse(value.toStringAsFixed(2));
+  }
+
+  Map<String, double> calculateCharges({
+    required int units,
+    required double price,
+    required Map<String, dynamic> charges,
+    required bool isBuy,
+    double brokerage = 0,
+  }) {
+    final cost = units * price;
+
+    final stt = twoDecimal((cost * charges['ST']) / 100);
+    final transactionCharges = twoDecimal(
+      (cost * charges['Transaction_Charges']['NSE']) / 100,
+    );
+    final sebiCharges = twoDecimal((cost * charges['SEBI_Chargers']) / 100);
+
+    final gstBase =
+        ((brokerage + transactionCharges + sebiCharges) * charges['GST']) / 100;
+    final extraGst = isBuy ? 0 : (20 * 18) / 100; // GST on DP Charges for sell
+    final gst = twoDecimal(gstBase + extraGst);
+
+    final ipft = twoDecimal((cost * charges['IPFT']) / 100);
+    final stampOrDpCharges = twoDecimal(
+      isBuy ? (cost * charges['Stamp_Duty']) / 100 : 20,
+    );
+
+    final total = twoDecimal(
+      stt + transactionCharges + sebiCharges + gst + ipft + stampOrDpCharges,
+    );
+    return {
+      'stt': stt,
+      'transactionCharges': transactionCharges,
+      'sebiCharges': sebiCharges,
+      'gst': gst,
+      'ipft': ipft,
+      'stampOrDpCharges': stampOrDpCharges,
+      'total': total,
+    };
+  }
+
 }
