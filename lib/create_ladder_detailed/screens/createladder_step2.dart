@@ -245,30 +245,30 @@ class _CreateLadder2State extends State<CreateLadder2> {
                     flex: 1,
                     child: TextFormField(
                       controller:
-                          _stateProvider!.targetPriceMultiplierController,
+                          _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!,
                       maxLength: 6,
                       onTap: () {
                         _stateProvider!.updateTargetPriceMultiplier(
                           _stateProvider!.ladderCreationParametersScreen1
-                              .targetPriceMultiplier!.text,
+                              .targetPriceMultiplier[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text,
                           _stateProvider!.ladderCreationParametersScreen1
-                              .targetPriceMultiplier!.text.length,
+                              .targetPriceMultiplier[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text.length,
                         );
                       },
                       onChanged: (onChangeValue) {
                         // _stateProvider!.targetPriceMultiplierController = onChangeValue;
-                        _stateProvider!.targetPriceMultiplierController.value =
+                        _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.value =
                             TextEditingValue(
                           text: onChangeValue,
                           selection: TextSelection.fromPosition(TextPosition(
                               offset: _stateProvider!
-                                  .targetPriceMultiplierController
+                                  .targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!
                                   .selection
                                   .baseOffset)),
                         );
                         _stateProvider!.updateTargetPriceMultiplier(
                           onChangeValue,
-                          _stateProvider!.targetPriceMultiplierController
+                          _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!
                               .selection.baseOffset,
                         );
                       },
@@ -805,35 +805,35 @@ class _CreateLadder2State extends State<CreateLadder2> {
 
   Widget buildTargetPriceMultiplierSlider(BuildContext context) {
     return Slider(
-      value: (_stateProvider!.targetPriceMultiplierController.text == "")
+      value: (_stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text == "")
           ? 2
           : (double.parse(
-                      _stateProvider!.targetPriceMultiplierController.text) >
+                      _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) >
                   50)
               ? 50
               : (double.parse(_stateProvider!
-                          .targetPriceMultiplierController.text) <
+                          .targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) <
                       2)
                   ? 2
                   : double.parse(
-                      _stateProvider!.targetPriceMultiplierController.text),
+                      _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text),
       max: 50,
       divisions: 50 - 2,
       min: 2,
-      label: _stateProvider!.targetPriceMultiplierController.text,
+      label: _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text,
       onChanged: (double value) {
-        _stateProvider!.targetPriceMultiplierController.value =
+        _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.value =
             TextEditingValue(
           text: value.toString(),
           selection: TextSelection.fromPosition(TextPosition(
               offset: _stateProvider!
-                  .targetPriceMultiplierController.selection.baseOffset)),
+                  .targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.selection.baseOffset)),
         );
         // _stateProvider!.targetPriceMultiplierController.text = value.toString();
 
         _stateProvider!.updateTargetPriceMultiplier(
-          _stateProvider!.targetPriceMultiplierController.text,
-          _stateProvider!.targetPriceMultiplierController.selection.baseOffset,
+          _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text,
+          _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.selection.baseOffset,
         );
       },
     );
