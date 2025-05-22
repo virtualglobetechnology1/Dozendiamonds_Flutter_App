@@ -206,13 +206,14 @@ class WebSocketServiceProvider with ChangeNotifier {
 
       print("connected to the url ${url}");
       _channel!.stream.listen((event) {
-        print("inside connect socket event $event");
+        // print("inside connect socket event $event");
 
         try {
           final decodedJson = jsonDecode(event) as Map<String, dynamic>;
           DdStockSocketDataResponse value =
               DdStockSocketDataResponse().fromJson(decodedJson);
-          print("here is the value ${value}");
+          // print("here is the decodedJson ${decodedJson}");
+          // print("here is the value ${value}");
           _ddStockSocketDataResponse = value;
 
           ddWatchlistStockList = _ddStockSocketDataResponse.ddStock ?? [];

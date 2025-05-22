@@ -598,7 +598,15 @@ class _LineChartSample4State extends State<LineChartSample4> {
 
   Widget progressBar(BuildContext context) {
     return Center(
-      child: Column(
+      child: (int.parse(((10 - (_progress * 10)).toStringAsFixed(0))) < 1)?Text(
+        'Loading...',
+        style: GoogleFonts.poppins(
+            fontSize: 12,
+            fontWeight: FontWeight.w400,
+            color: Color(0xfff0f0f0)
+        ),
+        // style: TextStyle(fontSize: 20),
+      ):Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
 

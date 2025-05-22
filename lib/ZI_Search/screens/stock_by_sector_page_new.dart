@@ -217,7 +217,7 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
             style: TextStyle(
               fontFamily: 'Britanica',
               fontSize: 18,
-              fontWeight: FontWeight.w400,
+              fontWeight: FontWeight.w600,
               color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
             ),
           ),
