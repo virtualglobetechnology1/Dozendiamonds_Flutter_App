@@ -59,7 +59,7 @@ class _MpinGenerationPageNewState extends State<MpinGenerationPageNew> {
       ),
     )
         .then((value) {
-      Navigator.of(context).pop();
+      Navigator.of(context).canPop();
       showDialog(
         context: context,
         builder: (context) => AlertDialog(
@@ -106,7 +106,7 @@ class _MpinGenerationPageNewState extends State<MpinGenerationPageNew> {
     }).catchError((err) {
       textEditingController.clear();
       textEditingController2.clear();
-      Navigator.pop(context);
+      Navigator.canPop(context);
       restApiErrorDialog(context,
           error: err, apiState: _apiStateProvider!, action: _submitUserMpin);
     });

@@ -92,6 +92,7 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
         _navigationProvider.selectedIndex = 5;
         // return false;
       }),
+      canPop: false,
       child: SafeArea(
         child: Stack(
           children: [

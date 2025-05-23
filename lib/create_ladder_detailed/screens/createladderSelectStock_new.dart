@@ -191,10 +191,12 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
 
     return PopScope(
       onPopInvokedWithResult: ((value, result) {
-        _navigationProvider.selectedIndex =
-            _navigationProvider.previousSelectedIndex;
+        _navigationProvider.selectedIndex = 3;
+        // _navigationProvider.selectedIndex =
+        //     _navigationProvider.previousSelectedIndex;
         // return false;
       }),
+      canPop: false,
       // onWillPop: () async {
       //   _navigationProvider.selectedIndex =
       //       _navigationProvider.previousSelectedIndex;
@@ -255,7 +257,8 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                 
                                     InkWell(
                                       onTap: () {
-                                        _navigationProvider.selectedIndex = _navigationProvider.previousSelectedIndex;
+                                        _navigationProvider.selectedIndex = 3;
+                                        // _navigationProvider.selectedIndex = _navigationProvider.previousSelectedIndex;
                                       },
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment.center,

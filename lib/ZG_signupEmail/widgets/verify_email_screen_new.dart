@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -55,16 +57,18 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNew> {
           .verifyEmailOtp(VerifyEmailOtpRequest(
         otp: otpController.text,
       ));
-      Navigator.of(context).pop();
+      Navigator.of(context).canPop();
       if (result?.status == true) {
         SharedPreferences.getInstance().then((pref) {
           // Navigator.of(context).pop();
-          if (result?.data?.regMpin!.isEmpty ?? true) {
-            pref.setString("reg_user", result?.data?.regUsername ?? "");
-            pref.setInt("reg_id", result!.data!.regId!);
+          if (result?.data?.regMpin?.isEmpty ?? true) {
+            print("below is result!.data");
+            print(jsonEncode(result!.data!));
+            pref.setString("reg_user", result.data?.regUsername ?? "");
+            pref.setInt("reg_id", result.data!.regId!);
             navigateAuthenticationProvider.previousIndex =
                 navigateAuthenticationProvider.selectedIndex;
-            navigateAuthenticationProvider.regId = result!.data!.regId!;
+            navigateAuthenticationProvider.regId = result.data!.regId!;
             navigateAuthenticationProvider.selectedIndex = 6;
           } else {
             pref.setString("reg_user", result?.data?.regUsername ?? "");
@@ -80,7 +84,7 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNew> {
     } catch (e) {
       print("inside view catch");
 
-      Navigator.of(context).pop();
+      Navigator.of(context).canPop();
       otpController.clear();
       showCustomAlertDialogFromHelper(
           context, "The provided OTP is invalid or has expired.");

@@ -15,6 +15,7 @@ import '../../global/services/auth_service.dart';
 import '../../global/services/socket_manager.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/error_dialog.dart';
+import '../../login/services/login_rest_api_service.dart';
 import '../../navigateAuthentication/screens/navigate_authentication_screen.dart';
 import '../../navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
@@ -456,7 +457,8 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
               Row(
                 children: [
                   Text(
-                    "New here? ",
+                    // "New here? ",
+                    "Different Account? ",
                     style: GoogleFonts.poppins(
                       fontSize: 14.5,
                       fontWeight: FontWeight.w500,
@@ -465,12 +467,21 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
 
                   InkWell(
                     onTap: () {
-                      navigateAuthenticationProvider.previousIndex =
-                          navigateAuthenticationProvider.selectedIndex;
-                      navigateAuthenticationProvider.selectedIndex = 0;
+                      // navigateAuthenticationProvider.previousIndex =
+                      //     navigateAuthenticationProvider.selectedIndex;
+                      // navigateAuthenticationProvider.selectedIndex = 0;
+                      SharedPreferences.getInstance()
+                          .then((value) async {
+                        LoginRestApiService().signOutGoogle();
+                        await value.remove("reg_id");
+                        await value.remove("reg_user");
+                        navigateAuthenticationProvider.selectedIndex = 1;
+
+                      });
                     },
                     child: Text(
-                      "Create your account",
+                      "Login",
+                      // "Create your account",
                       style: GoogleFonts.poppins(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w600,

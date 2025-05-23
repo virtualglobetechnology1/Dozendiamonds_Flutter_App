@@ -273,6 +273,7 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
           navigationProvider.previousSelectedIndex = 3;
           // return false;
         }),
+        canPop: false,
         child: SafeArea(
           child: Stack(
             children: [
@@ -623,6 +624,7 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
                   labelText: "",
                   maxLength: 14,
                   elevation: 0,
+                  maxLine: 1,
                   textInputFormatters: <TextInputFormatter>[
                     FilteringTextInputFormatter.allow(
                       RegExp(r'^[0-9,\.]+$'),

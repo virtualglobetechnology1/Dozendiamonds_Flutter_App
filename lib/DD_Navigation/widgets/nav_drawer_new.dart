@@ -619,12 +619,12 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                 Expanded(
                   child: Container(
 
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      mainAxisSize: MainAxisSize.max,
+                    child: Stack(
+                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      // mainAxisSize: MainAxisSize.max,
                       children: [
                         Container(
-                          height: MediaQuery.of(context).size.height * 0.55,
+                          // height: MediaQuery.of(context).size.height * 0.55,
                           child: ListView(
                             shrinkWrap: true,
                             children: [
@@ -1159,122 +1159,238 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                 ),
                               ),
 
+                              (appConfigProvider.appConfigData.data?.settingsEnableDrawer! ==
+                                  false)
+                                  ? Container()
+                                  : Padding(
+                                padding: const EdgeInsets.only(left: 20, right: 20.0),
+                                child: CustomContainer(
+                                  padding: 0,
+                                  margin: EdgeInsets.zero,
+                                  backgroundColor: Colors.transparent,
+                                  height: 50,
+                                  onTap: () {
+                                    Navigator.of(context).pop();
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (context) => const SettingPage(),
+                                      ),
+                                    );
+                                  },
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.settings,
+                                        color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0),
+                                        size: 16,
+                                      ),
+
+                                      SizedBox(
+                                        width: 10,
+                                      ),
+
+                                      Container(
+                                        width: screenWidth * 0.5,
+                                        child: Text(
+                                          "Settings",
+                                          style: GoogleFonts.poppins(
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 15,
+                                            color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                                          ),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              ),
+
+                              (appConfigProvider.appConfigData.data?.logoutEnableDrawer! ==
+                                  false)
+                                  ? Container()
+                                  : Padding(
+                                padding: const EdgeInsets.only(left: 20, right: 20.0),
+                                child: CustomContainer(
+                                  padding: 0,
+                                  margin: EdgeInsets.zero,
+                                  backgroundColor: Colors.transparent,
+                                  height: 50,
+                                  onTap: () {
+                                    showCustomAlertDialogFromHelper(
+                                        context, "Are you sure you want to logout", () {
+                                      SharedPreferences.getInstance()
+                                          .then((value) async {
+                                        LoginRestApiService().signOutGoogle();
+                                        await value.remove("reg_id");
+                                        await value.remove("reg_user");
+                                        Navigator.of(context).pop();
+                                        navigateAuthenticationProvider.selectedIndex =
+                                        1;
+
+                                        Navigator.pushAndRemoveUntil(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  NavigateAuthenticationScreen()),
+                                              (Route<dynamic> route) =>
+                                          false, // this removes all previous routes
+                                        );
+
+                                        // Navigator.of(context).pushRemove(
+                                        //     '/', (Route<dynamic> route) => false);
+                                      });
+                                    });
+                                  },
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.logout,
+                                        color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0),
+                                        size: 16,
+                                      ),
+
+                                      SizedBox(
+                                        width: 10,
+                                      ),
+
+                                      Container(
+                                        width: screenWidth * 0.5,
+                                        child: Text(
+                                          "Logout",
+                                          style: GoogleFonts.poppins(
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 15,
+                                            color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                                          ),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              )
+
                             ],
                           ),
                         ),
                     
-                        Column(
-                          children: [
-                            (appConfigProvider.appConfigData.data?.settingsEnableDrawer! ==
-                                false)
-                                ? Container()
-                                : Padding(
-                              padding: const EdgeInsets.only(left: 20, right: 20.0),
-                              child: CustomContainer(
-                                padding: 0,
-                                margin: EdgeInsets.zero,
-                                backgroundColor: Colors.transparent,
-                                height: 50,
-                                onTap: () {
-                                  Navigator.of(context).pop();
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute(
-                                      builder: (context) => const SettingPage(),
-                                    ),
-                                  );
-                                },
-                                child: Row(
-                                  children: [
-                                    Icon(
-                                      Icons.settings,
-                                      color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0),
-                                      size: 16,
-                                    ),
-                    
-                                    SizedBox(
-                                      width: 10,
-                                    ),
-                    
-                                    Container(
-                                      width: screenWidth * 0.5,
-                                      child: Text(
-                                        "Settings",
-                                        style: GoogleFonts.poppins(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 15,
-                                          color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
-                                        ),
-                                      ),
-                                    )
-                                  ],
-                                ),
-                              ),
-                            ),
-                    
-                            (appConfigProvider.appConfigData.data?.logoutEnableDrawer! ==
-                                false)
-                                ? Container()
-                                : Padding(
-                              padding: const EdgeInsets.only(left: 20, right: 20.0),
-                              child: CustomContainer(
-                                padding: 0,
-                                margin: EdgeInsets.zero,
-                                backgroundColor: Colors.transparent,
-                                height: 50,
-                                onTap: () {
-                                  showCustomAlertDialogFromHelper(
-                                      context, "Are you sure you want to logout", () {
-                                    SharedPreferences.getInstance()
-                                        .then((value) async {
-                                      LoginRestApiService().signOutGoogle();
-                                      await value.remove("reg_id");
-                                      await value.remove("reg_user");
+                        Positioned(
+                          bottom: 0,
+                          child: Container(
+                            color: value.defaultTheme ? Color(0xFFc9d9d9) : Color(0xFF141414),
+                            child: Column(
+                              children: [
+                                (appConfigProvider.appConfigData.data?.settingsEnableDrawer! ==
+                                    false)
+                                    ? Container()
+                                    : Padding(
+                                  padding: const EdgeInsets.only(left: 20, right: 20.0),
+                                  child: CustomContainer(
+                                    padding: 0,
+                                    margin: EdgeInsets.zero,
+                                    backgroundColor: Colors.transparent,
+                                    height: 50,
+                                    onTap: () {
                                       Navigator.of(context).pop();
-                                      navigateAuthenticationProvider.selectedIndex =
-                                      1;
-                    
-                                      Navigator.pushAndRemoveUntil(
-                                        context,
+                                      Navigator.of(context).push(
                                         MaterialPageRoute(
-                                            builder: (context) =>
-                                                NavigateAuthenticationScreen()),
-                                            (Route<dynamic> route) =>
-                                        false, // this removes all previous routes
-                                      );
-                    
-                                      // Navigator.of(context).pushRemove(
-                                      //     '/', (Route<dynamic> route) => false);
-                                    });
-                                  });
-                                },
-                                child: Row(
-                                  children: [
-                                    Icon(
-                                      Icons.logout,
-                                      color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0),
-                                      size: 16,
-                                    ),
-                    
-                                    SizedBox(
-                                      width: 10,
-                                    ),
-                    
-                                    Container(
-                                      width: screenWidth * 0.5,
-                                      child: Text(
-                                        "Logout",
-                                        style: GoogleFonts.poppins(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 15,
-                                          color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                                          builder: (context) => const SettingPage(),
                                         ),
-                                      ),
-                                    )
-                                  ],
+                                      );
+                                    },
+                                    child: Row(
+                                      children: [
+                                        Icon(
+                                          Icons.settings,
+                                          color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0),
+                                          size: 16,
+                                        ),
+
+                                        SizedBox(
+                                          width: 10,
+                                        ),
+
+                                        Container(
+                                          width: screenWidth * 0.5,
+                                          child: Text(
+                                            "Settings",
+                                            style: GoogleFonts.poppins(
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 15,
+                                              color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                                            ),
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            )
-                          ],
+
+                                (appConfigProvider.appConfigData.data?.logoutEnableDrawer! ==
+                                    false)
+                                    ? Container()
+                                    : Padding(
+                                  padding: const EdgeInsets.only(left: 20, right: 20.0),
+                                  child: CustomContainer(
+                                    padding: 0,
+                                    margin: EdgeInsets.zero,
+                                    backgroundColor: Colors.transparent,
+                                    height: 50,
+                                    onTap: () {
+                                      showCustomAlertDialogFromHelper(
+                                          context, "Are you sure you want to logout", () {
+                                        SharedPreferences.getInstance()
+                                            .then((value) async {
+                                          LoginRestApiService().signOutGoogle();
+                                          await value.remove("reg_id");
+                                          await value.remove("reg_user");
+                                          Navigator.of(context).pop();
+                                          navigateAuthenticationProvider.selectedIndex =
+                                          1;
+
+                                          Navigator.pushAndRemoveUntil(
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    NavigateAuthenticationScreen()),
+                                                (Route<dynamic> route) =>
+                                            false, // this removes all previous routes
+                                          );
+
+                                          // Navigator.of(context).pushRemove(
+                                          //     '/', (Route<dynamic> route) => false);
+                                        });
+                                      });
+                                    },
+                                    child: Row(
+                                      children: [
+                                        Icon(
+                                          Icons.logout,
+                                          color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0),
+                                          size: 16,
+                                        ),
+
+                                        SizedBox(
+                                          width: 10,
+                                        ),
+
+                                        Container(
+                                          width: screenWidth * 0.5,
+                                          child: Text(
+                                            "Logout",
+                                            style: GoogleFonts.poppins(
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 15,
+                                              color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                                            ),
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
                         ),
                       ],
                     ),

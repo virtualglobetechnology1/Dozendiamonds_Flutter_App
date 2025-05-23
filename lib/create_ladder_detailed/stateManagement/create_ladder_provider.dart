@@ -1038,18 +1038,20 @@ class CreateLadderProvider extends ChangeNotifier {
     switch (valueType) {
       case StockValueType.initialBuyQty:
         String unitsFormattedInitialBuyQty =
-            intToUnits(int.tryParse(value ?? "0") ?? 0);
+            intToUnits(int.tryParse(value!.split(".")[0]) ?? 0);
+        print("below is value");
+        print(value);
         _ladderCreationScreen2[index].clpInitialBuyQuantity!.value =
             TextEditingValue(
           text: unitsFormattedInitialBuyQty,
           selection: TextSelection.fromPosition(
             TextPosition(
-                offset: cursorOffset -
+                offset: (cursorOffset -
                     (_ladderCreationScreen2[_index]
                             .clpInitialBuyQuantity!
                             .text
                             .length -
-                        unitsFormattedInitialBuyQty.length)),
+                        unitsFormattedInitialBuyQty.length)).abs()),
           ),
         );
         break;
