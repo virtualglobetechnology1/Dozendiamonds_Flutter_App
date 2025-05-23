@@ -29,6 +29,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import '../../access_real_time_trading_otp/stateManagement/webinar_otp_provider.dart';
 import '../../authentication/stateManagement/authenticationProvider.dart';
@@ -70,7 +71,8 @@ import '../stateManagement/notification_provider.dart';
 
 ThemeManager themeManager = new ThemeManager();
 
-final GlobalKey<NavigatorState> globalNavigatorKey = GlobalKey<NavigatorState>();
+final GlobalKey<NavigatorState> globalNavigatorKey =
+    GlobalKey<NavigatorState>();
 
 class MyHttpOverrides extends HttpOverrides {
   @override
@@ -216,18 +218,19 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => WebinarOtpProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
-        return MaterialApp(
-          navigatorKey:  globalNavigatorKey,
+        return GetMaterialApp(
+          navigatorKey: globalNavigatorKey,
           builder: (context, child) {
             return Consumer<ThemeProvider>(
                 builder: (context, themeProviderProvider, _) {
-                return MediaQuery(
-                    data: MediaQuery.of(context)
-                        // .copyWith(textScaler: TextScaler.linear(0.9)),
-                        .copyWith(textScaler: TextScaler.linear(themeProviderProvider.textScaleFactor)),
-                    child: child!);
-              }
-            );
+              return MediaQuery(
+                  data: MediaQuery.of(context)
+                      // .copyWith(textScaler: TextScaler.linear(0.9)),
+                      .copyWith(
+                          textScaler: TextScaler.linear(
+                              themeProviderProvider.textScaleFactor)),
+                  child: child!);
+            });
           },
           debugShowCheckedModeBanner: false,
           title: 'Flutter LoginPage',

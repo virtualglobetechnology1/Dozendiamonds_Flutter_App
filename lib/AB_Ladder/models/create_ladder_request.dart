@@ -15,23 +15,25 @@ class CreateLadderRequest extends ApiRequestResponse {
   double? targetPriceMultiplier;
   bool? continueTradingAfterHittingTargetPrice = false;
   double? ladCashAssigned = 0;
+  double? estimatedExtraCashPerMonth = 0;
 
-  CreateLadderRequest(
-      {this.ladTickerId,
-      this.ladCashAllocated,
-      this.ladMinimumPrice,
-      this.ladInitialBuyQuantity,
-      this.ladDefaultBuySellQuantity,
-      this.ladTargetPrice,
-      this.ladNumOfStepsAbove,
-      this.ladNumOfStepsBelow,
-      this.ladCashNeeded,
-      this.ladInitialBuyPrice,
-      this.ladStepSize,
-      this.targetPriceMultiplier,
-        this.continueTradingAfterHittingTargetPrice,
-        this.ladCashAssigned,
-      });
+  CreateLadderRequest({
+    this.ladTickerId,
+    this.ladCashAllocated,
+    this.ladMinimumPrice,
+    this.ladInitialBuyQuantity,
+    this.ladDefaultBuySellQuantity,
+    this.ladTargetPrice,
+    this.ladNumOfStepsAbove,
+    this.ladNumOfStepsBelow,
+    this.ladCashNeeded,
+    this.ladInitialBuyPrice,
+    this.ladStepSize,
+    this.targetPriceMultiplier,
+    this.continueTradingAfterHittingTargetPrice,
+    this.ladCashAssigned,
+    this.estimatedExtraCashPerMonth,
+  });
 
   CreateLadderRequest fromJson(Map<String, dynamic> json) {
     ladTickerId = json['lad_ticker_id'];
@@ -46,8 +48,10 @@ class CreateLadderRequest extends ApiRequestResponse {
     ladInitialBuyPrice = json['lad_initial_buy_price'];
     ladStepSize = json['lad_step_size'];
     ladTargetPrice = json['lad_target_price_multiplier'];
-    continueTradingAfterHittingTargetPrice = json['continue_trading_after_hitting_target_price'];
+    continueTradingAfterHittingTargetPrice =
+        json['continue_trading_after_hitting_target_price'];
     ladCashAssigned = json['lad_cash_assigned'];
+    estimatedExtraCashPerMonth = json['estimated_extra_cash_per_month'];
     return this;
   }
 
@@ -65,8 +69,10 @@ class CreateLadderRequest extends ApiRequestResponse {
     data['lad_initial_buy_price'] = this.ladInitialBuyPrice;
     data['lad_step_size'] = this.ladStepSize;
     data['target_price_multiplier'] = this.targetPriceMultiplier;
-    data['continue_trading_after_hitting_target_price'] = this.continueTradingAfterHittingTargetPrice;
+    data['continue_trading_after_hitting_target_price'] =
+        this.continueTradingAfterHittingTargetPrice;
     data['lad_cash_assigned'] = this.ladCashAssigned;
+    data['estimated_extra_cash_per_month'] = this.estimatedExtraCashPerMonth;
     return data;
   }
 }

@@ -1068,15 +1068,15 @@ class _LadderTabState extends State<LadderTab> {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+            backgroundColor:
+                (themeProvider.defaultTheme) ? Colors.white : Colors.black,
             title: Text("Make Ladder Cash Empty"),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
-                    "Making the ladder cash empty will deallocated the funds from the ladder and the ladder will deactive"
-                ),
+                    "Making the ladder cash empty will deallocated the funds from the ladder and the ladder will deactive"),
                 Padding(
                   padding:
                       const EdgeInsets.only(top: 10, left: 20.0, right: 20.0),
@@ -1375,77 +1375,76 @@ class _LadderTabState extends State<LadderTab> {
 
   storeValueInLadderL1(BuildContext context, Ladder ladderData) {
     mergeLadderProvider.selectedLadderL1 = merge_ladder.Ladder(
-      ladId: ladderData.ladId ?? 0,
-      ladUserId: ladderData.ladUserId ?? 0,
-      ladDefinitionId: ladderData.ladDefinitionId,
-      ladPositionId: ladderData.ladPositionId,
-      ladTicker: ladderData.ladTicker,
-      ladName: ladderData.ladName,
-      ladStatus: (ladderData.ladStatus == FilterOption.active)
-          ? merge_ladder.FilterOption.active
-          : merge_ladder.FilterOption.inactive,
-      ladTickerId: ladderData.ladTickerId ?? 0,
-      ladExchange: ladderData.ladExchange,
-      ladTradingMode: ladderData.ladTradingMode,
-      ladCashAllocated: ladderData.ladCashAllocated.toString(),
-      ladCashGain: ladderData.ladCashGain.toString(),
-      ladCashLeft: ladderData.ladCashLeft.toString(),
-      ladLastTradePrice: ladderData.ladLastTradePrice,
-      ladLastTradeOrderPrice: ladderData.ladLastTradeOrderPrice,
-      ladMinimumPrice: ladderData.ladMinimumPrice.toString(),
-      ladExtraCashGenerated: ladderData.ladExtraCashGenerated.toString(),
-      ladExtraCashLeft: ladderData.ladExtraCashLeft.toString(),
-      ladRealizedProfit: ladderData.ladRealizedProfit.toString(),
-      ladInitialBuyQuantity: ladderData.ladInitialBuyQuantity,
-      ladDefaultBuySellQuantity: ladderData.ladDefaultBuySellQuantity,
-      ladTargetPrice: ladderData.ladTargetPrice.toString(),
-      ladNumOfStepsAbove: ladderData.ladNumOfStepsAbove,
-      ladNumOfStepsBelow: ladderData.ladNumOfStepsBelow,
-      ladCashNeeded: ladderData.ladCashNeeded.toString(),
-      ladInitialBuyPrice: ladderData.ladInitialBuyPrice.toString(),
-      ladCurrentQuantity: ladderData.ladCurrentQuantity,
-      ladInitialBuyExecuted: ladderData.ladInitialBuyExecuted,
-        ladCashAssigned: ladderData.ladCashAssigned
-    );
+        ladId: ladderData.ladId ?? 0,
+        ladUserId: ladderData.ladUserId ?? 0,
+        ladDefinitionId: ladderData.ladDefinitionId,
+        ladPositionId: ladderData.ladPositionId,
+        ladTicker: ladderData.ladTicker,
+        ladName: ladderData.ladName,
+        ladStatus: (ladderData.ladStatus == FilterOption.active)
+            ? merge_ladder.FilterOption.active
+            : merge_ladder.FilterOption.inactive,
+        ladTickerId: ladderData.ladTickerId ?? 0,
+        ladExchange: ladderData.ladExchange,
+        ladTradingMode: ladderData.ladTradingMode,
+        ladCashAllocated: ladderData.ladCashAllocated.toString(),
+        ladCashGain: ladderData.ladCashGain.toString(),
+        ladCashLeft: ladderData.ladCashLeft.toString(),
+        ladLastTradePrice: ladderData.ladLastTradePrice,
+        ladLastTradeOrderPrice: ladderData.ladLastTradeOrderPrice,
+        ladMinimumPrice: ladderData.ladMinimumPrice.toString(),
+        ladExtraCashGenerated: ladderData.ladExtraCashGenerated.toString(),
+        ladExtraCashLeft: ladderData.ladExtraCashLeft.toString(),
+        ladRealizedProfit: ladderData.ladRealizedProfit.toString(),
+        ladInitialBuyQuantity: ladderData.ladInitialBuyQuantity,
+        ladDefaultBuySellQuantity: ladderData.ladDefaultBuySellQuantity,
+        ladTargetPrice: ladderData.ladTargetPrice.toString(),
+        ladNumOfStepsAbove: ladderData.ladNumOfStepsAbove,
+        ladNumOfStepsBelow: ladderData.ladNumOfStepsBelow,
+        ladCashNeeded: ladderData.ladCashNeeded.toString(),
+        ladInitialBuyPrice: ladderData.ladInitialBuyPrice.toString(),
+        ladCurrentQuantity: ladderData.ladCurrentQuantity,
+        ladInitialBuyExecuted: ladderData.ladInitialBuyExecuted,
+        ladCashAssigned: ladderData.ladCashAssigned);
   }
 
   storeValueInLadderList(BuildContext context, List<Ladder> ladderDataList) {
     mergeLadderProvider.ladderList.clear();
     for (int i = 0; i < ladderDataList.length; i++) {
       mergeLadderProvider.ladderList.add(merge_ladder.Ladder(
-        ladId: ladderDataList[i].ladId ?? 0,
-        ladUserId: ladderDataList[i].ladUserId ?? 0,
-        ladDefinitionId: ladderDataList[i].ladDefinitionId,
-        ladPositionId: ladderDataList[i].ladPositionId,
-        ladTicker: ladderDataList[i].ladTicker,
-        ladName: ladderDataList[i].ladName,
-        ladStatus: (ladderDataList[i].ladStatus == FilterOption.active)
-            ? merge_ladder.FilterOption.active
-            : merge_ladder.FilterOption.inactive,
-        ladTickerId: ladderDataList[i].ladTickerId ?? 0,
-        ladExchange: ladderDataList[i].ladExchange,
-        ladTradingMode: ladderDataList[i].ladTradingMode,
-        ladCashAllocated: ladderDataList[i].ladCashAllocated.toString(),
-        ladCashGain: ladderDataList[i].ladCashGain.toString(),
-        ladCashLeft: ladderDataList[i].ladCashLeft.toString(),
-        ladLastTradePrice: ladderDataList[i].ladLastTradePrice,
-        ladLastTradeOrderPrice: ladderDataList[i].ladLastTradeOrderPrice,
-        ladMinimumPrice: ladderDataList[i].ladMinimumPrice.toString(),
-        ladExtraCashGenerated:
-            ladderDataList[i].ladExtraCashGenerated.toString(),
-        ladExtraCashLeft: ladderDataList[i].ladExtraCashLeft.toString(),
-        ladRealizedProfit: ladderDataList[i].ladRealizedProfit.toString(),
-        ladInitialBuyQuantity: ladderDataList[i].ladInitialBuyQuantity,
-        ladDefaultBuySellQuantity: ladderDataList[i].ladDefaultBuySellQuantity,
-        ladTargetPrice: ladderDataList[i].ladTargetPrice.toString(),
-        ladNumOfStepsAbove: ladderDataList[i].ladNumOfStepsAbove,
-        ladNumOfStepsBelow: ladderDataList[i].ladNumOfStepsBelow,
-        ladCashNeeded: ladderDataList[i].ladCashNeeded.toString(),
-        ladInitialBuyPrice: ladderDataList[i].ladInitialBuyPrice.toString(),
-        ladCurrentQuantity: ladderDataList[i].ladCurrentQuantity,
-        ladInitialBuyExecuted: ladderDataList[i].ladInitialBuyExecuted,
-          ladCashAssigned: ladderDataList[i].ladCashAssigned
-      ));
+          ladId: ladderDataList[i].ladId ?? 0,
+          ladUserId: ladderDataList[i].ladUserId ?? 0,
+          ladDefinitionId: ladderDataList[i].ladDefinitionId,
+          ladPositionId: ladderDataList[i].ladPositionId,
+          ladTicker: ladderDataList[i].ladTicker,
+          ladName: ladderDataList[i].ladName,
+          ladStatus: (ladderDataList[i].ladStatus == FilterOption.active)
+              ? merge_ladder.FilterOption.active
+              : merge_ladder.FilterOption.inactive,
+          ladTickerId: ladderDataList[i].ladTickerId ?? 0,
+          ladExchange: ladderDataList[i].ladExchange,
+          ladTradingMode: ladderDataList[i].ladTradingMode,
+          ladCashAllocated: ladderDataList[i].ladCashAllocated.toString(),
+          ladCashGain: ladderDataList[i].ladCashGain.toString(),
+          ladCashLeft: ladderDataList[i].ladCashLeft.toString(),
+          ladLastTradePrice: ladderDataList[i].ladLastTradePrice,
+          ladLastTradeOrderPrice: ladderDataList[i].ladLastTradeOrderPrice,
+          ladMinimumPrice: ladderDataList[i].ladMinimumPrice.toString(),
+          ladExtraCashGenerated:
+              ladderDataList[i].ladExtraCashGenerated.toString(),
+          ladExtraCashLeft: ladderDataList[i].ladExtraCashLeft.toString(),
+          ladRealizedProfit: ladderDataList[i].ladRealizedProfit.toString(),
+          ladInitialBuyQuantity: ladderDataList[i].ladInitialBuyQuantity,
+          ladDefaultBuySellQuantity:
+              ladderDataList[i].ladDefaultBuySellQuantity,
+          ladTargetPrice: ladderDataList[i].ladTargetPrice.toString(),
+          ladNumOfStepsAbove: ladderDataList[i].ladNumOfStepsAbove,
+          ladNumOfStepsBelow: ladderDataList[i].ladNumOfStepsBelow,
+          ladCashNeeded: ladderDataList[i].ladCashNeeded.toString(),
+          ladInitialBuyPrice: ladderDataList[i].ladInitialBuyPrice.toString(),
+          ladCurrentQuantity: ladderDataList[i].ladCurrentQuantity,
+          ladInitialBuyExecuted: ladderDataList[i].ladInitialBuyExecuted,
+          ladCashAssigned: ladderDataList[i].ladCashAssigned));
     }
   }
 
@@ -1654,12 +1653,11 @@ class _LadderTabState extends State<LadderTab> {
                                         "Exc. Orders",
                                         textAlign: TextAlign.center,
                                         maxLines: 1,
-                                        style: TextStyle(
-                                            color: Colors.white
-                                          // color: themeProvider.defaultTheme
-                                          //     ? Colors.blue
-                                          //     : Color(0xFF0099CC),
-                                        ),
+                                        style: TextStyle(color: Colors.white
+                                            // color: themeProvider.defaultTheme
+                                            //     ? Colors.blue
+                                            //     : Color(0xFF0099CC),
+                                            ),
                                       ),
                                     ),
                                   ),
@@ -1702,7 +1700,7 @@ class _LadderTabState extends State<LadderTab> {
                                                     "* An email containing a CSV document will be sent to the registered email ID.",
                                                     style: TextStyle(
                                                         color:
-                                                        Colors.greenAccent),
+                                                            Colors.greenAccent),
                                                   )
                                                 ],
                                               ),
@@ -1717,17 +1715,17 @@ class _LadderTabState extends State<LadderTab> {
                                                     child: ElevatedButton(
                                                       onPressed: () async {
                                                         Map<String, dynamic>
-                                                        data = {
+                                                            data = {
                                                           "lad_id": ladderData
-                                                              .ladId ??
+                                                                  .ladId ??
                                                               "",
                                                           "stock_name":
-                                                          stockData
-                                                              .stockName
+                                                              stockData
+                                                                  .stockName
                                                         };
                                                         LadderRestApiService()
                                                             .userLadderAllOrderDownloadCsv(
-                                                            data)
+                                                                data)
                                                             .then((value) {
                                                           Navigator.pop(
                                                               context);
@@ -1770,16 +1768,16 @@ class _LadderTabState extends State<LadderTab> {
                                             ],
                                             shape: RoundedRectangleBorder(
                                               borderRadius:
-                                              BorderRadius.circular(7),
+                                                  BorderRadius.circular(7),
                                               side: const BorderSide(
                                                 color: Colors.white,
                                                 width: 1,
                                               ),
                                             ),
                                             actionsAlignment:
-                                            MainAxisAlignment.center,
+                                                MainAxisAlignment.center,
                                             backgroundColor:
-                                            const Color(0xFF15181F),
+                                                const Color(0xFF15181F),
                                           );
                                         });
                                   },
@@ -1790,17 +1788,15 @@ class _LadderTabState extends State<LadderTab> {
                                         " All Orders ",
                                         textAlign: TextAlign.center,
                                         maxLines: 1,
-                                        style: TextStyle(
-                                          color: Colors.white
-                                          // color: themeProvider.defaultTheme
-                                          //     ? Colors.blue
-                                          //     : Color(0xFF0099CC),
-                                        ),
+                                        style: TextStyle(color: Colors.white
+                                            // color: themeProvider.defaultTheme
+                                            //     ? Colors.blue
+                                            //     : Color(0xFF0099CC),
+                                            ),
                                       ),
                                     ),
                                   ),
                                 ),
-
                                 InkWell(
                                   onTap: () {
                                     print("icon tapped");
@@ -2135,8 +2131,10 @@ class _LadderTabState extends State<LadderTab> {
                                   ),
                                 ),
                                 Text(
-                                  (ladderData.timeToRecoverLossesInYears! <= 0)
-                                      ?"NA":"${ladderData.timeToRecoverLossesInYears}",
+                                  (ladderData.timeToRecoverInvestmentInYears! <=
+                                          0)
+                                      ? "NA"
+                                      : "${ladderData.timeToRecoverInvestmentInYears}",
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: !value.defaultTheme
@@ -2164,8 +2162,9 @@ class _LadderTabState extends State<LadderTab> {
                                   ),
                                 ),
                                 Text(
-                                  (ladderData.timeToRecoverInvestmentInDays! <= 0)
-                                      ?"NA":"${ladderData.timeToRecoverInvestmentInDays}",
+                                  (ladderData.timeToRecoverLossesInDays! <= 0)
+                                      ? "NA"
+                                      : "${ladderData.timeToRecoverLossesInDays}",
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: !value.defaultTheme
@@ -2233,7 +2232,6 @@ class _LadderTabState extends State<LadderTab> {
                               ],
                             ),
                           ),
-
                           Container(
                             alignment: Alignment.topLeft,
                             child: Row(
@@ -2666,7 +2664,8 @@ class _LadderTabState extends State<LadderTab> {
     return Consumer<ThemeProvider>(builder: (context, value, child) {
       return Consumer<LadderProvider>(builder: (_, state, __) {
         return state.isLoading
-            ? buildLadderLoadingWidget(context, screenWidth) //Center(child: Text("N/A"))
+            ? buildLadderLoadingWidget(
+                context, screenWidth) //Center(child: Text("N/A"))
             : state.stockLadders.isEmpty
                 ? Center(
                     child: Text(
@@ -2809,129 +2808,89 @@ class _LadderTabState extends State<LadderTab> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     (themeProvider.defaultTheme)
-                        ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.6, 25)
-                        :ShimmerLoadingView.loadingContainer(
-                        screenWidth * 0.6, 25
-                    ),
-
+                        ? ShimmerLoadingView.loadingContainerDark(
+                            screenWidth * 0.6, 25)
+                        : ShimmerLoadingView.loadingContainer(
+                            screenWidth * 0.6, 25),
                     Row(
                       children: [
                         (themeProvider.defaultTheme)
-                            ?ShimmerLoadingView.loadingContainerDark(60, 25)
-                            :ShimmerLoadingView.loadingContainer(60, 25),
-
-                        SizedBox(
-                            width: 5
-                        ),
-
+                            ? ShimmerLoadingView.loadingContainerDark(60, 25)
+                            : ShimmerLoadingView.loadingContainer(60, 25),
+                        SizedBox(width: 5),
                         (themeProvider.defaultTheme)
-                            ?ShimmerLoadingView.loadingContainerDark(60, 25)
-                            :ShimmerLoadingView.loadingContainer(60, 25),
+                            ? ShimmerLoadingView.loadingContainerDark(60, 25)
+                            : ShimmerLoadingView.loadingContainer(60, 25),
                       ],
                     )
-
-
-
-
                   ],
                 ),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     (themeProvider.defaultTheme)
-                        ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.4, 25)
-                        :ShimmerLoadingView.loadingContainer(
-                        screenWidth * 0.4, 25
-                    ),
-
+                        ? ShimmerLoadingView.loadingContainerDark(
+                            screenWidth * 0.4, 25)
+                        : ShimmerLoadingView.loadingContainer(
+                            screenWidth * 0.4, 25),
                     Row(
                       children: [
                         (themeProvider.defaultTheme)
-                            ?ShimmerLoadingView.loadingContainerDark(40, 25)
-                            :ShimmerLoadingView.loadingContainer(40, 25),
-
-                        SizedBox(
-                            width: 5
-                        ),
-
+                            ? ShimmerLoadingView.loadingContainerDark(40, 25)
+                            : ShimmerLoadingView.loadingContainer(40, 25),
+                        SizedBox(width: 5),
                         (themeProvider.defaultTheme)
-                            ?ShimmerLoadingView.loadingContainerDark(60, 25)
-                            :ShimmerLoadingView.loadingContainer(60, 25),
+                            ? ShimmerLoadingView.loadingContainerDark(60, 25)
+                            : ShimmerLoadingView.loadingContainer(60, 25),
                       ],
                     )
-
-
-
-
                   ],
                 ),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     (themeProvider.defaultTheme)
-                        ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.3, 25)
-                        :ShimmerLoadingView.loadingContainer(
-                        screenWidth * 0.3, 25
-                    ),
-
+                        ? ShimmerLoadingView.loadingContainerDark(
+                            screenWidth * 0.3, 25)
+                        : ShimmerLoadingView.loadingContainer(
+                            screenWidth * 0.3, 25),
                     Row(
                       children: [
                         (themeProvider.defaultTheme)
-                            ?ShimmerLoadingView.loadingContainerDark(50, 25)
-                            :ShimmerLoadingView.loadingContainer(50, 25),
-
-                        SizedBox(
-                            width: 5
-                        ),
-
+                            ? ShimmerLoadingView.loadingContainerDark(50, 25)
+                            : ShimmerLoadingView.loadingContainer(50, 25),
+                        SizedBox(width: 5),
                         (themeProvider.defaultTheme)
-                            ?ShimmerLoadingView.loadingContainerDark(10, 25)
-                            :ShimmerLoadingView.loadingContainer(10, 25),
+                            ? ShimmerLoadingView.loadingContainerDark(10, 25)
+                            : ShimmerLoadingView.loadingContainer(10, 25),
                       ],
                     )
-
-
-
-
                   ],
                 ),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     (themeProvider.defaultTheme)
-                        ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.3, 25)
-                        :ShimmerLoadingView.loadingContainer(
-                        screenWidth * 0.3, 25
-                    ),
-
+                        ? ShimmerLoadingView.loadingContainerDark(
+                            screenWidth * 0.3, 25)
+                        : ShimmerLoadingView.loadingContainer(
+                            screenWidth * 0.3, 25),
                     Row(
                       children: [
                         (themeProvider.defaultTheme)
-                            ?ShimmerLoadingView.loadingContainerDark(50, 25)
-                            :ShimmerLoadingView.loadingContainer(50, 25),
-
-                        SizedBox(
-                            width: 5
-                        ),
-
+                            ? ShimmerLoadingView.loadingContainerDark(50, 25)
+                            : ShimmerLoadingView.loadingContainer(50, 25),
+                        SizedBox(width: 5),
                         (themeProvider.defaultTheme)
-                            ?ShimmerLoadingView.loadingContainerDark(50, 25)
-                            :ShimmerLoadingView.loadingContainer(50, 25),
+                            ? ShimmerLoadingView.loadingContainerDark(50, 25)
+                            : ShimmerLoadingView.loadingContainer(50, 25),
                       ],
                     )
-
-
-
-
                   ],
                 ),
               ],
             ),
           );
-        }
-    );
+        });
   }
 }

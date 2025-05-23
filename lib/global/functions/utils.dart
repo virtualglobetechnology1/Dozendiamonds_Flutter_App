@@ -1,8 +1,10 @@
 import 'dart:io';
 
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/global/widgets/loading_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -11,17 +13,18 @@ import '../../create_ladder_easy/widgets/custom_container.dart';
 import '../stateManagement/user_config_provider.dart';
 
 class Utility {
-
   Future<void> openAppStore(String appUrl) async {
     // const appPackageName = 'com.example.walldivine'; // Replace with your app's package name
-    const appPackageName = 'com.wallpaper.app.hd.4k'; // Replace with your app's package name
+    const appPackageName =
+        'com.wallpaper.app.hd.4k'; // Replace with your app's package name
     // final appStoreUrl = 'https://apps.apple.com/us/app/walldivine-4k-wallpapers/id6739001814';
     final appStoreUrl = appUrl;
 
     print("launching");
     print(appStoreUrl);
     if (await canLaunchUrl(Uri.parse(appStoreUrl))) {
-      await launchUrl(Uri.parse(appStoreUrl), mode: LaunchMode.externalApplication);
+      await launchUrl(Uri.parse(appStoreUrl),
+          mode: LaunchMode.externalApplication);
     } else {
       throw 'Could not launch $appStoreUrl';
     }
@@ -29,27 +32,28 @@ class Utility {
 
   Future<void> openPlayStore(String appUrl) async {
     // const appPackageName = 'com.example.walldivine'; // Replace with your app's package name
-    const appPackageName = 'com.wallpaper.app.hd4k'; // Replace with your app's package name
+    const appPackageName =
+        'com.wallpaper.app.hd4k'; // Replace with your app's package name
     // final playStoreUrl = 'https://play.google.com/store/apps/details?id=$appPackageName';
     final playStoreUrl = appUrl;
 
     if (await canLaunchUrl(Uri.parse(playStoreUrl))) {
-      await launchUrl(Uri.parse(playStoreUrl), mode: LaunchMode.externalApplication);
+      await launchUrl(Uri.parse(playStoreUrl),
+          mode: LaunchMode.externalApplication);
     } else {
       throw 'Could not launch $playStoreUrl';
     }
   }
 
-  Future<dynamic> showUpdate(BuildContext context, String isSkip, String updateUrl) {
+  Future<dynamic> showUpdate(
+      BuildContext context, String isSkip, String updateUrl) {
     return showDialog(
         barrierDismissible: false,
         context: context,
         builder: (BuildContext context) {
           return Dialog(
             shape: RoundedRectangleBorder(
-              side: BorderSide(
-                color: Colors.white
-              ),
+                side: BorderSide(color: Colors.white),
                 borderRadius: BorderRadius.circular(20.0)), //this right here
             child: Container(
               // height: 200,
@@ -96,7 +100,7 @@ class Utility {
                               onPressed: () {
                                 // InAppUpdate.performImmediateUpdate()
                                 //     .catchError((e) => showSnack(e.toString()));
-                                if(Platform.isIOS) {
+                                if (Platform.isIOS) {
                                   openAppStore(updateUrl);
                                 } else {
                                   openPlayStore(updateUrl);
@@ -116,8 +120,8 @@ class Utility {
                               // ),
                               child: Text('Update',
                                   style: TextStyle(color: Colors.white)
-                                // style: TextStyle(fontSize: 17)
-                              )),
+                                  // style: TextStyle(fontSize: 17)
+                                  )),
                           // child: CustomContainer(
                           //   height: 50,
                           //   onTap: () {
@@ -143,23 +147,23 @@ class Utility {
                         ),
                         (isSkip == "false")
                             ? Expanded(
-                          child: CustomContainer(
-                            height: 50,
-                            onTap: () {
-                              // InAppUpdate.performImmediateUpdate()
-                              //     .catchError((e) => showSnack(e.toString()));
-                              Navigator.pop(context);
-                            },
-                            child: Center(
-                              child: Text(
-                                "Skip",
-                                // "Skip",
-                                style: TextStyle(color: Colors.white),
-                              ),
-                            ),
-                            backgroundColor: Colors.black,
-                          ),
-                        )
+                                child: CustomContainer(
+                                  height: 50,
+                                  onTap: () {
+                                    // InAppUpdate.performImmediateUpdate()
+                                    //     .catchError((e) => showSnack(e.toString()));
+                                    Navigator.pop(context);
+                                  },
+                                  child: Center(
+                                    child: Text(
+                                      "Skip",
+                                      // "Skip",
+                                      style: TextStyle(color: Colors.white),
+                                    ),
+                                  ),
+                                  backgroundColor: Colors.black,
+                                ),
+                              )
                             : Container(),
                       ],
                     )
@@ -171,15 +175,26 @@ class Utility {
         });
   }
 
+  static void showLoadingDialog() {
+    Get.dialog(LoadingDialog(), barrierDismissible: false);
+  }
+
+  static void hideLoadingDialog() {
+    if (Get.isDialogOpen!) Get.back(closeOverlays: false);
+    ;
+  }
+
   Future<dynamic> showEnterBrokerOtpPopUp(BuildContext context) {
-    UserConfigProvider userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
+    UserConfigProvider userConfigProvider =
+        Provider.of<UserConfigProvider>(context, listen: false);
     return showDialog(
         barrierDismissible: false,
         context: context,
         builder: (BuildContext context) {
           double screenWidth = screenWidthRecognizer(context);
           return Dialog(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             child: Container(
               padding: const EdgeInsets.only(bottom: 5),
               width: screenWidth,
@@ -197,7 +212,6 @@ class Utility {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-
                       // Padding(
                       //   padding: const EdgeInsets.only(left: 8.0),
                       //   child: InkWell(
@@ -226,23 +240,17 @@ class Utility {
                         ),
                       ),
 
-                      SizedBox(
-                          width: 10
-                      ),
-
+                      SizedBox(width: 10),
                     ],
                   ),
                   Padding(
                     padding: const EdgeInsets.only(left: 10.0, right: 10),
-                    child: Column(
-                        mainAxisSize: MainAxisSize.min, children: [
-
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
                       Padding(
                         padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-
                             // Text(
                             //   "TOTP",
                             //   style: TextStyle(
@@ -282,11 +290,11 @@ class Utility {
                                     selectedFillColor: Colors.white,
                                     borderRadius: BorderRadius.circular(5),
                                   ),
-                                  animationDuration: const Duration(milliseconds: 300),
-                                  controller: userConfigProvider.brokerTotpController,
-                                  onCompleted: (v) async {
-
-                                  },
+                                  animationDuration:
+                                      const Duration(milliseconds: 300),
+                                  controller:
+                                      userConfigProvider.brokerTotpController,
+                                  onCompleted: (v) async {},
                                   onChanged: (value) {
                                     print(value);
                                   },
@@ -299,20 +307,19 @@ class Utility {
                                 (userConfigProvider.brokerTotpError == "")
                                     ? Container()
                                     : Text(userConfigProvider.brokerTotpError,
-                                    style: TextStyle(color: Colors.red))
+                                        style: TextStyle(color: Colors.red))
                               ],
                             ),
                           ],
                         ),
                       ),
-
                       SizedBox(
                         height: 10,
                       ),
-
                       ElevatedButton(
                         style: OutlinedButton.styleFrom(
-                          padding: EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 7, vertical: 5),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(5),
                           ),
@@ -321,15 +328,13 @@ class Utility {
                           ),
                         ),
                         onPressed: () async {
-                          if(userConfigProvider.brokerTotpController.text == "") {
+                          if (userConfigProvider.brokerTotpController.text ==
+                              "") {
                             // userConfigProvider.brokerTotp Error = "Enter Valid TOTP";
                           } else {
                             userConfigProvider.brokerTotpError = "";
                             userConfigProvider.submitBrokerTotp(context);
-
-
                           }
-
                         },
                         child: const Text(
                           'Submit',
@@ -339,7 +344,6 @@ class Utility {
                           ),
                         ),
                       ),
-
                       SizedBox(
                         height: 10,
                       )
@@ -352,28 +356,30 @@ class Utility {
         });
   }
 
-  double findBrokeragePerExeOrder(double orderSize, List<double> executedPrice){
-    try{
+  double findBrokeragePerExeOrder(
+      double orderSize, List<double> executedPrice) {
+    try {
       double totalCalculatedBrokerage = 0.0;
       double averageCalculatedBrokerage = 0.0;
 
-      for(int i=0; i<executedPrice.length; i++) {
+      for (int i = 0; i < executedPrice.length; i++) {
         double orderExecutionCost = orderSize * executedPrice[i];
-        double calculatedBrokerage = orderExecutionCost * 0.1/100;
-        if(calculatedBrokerage > 20){
+        double calculatedBrokerage = orderExecutionCost * 0.1 / 100;
+        if (calculatedBrokerage > 20) {
           calculatedBrokerage = 20.00;
-        }else if(calculatedBrokerage<2){
+        } else if (calculatedBrokerage < 2) {
           calculatedBrokerage = 2.0;
-        }else{
+        } else {
           calculatedBrokerage = calculatedBrokerage;
         }
-        totalCalculatedBrokerage = totalCalculatedBrokerage + calculatedBrokerage;
+        totalCalculatedBrokerage =
+            totalCalculatedBrokerage + calculatedBrokerage;
       }
 
       // averageCalculatedBrokerage = totalCalculatedBrokerage/executedPrice.length;
 
       return totalCalculatedBrokerage;
-    }catch(error){
+    } catch (error) {
       print("Error in the find Brokerage per exe order: ${error}");
       return 2.0;
       // throw error;

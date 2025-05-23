@@ -221,8 +221,9 @@ class LadderProvider extends ChangeNotifier {
                 ladExecutedOrders: j.ladExecutedOrders,
                 ladOpenOrders: j.ladOpenOrders,
                 // timeToRecoverInMonth: j.timeToRecoverInMonth ?? 0,
-                timeToRecoverLossesInYears: j.timeToRecoverLossesInYears ?? 0,
-                timeToRecoverInvestmentInDays: j.timeToRecoverInvestmentInDays ?? 0,
+                timeToRecoverLossesInDays: j.timeToRecoverLossesInDays ?? 0,
+                timeToRecoverInvestmentInYears:
+                    j.timeToRecoverInvestmentInYears ?? 0.0,
                 noOfTradesPerMonth: j.noOfTradesPerMonth ?? 0,
                 amountAlreadyRecovered: j.amountAlreadyRecovered ?? 0.0,
                 ladCashAssigned: j.ladCashAssigned ?? '0',

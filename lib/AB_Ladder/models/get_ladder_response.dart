@@ -96,8 +96,8 @@ class LadderData implements ApiRequestResponse {
   bool? noFollowup = false;
 
   // int? timeToRecoverInMonth = 0;
-  int? timeToRecoverInvestmentInDays = 0;
-  double? timeToRecoverLossesInYears = 0.0;
+  double? timeToRecoverInvestmentInYears = 0.0;
+  int? timeToRecoverLossesInDays = 0;
   int? noOfTradesPerMonth = 0;
   double? amountAlreadyRecovered = 0.0;
   int? ladExecutedOrders;
@@ -140,8 +140,8 @@ class LadderData implements ApiRequestResponse {
     this.ladReinvestExtraCash,
     this.noFollowup = false,
     // this.timeToRecoverInMonth = 0,
-    this.timeToRecoverInvestmentInDays = 0,
-    this.timeToRecoverLossesInYears = 0.0,
+    this.timeToRecoverInvestmentInYears = 0,
+    this.timeToRecoverLossesInDays = 0,
     this.noOfTradesPerMonth = 0,
     this.amountAlreadyRecovered = 0.0,
     this.ladExecutedOrders = 0,
@@ -199,12 +199,14 @@ class LadderData implements ApiRequestResponse {
     // timeToRecoverInMonth = json['time_to_recover_in_month'] != null
     //     ? json['time_to_recover_in_month']
     //     : 0;
-    timeToRecoverLossesInYears = json['time_to_recover_losses_in_years'] != null
-        ? double.parse(json['time_to_recover_losses_in_years'].toString())
-        : 0.0;
-    timeToRecoverInvestmentInDays = json['time_to_recover_investment_in_days'] != null
-        ? int.parse(json['time_to_recover_investment_in_days'].toString())
+    timeToRecoverLossesInDays = json['time_to_recover_losses_in_days'] != null
+        ? int.parse(json['time_to_recover_losses_in_days'].toString())
         : 0;
+    timeToRecoverInvestmentInYears =
+        json['time_to_recover_investment_in_years'] != null
+            ? double.parse(
+                json['time_to_recover_investment_in_years'].toString())
+            : 0.0;
 
     noOfTradesPerMonth = json['no_of_trades_per_month'] != null
         ? json['no_of_trades_per_month']
@@ -261,8 +263,9 @@ class LadderData implements ApiRequestResponse {
     data['lad_executed_orders'] = this.ladExecutedOrders;
 
     // data['time_to_recover_in_month'] = this.timeToRecoverInMonth;
-    data['time_to_recover_losses_in_years'] = this.timeToRecoverLossesInYears;
-    data['time_to_recover_investment_in_days'] = this.timeToRecoverInvestmentInDays;
+    data['time_to_recover_losses_in_days'] = this.timeToRecoverLossesInDays;
+    data['time_to_recover_investment_in_years'] =
+        this.timeToRecoverInvestmentInYears;
     data['no_of_trades_per_month'] = this.noOfTradesPerMonth;
     data['amount_already_recovered'] = this.amountAlreadyRecovered;
 

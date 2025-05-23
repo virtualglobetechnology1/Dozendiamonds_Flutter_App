@@ -4,6 +4,7 @@ import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
 import 'package:dozen_diamond/AB_Ladder/widgets/stockladder1_new.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/past_data_graphical_view/statemangement/past_data_provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../Settings/stateManagement/theme_provider.dart';
@@ -94,7 +95,6 @@ class ReviewLadderDialogNew extends StatefulWidget {
 }
 
 class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
-
   late TradeMainProvider tradeMainProvider;
   late ThemeProvider themeProvider;
   ScrollController _dialogBoxScrollController = ScrollController();
@@ -316,7 +316,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
         );
       }
       String? res =
-      await LadderRestApiService().deleteLadder(DeleteLadderRequest(
+          await LadderRestApiService().deleteLadder(DeleteLadderRequest(
         ladId: widget.ladderId,
       ));
       Fluttertoast.showToast(msg: res);
@@ -328,30 +328,43 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
   }
 
   Future<void> createLadderRequest() async {
+    Utility.showLoadingDialog();
     try {
+      double extraCash = await getExtraCashPerMonthOfAStock(
+          stockName: widget.stockName,
+          initialBuyPrice: double.tryParse(widget.initialPurchasePrice) ?? 0.0,
+          targetPrice: _targetPrice,
+          noOfStepsAbove: widget.numberOfStepsAbove,
+          noOfStepsBelow: widget.numberOfStepsBelow,
+          defaultBuySellQty: _defaultBuySellQty,
+          stepSize: _stepSize,
+          initialBuyQty: _initialBuyQty);
+      print("here is the extraCash that is sending ${extraCash}");
       CreateLadderResponse? res = await LadderRestApiService().createLadder(
         CreateLadderRequest(
-          ladTickerId: widget.tickerId,
-          ladDefaultBuySellQuantity: _defaultBuySellQty,
-          ladInitialBuyQuantity: _initialBuyQty,
-          ladInitialBuyPrice: double.tryParse(widget.initialPurchasePrice),
-          ladMinimumPrice: 0,
-          ladTargetPrice: _targetPrice,
-          ladCashAllocated: widget.allocatedCash,
-          ladCashNeeded: widget.cashNeeded,
-          ladNumOfStepsAbove: widget.numberOfStepsAbove,
-          ladNumOfStepsBelow: widget.numberOfStepsBelow,
-          ladStepSize: _stepSize,
-          targetPriceMultiplier: widget.ladTargetPriceMultiplier,
-          continueTradingAfterHittingTargetPrice:
-          _continueTradingAfterHittingTargetPrice,
-          ladCashAssigned: widget.assignedCash,
-        ),
+            ladTickerId: widget.tickerId,
+            ladDefaultBuySellQuantity: _defaultBuySellQty,
+            ladInitialBuyQuantity: _initialBuyQty,
+            ladInitialBuyPrice: double.tryParse(widget.initialPurchasePrice),
+            ladMinimumPrice: 0,
+            ladTargetPrice: _targetPrice,
+            ladCashAllocated: widget.allocatedCash,
+            ladCashNeeded: widget.cashNeeded,
+            ladNumOfStepsAbove: widget.numberOfStepsAbove,
+            ladNumOfStepsBelow: widget.numberOfStepsBelow,
+            ladStepSize: _stepSize,
+            targetPriceMultiplier: widget.ladTargetPriceMultiplier,
+            continueTradingAfterHittingTargetPrice:
+                _continueTradingAfterHittingTargetPrice,
+            ladCashAssigned: widget.assignedCash,
+            estimatedExtraCashPerMonth: extraCash),
       );
+      Utility.hideLoadingDialog();
       Navigator.of(context).pop("ladderCreated");
 
       Fluttertoast.showToast(msg: res!.message!);
     } on HttpApiException catch (err) {
+      Utility.hideLoadingDialog();
       print("error in the createLadder function $err");
       showDialog(
         context: context,
@@ -359,6 +372,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
           return errorDialog(err.errorTitle);
         },
       ).then((onValue) {
+        Utility.hideLoadingDialog();
         if (onValue == 'ladderCreated') {
           Navigator.of(context).pop("ladderCreated");
         }
@@ -441,8 +455,8 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
             width: double.infinity,
             decoration: BoxDecoration(
               color: (themeProvider.defaultTheme)
-                  ?Color(0XFFF5F5F5)
-                  :Colors.black,
+                  ? Color(0XFFF5F5F5)
+                  : Colors.black,
               borderRadius: BorderRadius.circular(
                 20,
               ),
@@ -457,8 +471,8 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   msg,
                   style: TextStyle(
                     color: (themeProvider.defaultTheme)
-                        ?Colors.black
-                        :Colors.white,
+                        ? Colors.black
+                        : Colors.white,
                   ),
                 ),
                 const SizedBox(
@@ -482,8 +496,8 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                         "Yes",
                         style: TextStyle(
                           color: (themeProvider.defaultTheme)
-                              ?Colors.black
-                              :Colors.white,
+                              ? Colors.black
+                              : Colors.white,
                         ),
                       ),
                     ),
@@ -531,15 +545,14 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
             width: double.infinity,
             decoration: BoxDecoration(
               color: (themeProvider.defaultTheme)
-                  ?Color(0XFFF5F5F5)
-                  :Colors.black,
+                  ? Color(0XFFF5F5F5)
+                  : Colors.black,
               borderRadius: BorderRadius.circular(
                 20,
               ),
               border: Border.all(
-                color: (themeProvider.defaultTheme)
-                    ?Colors.black
-                    :Colors.white,
+                color:
+                    (themeProvider.defaultTheme) ? Colors.black : Colors.white,
               ),
             ),
             child: Column(
@@ -549,8 +562,8 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   msg,
                   style: TextStyle(
                     color: (themeProvider.defaultTheme)
-                        ?Colors.black
-                        :Colors.white,
+                        ? Colors.black
+                        : Colors.white,
                   ),
                 ),
                 const SizedBox(
@@ -568,8 +581,8 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                         "Save",
                         style: TextStyle(
                           color: (themeProvider.defaultTheme)
-                              ?Colors.black
-                              :Colors.white,
+                              ? Colors.black
+                              : Colors.white,
                         ),
                       ),
                     ),
@@ -613,11 +626,9 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-
                 SizedBox(
                   height: 12,
                 ),
-
                 Padding(
                   padding: const EdgeInsets.only(left: 16, right: 16.0),
                   child: Row(
@@ -634,43 +645,33 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                     ],
                   ),
                 ),
-
                 SizedBox(
                   height: 20,
                 ),
-
                 buildTabularAndGraphicalTabViewSection(context, screenWidth),
-
                 SizedBox(
                   height: 20,
                 ),
-
                 buildStockDetails(context, screenWidth),
-
                 SizedBox(
                   height: 20,
                 ),
-
                 (graphicalModeEnable)
-                    ?(!_symbolDataAvailable)
-                    ?buildNoGraphicalDataFound(context, screenWidth)
-                    :buildGraphicalViewSection(context, screenWidth)
-                    :buildTabularViewSection(context, screenWidth),
-
+                    ? (!_symbolDataAvailable)
+                        ? buildNoGraphicalDataFound(context, screenWidth)
+                        : buildGraphicalViewSection(context, screenWidth)
+                    : buildTabularViewSection(context, screenWidth),
                 SizedBox(
                   height: 20,
                 ),
-
                 (widget.inTradePage)
-                    ?Container()
-                    :buildBottomButtonSection(context, screenWidth),
-
+                    ? Container()
+                    : buildBottomButtonSection(context, screenWidth),
                 (widget.inTradePage)
-                    ?Container()
-                    :SizedBox(
-                  height: 20,
-                ),
-
+                    ? Container()
+                    : SizedBox(
+                        height: 20,
+                      ),
               ],
             ),
           ),
@@ -679,7 +680,8 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
     );
   }
 
-  Widget buildTabularAndGraphicalTabViewSection(BuildContext context, double screenWidth) {
+  Widget buildTabularAndGraphicalTabViewSection(
+      BuildContext context, double screenWidth) {
     return Padding(
       padding: const EdgeInsets.only(left: 8, right: 8.0),
       child: Row(
@@ -692,21 +694,18 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                     _ladderLinesValueBelowCP.isNotEmpty) {
                   setState(() {
                     graphicalModeEnable = false;
-                    Future.delayed(
-                        const Duration(milliseconds: 100))
+                    Future.delayed(const Duration(milliseconds: 100))
                         .then((value) => setState(() {}));
                   });
                 } else {
-                  Fluttertoast.showToast(
-                      msg: "Please update ladder!");
+                  Fluttertoast.showToast(msg: "Please update ladder!");
                 }
               },
               paddingEdge: EdgeInsets.zero,
               margin: EdgeInsets.zero,
               padding: 0,
-              backgroundColor: (graphicalModeEnable)
-                  ?Color(0xff1d1d1f)
-                  :Color(0xff1a94f2),
+              backgroundColor:
+                  (graphicalModeEnable) ? Color(0xff1d1d1f) : Color(0xff1a94f2),
               child: Center(
                 child: Padding(
                   padding: const EdgeInsets.only(top: 8, bottom: 8.0),
@@ -716,15 +715,14 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                       color: (graphicalModeEnable)
-                          ?Color(0xffa2b0bc)
-                          :Color(0xfff0f0f0),
+                          ? Color(0xffa2b0bc)
+                          : Color(0xfff0f0f0),
                     ),
                   ),
                 ),
               ),
             ),
           ),
-
           Expanded(
             flex: 1,
             child: CustomContainer(
@@ -733,21 +731,18 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                     _ladderLinesValueBelowCP.isNotEmpty) {
                   setState(() {
                     graphicalModeEnable = true;
-                    Future.delayed(
-                        const Duration(milliseconds: 100))
+                    Future.delayed(const Duration(milliseconds: 100))
                         .then((value) => setState(() {}));
                   });
                 } else {
-                  Fluttertoast.showToast(
-                      msg: "Please update ladder!");
+                  Fluttertoast.showToast(msg: "Please update ladder!");
                 }
               },
               paddingEdge: EdgeInsets.zero,
               margin: EdgeInsets.zero,
               padding: 0,
-              backgroundColor: (graphicalModeEnable)
-                  ?Color(0xff1a94f2)
-                  :Color(0xff1d1d1f),
+              backgroundColor:
+                  (graphicalModeEnable) ? Color(0xff1a94f2) : Color(0xff1d1d1f),
               child: Center(
                 child: Padding(
                   padding: const EdgeInsets.only(top: 8, bottom: 8.0),
@@ -757,8 +752,8 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                       color: (graphicalModeEnable)
-                          ?Color(0xfff0f0f0)
-                          :Color(0xffa2b0bc),
+                          ? Color(0xfff0f0f0)
+                          : Color(0xffa2b0bc),
                     ),
                   ),
                 ),
@@ -786,9 +781,8 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   color: Color(0xfff0f0f0),
                 ),
               ),
-
               Text(
-                  widget.stockName,
+                widget.stockName,
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w400,
                   fontSize: 14,
@@ -797,11 +791,9 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
               )
             ],
           ),
-
           SizedBox(
             height: 12,
           ),
-
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -813,7 +805,6 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   color: Color(0xfff0f0f0),
                 ),
               ),
-
               Text(
                 numToComma(double.tryParse(widget.currentStockPrice)),
                 style: GoogleFonts.poppins(
@@ -833,11 +824,9 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
     return Column(
       children: [
         buildTabularViewTableSection(context, screenWidth),
-
         SizedBox(
           height: 20,
         ),
-
         buildTabularViewLadderDetailsSection(context, screenWidth),
       ],
     );
@@ -848,7 +837,6 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
     return IntrinsicHeight(
       key: key,
       child: Row(children: [
-
         Flexible(
           child: Container(
             height: double.infinity,
@@ -860,7 +848,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                 topLeft: Radius.circular(10),
               ),
               border: Border.all(
-                color: Color(0xff2c2c31),
+                  color: Color(0xff2c2c31),
                   // color: (themeProvider.defaultTheme)
                   //     ?Colors.black:Colors.white,
                   width: 1),
@@ -876,12 +864,11 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
               text1,
               textAlign: TextAlign.center,
               style: GoogleFonts.poppins(
-                color: Color(0xfff0f0f0),
+                  color: Color(0xfff0f0f0),
                   // color: (themeProvider.defaultTheme)
                   //     ?Colors.green:Colors.greenAccent,
                   fontSize: 14,
-                fontWeight: FontWeight.w700
-              ),
+                  fontWeight: FontWeight.w700),
             ),
           ),
         ),
@@ -914,8 +901,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
               style: GoogleFonts.poppins(
                   color: Color(0xfff0f0f0),
                   fontSize: 14,
-                  fontWeight: FontWeight.w700
-              ),
+                  fontWeight: FontWeight.w700),
               // style: TextStyle(
               //     color: (themeProvider.defaultTheme)
               //         ?Colors.green:Colors.greenAccent,
@@ -952,20 +938,19 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
               style: GoogleFonts.poppins(
                   color: Color(0xfff0f0f0),
                   fontSize: 14,
-                  fontWeight: FontWeight.w700
-              ),
+                  fontWeight: FontWeight.w700),
               // style: TextStyle(
               //     color: (themeProvider.defaultTheme)
               //         ?Colors.green:Colors.greenAccent, fontSize: 15),
             ),
           ),
         ),
-
       ]),
     );
   }
 
-  Widget buildTabularViewTableSection(BuildContext context, double screenWidth) {
+  Widget buildTabularViewTableSection(
+      BuildContext context, double screenWidth) {
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16.0),
       child: Column(
@@ -996,232 +981,208 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
     );
   }
 
-  Widget buildTabularViewLadderDetailsSection(BuildContext context, double screenWidth) {
+  Widget buildTabularViewLadderDetailsSection(
+      BuildContext context, double screenWidth) {
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16.0),
-      child: Consumer<BuySellProvider>(
-          builder: (_, stateProvider, __) {
-          return Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    TranslationKeys.targetPrice,
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
+      child: Consumer<BuySellProvider>(builder: (_, stateProvider, __) {
+        return Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  TranslationKeys.targetPrice,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
                   ),
-
-                  Text(
-                    "${amountToInrFormat(context, _targetPrice)}",
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
-                  )
-                ],
-              ),
-
-              SizedBox(
-                height: 8,
-              ),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    TranslationKeys.initialPurchasePrice,
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
+                ),
+                Text(
+                  "${amountToInrFormat(context, _targetPrice)}",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
                   ),
-
-                  Text(
-                    "${amountToInrFormat(context, _initialBuyPrice)}",
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
-                  )
-                ],
-              ),
-
-              SizedBox(
-                height: 8,
-              ),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    TranslationKeys.initialBuyQuantity,
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  TranslationKeys.initialPurchasePrice,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
                   ),
-
-                  Text(
-                    "${intToUnits(_initialBuyQty)}",
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
-                  )
-                ],
-              ),
-
-              SizedBox(
-                height: 8,
-              ),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    TranslationKeys.orderSize,
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
+                ),
+                Text(
+                  "${amountToInrFormat(context, _initialBuyPrice)}",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
                   ),
-
-                  Text(
-                    "${stateProvider.sharesBoughtSoldPerTrade}",
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
-                  )
-                ],
-              ),
-
-              SizedBox(
-                height: 8,
-              ),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    TranslationKeys.stepSize,
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  TranslationKeys.initialBuyQuantity,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
                   ),
-
-                  Text(
-                    "${amountToInrFormat(context, _stepSize)}",
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
-                  )
-                ],
-              ),
-
-              SizedBox(
-                height: 8,
-              ),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    TranslationKeys.initialPurchasePrice,
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
+                ),
+                Text(
+                  "${intToUnits(_initialBuyQty)}",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
                   ),
-
-                  Text(
-                    "${amountToInrFormat(context, _initialBuyPrice)}",
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
-                  )
-                ],
-              ),
-
-              SizedBox(
-                height: 8,
-              ),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    TranslationKeys.cashNeeded,
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  TranslationKeys.orderSize,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
                   ),
-
-                  Text(
-                    "${widget.cashNeeded.toString()}",
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
-                  )
-                ],
-              ),
-
-              SizedBox(
-                height: 8,
-              ),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    TranslationKeys.allocatedCash,
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
+                ),
+                Text(
+                  "${stateProvider.sharesBoughtSoldPerTrade}",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
                   ),
-
-                  Text(
-                    "${amountToInrFormat(context, widget.actualCashAllocated)}",
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14,
-                      color: Color(0xfff0f0f0),
-                    ),
-                  )
-                ],
-              ),
-
-              SizedBox(
-                height: 8,
-              ),
-            ],
-          );
-        }
-      ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  TranslationKeys.stepSize,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                ),
+                Text(
+                  "${amountToInrFormat(context, _stepSize)}",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  TranslationKeys.initialPurchasePrice,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                ),
+                Text(
+                  "${amountToInrFormat(context, _initialBuyPrice)}",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  TranslationKeys.cashNeeded,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                ),
+                Text(
+                  "${widget.cashNeeded.toString()}",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  TranslationKeys.allocatedCash,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                ),
+                Text(
+                  "${amountToInrFormat(context, widget.actualCashAllocated)}",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+          ],
+        );
+      }),
     );
   }
 
@@ -1229,17 +1190,16 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
     return Column(
       children: [
         buildGraphicalViewGraphSection(context, screenWidth),
-
         SizedBox(
           height: 20,
         ),
-
         buildGraphicalViewLadderDetailSection(context, screenWidth)
       ],
     );
   }
 
-  Widget buildGraphicalViewGraphSection(BuildContext context, double screenWidth) {
+  Widget buildGraphicalViewGraphSection(
+      BuildContext context, double screenWidth) {
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16.0),
       child: Visibility(
@@ -1249,13 +1209,15 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
           height: MediaQuery.of(context).size.height * 0.35,
           child: Theme(
             data: (themeProvider.defaultTheme)
-                ?ThemeData.light():ThemeData.dark(),
+                ? ThemeData.light()
+                : ThemeData.dark(),
             child: LineChartSample4(
               ladderLineValuesAboveCp: _ladderLinesValueAboveCP,
               ladderLineValuesBelowCp: _ladderLinesValueBelowCP,
               stockName: widget.stockName,
               firstPurchasePrice: _initialBuyPrice,
-              currentStockPrice: double.tryParse(widget.currentStockPrice) ?? 0.0,
+              currentStockPrice:
+                  double.tryParse(widget.currentStockPrice) ?? 0.0,
               stepSize: _stepSize,
               defaultBuySellQty: _defaultBuySellQty,
               initialBuyQty: _initialBuyQty,
@@ -1266,334 +1228,304 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
     );
   }
 
-  Widget buildGraphicalViewLadderDetailSection(BuildContext context, double screenWidth) {
+  Widget buildGraphicalViewLadderDetailSection(
+      BuildContext context, double screenWidth) {
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16.0),
-      child: Consumer<BuySellProvider>(
-          builder: (_, stateProvider, __) {
-            return Column(
+      child: Consumer<BuySellProvider>(builder: (_, stateProvider, __) {
+        return Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      TranslationKeys.simulationDuration,
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    ),
-
-                    Text(
-                      "${stateProvider.simulationDuration}",
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    )
-                  ],
+                Text(
+                  TranslationKeys.simulationDuration,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
                 ),
-
-                SizedBox(
-                  height: 8,
-                ),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      TranslationKeys.orderSize,
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    ),
-
-                    Text(
-                      "${stateProvider.sharesBoughtSoldPerTrade}",
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    )
-                  ],
-                ),
-
-                SizedBox(
-                  height: 8,
-                ),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      TranslationKeys.ordersBuySell,
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    ),
-
-                    Text(
-                      "${stateProvider.buyInSimulation} / ${stateProvider.sellInSimulation}",
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    )
-                  ],
-                ),
-
-                SizedBox(
-                  height: 8,
-                ),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      TranslationKeys.stocksSold,
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    ),
-
-                    Text(
-                      (stateProvider.buyInSimulation > stateProvider.sellInSimulation) ? "Stocks bought" : "Stocks sold",
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    )
-                  ],
-                ),
-
-                SizedBox(
-                  height: 8,
-                ),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      TranslationKeys.tradesCashGain,
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    ),
-
-                    Text(
-                      amountToInrFormat(
-                          context, stateProvider.simulationTradesCashGain) ??
-                          "N/A",
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    )
-                  ],
-                ),
-
-                SizedBox(
-                  height: 8,
-                ),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      (stateProvider.buyInSimulation > stateProvider.sellInSimulation)
-                          ? TranslationKeys.averageBuyPrice
-                          : TranslationKeys.averageSellPrice,
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    ),
-
-                    Text(
-                      stateProvider.netShareQty != 0
-                          ? amountToInrFormat(
-                          context,
-                          -stateProvider.simulationTradesCashGain /
-                              stateProvider.netShareQty) ??
-                          "N/A"
-                          : "0",
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    )
-                  ],
-                ),
-
-                SizedBox(
-                  height: 8,
-                ),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      TranslationKeys.extraCashPerOrder,
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    ),
-
-                    Text(
-                      "${amountToInrFormat(context, stateProvider.extraCashInSimulation)} (${amountToInrFormat(context, (_defaultBuySellQty * _stepSize) / 2)})",
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    )
-                  ],
-                ),
-
-                SizedBox(
-                  height: 8,
-                ),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Estimated total brokerage",
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    ),
-
-                    Text(
-                      "${amountToInrFormat(context, _buySellProvider!.totalBrokerage)}",
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    )
-                  ],
-                ),
-
-                SizedBox(
-                  height: 8,
-                ),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Estimated Brokerage per exec order",
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    ),
-
-                    Text(
-                      "${amountToInrFormat(context, _buySellProvider!.averageBrokerage)}",
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 14,
-                        color: Color(0xfff0f0f0),
-                      ),
-                    )
-                  ],
-                ),
-
-                SizedBox(
-                  height: 8,
-                ),
+                Text(
+                  "${stateProvider.simulationDuration}",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                )
               ],
-            );
-          }
-      ),
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  TranslationKeys.orderSize,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                ),
+                Text(
+                  "${stateProvider.sharesBoughtSoldPerTrade}",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  TranslationKeys.ordersBuySell,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                ),
+                Text(
+                  "${stateProvider.buyInSimulation} / ${stateProvider.sellInSimulation}",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  TranslationKeys.stocksSold,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                ),
+                Text(
+                  (stateProvider.buyInSimulation >
+                          stateProvider.sellInSimulation)
+                      ? "Stocks bought"
+                      : "Stocks sold",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  TranslationKeys.tradesCashGain,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                ),
+                Text(
+                  amountToInrFormat(
+                          context, stateProvider.simulationTradesCashGain) ??
+                      "N/A",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  (stateProvider.buyInSimulation >
+                          stateProvider.sellInSimulation)
+                      ? TranslationKeys.averageBuyPrice
+                      : TranslationKeys.averageSellPrice,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                ),
+                Text(
+                  stateProvider.netShareQty != 0
+                      ? amountToInrFormat(
+                              context,
+                              -stateProvider.simulationTradesCashGain /
+                                  stateProvider.netShareQty) ??
+                          "N/A"
+                      : "0",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  TranslationKeys.extraCashPerOrder,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                ),
+                Text(
+                  "${amountToInrFormat(context, stateProvider.extraCashInSimulation)} (${amountToInrFormat(context, (_defaultBuySellQty * _stepSize) / 2)})",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "Estimated total brokerage",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                ),
+                Text(
+                  "${amountToInrFormat(context, _buySellProvider!.totalBrokerage)}",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "Estimated Brokerage per exec order",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                ),
+                Text(
+                  "${amountToInrFormat(context, _buySellProvider!.averageBrokerage)}",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Color(0xfff0f0f0),
+                  ),
+                )
+              ],
+            ),
+            SizedBox(
+              height: 8,
+            ),
+          ],
+        );
+      }),
     );
   }
 
   Widget buildBottomButtonSection(BuildContext context, double screenWidth) {
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-
-          CustomContainer(
-            padding: 0,
-            paddingEdge: EdgeInsets.zero,
-            margin: EdgeInsets.zero,
-            borderRadius: 12,
-            backgroundColor: Colors.transparent, //Color(0xfff0f0f0),
-            onTap: () async {
-
-              _updateLadder(useDefaultBuySellQty: true);
-
-            },
-            child: Padding(
-              padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
-              child: Text(
+      child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+        CustomContainer(
+          padding: 0,
+          paddingEdge: EdgeInsets.zero,
+          margin: EdgeInsets.zero,
+          borderRadius: 12,
+          backgroundColor: Colors.transparent, //Color(0xfff0f0f0),
+          onTap: () async {
+            _updateLadder(useDefaultBuySellQty: true);
+          },
+          child: Padding(
+            padding:
+                const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
+            child: Text(
                 // TranslationKeys.createLadder,
-                  TranslationKeys.updateLadder,
-                  style: GoogleFonts.poppins(
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w500,
-                    color: Color(0xfff0f0f0),
-                  )
-              ),
-            ),
+                TranslationKeys.updateLadder,
+                style: GoogleFonts.poppins(
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xfff0f0f0),
+                )),
           ),
-
-          CustomContainer(
-            padding: 0,
-            paddingEdge: EdgeInsets.zero,
-            margin: EdgeInsets.zero,
-            borderRadius: 12,
-            backgroundColor: Color(0xfff0f0f0),
-            onTap: () async {
-              showDialog(
-                context: context,
-                builder: (context) {
-                  return continueTradingAfterTargetDialog(
-                      "Do you want continue trading after ladder hit the target price");
-                },
-              );
-            },
-            child: Padding(
-              padding: const EdgeInsets.only(left: 15, right: 15, top: 8, bottom: 8.0),
-              child: Text(
+        ),
+        CustomContainer(
+          padding: 0,
+          paddingEdge: EdgeInsets.zero,
+          margin: EdgeInsets.zero,
+          borderRadius: 12,
+          backgroundColor: Color(0xfff0f0f0),
+          onTap: () async {
+            showDialog(
+              context: context,
+              builder: (context) {
+                return continueTradingAfterTargetDialog(
+                    "Do you want continue trading after ladder hit the target price");
+              },
+            );
+          },
+          child: Padding(
+            padding:
+                const EdgeInsets.only(left: 15, right: 15, top: 8, bottom: 8.0),
+            child: Text(
                 // TranslationKeys.createLadder,
-                  TranslationKeys.saveLadder,
-                  style: GoogleFonts.poppins(
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w500,
-                    color: Color(0xff000000),
-                  )
-              ),
-            ),
+                TranslationKeys.saveLadder,
+                style: GoogleFonts.poppins(
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xff000000),
+                )),
           ),
-        ]
-      ),
+        ),
+      ]),
     );
   }
 
@@ -1609,7 +1541,6 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
             "lib/global/assets/images/graph_image.png",
             height: 100,
           ),
-
           Text(
             TranslationKeys.graphUnavailable,
             style: GoogleFonts.poppins(
@@ -1618,7 +1549,6 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
               color: Color(0xfff0f0f0),
             ),
           ),
-
           Text(
             TranslationKeys.weCouldntFindHistoricalDataForThisStock,
             style: GoogleFonts.poppins(

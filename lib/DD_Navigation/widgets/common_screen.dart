@@ -221,59 +221,55 @@ class _CommonScreenState extends State<CommonScreen> {
 
       tradeMainProvider =
           Provider.of<TradeMainProvider>(context, listen: false);
-      depositoriesVerificationProvider =
-          Provider.of<DepositoriesVerificationProvider>(context, listen: false);
-      tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
-      depositoriesVerificationProvider
-          .getDepositoriesVerificationStatus()
-          .then((onValue) {
-        // if(Platform.isIOS || Platform.isAndroid) {
-        //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
-        //   appConfigProvider.handleAppUpdate(context);
-        // }
+      // depositoriesVerificationProvider =
+      //     Provider.of<DepositoriesVerificationProvider>(context, listen: false);
+      // tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
+      // depositoriesVerificationProvider
+      //     .getDepositoriesVerificationStatus()
+      //     .then((onValue) {
+      //   // if(Platform.isIOS || Platform.isAndroid) {
+      //   //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+      //   //   appConfigProvider.handleAppUpdate(context);
+      //   // }
 
+      //   if (depositoriesVerificationProvider.depositoriesVerificationStatus !=
+      //       "authorized") {
+      //     tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
 
-
-        if (depositoriesVerificationProvider.depositoriesVerificationStatus !=
-            "authorized") {
-          tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
-
-          if (tradeMainProvider.tradingOptions ==
-              TradingOptions.tradingWithRealCash) {
-            showDialog(
-                context: context,
-                builder: (ctx) => NotAuthorizedDialog(),
-                // builder: (ctx) => InProgressDialog(),
-                barrierDismissible: false);
-          }
-        }
-      });
+      //     if (tradeMainProvider.tradingOptions ==
+      //         TradingOptions.tradingWithRealCash) {
+      //       showDialog(
+      //           context: context,
+      //           builder: (ctx) => NotAuthorizedDialog(),
+      //           // builder: (ctx) => InProgressDialog(),
+      //           barrierDismissible: false);
+      //     }
+      //   }
+      // });
 
       print("came here in common screen initstate");
 
-      final userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
+      final userConfigProvider =
+          Provider.of<UserConfigProvider>(context, listen: false);
       userConfigProvider.getUserConfigData().then((onValue) {
-
-
-        if(tradeMainProvider.tradingOptions ==
+        if (tradeMainProvider.tradingOptions ==
             TradingOptions.tradingWithRealCash) {
-          if(userConfigProvider.userConfigData.brokerExpired ?? false) {
+          if (userConfigProvider.userConfigData.brokerExpired ?? false) {
             Utility().showEnterBrokerOtpPopUp(context);
           }
         }
-      });;
+      });
+      ;
 
-      final profileProvider = Provider.of<ProfileProvider>(context, listen: false);
+      final profileProvider =
+          Provider.of<ProfileProvider>(context, listen: false);
       profileProvider.getProfileData();
 
       if (kIsWeb) {
         notificationProvider =
             Provider.of<NotificationProvider>(context, listen: false);
       }
-
-
     });
-
   }
 
   checkIfSuperUser() async {
