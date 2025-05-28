@@ -300,7 +300,8 @@ class _LoginPageNewState extends State<LoginPageNew> {
                         if (widget.forgotMpin) ...[
                           const FittedBox(
                             child: Text(
-                              "Please enter your Credential\nfor resetting your Mpin.",
+                              "Please verify your credentials before \nresetting your MPin",
+                              // "Please enter your Credential\nfor resetting your Mpin.",
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.white, //Colors.lightBlueAccent,

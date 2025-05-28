@@ -4,6 +4,7 @@ import 'package:dozen_diamond/ZL_Register/models/mobile_number_codes_model.dart'
 import 'package:dozen_diamond/global/functions/helper.dart';
 import 'package:dozen_diamond/localization/stringConstants.dart';
 import 'package:dozen_diamond/login/models/login_user_request.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -232,6 +233,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
       BuildContext context, double screenWidth) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
           child: Column(
@@ -600,13 +602,23 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
             controller: confirmpasswordController,
             autovalidateMode: AutovalidateMode.onUserInteraction,
             elevation: 0,
+            isPasswordField: true,
+            maxLine: 1,
             margin: EdgeInsets.zero,
             // borderColor: Color(0xff2c2c31),
             focusedBorderColor: const Color(0xff5cbbff),
             borderRadius: 8,
             labelText: '',
             validator: (value4) {
-              if (value4!.isEmpty) {
+              if (confirmpasswordController.text !=
+                  passwordController.text) {
+                rePasswordFieldError = "Password Mismatch";
+                showRePasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (value4!.isEmpty) {
                 rePasswordFieldError = "* Required";
                 showRePasswordFieldError = true;
                 WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
@@ -662,7 +674,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                 return null;
               } else if (confirmpasswordController.text !=
                   passwordController.text) {
-                rePasswordFieldError = "Password Missmatch";
+                rePasswordFieldError = "Password Mismatch";
                 showRePasswordFieldError = true;
                 WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
                   setState(() {});
@@ -802,41 +814,64 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
               text: TextSpan(
                 children: [
                   TextSpan(
+
                     text: strings.termsAndConditions,
                     style: strings.aboveFieldText,
                   ),
-                  WidgetSpan(
-                    child: InkWell(
-                      onTap: () async {
-                        // Handle terms of use click
+                  TextSpan(
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () async {
+                        // Handle the tap event
                         final Uri url = Uri.parse("https://dozendiamonds.com/terms-of-use/");
                         await launchUrl(url, mode: LaunchMode.externalApplication);
                       },
-                      child: Text(
-                        strings.termsOfUse,
-                        style: strings.linkTextWithUnderline,
-                      ),
-                    ),
+                    text: strings.termsOfUse,
+                    style: strings.linkTextWithUnderline,
                   ),
+                  // WidgetSpan(
+                  //   alignment: PlaceholderAlignment.bottom,
+                  //   child: InkWell(
+                  //     onTap: () async {
+                  //       // Handle terms of use click
+                  //       final Uri url = Uri.parse("https://dozendiamonds.com/terms-of-use/");
+                  //       await launchUrl(url, mode: LaunchMode.externalApplication);
+                  //     },
+                  //     child: Text(
+                  //       strings.termsOfUse,
+                  //       style: strings.linkTextWithUnderline,
+                  //     ),
+                  //   ),
+                  // ),
                   TextSpan(
                     text: ' ${strings.and} ',
                     style: strings.aboveFieldText.copyWith(
                       color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                     ),
                   ),
-                  WidgetSpan(
-                    child: InkWell(
-                      onTap: () async {
-                        // Handle privacy policy click
+                  TextSpan(
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () async {
+                        // Handle the tap event
                         final Uri url = Uri.parse("https://dozendiamonds.com/privacy-policy/");
                         await launchUrl(url, mode: LaunchMode.externalApplication);
                       },
-                      child: Text(
-                        strings.privacyPolicy,
-                        style: strings.linkTextWithUnderline,
-                      ),
-                    ),
+                    text: strings.privacyPolicy,
+                    style: strings.linkTextWithUnderline,
                   ),
+                  // WidgetSpan(
+                  //   alignment: PlaceholderAlignment.bottom,
+                  //   child: InkWell(
+                  //     onTap: () async {
+                  //       // Handle privacy policy click
+                  //       final Uri url = Uri.parse("https://dozendiamonds.com/privacy-policy/");
+                  //       await launchUrl(url, mode: LaunchMode.externalApplication);
+                  //     },
+                  //     child: Text(
+                  //       strings.privacyPolicy,
+                  //       style: strings.linkTextWithUnderline,
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
             ),

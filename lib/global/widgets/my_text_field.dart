@@ -215,6 +215,7 @@ class _MyTextFieldState extends State<MyTextField> {
                           horizontal: 10.0, vertical: 10.0),
                       child: DropdownButtonHideUnderline(
                         child: DropdownButton<MobileNumberCodeModel>(
+                          dropdownColor: Colors.black,
                           value: this.widget.selectedCountryCode,
                           items: mobileNumberCodes
                               .map((MobileNumberCodeModel model) {

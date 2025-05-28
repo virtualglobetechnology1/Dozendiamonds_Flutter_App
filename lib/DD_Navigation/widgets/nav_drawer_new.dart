@@ -829,7 +829,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                       Container(
                                         width: screenWidth * 0.5,
                                         child: Text(
-                                          "Trade",
+                                          "Analytics",
                                           style: GoogleFonts.poppins(
                                             fontWeight: FontWeight.w400,
                                             fontSize: 15,
