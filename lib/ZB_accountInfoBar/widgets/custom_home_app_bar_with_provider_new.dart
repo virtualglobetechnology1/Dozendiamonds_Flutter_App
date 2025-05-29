@@ -98,95 +98,98 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Expanded(
-          child: ListView(
-            shrinkWrap: true,
-            // crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-          
-          
-              Container(
-                height: 45,
-                width: screenWidth,
-                child: AppBar(
-                  backgroundColor: Color(0xFF0066C0), // Color(0xff2C2C31),
-                  leading: (widget.backButton)?IconButton(
-                    onPressed: widget.isForPop
-                        ? () {
-                      Navigator.pop(context);
-                    }
-                        : () {
-                      widget.backIndex == -1
-                          ? navigationProvider.selectedIndex--
-                          : navigationProvider.selectedIndex =
-                          widget.backIndex;
-                    },
-                    icon: Icon(
-                      Icons.arrow_back_ios,
-                      color: (themeProvider.defaultTheme)
-                          ? Colors.white
-                          : Colors.white,
-                    ),
-                  ):InkWell(
-                    onTap: () {
-                      widget.leadingAction!();
-                      // _key.currentState!.openDrawer();
-                    },
-                    child: Icon(
-                      Icons.menu,
-                      color: Colors.white,
-                    ),
-                  ),
-                  centerTitle: true,
-                  title: InkWell(
-                    onTap: () {
-                      setState(() {
-                        isNAVExpanded = !isNAVExpanded;
-                      });
-          
-                    },
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          "NAV ${amountToInrFormat(context, netAssetValue)}",
-                          style: GoogleFonts.poppins(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 15,
-                              color: Colors.white
-                          ),
-                        ),
-          
-                        Icon(
-                            (isNAVExpanded)?Icons.keyboard_arrow_up:Icons.keyboard_arrow_down,
-                            color: Colors.white, //Colors.white.withOpacity(0.6)
-                        ),
-          
-                        SizedBox(
-                          width: 20,
-                        )
-                      ],
-                    ),
-                  ),
-                  actions: [
-                    // Icon(
-                    //   Icons.lightbulb_outline,
-                    //   color: Colors.white,
-                    // ),
-          
-                    SizedBox(
-                      width: 10,
-                    ),
-                  ],
-          
-                ),
-              ),
-          
-              Container(
+        Container(
+          width: screenWidth,
+          child: Expanded(
+            child: ListView(
+              shrinkWrap: true,
+              // crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+
+
+                Container(
+                  height: 45,
                   width: screenWidth,
-                  child: buildExpandedSection()
-              ),
-            ],
+                  child: AppBar(
+                    backgroundColor: Color(0xFF0066C0), // Color(0xff2C2C31),
+                    leading: (widget.backButton)?IconButton(
+                      onPressed: widget.isForPop
+                          ? () {
+                        Navigator.pop(context);
+                      }
+                          : () {
+                        widget.backIndex == -1
+                            ? navigationProvider.selectedIndex--
+                            : navigationProvider.selectedIndex =
+                            widget.backIndex;
+                      },
+                      icon: Icon(
+                        Icons.arrow_back_ios,
+                        color: (themeProvider.defaultTheme)
+                            ? Colors.white
+                            : Colors.white,
+                      ),
+                    ):InkWell(
+                      onTap: () {
+                        widget.leadingAction!();
+                        // _key.currentState!.openDrawer();
+                      },
+                      child: Icon(
+                        Icons.menu,
+                        color: Colors.white,
+                      ),
+                    ),
+                    centerTitle: true,
+                    title: InkWell(
+                      onTap: () {
+                        setState(() {
+                          isNAVExpanded = !isNAVExpanded;
+                        });
+
+                      },
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            "NAV ${amountToInrFormat(context, netAssetValue)}",
+                            style: GoogleFonts.poppins(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 15,
+                                color: Colors.white
+                            ),
+                          ),
+
+                          Icon(
+                              (isNAVExpanded)?Icons.keyboard_arrow_up:Icons.keyboard_arrow_down,
+                              color: Colors.white, //Colors.white.withOpacity(0.6)
+                          ),
+
+                          SizedBox(
+                            width: 20,
+                          )
+                        ],
+                      ),
+                    ),
+                    actions: [
+                      // Icon(
+                      //   Icons.lightbulb_outline,
+                      //   color: Colors.white,
+                      // ),
+
+                      SizedBox(
+                        width: 10,
+                      ),
+                    ],
+
+                  ),
+                ),
+
+                Container(
+                    width: screenWidth,
+                    child: buildExpandedSection()
+                ),
+              ],
+            ),
           ),
         ),
       ],
