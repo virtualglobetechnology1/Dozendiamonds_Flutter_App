@@ -684,19 +684,13 @@ class _MainPageState extends State<MainPage>
                                                     Colors.black)
                                                 : MaterialStatePropertyAll(
                                                     Colors.grey)),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text("Start Trading",
-                                            textAlign: TextAlign.center,
-                                            style: TextStyle(
-                                                color:
-                                                    (themeProvider.defaultTheme)
-                                                        ? Colors.white
-                                                        : Colors.white)),
-                                      ],
-                                    ),
+                                    child: Text("Start Trading",
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                            color:
+                                                (themeProvider.defaultTheme)
+                                                    ? Colors.white
+                                                    : Colors.white)),
                                   ),
                                 ),
                               ),
@@ -1235,12 +1229,12 @@ class _MainPageState extends State<MainPage>
                           ))),
                 ),
               SizedBox(
-                width: 60,
+                width: 50,
               ),
               _tradeMainProvider!.selectedTickerForSimulation.ticker !=
                       "Select ticker"
                   ? Container(
-                      width: screenWidthRecognizer(context) * 0.18,
+                      width: screenWidthRecognizer(context) * 0.15,
                       child: Text(
                           "${((tradeMainState.ladCurrentPrice - tradeMainState.firstLadderInitialBuyPrice) / tradeMainState.ladStepSize).toStringAsFixed(2)} / ${(tradeMainState.ladCurrentPrice - tradeMainState.firstLadderInitialBuyPrice).toStringAsFixed(2)}"),
                     )

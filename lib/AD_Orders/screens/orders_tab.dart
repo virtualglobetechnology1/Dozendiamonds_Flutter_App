@@ -509,7 +509,7 @@ class _OrdersTabState extends State<OrdersTab> {
                                   InfoAlertDialog().showInfoAlertDialog(
                                     context,
                                     "Warning",
-                                    "Partial Sell at this price is not possible as the current price is higher than the last trade executed price.",
+                                    "Partial Buy at this price is not possible as the current price is higher than the last trade executed price.",
                                   );
                                 }
                               } else {

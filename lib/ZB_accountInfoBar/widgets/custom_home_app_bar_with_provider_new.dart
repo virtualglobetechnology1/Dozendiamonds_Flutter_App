@@ -98,13 +98,14 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Expanded(
+        Container(
+          width: screenWidth,
           child: ListView(
             shrinkWrap: true,
             // crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-          
-          
+
+
               Container(
                 height: 45,
                 width: screenWidth,
@@ -143,7 +144,7 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
                       setState(() {
                         isNAVExpanded = !isNAVExpanded;
                       });
-          
+
                     },
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -156,12 +157,12 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
                               color: Colors.white
                           ),
                         ),
-          
+
                         Icon(
                             (isNAVExpanded)?Icons.keyboard_arrow_up:Icons.keyboard_arrow_down,
                             color: Colors.white, //Colors.white.withOpacity(0.6)
                         ),
-          
+
                         SizedBox(
                           width: 20,
                         )
@@ -173,15 +174,15 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
                     //   Icons.lightbulb_outline,
                     //   color: Colors.white,
                     // ),
-          
+
                     SizedBox(
                       width: 10,
                     ),
                   ],
-          
+
                 ),
               ),
-          
+
               Container(
                   width: screenWidth,
                   child: buildExpandedSection()
