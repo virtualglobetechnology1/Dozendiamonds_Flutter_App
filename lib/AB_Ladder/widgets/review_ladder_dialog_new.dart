@@ -1475,28 +1475,28 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16.0),
       child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-        CustomContainer(
-          padding: 0,
-          paddingEdge: EdgeInsets.zero,
-          margin: EdgeInsets.zero,
-          borderRadius: 12,
-          backgroundColor: Colors.transparent, //Color(0xfff0f0f0),
-          onTap: () async {
-            _updateLadder(useDefaultBuySellQty: true);
-          },
-          child: Padding(
-            padding:
-                const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
-            child: Text(
-                // TranslationKeys.createLadder,
-                TranslationKeys.updateLadder,
-                style: GoogleFonts.poppins(
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.w500,
-                  color: Color(0xfff0f0f0),
-                )),
-          ),
-        ),
+        // CustomContainer(
+        //   padding: 0,
+        //   paddingEdge: EdgeInsets.zero,
+        //   margin: EdgeInsets.zero,
+        //   borderRadius: 12,
+        //   backgroundColor: Colors.transparent, //Color(0xfff0f0f0),
+        //   onTap: () async {
+        //     _updateLadder(useDefaultBuySellQty: true);
+        //   },
+        //   child: Padding(
+        //     padding:
+        //         const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
+        //     child: Text(
+        //         // TranslationKeys.createLadder,
+        //         TranslationKeys.updateLadder,
+        //         style: GoogleFonts.poppins(
+        //           fontSize: 14.5,
+        //           fontWeight: FontWeight.w500,
+        //           color: Color(0xfff0f0f0),
+        //         )),
+        //   ),
+        // ),
         CustomContainer(
           padding: 0,
           paddingEdge: EdgeInsets.zero,

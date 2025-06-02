@@ -399,12 +399,18 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
 
 
                             },
-                            child: const Text(
-                              'Save Details',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Color(0xFFffffff),
-                              ),
+                            child: (angleOneBrokersProvider.buttonLoading)
+                                ?Padding(
+                                  padding: const EdgeInsets.only(left: 12, right: 12, bottom: 8, top: 8.0),
+                                  child: CircularProgressIndicator(
+                                    color: Colors.white,
+                                  ),
+                                ):Text(
+                                  'Save Details',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: Color(0xFFffffff),
+                                  ),
                             ),
                           ),
                         ],

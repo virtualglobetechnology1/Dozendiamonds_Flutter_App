@@ -57,8 +57,19 @@ class AngleOneBrokersProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool _buttonLoading = false;
+
+  bool get buttonLoading => _buttonLoading;
+
+  set buttonLoading(bool value) {
+    _buttonLoading = value;
+    notifyListeners();
+  }
+
   Future<bool> doAngleOneLogin() async {
     try {
+      buttonLoading = true;
+      print("before calling angle one login");
       Map<String, dynamic> request = {
         "client_code": angleOneClientCodeTextController.text,
         "password": angleOnePasswordTextController.text,
@@ -66,18 +77,25 @@ class AngleOneBrokersProvider extends ChangeNotifier {
         "totp": angleOneTotpKeyTextController.text,
       };
 
+      print("before calling angle one login");
+
       AngleOneLoginResponse? res =
           await AngleOneRestApiService().doAngleOneLogin(request);
 
+      print("after calling angle one login");
+
       if (res.message!.toLowerCase() == "success") {
+        buttonLoading = false;
         Fluttertoast.showToast(msg: res.message ?? "");
         return true;
       } else {
+        buttonLoading = false;
         return false;
       }
 
       return false;
     } on HttpApiException catch (err) {
+      buttonLoading = false;
       print(err.errorSuggestion);
       print(err.errorTitle);
       print(err.errorCode);

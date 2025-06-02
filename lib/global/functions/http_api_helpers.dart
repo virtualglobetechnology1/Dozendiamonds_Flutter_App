@@ -75,16 +75,22 @@ bool httpStatusChecker(Response response) {
 
             print("inside 400 error code");
 
-            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                ErrorMessageBottomSheet(
-                  status: "400",
-                  errorTitle: errTitle,
-                  errorDescription: errSuggestion,
-                  request: response.request?.toString(),
-                ),
-                getx.Get.context ?? globalNavigatorKey.currentContext!,
-                height: 300
-            );
+            if(response.request!.toString().contains("login") && response.body.toString().contains("User's email address is not verified.")) {
+
+            } else {
+              CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                  ErrorMessageBottomSheet(
+                    status: "400",
+                    errorTitle: errTitle,
+                    errorDescription: errSuggestion,
+                    request: response.request?.toString(),
+                  ),
+                  getx.Get.context ?? globalNavigatorKey.currentContext!,
+                  height: 300
+              );
+            }
+
+
             throw HttpApiException(
                 errorCode: 400,
                 errorTitle: errTitle,
@@ -287,6 +293,44 @@ bool httpStatusChecker(Response response) {
             CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
                 ErrorMessageBottomSheet(
                   status: "500",
+                  errorTitle: errTitle,
+                  errorDescription: errSuggestion,
+                  request: response.request?.toString(),
+                ),
+                getx.Get.context ?? globalNavigatorKey.currentContext!,
+                height: 300
+            );
+            throw HttpApiException(
+                errorCode: 500,
+                errorTitle: errTitle,
+                errorSuggestion: errSuggestion);
+          } on HttpApiException catch (e) {
+            throw e;
+          } on FormatException {
+            throw HttpApiException(errorCode: 500);
+          }
+        }
+      case 504:
+        {
+          print("inside case 500");
+          try {
+            Map<String, dynamic> apiResponse = jsonDecode(response.body);
+            String errTitle = fiveHundredTitle;
+            String errSuggestion = fiveHundredSuggestion;
+            if (apiResponse.containsKey('error')) {
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('description')) {
+                errTitle = apiResponse['error']['description'];
+              }
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('suggestion')) {
+                errSuggestion = apiResponse['error']['suggestion'];
+              }
+            }
+
+            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                ErrorMessageBottomSheet(
+                  status: "504",
                   errorTitle: errTitle,
                   errorDescription: errSuggestion,
                   request: response.request?.toString(),

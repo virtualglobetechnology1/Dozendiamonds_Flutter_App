@@ -99,6 +99,9 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
       customHomeAppBarProvider =
           Provider.of<CustomHomeAppBarProvider>(context, listen: false);
       customHomeAppBarProvider.callInitialApi();
+
+      TradeMainProvider tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+      tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
     });
   }
 
