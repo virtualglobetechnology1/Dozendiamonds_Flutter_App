@@ -150,7 +150,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                             ),
         
                             SizedBox(
-                              height: 20,
+                              height: 15,
                             ),
         
                             Padding(
@@ -158,28 +158,28 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                               child: ProgressBar(),
                             ),
         
-                            SizedBox(height: 20),
+                            SizedBox(height: 10),
 
                             buildBackButtonSection(context, screenWidth),
 
-                            SizedBox(height: 20),
+                            SizedBox(height: 10),
 
                             buildTopValuesSection(context, screenWidth),
 
                             SizedBox(
-                              height: 15,
+                              height: 10,
                             ),
 
                             buildTopBoxValuesSection(context, screenWidth),
 
                             SizedBox(
-                              height: 20,
+                              height: 10,
                             ),
 
                             buildConfigurationsSection(context, screenWidth),
 
                             SizedBox(
-                              height: 15,
+                              height: 10
                             ),
 
                             // stepSizeWarning(context, screenWidth),
@@ -492,7 +492,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
         padding: 0,
         margin: EdgeInsets.zero,
         child: Padding(
-          padding: const EdgeInsets.only(top: 9, bottom: 9, right: 10, left: 10.0),
+          padding: const EdgeInsets.only(top: 6, bottom: 6, right: 10, left: 10.0),
           child: Column(
             children: [
               Row(
@@ -585,7 +585,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
               ),
 
               SizedBox(
-                height: 12,
+                height: 5,
               ),
 
               Row(
@@ -678,7 +678,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
               ),
 
               SizedBox(
-                height: 12,
+                height: 5,
               ),
 
               Row(
@@ -771,7 +771,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
               ),
 
               SizedBox(
-                height: 12,
+                height: 5,
               ),
 
               Row(
@@ -923,12 +923,12 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
           child: recommendedParameters(),
         ),
 
-        SizedBox(height: 15),
+        SizedBox(height: 10),
 
         buildStepsAboveSection(context, screenWidth),
 
         SizedBox(
-          height: 12,
+          height: 8,
         ),
 
         buildStepSizeSection(context, screenWidth),
@@ -1062,7 +1062,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
           ),
 
           SizedBox(
-            height: 10,
+            height: 5,
           ),
 
           Padding(
@@ -1314,7 +1314,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
           ),
 
           SizedBox(
-            height: 10,
+            height: 5,
           ),
 
           Padding(
@@ -1453,7 +1453,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
 
   Widget stepSizeWarning(BuildContext context, double screenWidth) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+      margin: EdgeInsets.symmetric(horizontal: 16, vertical: 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

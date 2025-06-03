@@ -116,7 +116,7 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
                             ),
 
                             SizedBox(
-                              height: 20,
+                              height: 15,
                             ),
 
                             Padding(
@@ -124,23 +124,23 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
                               child: ProgressBar(),
                             ),
 
-                            SizedBox(height: 20),
+                            SizedBox(height: 10),
 
                             buildBackButtonSection(context, screenWidth),
 
-                            SizedBox(height: 20,),
+                            SizedBox(height: 10,),
 
                             buildTopInitialBuyPriceCard(context, screenWidth),
 
-                            SizedBox(height: 20,),
+                            SizedBox(height: 10,),
 
                             buildConfigurationSection(context, screenWidth),
 
-                            SizedBox(height: 20,),
+                            SizedBox(height: 10,),
 
                             initialBuyQtyWarning(context, screenWidth),
 
-                            SizedBox(height: 20,),
+                            SizedBox(height: 10,),
 
                           ],
                         ),
@@ -279,7 +279,7 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
           children: [
 
             SizedBox(
-              height: 15,
+              height: 10,
             ),
 
             Padding(
@@ -309,12 +309,12 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
             ),
 
             Padding(
-              padding: const EdgeInsets.only(left: 6, right: 6, top: 8, bottom: 8.0),
+              padding: const EdgeInsets.only(left: 6, right: 6, top: 6, bottom: 6.0),
               child: CustomContainer(
                 backgroundColor: (themeProvider.defaultTheme)?Color(0xffBEDAF0):Color(0xff1b1b1b),
                 borderRadius: 10,
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 9, bottom: 9, right: 10, left: 10.0),
+                  padding: const EdgeInsets.only(top: 6, bottom: 6, right: 10, left: 10.0),
                   child: Column(
                     children: [
                       Row(
@@ -406,9 +406,9 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
                         ],
                       ),
 
-                      SizedBox(
-                        height: 12,
-                      ),
+                      // SizedBox(
+                      //   height: 12,
+                      // ),
 
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -499,9 +499,9 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
                         ],
                       ),
 
-                      SizedBox(
-                        height: 12,
-                      ),
+                      // SizedBox(
+                      //   height: 12,
+                      // ),
 
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -951,7 +951,7 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
         ),
 
         SizedBox(
-          height: 12,
+          height: 8,
         ),
 
         buildBuyQuantitySection(context, screenWidth),
