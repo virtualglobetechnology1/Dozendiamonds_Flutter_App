@@ -2156,7 +2156,7 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   bool checkforBrokerkerage() {
-    int orderSize = int.parse(buySellQtyController.text);
+    int orderSize = int.parse(buySellQtyController.text.replaceAll(",", ""));
     double stepSize = calculatedStepSize;
     double currentPrice = initialBuyPrice;
 
