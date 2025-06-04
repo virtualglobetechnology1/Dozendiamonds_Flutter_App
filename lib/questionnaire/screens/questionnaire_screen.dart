@@ -480,10 +480,27 @@ class _QuestionnaireScreenState extends State<QuestionnaireScreen> {
                   Icons.clear,
                   size: 100,
                   color: Colors.red,
-                ):Icon(
-                  Icons.check_circle,
-                  size: 100,
-                  color: Color(0xff1a94f2),
+                ):Column(
+                  children: [
+                    Icon(
+                      Icons.check_circle,
+                      size: 100,
+                      color: Color(0xff1a94f2),
+                    ),
+
+                    SizedBox(
+                      height: 10,
+                    ),
+
+                    Text(
+                      "Real Trading Enabled Successfully",
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 22,
+                        color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                      ),
+                    ),
+                  ],
                 ),
 
             Text(

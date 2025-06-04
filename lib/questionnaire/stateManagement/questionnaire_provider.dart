@@ -5,6 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 
+import '../../Settings/models/switching_trading_mode_request.dart';
+import '../../Settings/services/settings_rest_api_service.dart';
+import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../global/stateManagement/user_config_provider.dart';
 import '../model/answer_data.dart';
 import '../model/question_data.dart';
@@ -227,6 +230,7 @@ class QuestionnaireProvider extends ChangeNotifier {
 
     try {
       showSubmitAnswerWidget = true;
+      submitAnswerData = SubmitAnswerData();
       _currentIndex = 0;
 
       List<Map<String, dynamic>> result = _answers.map((a) => a.toJson()).toList();
@@ -242,9 +246,27 @@ class QuestionnaireProvider extends ChangeNotifier {
       if(res.status!) {
         submitAnswerData = res.data!;
         showSubmitAnswerWidget = true;
-        WidgetsBinding.instance.addPostFrameCallback((_) {
+        print("before WidgetsBinding");
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          print("inside WidgetsBinding");
+
+
+          if(submitAnswerData.status?.toLowerCase() == "passed") {
+
+            await SettingRestApiService().switchingTradeMode(
+                SwitchingTradingModeRequest(tradingMode: "REAL"));
+
+            // TradeMainProvider tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+            // tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
+
+          }
+
+
+          print("after switching trade mode");
           UserConfigProvider userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
           userConfigProvider.getUserConfigData();
+
+          print("after getUserConfigData");
         });
 
       } else {

@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -42,6 +43,7 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
   late CurrencyConstants currencyConstants;
   late ThemeProvider themeProvider;
   late AppConfigProvider appConfigProvider;
+  late TradeMainProvider tradeMainProvider;
 
   bool isNAVExpanded = false;
 
@@ -66,6 +68,7 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
     appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: true);
     customHomeAppBarProvider =
         Provider.of<CustomHomeAppBarProvider>(context, listen: true);
     double positionValues =
@@ -175,10 +178,27 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
                     //   color: Colors.white,
                     // ),
 
+                    Text(
+                      (tradeMainProvider.tradingOptions == TradingOptions.simulationTradingWithSimulatedPrices)
+                          ?"Simulation"
+                          :(tradeMainProvider.tradingOptions == TradingOptions.simulationTradingWithRealValues)
+                          ?"Real Time Paper"
+                          :(tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash)
+                          ?"Real"
+                          :"",
+                      style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 15,
+                          color: Colors.white
+                      ),
+                    ),
+
                     SizedBox(
                       width: 10,
                     ),
                   ],
+
+
 
                 ),
               ),

@@ -25,7 +25,7 @@ class SignupEmailRestApiService {
     try {
       var accessToken = await _generateToken;
 
-      var url = Uri.parse("$baseUrl/resendotp");
+      var url = Uri.parse("${baseUrl}resendotp");
       var payload = json.encode(verifyEmailRequest.toJson());
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
