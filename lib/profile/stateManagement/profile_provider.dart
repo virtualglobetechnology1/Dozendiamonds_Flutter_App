@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../ZL_Register/constants/countryCodeFlags.dart';
 import '../../ZL_Register/models/mobile_number_codes_model.dart';
+import '../model/phone_verify_data_response.dart';
 import '../model/profile_data.dart';
 import '../model/profile_data_response.dart';
 import '../services/profile_api_service.dart';
@@ -55,6 +56,16 @@ class ProfileProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // TextEditingController phoneVerifyOtpEditingController = TextEditingController();
+  String _phoneVerificationOtp = "";
+
+  String get phoneVerificationOtp => _phoneVerificationOtp;
+
+  set phoneVerificationOtp(String value) {
+    _phoneVerificationOtp = value;
+    notifyListeners();
+  }
+
   void fillDataInTextField() {
     nameTextEditingController.text = profileData.regUsername ?? "";
     // emailTextEditingController.text = profileData.regEmail ?? "";
@@ -76,6 +87,7 @@ class ProfileProvider extends ChangeNotifier {
     nameTextEditingController.text = "";
     // emailTextEditingController.text = "";
     phoneTextEditingController.text = "";
+    phoneVerificationOtp = "";
     isEditProfileEnable = false;
     isProfileLoading = false;
   }
@@ -128,6 +140,60 @@ class ProfileProvider extends ChangeNotifier {
       }
     } catch (e) {
       isProfileLoading = false;
+      throw e;
+    }
+
+  }
+
+  Future<void> sendVerifyPhoneNumberOtp(BuildContext context) async {
+
+    try {
+
+      Map<String, dynamic> request = {
+        "otp": phoneVerificationOtp,
+      };
+
+      PhoneVerifyDataResponse? res =
+      await ProfileRestApiService().sendVerifyPhoneNumberOtp(request);
+
+      if(res.status!) {
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Otp Sent Successfully')),
+        );
+      } else {
+
+
+      }
+    } catch (e) {
+
+      throw e;
+    }
+
+  }
+
+  Future<void> verifyPhoneNumber(BuildContext context) async {
+
+    try {
+
+      Map<String, dynamic> request = {
+        "otp": phoneVerificationOtp,
+      };
+
+      PhoneVerifyDataResponse? res =
+      await ProfileRestApiService().verifyPhoneNumber(request);
+
+      if(res.status!) {
+        phoneVerificationOtp = "";
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Phone Number Verified Successfully')),
+        );
+      } else {
+
+
+      }
+    } catch (e) {
+
       throw e;
     }
 

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
@@ -14,6 +15,8 @@ import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.da
 import '../../create_ladder_easy/widgets/custom_container.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/services/num_formatting.dart';
+import '../../global/stateManagement/user_config_provider.dart';
+import '../../global/widgets/custom_bottom_sheets.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../localization/translation_keys.dart';
 import '../stateManagement/profile_provider.dart';
@@ -37,6 +40,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   late ThemeProvider themeProvider;
   late NavigationProvider navigationProvider;
   late ProfileProvider profileProvider;
+  late UserConfigProvider userConfigProvider;
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
@@ -62,6 +66,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     profileProvider = Provider.of<ProfileProvider>(context, listen: true);
+    userConfigProvider = Provider.of<UserConfigProvider>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
 
     return SafeArea(
@@ -83,85 +88,95 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     body: Stack(
                       children: [
 
-                        Column(
-                          children: [
-
-                            SizedBox(
-                              height: 45,
-                            ),
-                            SizedBox(
-                              height: 10,
-                            ),
-
-                            SizedBox(
-                              height: 10,
-                            ),
-
-                            Padding(
-                              padding: const EdgeInsets.only(left: 16, right: 16.0),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    TranslationKeys.myProfile,
-                                    style: TextStyle(
-                                      fontFamily: 'Britanica',
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w400,
-                                      color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
-                                    ),
-                                  ),
-
-                                  InkWell(
-                                    onTap: () async {
-                                      profileProvider.isEditProfileEnable = !profileProvider.isEditProfileEnable;
-                                      // profileProvider.isProfileLoading = !profileProvider.isProfileLoading;
-                                      if(profileProvider.isEditProfileEnable) {
-                                        profileProvider.fillDataInTextField();
-                                      } else {
-                                        await profileProvider.updateProfile();
-                                        profileProvider.resetDataInTextField();
-                                      }
-                                    },
-                                    child: (profileProvider.isEditProfileEnable)?Text(
-                                      TranslationKeys.saveChanges,
-                                      style: TextStyle(
-                                        fontFamily: 'Britanica',
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w400,
-                                        color: (themeProvider.defaultTheme)?Color(0xff0090ff):Color(0xff0090ff),
-                                      ),
-                                    ):Text(
-                                      TranslationKeys.edit,
-                                      style: TextStyle(
-                                        fontFamily: 'Britanica',
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w400,
-                                        color: (themeProvider.defaultTheme)?Color(0xff0090ff):Color(0xff0090ff),
-                                      ),
-                                    ),
-                                  )
-
-
-                                ],
+                        SingleChildScrollView(
+                          child: Column(
+                            children: [
+                          
+                              SizedBox(
+                                height: 45,
                               ),
-                            ),
+                              SizedBox(
+                                height: 10,
+                              ),
+                          
+                              SizedBox(
+                                height: 10,
+                              ),
+                          
+                              Padding(
+                                padding: const EdgeInsets.only(left: 16, right: 16.0),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      TranslationKeys.myProfile,
+                                      style: TextStyle(
+                                        fontFamily: 'Britanica',
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w400,
+                                        color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                                      ),
+                                    ),
+                          
+                                    InkWell(
+                                      onTap: () async {
+                                        profileProvider.isEditProfileEnable = !profileProvider.isEditProfileEnable;
+                                        // profileProvider.isProfileLoading = !profileProvider.isProfileLoading;
+                                        if(profileProvider.isEditProfileEnable) {
+                                          profileProvider.fillDataInTextField();
+                                        } else {
+                                          await profileProvider.updateProfile();
+                                          profileProvider.resetDataInTextField();
+                                        }
+                                      },
+                                      child: (profileProvider.isEditProfileEnable)?Text(
+                                        TranslationKeys.saveChanges,
+                                        style: TextStyle(
+                                          fontFamily: 'Britanica',
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w400,
+                                          color: (themeProvider.defaultTheme)?Color(0xff0090ff):Color(0xff0090ff),
+                                        ),
+                                      ):Text(
+                                        TranslationKeys.edit,
+                                        style: TextStyle(
+                                          fontFamily: 'Britanica',
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w400,
+                                          color: (themeProvider.defaultTheme)?Color(0xff0090ff):Color(0xff0090ff),
+                                        ),
+                                      ),
+                                    )
+                          
+                          
+                                  ],
+                                ),
+                              ),
+                          
+                              SizedBox(
+                                height: 10,
+                              ),
+                          
+                              buildProfilePicSection(context),
+                          
+                              SizedBox(
+                                height: 25,
+                              ),
+                          
+                              (profileProvider.isEditProfileEnable)
+                                  ?buildEditProfileSection(context, screenWidth)
+                                  :buildProfileDetailSection(context, screenWidth),
+                          
+                              SizedBox(
+                                height: 25,
+                              ),
 
-                            SizedBox(
-                              height: 10,
-                            ),
-
-                            buildProfilePicSection(context),
-
-                            SizedBox(
-                              height: 25,
-                            ),
-
-                            (profileProvider.isEditProfileEnable)
-                                ?buildEditProfileSection(context, screenWidth)
-                                :buildProfileDetailSection(context, screenWidth),
-
-                          ],
+                              (userConfigProvider.userConfigData.phoneVerified == false)
+                                  ?buildVerifyPhoneNumberSection(context, screenWidth)
+                                  :Container()
+                          
+                            ],
+                          ),
                         ),
 
 
@@ -908,6 +923,272 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget buildVerifyPhoneNumberSection(BuildContext context, double screenWidth) {
-    return Container();
+    return Padding(
+      padding: const EdgeInsets.only(left: 12, right: 12.0, bottom: 0),
+      child: CustomContainer(
+        borderRadius: 15,
+        // backgroundColor: Color(0xff28282a),
+        backgroundColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+
+                          Icon(
+                            Icons.warning_amber,
+                            color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                            size: 16,
+                          ),
+
+                          SizedBox(
+                            width: 5,
+                          ),
+
+                          Text(
+                            'Verify your phone number',
+                            // "Basic Plan",
+                            style: GoogleFonts.poppins(
+                              color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 10,
+                      ),
+                      Container(
+                        width: screenWidthRecognizer(context) * 0.8,
+                        child: Text(
+                          'We will send you a verification code on your phone number',
+                          // "You will get full app access with paper trading in this plan.",
+
+                          style: TextStyle(
+                              color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xffa2b0bc), //Color(0xff545455),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400
+                            // Optional: limits the text to 2 lines
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                  // Icon(
+                  //   CupertinoIcons.cube_box,
+                  //   color: Colors.white,
+                  //   size: 20,
+                  // )
+                ],
+              ),
+
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+
+
+                  SizedBox(
+                    height: 10,
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          profileProvider.sendVerifyPhoneNumberOtp(context);
+                          double screenWidth = screenWidthRecognizer(context);
+                          CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                              buildPhoneOtpBottomSheet(context, screenWidth),
+                              context,
+                              height: 260
+                          );
+                        },
+                        child: Text(
+                            "Verify",
+                            style: GoogleFonts.poppins(
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xff1a94f2),
+                                fontSize: 16
+                            )
+                        ),
+                      ),
+                    ],
+                  )
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget buildPhoneOtpBottomSheet(BuildContext context, double screenWidth) {
+    return Container(
+      width: screenWidth,
+      decoration: BoxDecoration(
+        color: (themeProvider.defaultTheme)
+            ?Color(0xfff0f0f0)
+            :Color(0xff1d1d1f),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+
+      child: Padding(
+        padding: const EdgeInsets.only(left: 16, right: 16.0),
+        child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+
+              SizedBox(
+                height: 22,
+              ),
+
+              // Icon(
+              //   Icons.money_outlined,
+              //   color: Color(0xff0090ff),
+              //   size: 35,
+              // ),
+              //
+              // SizedBox(
+              //   height: 12,
+              // ),
+
+              Text(
+                "Enter OTP",
+                style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 18,
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                ),
+              ),
+
+              SizedBox(
+                height: 15,
+              ),
+
+              PinCodeTextField(
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                length: 6,
+                obscureText: false,
+                obscuringCharacter: "*",
+                animationType: AnimationType.fade,
+                pinTheme: PinTheme(
+                  shape: PinCodeFieldShape.box,
+                  activeColor: Color(0xff2c2c31),
+                  activeFillColor: Color(0xff2c2c31),
+                  disabledColor: Color(0xff2c2c31),
+                  errorBorderColor: Color(0xffd42f1f),
+                  inactiveColor: Color(0xff2c2c31),
+                  inactiveFillColor: Color(0xff2c2c31),
+                  selectedColor: Color(0xff5cbbff),
+                  selectedFillColor: Color(0xff2c2c31),
+                  borderRadius: BorderRadius.circular(9),
+                ),
+                animationDuration: const Duration(milliseconds: 300),
+                // controller: profileProvider.phoneVerifyOtpEditingController,
+                onCompleted: (v) async {
+                  print("below is otp");
+                  print(v);
+                  profileProvider.phoneVerificationOtp = v;
+
+                },
+                onChanged: (value) {
+                  print(value);
+                },
+                beforeTextPaste: (text) {
+                  print("Allowing to paste $text");
+                  return true;
+                },
+                appContext: context,
+              ),
+
+              SizedBox(
+                height: 22,
+              ),
+
+
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  InkWell(
+                    onTap: () {
+                      profileProvider.phoneVerificationOtp = "";
+                      Navigator.pop(context);
+                    },
+                    child: Text(
+                      "Cancel",
+                      style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 16.5,
+                          // color: Color(0xfff0f0f0)
+                          color: Color(0xff0090ff)
+                      ),
+                    ),
+                  ),
+
+                  SizedBox(
+                    width: 22,
+                  ),
+                  //
+                  CustomContainer(
+                    // backgroundColor: (themeProvider.defaultTheme)
+                    //     ?Colors.black
+                    //     :Color(0xfff0f0f0),
+                    backgroundColor: Color(0xff0090ff),
+                    borderRadius: 12,
+                    paddingEdge: EdgeInsets.zero,
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    onTap: () async {
+                      Navigator.pop(context);
+                      await profileProvider.verifyPhoneNumber(context);
+                      userConfigProvider.getUserConfigData();
+
+
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 32, right: 32, top: 8, bottom: 8.0),
+                      child: Text(
+                        "Confirm",
+                        style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16.5,
+                            color: Color(0xfff0f0f0)
+                          // color: (themeProvider.defaultTheme)
+                          //     ?Color(0xfff0f0f0)
+                          //     :Color(0xff1a1a25)
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  SizedBox(
+                    width: 18,
+                  ),
+                ],
+              ),
+
+
+            ]
+        ),
+      ),
+    );
   }
 }
