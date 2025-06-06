@@ -151,6 +151,7 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
                     },
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
                           "NAV ${amountToInrFormat(context, netAssetValue)}",
@@ -166,9 +167,9 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
                             color: Colors.white, //Colors.white.withOpacity(0.6)
                         ),
 
-                        SizedBox(
-                          width: 20,
-                        )
+                        // SizedBox(
+                        //   width: 20,
+                        // )
                       ],
                     ),
                   ),
@@ -178,11 +179,27 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
                     //   color: Colors.white,
                     // ),
 
+                    Icon(
+                      Icons.circle,
+                      size: 10,
+                      color: (tradeMainProvider.tradingOptions == TradingOptions.simulationTradingWithSimulatedPrices)
+                          ?Colors.green
+                          :(tradeMainProvider.tradingOptions == TradingOptions.simulationTradingWithRealValues)
+                          ?Colors.yellow
+                          :(tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash)
+                          ?Colors.red
+                          :Colors.red,
+                    ),
+
+                    SizedBox(
+                      width: 5,
+                    ),
+
                     Text(
                       (tradeMainProvider.tradingOptions == TradingOptions.simulationTradingWithSimulatedPrices)
                           ?"Simulation"
                           :(tradeMainProvider.tradingOptions == TradingOptions.simulationTradingWithRealValues)
-                          ?"Real Time Paper"
+                          ?"Real Time"
                           :(tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash)
                           ?"Real"
                           :"",
@@ -192,6 +209,8 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
                           color: Colors.white
                       ),
                     ),
+
+
 
                     SizedBox(
                       width: 10,

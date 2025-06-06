@@ -7,6 +7,7 @@ import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
 
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
 
@@ -23,13 +24,16 @@ class AccountInfoBarRestApiService {
 
   Future<AccountInfoBarDetailsResponse?> getUserAccountDetails() async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/account-details/fetch");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       print("below is valueeeee");
       log(response.body);

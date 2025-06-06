@@ -6,6 +6,7 @@ import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
 import '../constants/dummy_analysis_unsettled_recent_buy_data.dart';
@@ -74,7 +75,8 @@ class AnalysisUnsettledRecentBuyRestApiService {
       AnalyticsUnsettledRecentBuyTableRequest stockData,
       bool recentSorting) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
 
@@ -87,7 +89,8 @@ class AnalysisUnsettledRecentBuyRestApiService {
         body: payload,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
       );
 
@@ -118,7 +121,8 @@ class AnalysisUnsettledRecentBuyRestApiService {
   Future<UnsettledRecentBuyCsvResponse> unsettledRecentBuysCsvRequest(
       UnsettledRecentBuyCsvRequest stockName) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var payload = json.encode(stockName.toJson());
@@ -126,7 +130,8 @@ class AnalysisUnsettledRecentBuyRestApiService {
           "$baseUrl_v2$userId/analytics/unsettled-recent-buys/downloadCsv");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       if (httpStatusChecker(response)) {

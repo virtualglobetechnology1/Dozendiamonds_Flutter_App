@@ -7,6 +7,7 @@ import 'package:dozen_diamond/ZI_Search/services/search_rest_api_routes.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import '../../global/constants/app_modules.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
 import '../models/add_stocks_to_selected_stock_list_response.dart';
@@ -41,11 +42,14 @@ class SearchRestApiService {
       AddStocksToSelectedStockListRequest
           addStocksToSelectedStockListRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       var userId = await _getUserID;
       var url = Uri.parse(
-          "$baseUrl_v2$userId${SearchRestApiRoutes.addStockToSelectedStockList}");
+          // "$baseUrl_v2$userId${SearchRestApiRoutes.addStockToSelectedStockList}");
+          "${baseUrl_v2}selected-stock/add");
       var payload = json.encode({
         "tickerId": addStocksToSelectedStockListRequest.tickerId,
       });
@@ -54,7 +58,8 @@ class SearchRestApiService {
         body: payload,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
       );
       print(response.body);
@@ -88,16 +93,20 @@ class SearchRestApiService {
 
   Future<SelectedStockListResponse?> getSelectedStockList(
       SelectedStockListRequest selectedStockListRequest) async {
-    var accessToken = await _generateToken;
+    // var accessToken = await _generateToken;
+
+    String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
     final userId = await _getUserID;
     var url = Uri.parse(
-        "$baseUrl_v2$userId${SearchRestApiRoutes.getSelectedStockList}");
+        // "$baseUrl_v2$userId${SearchRestApiRoutes.getSelectedStockList}");
+        "${baseUrl_v2}selected-stock/fetch");
     var response = await http.get(
       url,
       headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       },
     );
 
@@ -120,11 +129,14 @@ class SearchRestApiService {
           DeleteStockFromSelectedStockListRequest
               deleteUserStocksDraftRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       var userId = await _getUserID;
       var url = Uri.parse(
-          "$baseUrl_v2$userId${SearchRestApiRoutes.deleteStockFromSelectedStockList}");
+          // "$baseUrl_v2$userId${SearchRestApiRoutes.deleteStockFromSelectedStockList}");
+          "${baseUrl_v2}selected-stock/remove");
       var payload = json.encode({
         // "reg_id": deleteUserStocksDraftRequest.regId,
         "tickerId": deleteUserStocksDraftRequest.ticker,
@@ -135,7 +147,8 @@ class SearchRestApiService {
         body: payload,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
       );
       print(url);

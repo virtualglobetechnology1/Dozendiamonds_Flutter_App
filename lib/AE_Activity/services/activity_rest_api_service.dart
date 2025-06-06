@@ -7,6 +7,7 @@ import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../models/get_new_user_activity_response.dart';
 
 class ActivityRestApiService {
@@ -24,14 +25,15 @@ class ActivityRestApiService {
       String sortType, String sortAs, String levelType) async {
     print("inside getNewUserActivity");
     try {
-      var accessToken = await _generateToken;
-
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       final userId = await _getUserID;
       var url = Uri.parse(
           "$baseUrl_v2$userId/activity/fetch-all?sortType=$sortType&sortAs=$sortAs&levelType=$levelType");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       print(url);
       print(response.body);

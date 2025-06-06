@@ -11,6 +11,7 @@ import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../models/create_ladder_request.dart';
 import '../models/create_ladder_response.dart';
@@ -37,7 +38,8 @@ class LadderRestApiService {
 
   Future<String> deleteLadder(DeleteLadderRequest deleteLadderRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/ladder/delete");
@@ -45,7 +47,8 @@ class LadderRestApiService {
       var payload = json.encode(deleteLadderRequest.toJson());
       var response = await http.delete(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         return "Ladder deleted successfully";
@@ -84,7 +87,9 @@ class LadderRestApiService {
   Future<CreateLadderResponse?> createLadder(
       CreateLadderRequest createLadderRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/ladder/create");
@@ -98,7 +103,8 @@ class LadderRestApiService {
         body: payload,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
       );
       print("here is the payload of the rest api function $payload");
@@ -118,7 +124,8 @@ class LadderRestApiService {
 
   Future<bool> userLadderExecutedOrderDownloadCsv(data) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       // var url = Uri.parse("$baseUrl2$userId/ladder/csv");
@@ -127,7 +134,8 @@ class LadderRestApiService {
       var payload = jsonEncode(data);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       if (httpStatusChecker(response)) {
@@ -144,7 +152,8 @@ class LadderRestApiService {
 
   Future<bool> userLadderAllOrderDownloadCsv(data) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       // var url = Uri.parse("$baseUrl2$userId/ladder/csv");
@@ -153,7 +162,8 @@ class LadderRestApiService {
       var payload = jsonEncode(data);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       if (httpStatusChecker(response)) {
@@ -170,14 +180,16 @@ class LadderRestApiService {
 
   Future<UserLadderDownloadCsvResponse?> userLadderDownloadCsv() async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
 
       final userId = await _getUserID;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       // var url = Uri.parse("$baseUrl2$userId/ladder/csv");
       var url = Uri.parse("$baseUrl_v2$userId/ladder/downloadCsv");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       if (httpStatusChecker(response)) {
@@ -195,7 +207,8 @@ class LadderRestApiService {
       ToggleLadderActivationStatusRequest
           toggleLadderActivationStatusRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var url =
@@ -203,7 +216,8 @@ class LadderRestApiService {
       var payload = json.encode(toggleLadderActivationStatusRequest.toJson());
       var response = await http.patch(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       print("below is /ladder-implementation/update-status");
       print(payload);
@@ -222,13 +236,16 @@ class LadderRestApiService {
   Future<GetLadderResponse?> getLadder(
       CurrencyConstants currencyConstantsProvider) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/ladder-implementation/fetch");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       print("getLadder here us the url $url");
       print(

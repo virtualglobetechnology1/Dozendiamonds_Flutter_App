@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:dozen_diamond/profile/model/update_profile_data_response.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../ZL_Register/constants/countryCodeFlags.dart';
 import '../../ZL_Register/models/mobile_number_codes_model.dart';
@@ -66,6 +67,9 @@ class ProfileProvider extends ChangeNotifier {
     }
 
     countryCode = mobileNumberCodes[0];
+    SharedPreferences.getInstance().then((value) {
+      value.setString("reg_user", profileData.regUsername ?? "");
+    });
   }
 
   void resetDataInTextField() {

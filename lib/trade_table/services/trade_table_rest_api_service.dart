@@ -6,6 +6,7 @@ import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
 import '../models/trade_table_csv_request.dart';
@@ -28,7 +29,8 @@ class TradeTableRestApiService {
       TradeTableRequest stockData,
       bool recentSorting) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
 
@@ -41,7 +43,8 @@ class TradeTableRestApiService {
         body: payload,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
       );
 
@@ -72,7 +75,8 @@ class TradeTableRestApiService {
   Future<TradeCsvTableResponse> tradeTableCsvRequest(
       TradeTableCsvRequest stockName) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var payload = json.encode(stockName.toJson());
@@ -80,7 +84,8 @@ class TradeTableRestApiService {
           "$baseUrl_v2$userId/analytics/all-trade/downloadCsv");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       if (httpStatusChecker(response)) {

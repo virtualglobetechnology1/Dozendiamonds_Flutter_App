@@ -6,6 +6,7 @@ import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
 import '../constants/dummy_analysis_profit_vs_price_data.dart';
@@ -29,7 +30,8 @@ class AnalysisProfitVsPriceRestApiService {
   Future<AnalyticsProfitVsPriceGraphResponse?> analyticsProfitVsPriceGraph(
       AnalyticsProfitVsPriceGraphRequest stockData) async {
     try {
-      var _accessToken = await _generateToken;
+      // var _accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       var userId = await _getUserID;
       var payload = json.encode(stockData.toJson());
@@ -37,7 +39,8 @@ class AnalysisProfitVsPriceRestApiService {
           "$baseUrl_v2$userId/analytics/profitVsPrice");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: _accessToken
+        // ApiConstant.authorizationHeaderKeyName: _accessToken
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       print("${response.body} here is the response hello $url");
       if (httpStatusChecker(response)) {
@@ -67,9 +70,10 @@ class AnalysisProfitVsPriceRestApiService {
     print(stockData);
     try {
       print("inside try");
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       print("below is token");
-      print(accessToken);
+      // print(accessToken);
 
       final userId = await _getUserID;
       var url = Uri.parse(
@@ -85,7 +89,8 @@ class AnalysisProfitVsPriceRestApiService {
         body: payload,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
       );
 
@@ -110,9 +115,10 @@ class AnalysisProfitVsPriceRestApiService {
     print(stockData);
     try {
       print("inside try");
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       print("below is token");
-      print(accessToken);
+      // print(accessToken);
 
       final userId = await _getUserID;
       var url = Uri.parse(
@@ -128,7 +134,8 @@ class AnalysisProfitVsPriceRestApiService {
         body: payload,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
       );
 
@@ -153,9 +160,10 @@ class AnalysisProfitVsPriceRestApiService {
     print(stockData);
     try {
       print("inside try");
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       print("below is token");
-      print(accessToken);
+      // print(accessToken);
 
       final userId = await _getUserID;
       var url = Uri.parse(
@@ -171,7 +179,8 @@ class AnalysisProfitVsPriceRestApiService {
         body: payload,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
       );
 

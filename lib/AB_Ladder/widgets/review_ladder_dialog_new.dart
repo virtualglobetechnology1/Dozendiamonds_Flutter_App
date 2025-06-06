@@ -1072,7 +1072,8 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   ),
                 ),
                 Text(
-                  "${stateProvider.sharesBoughtSoldPerTrade}",
+                  // "${stateProvider.sharesBoughtSoldPerTrade}",
+                  "${_defaultBuySellQty}",
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,

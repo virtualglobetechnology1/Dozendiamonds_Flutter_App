@@ -9,6 +9,7 @@ import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/models/http_api_exception.dart';
 import '../models/close_trade_request.dart';
 import '../models/close_trade_response.dart';
@@ -35,13 +36,15 @@ class TradesRestApiService {
   Future<GetAllUnsettledTradeListResponse?> getAllUnsettledTradeList(
       CurrencyConstants currencyConstantsProvider) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 // {{baseurl}}/api/v1/user/{{id}}/unsettled-trades/fetch-all
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/unsettled-trades/fetch-all");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       if (httpStatusChecker(response)) {
@@ -115,14 +118,16 @@ class TradesRestApiService {
   Future<ReduceTradeResponse> reduceTrade(
       ReduceTradeRequest reduceTradeRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var payload = json.encode(reduceTradeRequest.toJson());
       var url = Uri.parse("$baseUrl$userId/trade/reduce");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         return ReduceTradeResponse().fromJson(jsonDecode(response.body));
@@ -137,14 +142,16 @@ class TradesRestApiService {
   Future<ReplicateTradeResponse> replicateTrade(
       ReplicateTradeRequest replicateTradeRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var payload = json.encode(replicateTradeRequest.toJson());
       var url = Uri.parse("$baseUrl$userId/trade/replicate");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         return ReplicateTradeResponse().fromJson(jsonDecode(response.body));

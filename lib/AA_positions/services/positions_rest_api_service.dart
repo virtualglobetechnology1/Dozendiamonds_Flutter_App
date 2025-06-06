@@ -10,6 +10,7 @@ import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../models/close_position_request.dart';
 import '../models/close_position_response.dart';
 import '../models/get_all_open_position_response.dart';
@@ -29,13 +30,15 @@ class PositionRestApiService {
   Future<GetAllOpenPositionsResponse?> getAllOpenPositions(
       CurrencyConstants currencyConstantsProvider) async {
     try {
-      var accessToken = await authentication.generateToken();
+      // var accessToken = await authentication.generateToken();
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await authentication.getUserID();
       Uri url = Uri.parse("$baseUrl_v2$userId/open-positions/fetch-all");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       }).timeout(
         ApiConstant.timeoutDuration,
         onTimeout: () {
@@ -64,14 +67,16 @@ class PositionRestApiService {
   Future<ClosePositionResponse> closePosition(
       ClosePositionRequest closePositon) async {
     try {
-      var accessToken = await authentication.generateToken();
+      // var accessToken = await authentication.generateToken();
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await authentication.getUserID();
       var payload = json.encode(closePositon.toJson());
       var url = Uri.parse("$baseUrl_v2$userId/position/close");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       }).timeout(
         ApiConstant.timeoutDuration,
         onTimeout: () {
@@ -97,14 +102,16 @@ class PositionRestApiService {
 
   Future<UserPositionDownloadCsvResponse?> userPositonDownloadCsv() async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       // var url = Uri.parse("$baseUrl$userId/position/downloadCsv");
       var url = Uri.parse("$baseUrl_v2$userId/position/downloadCsv");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       }).timeout(
         ApiConstant.timeoutDuration,
         onTimeout: () {

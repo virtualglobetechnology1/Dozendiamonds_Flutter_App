@@ -10,6 +10,7 @@ import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
 import '../constants/dummy_analysis_data.dart';
@@ -32,6 +33,7 @@ class AnalyticsRestApiService {
   Future<TradeAnalyticsStocksResponse?> tradeAnalyticStockList(Map<String, dynamic>? requestBody) async {
     try {
       var _accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       if (_accessToken.isEmpty) {
         throw HttpApiException(errorCode: 404);
       } else {
@@ -41,7 +43,8 @@ class AnalyticsRestApiService {
         var response = await http.post(url, headers: {
         // var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: _accessToken
+          // ApiConstant.authorizationHeaderKeyName: _accessToken
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
           body: payload,
         );
@@ -70,7 +73,8 @@ class AnalyticsRestApiService {
   Future<PriceVsLadderValueResponse?> analyticsPriceVsLadderValueGraph(
       PriceVsLadderValueRequest stockData) async {
     try {
-      var _accessToken = await _generateToken;
+      // var _accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       var userId = await _getUserID;
       var payload = json.encode(stockData.toJson());
@@ -78,7 +82,8 @@ class AnalyticsRestApiService {
           "$baseUrl_v2$userId/analytics/price-vs-laddersValue");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: _accessToken
+        // ApiConstant.authorizationHeaderKeyName: _accessToken
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       print("${response.body} here is the response hello $url");
       if (httpStatusChecker(response)) {
@@ -107,7 +112,8 @@ class AnalyticsRestApiService {
   Future<AverageCostVsPriceNumberOfStocksResponse?> analyticsAverageCostVsPriceNumberOfStocksGraph(
       GraphDataRequest stockData) async {
     try {
-      var _accessToken = await _generateToken;
+      // var _accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       var userId = await _getUserID;
       var payload = json.encode(stockData.toJson());
@@ -115,7 +121,8 @@ class AnalyticsRestApiService {
           "$baseUrl_v2$userId/analytics/getAverageCostVsPrice");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: _accessToken
+        // ApiConstant.authorizationHeaderKeyName: _accessToken
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       print("${response.body} here is the response hello $url");
       if (httpStatusChecker(response)) {
@@ -147,9 +154,10 @@ class AnalyticsRestApiService {
     print(stockData);
     try {
       print("inside try");
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       print("below is token");
-      print(accessToken);
+      // print(accessToken);
 
       final userId = await _getUserID;
       var url = Uri.parse(
@@ -165,7 +173,8 @@ class AnalyticsRestApiService {
         body: payload,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
       );
 
@@ -190,9 +199,10 @@ class AnalyticsRestApiService {
     print(stockData);
     try {
       print("inside try");
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       print("below is token");
-      print(accessToken);
+      // print(accessToken);
 
       final userId = await _getUserID;
       var url = Uri.parse(
@@ -208,7 +218,8 @@ class AnalyticsRestApiService {
         body: payload,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
       );
 
@@ -233,9 +244,10 @@ class AnalyticsRestApiService {
     print(stockData);
     try {
       print("inside try");
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       print("below is token");
-      print(accessToken);
+      // print(accessToken);
 
       final userId = await _getUserID;
       var url = Uri.parse(
@@ -251,7 +263,8 @@ class AnalyticsRestApiService {
         body: payload,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
       );
 
@@ -273,7 +286,8 @@ class AnalyticsRestApiService {
   Future<AnalysisDifferentialSellingPriceVsOpenOrderPriceResponse?> analysisDifferentialSellingPriceVsOpenOrderPriceGraph(
       GraphDataRequest stockData) async {
     try {
-      var _accessToken = await _generateToken;
+      // var _accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       var userId = await _getUserID;
       var payload = json.encode(stockData.toJson());
@@ -281,7 +295,8 @@ class AnalyticsRestApiService {
           "$baseUrl_v2$userId/analytics/differentialSellingPrice-vs-openOrderPrice");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: _accessToken
+        // ApiConstant.authorizationHeaderKeyName: _accessToken
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       print("${response.body} here is the response hello $url");
       if (httpStatusChecker(response)) {
@@ -313,9 +328,10 @@ class AnalyticsRestApiService {
     print(stockData);
     try {
       print("inside try");
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       print("below is token");
-      print(accessToken);
+      // print(accessToken);
 
       final userId = await _getUserID;
       var url = Uri.parse(
@@ -331,7 +347,8 @@ class AnalyticsRestApiService {
         body: payload,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
       );
 

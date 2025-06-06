@@ -111,6 +111,7 @@ class LoginRestApiService {
         print("before saving issuper");
         print(data.data!.isSuper);
         SharedPreferenceManager.saveIsSuper(data.data!.isSuper ?? false);
+        SharedPreferenceManager.saveUserAccessToken(data.data!.token ?? "");
 
         return LoginUserResponse().fromJson(apiResponse);
       } else {

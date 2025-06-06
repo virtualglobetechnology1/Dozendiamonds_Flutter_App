@@ -11,6 +11,7 @@ import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
 
+import '../../global/constants/shared_preferences_manager.dart';
 import '../models/activate_all_ladder_response.dart';
 import '../models/active_ladder_simulation_tickers_response.dart';
 import '../models/activity_csv_response.dart';
@@ -34,7 +35,8 @@ class TradeMainRestApiService {
   Future<ActiveLadderSimulationTickersResponse?>
       fetchActiveLaddersimulationTickers() async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/active-simulator-tickers/fetch");
 
@@ -42,7 +44,8 @@ class TradeMainRestApiService {
         url,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
       );
 
@@ -101,14 +104,16 @@ class TradeMainRestApiService {
 
   Future<ActivityCsvResponse?> activityDownloadCsv() async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       // var url = Uri.parse("$baseUrl$userId/activity/csv");
       var url = Uri.parse("$baseUrl_v2$userId/activity/downloadActivityCsv");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         return ActivityCsvResponse().fromJson(jsonDecode(response.body));
@@ -123,13 +128,15 @@ class TradeMainRestApiService {
   Future<StartTradingResponse?> startTrading(
       StartTradingRequest startTradingRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       final userId = await _getUserID;
       var payload = json.encode(startTradingRequest.toJson());
       var url = Uri.parse("$baseUrl_v2$userId/ladder/start-stop-trading");
       var response = await http.patch(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         return StartTradingResponse().fromJson(jsonDecode(response.body));
@@ -213,7 +220,8 @@ class TradeMainRestApiService {
   Future<ToggleLadderActivationStatusResponse> allLadderToggleActivationStatus(
       ToggleAllLadderActivationStatusRequest requestBody) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       var userId = await _getUserID;
       var url = Uri.parse(
@@ -222,7 +230,8 @@ class TradeMainRestApiService {
         url,
         headers: {
           "content-type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken
+          // ApiConstant.authorizationHeaderKeyName: accessToken
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
         body: json.encode(requestBody.toJson()),
       );

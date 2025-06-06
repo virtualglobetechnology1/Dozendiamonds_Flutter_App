@@ -11,6 +11,7 @@ import '../../../../global/constants/api_constants.dart';
 import '../../../../global/constants/app_modules.dart';
 import '../../../../global/functions/http_api_helpers.dart';
 import '../../../../global/models/http_api_exception.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../models/remove_from_watch_list_data_response.dart';
 import '../models/searched_stock_data_response.dart';
 import '../models/watch_list_data_response.dart';
@@ -35,7 +36,8 @@ class WatchlistRestApiService {
   Future<WatchListDataResponse> fetchWatchList() async {
 
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await getUserID();
       var url = Uri.parse("$baseUrl_v2$userId/watchlist/fetch");
@@ -43,7 +45,8 @@ class WatchlistRestApiService {
 
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       print(url);
@@ -62,7 +65,8 @@ class WatchlistRestApiService {
       Map<String, dynamic>? requestBody) async {
 
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await getUserID();
       var url = Uri.parse("$baseUrl_v2$userId/watchlist/remove");
@@ -70,7 +74,8 @@ class WatchlistRestApiService {
       var payload = json.encode(requestBody);
       var response = await http.delete(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       print(url);
@@ -90,15 +95,19 @@ class WatchlistRestApiService {
       Map<String, dynamic>? requestBody) async {
     // String tempbaseUrl_v2 = "https://2fw8x25q-3000.inc1.devtunnels.ms/api/v1/user/";
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await getUserID();
-      var url = Uri.parse("$baseUrl_v2$userId/watchlist/add");
+      // var url = Uri.parse("$baseUrl_v2$userId/watchlist/add");
+      var url = Uri.parse("${baseUrl_v2}watchlist/add");
       // var url = Uri.parse("https://2fw8x25q-3000.inc1.devtunnels.ms/api/v1/user/959/watchlist/add");
       var payload = json.encode(requestBody);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       print(url);

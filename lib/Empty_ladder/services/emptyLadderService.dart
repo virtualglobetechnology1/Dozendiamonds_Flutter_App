@@ -15,6 +15,8 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 
+import '../../global/constants/shared_preferences_manager.dart';
+
 class EmptyLadderService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
@@ -30,13 +32,15 @@ class EmptyLadderService {
       CashEmptyLadderRequest cashEmptyLadderRequest,
       BuildContext context) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       var userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/ladder/update/make-cash-empty");
       var payload = jsonEncode(cashEmptyLadderRequest);
       var response = await http.patch(url, body: payload, headers: {
         "Content-Type": "application/json",
-        HttpApiConstant.authorizationHeaderKeyName: accessToken,
+        // HttpApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         showDialog(

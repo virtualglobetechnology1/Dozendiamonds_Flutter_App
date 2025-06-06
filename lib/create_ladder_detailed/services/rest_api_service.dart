@@ -15,6 +15,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/app_modules.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
 import '../constants/http_api_constant.dart';
@@ -158,7 +159,8 @@ class RestApiService {
   Future<LadderDetailsResponse> getLadderDetails(
       LadderDetailsRequest ladderDetailsRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await getUserID();
       // var url = Uri.parse("$baseUrl$userId/get-ladder-details");
@@ -167,7 +169,8 @@ class RestApiService {
       var payload = json.encode(ladderDetailsRequest.toJson());
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         return LadderDetailsResponse().fromJson(jsonDecode(response.body));
@@ -206,14 +209,16 @@ class RestApiService {
       List<TextEditingController> cashAllocatedControllerList,
       {bool cashAllocatedChanged = false}) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       var userId = await getUserID();
 
       var url = Uri.parse("$baseUrl_v2$userId/ladder-creation-ticker/fetch");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       var result =
           LadderCreationTickerResponse().fromJson(jsonDecode(response.body));
@@ -255,14 +260,18 @@ class RestApiService {
   Future<StockRecommendedParametersResponse> addStockRecommendationParameters(
       Map<String, dynamic> request) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       var userId = await getUserID();
-      var url = Uri.parse("$baseUrl_v2$userId/stock-recommendation/parameters");
+      // var url = Uri.parse("$baseUrl_v2$userId/stock-recommendation/parameters");
+      var url = Uri.parse("${baseUrl_v2}stock-recommendation/parameters");
       var payload = json.encode(request);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken
+        // ApiConstant.authorizationHeaderKeyName: accessToken
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       print("below is recommanded parameter data");
       print(url);

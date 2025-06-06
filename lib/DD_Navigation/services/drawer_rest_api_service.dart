@@ -9,6 +9,8 @@ import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
 
+import '../../global/constants/shared_preferences_manager.dart';
+
 class DrawerRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
@@ -22,14 +24,18 @@ class DrawerRestApiService {
 
   Future<ResetCompleteSimulationResponse?> resetCompleteSimulation() async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
+
       var userId = await _getUserID;
 
       var url = Uri.parse("$baseUrl_v2$userId/account/reset");
 
       var response = await http.delete(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         return ResetCompleteSimulationResponse()
@@ -45,7 +51,10 @@ class DrawerRestApiService {
   Future<bool?> resetWithRetainAccount(
       Map<String, dynamic>? requestBody) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
+
       var userId = await _getUserID;
 
       var url = Uri.parse("$baseUrl_v2$userId/account/reset-retain-ladder");
@@ -56,7 +65,8 @@ class DrawerRestApiService {
         url,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
         body: payload,
       );
