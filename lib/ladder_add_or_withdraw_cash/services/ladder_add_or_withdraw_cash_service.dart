@@ -9,6 +9,8 @@ import 'package:dozen_diamond/ladder_add_or_withdraw_cash/models/withdrawCashReq
 import 'package:dozen_diamond/ladder_add_or_withdraw_cash/models/withdrawCashResponse.dart';
 import 'package:http/http.dart' as http;
 
+import '../../global/constants/shared_preferences_manager.dart';
+
 class LadderAddOrWithdrawCashService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
@@ -23,7 +25,8 @@ class LadderAddOrWithdrawCashService {
   Future<AddCashResponse> addCashToLadderService(
       AddCashRequest addCashRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       var userId = await _getUserID;
       print("here is the request of the addCash ${jsonEncode(addCashRequest)}");
       var payload = jsonEncode(addCashRequest);
@@ -31,7 +34,8 @@ class LadderAddOrWithdrawCashService {
       var url = Uri.parse("$baseUrl_v2$userId/ladder/add-cash");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       print("payload ${response.body}");
       return AddCashResponse();
@@ -43,7 +47,8 @@ class LadderAddOrWithdrawCashService {
   Future<WithdrawCashResponse> withdrawCashToLadderService(
       WithdrawCashRequest withdrawCashRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       var userId = await _getUserID;
 
       var payload = jsonEncode(withdrawCashRequest);
@@ -51,7 +56,8 @@ class LadderAddOrWithdrawCashService {
       var url = Uri.parse("$baseUrl_v2$userId/ladder/withdraw-cash");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       print("payload ${response.body}");
       return WithdrawCashResponse();

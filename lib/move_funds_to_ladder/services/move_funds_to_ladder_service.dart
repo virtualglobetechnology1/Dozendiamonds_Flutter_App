@@ -5,6 +5,7 @@ import '../../global/constants/api_constants.dart';
 import '../../global/constants/app_modules.dart';
 import 'package:http/http.dart' as http;
 
+import '../../global/constants/shared_preferences_manager.dart';
 import '../model/move_funds_to_ladder_request.dart';
 import '../model/move_funds_to_ladder_response.dart';
 
@@ -22,7 +23,8 @@ class MoveFundsToLadderService {
   Future<MoveFundsToLadderResponse> moveFundsToLadder(
       MoveFundsToLadderRequest addCashRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       var userId = await _getUserID;
       print("here is the request of the addCash ${jsonEncode(addCashRequest)}");
       var payload = jsonEncode(addCashRequest);
@@ -31,7 +33,8 @@ class MoveFundsToLadderService {
       var url = Uri.parse("$baseUrl_v2$userId/ladder/update/move-funds-to-ladder");
       var response = await http.patch(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       print("payload ${response.body}");
       return MoveFundsToLadderResponse();

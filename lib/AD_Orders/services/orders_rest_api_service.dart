@@ -13,6 +13,7 @@ import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../models/close_order_request.dart';
 import '../models/close_order_response.dart';
 import '../models/user_order_download_csv_response.dart';
@@ -31,13 +32,15 @@ class OrdersRestApiService {
   Future<GetAllOpenOrderListResponse?> getAllStockOrderList(
       CurrencyConstants currencyConstantsProvider) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/order/fetch-all");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         return GetAllOpenOrderListResponse()
@@ -58,13 +61,15 @@ class OrdersRestApiService {
   Future<GetAllOpenOrderListResponse?> getAllStockHiddenOrderList(
       CurrencyConstants currencyConstantsProvider) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/cashHolding-order/fetch-all?isSuper=true");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         return GetAllOpenOrderListResponse()
@@ -105,14 +110,16 @@ class OrdersRestApiService {
 
   Future<UserOrderDownloadCsvResponse?> userOrderDownloadCsv() async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       // var url = Uri.parse("$baseUrl$userId/ladder/openorder/downloadCsv");
       var url = Uri.parse("$baseUrl_v2$userId/order/downloadCsv");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       if (httpStatusChecker(response)) {
@@ -129,7 +136,8 @@ class OrdersRestApiService {
   Future<PartialOrderGenerationResponse> partialOrderGeneration(
       Map<String, dynamic>? requestBody) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       // var payload = json.encode(partialOrderGenerationRequest.toJson());
@@ -139,7 +147,8 @@ class OrdersRestApiService {
       var url = Uri.parse("$baseUrl_v2$userId/order/partial-order");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       print(response.body);
       if (httpStatusChecker(response)) {

@@ -8,6 +8,7 @@ import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../create_ladder_detailed/constants/dummy_user_stock_and_ladder_data.dart';
 import '../../global/constants/api_constants.dart';
 import '../../global/constants/app_modules.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
 import 'package:http/http.dart' as http;
@@ -35,14 +36,16 @@ class ReplicateOrReduceRestApiService {
   Future<ReplicateResponse> replicateTrade(
       Map<String, dynamic>? requestBody) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await getUserID();
       var url = Uri.parse("$baseUrl_v2$userId/trade/replicate");
       var payload = json.encode(requestBody);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       print(url);
@@ -61,14 +64,16 @@ class ReplicateOrReduceRestApiService {
   Future<ReduceResponse> reduceTrade(
       Map<String, dynamic>? requestBody) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await getUserID();
       var url = Uri.parse("$baseUrl_v2$userId/trade/reduce");
       var payload = json.encode(requestBody);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       print(url);

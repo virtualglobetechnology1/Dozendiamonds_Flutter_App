@@ -18,6 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 
 class ModifyLadderTargetPriceService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -37,14 +38,16 @@ class ModifyLadderTargetPriceService {
   Future<ModifyTargetPriceResponse> changeTargetPrice(
       ModifyTargetPriceRequest modifyLadderPriceRequest, BuildContext context) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       var userId = await getUserID();
       var url =
           Uri.parse("$baseUrl_v2$userId/ladder/update/ladder-target-price");
       var payload = jsonEncode(modifyLadderPriceRequest);
       var response = await http.patch(url, body: payload, headers: {
         "Content-Type": "application/json",
-        HttpApiConstant.authorizationHeaderKeyName: accessToken,
+        // HttpApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         showDialog(
@@ -71,13 +74,15 @@ class ModifyLadderTargetPriceService {
   Future<ModifyOrderSizeResponse> changeOrderSize(
       ModifyOrderSizeRequest modifyLadderPriceRequest, BuildContext context) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       var userId = await getUserID();
       var url = Uri.parse("$baseUrl_v2$userId/ladder/update/ladder-orderSize");
       var payload = jsonEncode(modifyLadderPriceRequest);
       var response = await http.patch(url, body: payload, headers: {
         "Content-Type": "application/json",
-        HttpApiConstant.authorizationHeaderKeyName: accessToken,
+        // HttpApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         showDialog(
@@ -103,13 +108,15 @@ class ModifyLadderTargetPriceService {
   Future<ModifyStepSizeResponse> changeStepSize(
       ModifyStepSizeRequest modifyLadderPriceRequest, BuildContext context) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       var userId = await getUserID();
       var url = Uri.parse("$baseUrl_v2$userId/ladder/update/ladder-stepSize");
       var payload = jsonEncode(modifyLadderPriceRequest);
       var response = await http.patch(url, body: payload, headers: {
         "Content-Type": "application/json",
-        HttpApiConstant.authorizationHeaderKeyName: accessToken,
+        // HttpApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         showDialog(

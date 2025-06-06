@@ -10,6 +10,7 @@ import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../ladder_add_or_withdraw_cash/models/withdrawCashResponse.dart';
 import '../models/add_funds_to_user_account_request.dart';
 import '../models/add_funds_to_user_account_response.dart';
@@ -28,7 +29,9 @@ class FundsRestApiService {
   Future<AddFundsToUserAccountResponse?> addFundsToUserPaperAccount(
       AddFundsToUserAccountRequest requestBody) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       var userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/account/addfunds");
@@ -38,7 +41,8 @@ class FundsRestApiService {
         body: payload,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
       );
 
@@ -55,13 +59,16 @@ class FundsRestApiService {
 
   Future<GetUserAccountDetailsResponse?> getUserAccountDetails() async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/account-cash-details/fetch");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         return GetUserAccountDetailsResponse()
@@ -97,14 +104,18 @@ class FundsRestApiService {
 
   Future<AccountCashDetailsResponse?> getAccountCashDetails() async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
+
       var userId = await _getUserID;
 
       var url = Uri.parse("$baseUrl_v2$userId/account-cash-details/fetch");
 
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       if (httpStatusChecker(response)) {
@@ -121,7 +132,8 @@ class FundsRestApiService {
 
   Future<WithdrawCashResponse> withdrawExtraCash(Map<String, dynamic>? requestBody) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/withdrawFunds/extra-cash");
@@ -131,7 +143,8 @@ class FundsRestApiService {
       print(payload);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         return WithdrawCashResponse()
@@ -146,7 +159,8 @@ class FundsRestApiService {
 
   Future<WithdrawCashResponse> withdrawAvailableCash(Map<String, dynamic>? requestBody) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/withdrawFunds/available-cash");
@@ -155,7 +169,8 @@ class FundsRestApiService {
       print(payload);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         return WithdrawCashResponse()

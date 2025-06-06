@@ -8,6 +8,7 @@ import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../create_ladder_detailed/constants/dummy_user_stock_and_ladder_data.dart';
 import '../../global/constants/api_constants.dart';
 import '../../global/constants/app_modules.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
 import '../model/create_ladder_request.dart';
@@ -35,20 +36,22 @@ class RestApiService {
   Future<LadderCreationTickerResponse> fetchLadderCreationTickers() async {
     print("insdie fetchLadderCreationTickers");
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       var userId = await getUserID();
 
       var url = Uri.parse("$baseUrl_v2$userId/ladder-creation-ticker/fetch");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       var result =
           LadderCreationTickerResponse().fromJson(jsonDecode(response.body));
 
       print("befor for ");
-      print(accessToken);
+      // print(accessToken);
       log(response.body);
       print(url);
       for (int i = 0; i < result.data!.ladderCreationTickerList!.length; i++) {
@@ -92,7 +95,9 @@ class RestApiService {
   Future<CreateLadderResponse?> createLadder(
       CreateLadderRequest createLadderRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/ladder/create");
@@ -102,7 +107,8 @@ class RestApiService {
         body: payload,
         headers: {
           "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
+          // ApiConstant.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
         },
       );
       print("here is the payload of the rest api function $payload");

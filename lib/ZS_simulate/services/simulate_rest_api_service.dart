@@ -7,6 +7,7 @@ import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
 
+import '../../global/constants/shared_preferences_manager.dart';
 import '../models/simulate_stock_reponse.dart';
 import '../models/simulate_stock_request.dart';
 
@@ -24,14 +25,16 @@ class SimulateRestApiService {
   Future<SimulateStockReponse?> simulateStock(
       SimulateStockRequest simulateStockRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/simulate-stock/price");
       var payload = json.encode(simulateStockRequest.toJson());
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         return SimulateStockReponse().fromJson(jsonDecode(response.body));

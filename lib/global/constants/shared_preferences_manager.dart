@@ -1,6 +1,8 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferenceManager {
+  static const String USER_ACCESS_TOKEN = "USER_ACCESS_TOKEN";
+
   static const String LADDER_CREATION_TYPE = "ACCESS_TOKEN";
   static const String FIRST_TIME_IN_APP = "FIRST_TIME_IN_APP";
 
@@ -10,6 +12,16 @@ class SharedPreferenceManager {
   static const String FCM_TOKEN = "FCM_TOKEN";
 
   static const String IS_SUPER = "IS_SUPER";
+
+  static Future<void> saveUserAccessToken(String value) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setString(USER_ACCESS_TOKEN, value);
+  }
+
+  static Future<String?> getUserAccessToken() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.getString(USER_ACCESS_TOKEN);
+  }
 
   static Future<void> saveLadderCreationType(String value) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();

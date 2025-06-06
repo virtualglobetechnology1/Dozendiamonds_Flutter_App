@@ -12,6 +12,7 @@ import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
 
+import '../../global/constants/shared_preferences_manager.dart';
 import '../models/get_multiple_ladder_support_response.dart';
 import '../models/multiple_ladder_support_request.dart';
 import '../models/multiple_ladder_support_response.dart';
@@ -95,14 +96,18 @@ class SettingRestApiService {
   Future<SwitchingTradingModeResponse> switchingTradeMode(
       SwitchingTradingModeRequest switchingTradingModeRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       var userId = await _getUserID;
-      var url = Uri.parse("$baseUrl_v2$userId/settings/switch-trading-mode");
+      // var url = Uri.parse("$baseUrl_v2$userId/settings/switch-trading-mode");
+      var url = Uri.parse("${baseUrl_v2}settings/switch-trading-mode");
       var payload = json.encode(switchingTradingModeRequest.toJson());
       var response = await http.put(body: payload, url, headers: {
         'Content-Type': 'application/json',
-        ApiConstant.authorizationHeaderKeyName: accessToken
+        // ApiConstant.authorizationHeaderKeyName: accessToken
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       print(response.body);
@@ -141,7 +146,8 @@ class SettingRestApiService {
 
   Future<String> SendContactSupport(Map<String, dynamic> contactSupportRequest) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       var userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/contact-support");
@@ -154,7 +160,8 @@ class SettingRestApiService {
 
       var response = await http.post(body: payload, url, headers: {
         'Content-Type': 'application/json',
-        ApiConstant.authorizationHeaderKeyName: accessToken
+        // ApiConstant.authorizationHeaderKeyName: accessToken
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
 
