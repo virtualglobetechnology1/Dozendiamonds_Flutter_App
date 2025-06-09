@@ -94,7 +94,8 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
         Provider.of<NavigationProvider>(context, listen: false);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
+      userConfigProvider =
+          Provider.of<UserConfigProvider>(context, listen: false);
       userConfigProvider.getUserConfigData();
     });
   }
@@ -866,89 +867,101 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                             ],
                                           ),
                                         ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                              ),
-
-                              (appConfigProvider.appConfigData.data?.dematInfoEnableDrawer! == false)
-                                  ? Container()
-                                  : (tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash)
-                                  ?Padding(
-                                padding: const EdgeInsets.only(left: 20, right: 20.0),
-                                child: CustomContainer(
-                                  padding: 0,
-                                  margin: EdgeInsets.zero,
-                                  backgroundColor: Colors.transparent,
-                                  height: 50,
-                                  onTap: () {
-                                    Navigator.of(context).pop();
-                                    brokerInfoProvider.getCustomerProfile();
-                                    brokerInfoProvider.getHoldings();
-                                    brokerInfoProvider.getAllHoldings();
-                                    brokerInfoProvider.getCustomerFundsAndMargins();
-                                    _navigationProvider.selectedIndex = 19;
-                                  },
-                                  child: Row(
-                                    children: [
-                                      Icon(
-                                        Icons.perm_device_info,
-                                        color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0),
-                                        size: 16,
                                       ),
 
-                                      SizedBox(
-                                        width: 10,
-                                              ),
-                                              Container(
-                                                width: screenWidth * 0.5,
-                                                child: Text(
-                                                  "Demat Info",
-                                                  style: GoogleFonts.poppins(
-                                                    fontWeight: FontWeight.w400,
-                                                    fontSize: 15,
+                                (appConfigProvider.appConfigData.data
+                                            ?.dematInfoEnableDrawer! ==
+                                        false)
+                                    ? Container()
+                                    : (tradeMainProvider.tradingOptions ==
+                                            TradingOptions.tradingWithRealCash)
+                                        ? Padding(
+                                            padding: const EdgeInsets.only(
+                                                left: 20, right: 20.0),
+                                            child: CustomContainer(
+                                              padding: 0,
+                                              margin: EdgeInsets.zero,
+                                              backgroundColor:
+                                                  Colors.transparent,
+                                              height: 50,
+                                              onTap: () {
+                                                Navigator.of(context).pop();
+                                                brokerInfoProvider
+                                                    .getCustomerProfile();
+                                                brokerInfoProvider
+                                                    .getHoldings();
+                                                brokerInfoProvider
+                                                    .getAllHoldings();
+                                                brokerInfoProvider
+                                                    .getCustomerFundsAndMargins();
+                                                _navigationProvider
+                                                    .selectedIndex = 19;
+                                              },
+                                              child: Row(
+                                                children: [
+                                                  Icon(
+                                                    Icons.perm_device_info,
                                                     color: (themeProvider
                                                             .defaultTheme)
-                                                        ? Color(0xff141414)
+                                                        ? Color(0xff0f0f0f)
                                                         : Color(0xfff0f0f0),
+                                                    size: 16,
                                                   ),
-                                                ),
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                              ):Container(),
+                                                  SizedBox(
+                                                    width: 10,
+                                                  ),
+                                                  Container(
+                                                    width: screenWidth * 0.5,
+                                                    child: Text(
+                                                      "Demat Info",
+                                                      style:
+                                                          GoogleFonts.poppins(
+                                                        fontWeight:
+                                                            FontWeight.w400,
+                                                        fontSize: 15,
+                                                        color: (themeProvider
+                                                                .defaultTheme)
+                                                            ? Color(0xff141414)
+                                                            : Color(0xfff0f0f0),
+                                                      ),
+                                                    ),
+                                                  )
+                                                ],
+                                              ),
+                                            ),
+                                          )
+                                        : Container(),
 
-                              (appConfigProvider.appConfigData.data?.monitorEnableDrawer! ==
-                                  false)
-                                  ? Container()
-                                  : Padding(
-                                padding: const EdgeInsets.only(left: 20, right: 20.0),
-                                child: CustomContainer(
-                                  padding: 0,
-                                  margin: EdgeInsets.zero,
-                                  backgroundColor: Colors.transparent,
-                                  height: 50,
-                                  onTap: () {
-                                    Navigator.of(context).pop();
+                                (appConfigProvider.appConfigData.data
+                                            ?.monitorEnableDrawer! ==
+                                        false)
+                                    ? Container()
+                                    : Padding(
+                                        padding: const EdgeInsets.only(
+                                            left: 20, right: 20.0),
+                                        child: CustomContainer(
+                                          padding: 0,
+                                          margin: EdgeInsets.zero,
+                                          backgroundColor: Colors.transparent,
+                                          height: 50,
+                                          onTap: () {
+                                            Navigator.of(context).pop();
 
-                                    _navigationProvider.selectedIndex = 20;
-                                  },
-                                  child: Row(
-                                    children: [
-                                      Icon(
-                                        Icons.monitor,
-                                        color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0),
-                                        size: 16,
-                                      ),
-
-                                      SizedBox(
-                                        width: 10,
+                                            _navigationProvider.selectedIndex =
+                                                20;
+                                          },
+                                          child: Row(
+                                            children: [
+                                              Icon(
+                                                Icons.monitor,
+                                                color:
+                                                    (themeProvider.defaultTheme)
+                                                        ? Color(0xff0f0f0f)
+                                                        : Color(0xfff0f0f0),
+                                                size: 16,
+                                              ),
+                                              SizedBox(
+                                                width: 10,
                                               ),
                                               Container(
                                                 width: screenWidth * 0.5,
@@ -1240,128 +1253,123 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                             ],
                                           ),
                                         ),
+                                      ),
 
-                                      )
-                                    ],
-                                  ),
-                                ),
-                              ),
+                                SizedBox(
+                                  height: 150,
+                                )
 
-                              SizedBox(
-                                height: 150,
-                              )
-
-                              // (appConfigProvider.appConfigData.data?.settingsEnableDrawer! ==
-                              //     false)
-                              //     ? Container()
-                              //     : Padding(
-                              //   padding: const EdgeInsets.only(left: 20, right: 20.0),
-                              //   child: CustomContainer(
-                              //     padding: 0,
-                              //     margin: EdgeInsets.zero,
-                              //     backgroundColor: Colors.transparent,
-                              //     height: 50,
-                              //     onTap: () {
-                              //       Navigator.of(context).pop();
-                              //       Navigator.of(context).push(
-                              //         MaterialPageRoute(
-                              //           builder: (context) => const SettingPage(),
-                              //         ),
-                              //       );
-                              //     },
-                              //     child: Row(
-                              //       children: [
-                              //         Icon(
-                              //           Icons.settings,
-                              //           color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0),
-                              //           size: 16,
-                              //         ),
-                              //
-                              //         SizedBox(
-                              //           width: 10,
-                              //         ),
-                              //
-                              //         Container(
-                              //           width: screenWidth * 0.5,
-                              //           child: Text(
-                              //             "Settings",
-                              //             style: GoogleFonts.poppins(
-                              //               fontWeight: FontWeight.w400,
-                              //               fontSize: 15,
-                              //               color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
-                              //             ),
-                              //           ),
-                              //         )
-                              //       ],
-                              //     ),
-                              //   ),
-                              // ),
-                              //
-                              // (appConfigProvider.appConfigData.data?.logoutEnableDrawer! ==
-                              //     false)
-                              //     ? Container()
-                              //     : Padding(
-                              //   padding: const EdgeInsets.only(left: 20, right: 20.0),
-                              //   child: CustomContainer(
-                              //     padding: 0,
-                              //     margin: EdgeInsets.zero,
-                              //     backgroundColor: Colors.transparent,
-                              //     height: 50,
-                              //     onTap: () {
-                              //       showCustomAlertDialogFromHelper(
-                              //           context, "Are you sure you want to logout", () {
-                              //         SharedPreferences.getInstance()
-                              //             .then((value) async {
-                              //           LoginRestApiService().signOutGoogle();
-                              //           await value.remove("reg_id");
-                              //           await value.remove("reg_user");
-                              //           Navigator.of(context).pop();
-                              //           navigateAuthenticationProvider.selectedIndex =
-                              //           1;
-                              //
-                              //           Navigator.pushAndRemoveUntil(
-                              //             context,
-                              //             MaterialPageRoute(
-                              //                 builder: (context) =>
-                              //                     NavigateAuthenticationScreen()),
-                              //                 (Route<dynamic> route) =>
-                              //             false, // this removes all previous routes
-                              //           );
-                              //
-                              //           // Navigator.of(context).pushRemove(
-                              //           //     '/', (Route<dynamic> route) => false);
-                              //         });
-                              //       });
-                              //     },
-                              //     child: Row(
-                              //       children: [
-                              //         Icon(
-                              //           Icons.logout,
-                              //           color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0),
-                              //           size: 16,
-                              //         ),
-                              //
-                              //         SizedBox(
-                              //           width: 10,
-                              //         ),
-                              //
-                              //         Container(
-                              //           width: screenWidth * 0.5,
-                              //           child: Text(
-                              //             "Logout",
-                              //             style: GoogleFonts.poppins(
-                              //               fontWeight: FontWeight.w400,
-                              //               fontSize: 15,
-                              //               color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
-                              //             ),
-                              //           ),
-                              //         )
-                              //       ],
-                              //     ),
-                              //   ),
-                              // )
-
-                            ],
+                                // (appConfigProvider.appConfigData.data?.settingsEnableDrawer! ==
+                                //     false)
+                                //     ? Container()
+                                //     : Padding(
+                                //   padding: const EdgeInsets.only(left: 20, right: 20.0),
+                                //   child: CustomContainer(
+                                //     padding: 0,
+                                //     margin: EdgeInsets.zero,
+                                //     backgroundColor: Colors.transparent,
+                                //     height: 50,
+                                //     onTap: () {
+                                //       Navigator.of(context).pop();
+                                //       Navigator.of(context).push(
+                                //         MaterialPageRoute(
+                                //           builder: (context) => const SettingPage(),
+                                //         ),
+                                //       );
+                                //     },
+                                //     child: Row(
+                                //       children: [
+                                //         Icon(
+                                //           Icons.settings,
+                                //           color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0),
+                                //           size: 16,
+                                //         ),
+                                //
+                                //         SizedBox(
+                                //           width: 10,
+                                //         ),
+                                //
+                                //         Container(
+                                //           width: screenWidth * 0.5,
+                                //           child: Text(
+                                //             "Settings",
+                                //             style: GoogleFonts.poppins(
+                                //               fontWeight: FontWeight.w400,
+                                //               fontSize: 15,
+                                //               color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                                //             ),
+                                //           ),
+                                //         )
+                                //       ],
+                                //     ),
+                                //   ),
+                                // ),
+                                //
+                                // (appConfigProvider.appConfigData.data?.logoutEnableDrawer! ==
+                                //     false)
+                                //     ? Container()
+                                //     : Padding(
+                                //   padding: const EdgeInsets.only(left: 20, right: 20.0),
+                                //   child: CustomContainer(
+                                //     padding: 0,
+                                //     margin: EdgeInsets.zero,
+                                //     backgroundColor: Colors.transparent,
+                                //     height: 50,
+                                //     onTap: () {
+                                //       showCustomAlertDialogFromHelper(
+                                //           context, "Are you sure you want to logout", () {
+                                //         SharedPreferences.getInstance()
+                                //             .then((value) async {
+                                //           LoginRestApiService().signOutGoogle();
+                                //           await value.remove("reg_id");
+                                //           await value.remove("reg_user");
+                                //           Navigator.of(context).pop();
+                                //           navigateAuthenticationProvider.selectedIndex =
+                                //           1;
+                                //
+                                //           Navigator.pushAndRemoveUntil(
+                                //             context,
+                                //             MaterialPageRoute(
+                                //                 builder: (context) =>
+                                //                     NavigateAuthenticationScreen()),
+                                //                 (Route<dynamic> route) =>
+                                //             false, // this removes all previous routes
+                                //           );
+                                //
+                                //           // Navigator.of(context).pushRemove(
+                                //           //     '/', (Route<dynamic> route) => false);
+                                //         });
+                                //       });
+                                //     },
+                                //     child: Row(
+                                //       children: [
+                                //         Icon(
+                                //           Icons.logout,
+                                //           color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0),
+                                //           size: 16,
+                                //         ),
+                                //
+                                //         SizedBox(
+                                //           width: 10,
+                                //         ),
+                                //
+                                //         Container(
+                                //           width: screenWidth * 0.5,
+                                //           child: Text(
+                                //             "Logout",
+                                //             style: GoogleFonts.poppins(
+                                //               fontWeight: FontWeight.w400,
+                                //               fontSize: 15,
+                                //               color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                                //             ),
+                                //           ),
+                                //         )
+                                //       ],
+                                //     ),
+                                //   ),
+                                // )
+                              ],
+                            ),
                           ),
                           Positioned(
                             bottom: 0,
