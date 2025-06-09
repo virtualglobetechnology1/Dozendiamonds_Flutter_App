@@ -692,7 +692,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
             onChanged: (value) {
               setState(
                 () {
-                  confirmpasswordController.text = value;
+                  // confirmpasswordController.text = value;
                 },
               );
             },
