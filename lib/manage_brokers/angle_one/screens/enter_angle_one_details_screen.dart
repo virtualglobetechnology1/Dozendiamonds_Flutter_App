@@ -152,7 +152,8 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
                           children: [
 
                             Text(
-                              "Password",
+                              // "Password",
+                              "PIN",
                               style: TextStyle(
                                   fontSize: 18,
                                 color: Color(0xFFffffff),
@@ -182,8 +183,8 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
 
                                   },
                                   borderColor: Colors.white,
-                                  labelText: "Enter Password",
-                                  hintText: "Enter Password",
+                                  labelText: "Enter Pin",
+                                  hintText: "Enter Pin",
                                   counterText: "",
 
                                   overrideHintText: true,
