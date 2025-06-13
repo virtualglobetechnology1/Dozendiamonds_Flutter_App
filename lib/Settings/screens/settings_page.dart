@@ -50,6 +50,7 @@ class _SettingPageState extends State<SettingPage> {
   late SubscriptionProvider subscriptionProvider;
   late AppConfigProvider appConfigProvider;
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
+  late UserConfigProvider userConfigProvider;
   //
   late CurrencyConstants currencyConstants;
 
@@ -489,6 +490,7 @@ class _SettingPageState extends State<SettingPage> {
     appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
     navigateAuthenticationProvider =
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
+    userConfigProvider = Provider.of<UserConfigProvider>(context, listen: true);
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -977,12 +979,23 @@ class _SettingPageState extends State<SettingPage> {
         children: [
           InkWell(
             onTap: () {
-              subscriptionProvider.getSubscriptionPlans();
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (context) => SubscriptionsListScreen(),
-                ),
-              );
+
+              if(userConfigProvider.userConfigData.userSubscriptionVerified ?? false) {
+                subscriptionProvider.getSubscriptionPlans();
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => SubscribedScreen(),
+                  ),
+                );
+              } else {
+                subscriptionProvider.getSubscriptionPlans();
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => SubscriptionsListScreen(),
+                  ),
+                );
+              }
+
 
               // Navigator.of(context).push(
               //   MaterialPageRoute(
