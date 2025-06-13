@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import '../../global/constants/app_modules.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
 import '../models/generate_order_data_response.dart';
@@ -12,6 +13,7 @@ import '../models/subscribe_data_response.dart';
 
 import 'package:http/http.dart' as http;
 
+import '../models/subscribed_data_response.dart';
 import '../models/subscription_plan_data_response.dart';
 import '../models/verify_payment_response.dart';
 import '../models/verify_subscription_payment_response.dart';
@@ -35,14 +37,18 @@ class SubscriptionRestApiService {
   Future<SubscribeDataResponse> subscribe(
       Map<String, dynamic>? requestBody) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await getUserID();
-      var url = Uri.parse("$baseUrl_v2$userId/subscribe");
+      // var url = Uri.parse("$baseUrl_v2$userId/subscribe");
+      var url = Uri.parse("${baseUrl_v2}subscribe");
+
       var payload = json.encode(requestBody);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       print(url);
@@ -60,13 +66,16 @@ class SubscriptionRestApiService {
 
   Future<SubscriptionPlanDataResponse> getSubscriptionPlans() async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await getUserID();
-      var url = Uri.parse("$baseUrl_v2$userId/subscription-plans");
+      // var url = Uri.parse("$baseUrl_v2$userId/subscription-plans");
+      var url = Uri.parse("${baseUrl_v2}subscription-plans");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       print(url);
@@ -84,14 +93,17 @@ class SubscriptionRestApiService {
   Future<GenerateOrderDataResponse> createOrder(
       Map<String, dynamic>? requestBody) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await getUserID();
-      var url = Uri.parse("$baseUrl_v2$userId/create-order");
+      // var url = Uri.parse("$baseUrl_v2$userId/create-order");
+      var url = Uri.parse("${baseUrl_v2}create-order");
       var payload = json.encode(requestBody);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       print(url);
@@ -110,14 +122,17 @@ class SubscriptionRestApiService {
   Future<VerifyPaymentResponse> verifyPayment(
       Map<String, dynamic>? requestBody) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await getUserID();
-      var url = Uri.parse("$baseUrl_v2$userId/verify-payment");
+      // var url = Uri.parse("$baseUrl_v2$userId/verify-payment");
+      var url = Uri.parse("${baseUrl_v2}verify-payment");
       var payload = json.encode(requestBody);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       print(url);
@@ -136,14 +151,17 @@ class SubscriptionRestApiService {
   Future<VerifySubscriptionPaymentResponse> verifySubscription(
       Map<String, dynamic>? requestBody) async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await getUserID();
-      var url = Uri.parse("$baseUrl_v2$userId/verfiysubscribe");
+      // var url = Uri.parse("$baseUrl_v2$userId/verfiysubscribe");
+      var url = Uri.parse("${baseUrl_v2}verfiysubscribe");
       var payload = json.encode(requestBody);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
 
       print(url);
@@ -151,6 +169,33 @@ class SubscriptionRestApiService {
       print(response.body);
       if (httpStatusChecker(response)) {
         return VerifySubscriptionPaymentResponse.fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<SubscribedDataResponse> getSubscribedDetails() async {
+    try {
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
+
+      final userId = await getUserID();
+      // var url = Uri.parse("$baseUrl_v2$userId/get-subscription-details");
+      var url = Uri.parse("${baseUrl_v2}verfiysubscribe");
+
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
+      });
+
+      print(url);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return SubscribedDataResponse.fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

@@ -9,6 +9,7 @@ import '../../global/constants/currency_constants.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../models/subscription_plan_data.dart';
 import '../stateManagement/subscription_provider.dart';
+import 'package:dozen_diamond/subscriptions/helper/razorpay_web_helper.dart';
 
 class SubscribedScreen extends StatefulWidget {
   const SubscribedScreen({super.key});
@@ -33,65 +34,75 @@ class _SubscribedScreenState extends State<SubscribedScreen> {
         Provider.of<CurrencyConstants>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
 
-    return Scaffold(
-      backgroundColor: (themeProvider.defaultTheme)
-          ? Color(0xfff0f0f0) //Color(0XFFF5F5F5)
-          : Color(0xFF15181F),
-      body: SingleChildScrollView(
-        child: SafeArea(
-          child: Stack(
-            children: [
+    return PopScope(
+      onPopInvokedWithResult: ((value, result) async {
 
-              Center(
-                child: Container(
-                  width: screenWidth == 0 ? null : screenWidth,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(
-                        height: 45,
-                      ),
+        Navigator.pop(context);
+        // return false;
+      }),
+      canPop: false,
+      child: Scaffold(
+        backgroundColor: (themeProvider.defaultTheme)
+            ? Color(0xfff0f0f0) //Color(0XFFF5F5F5)
+            : Color(0xFF15181F),
+        body: SingleChildScrollView(
+          child: SafeArea(
+            child: Stack(
+              children: [
 
-                      SizedBox(
-                        height: 10,
-                      ),
-                      // SizedBox(
-                      //   height: AppBar().preferredSize.height * 1.5,
-                      // ),
-
-                      Container(
-                        margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
-                        child: Text(
-                          "Subscription",
-                          style: TextStyle(
-                              fontSize: 22,
-                              fontFamily: 'Britanica',
-                              color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xFFffffff),
-                              fontWeight: FontWeight.w400),
+                Center(
+                  child: Container(
+                    width: screenWidth == 0 ? null : screenWidth,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          height: 45,
                         ),
-                      ),
 
-                      SizedBox(
-                        height: 10,
-                      ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        // SizedBox(
+                        //   height: AppBar().preferredSize.height * 1.5,
+                        // ),
 
-                      (subscriptionProvider.subscriptionList.isNotEmpty)
-                          ?subscribedCard(subscriptionProvider.subscriptionList[0], context):Container(),
-                    ],
+                        Container(
+                          margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
+                          child: Text(
+                            "Subscription",
+                            style: TextStyle(
+                                fontSize: 22,
+                                fontFamily: 'Britanica',
+                                color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xFFffffff),
+                                fontWeight: FontWeight.w400),
+                          ),
+                        ),
+
+                        SizedBox(
+                          height: 10,
+                        ),
+
+                        subscribedCard(subscriptionProvider.subscriptionList[0], context)
+
+                        // (subscriptionProvider.subscriptionList.isNotEmpty)
+                        //     ?subscribedCard(subscriptionProvider.subscriptionList[0], context):Container(),
+                      ],
+                    ),
                   ),
                 ),
-              ),
 
-              CustomHomeAppBarWithProviderNew(
-                backButton: true,
-                widthOfWidget: screenWidth,
-                isForPop:
-                true, //these leadingAction button is not working, I have tired making it work, but it isn't.
-              )
-            ],
+                CustomHomeAppBarWithProviderNew(
+                  backButton: true,
+                  widthOfWidget: screenWidth,
+                  isForPop:
+                  true, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                )
+              ],
+            ),
           ),
-        ),
-      )
+        )
+      ),
     );
   }
 
@@ -115,7 +126,7 @@ class _SubscribedScreenState extends State<SubscribedScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${subscription.subscriptionPlanName ?? "-"}',
+                        '${subscriptionProvider.subscribedData.planName ?? "-"}',
                         // "Basic Plan",
                         style: GoogleFonts.poppins(
                           color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
@@ -126,7 +137,7 @@ class _SubscribedScreenState extends State<SubscribedScreen> {
                       Container(
                         width: screenWidthRecognizer(context) * 0.7,
                         child: Text(
-                          '${subscription.subscriptionPlanDescription ?? "-"}',
+                          '${subscriptionProvider.subscribedData.description ?? "-"}',
                           // "You will get full app access with paper trading in this plan.",
 
                           style: TextStyle(
@@ -152,7 +163,7 @@ class _SubscribedScreenState extends State<SubscribedScreen> {
               ),
 
               Text(
-                "Billed monthly on 31.03.2025",
+                "Billed monthly on ${subscriptionProvider.subscribedData.nextBillingDate}",
                 style: GoogleFonts.poppins(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
@@ -173,9 +184,12 @@ class _SubscribedScreenState extends State<SubscribedScreen> {
                       Text.rich(TextSpan(text: '', children: <InlineSpan>[
                         TextSpan(
                           text:
-                          (subscription.subscriptionPlanAmount == null)
+                          // (subscription.subscriptionPlanAmount == null)
+                          //     ?"-"
+                          //     :"${currencyConstantsProvider.currency}${(subscription.subscriptionPlanAmount!.toDouble() / 100)} ",
+                          (subscriptionProvider.subscribedData.amount == null)
                               ?"-"
-                              :"${currencyConstantsProvider.currency}${(subscription.subscriptionPlanAmount!.toDouble() / 100)} ",
+                              :"${currencyConstantsProvider.currency}${(subscriptionProvider.subscribedData.amount!.toDouble() / 100)} ",
                           style: TextStyle(
                               fontSize: 16,
                               color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
@@ -183,7 +197,7 @@ class _SubscribedScreenState extends State<SubscribedScreen> {
                           ),
                         ),
                         TextSpan(
-                          text: "/month",
+                          text: "/${subscriptionProvider.subscribedData.duration ?? ""}",
                           style: TextStyle(
                               fontSize: 16,
                               color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
@@ -210,7 +224,8 @@ class _SubscribedScreenState extends State<SubscribedScreen> {
                   ),
 
                   Text(
-                    "Cancel subscription",
+                    "",
+                    // "Cancel subscription",
                     style: GoogleFonts.poppins(
                       fontWeight: FontWeight.w400,
                       color: Color(0xff1a94f2),

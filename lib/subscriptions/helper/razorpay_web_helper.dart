@@ -1,9 +1,9 @@
-import 'dart:js' as js;
+import 'dart:js' as jss;
 import 'dart:convert';
 
 void openRazorpayCheckoutWeb(Map<String, dynamic> options) {
   final optionsJson = jsonEncode(options);
-  js.context.callMethod('openRazorpayCheckout', [optionsJson]);
+  jss.context.callMethod('openRazorpayCheckout', [optionsJson]);
 }
 
 void setupRazorpayHandlers({
@@ -11,7 +11,7 @@ void setupRazorpayHandlers({
   required Function() onFailure,
 }) {
     // Register the success handler
-    js.context['paymentSuccessHandler'] = (response) {
+    jss.context['paymentSuccessHandler'] = (response) {
       print(response['razorpay_payment_id']);
       final paymentId = response['razorpay_payment_id'];
       final orderId = response['razorpay_order_id'];
@@ -26,7 +26,7 @@ void setupRazorpayHandlers({
     };
 
     // Register the failure handler
-    js.context['paymentFailureHandler'] = (response) {
+    jss.context['paymentFailureHandler'] = (response) {
       print(response);
       onFailure();
     };
