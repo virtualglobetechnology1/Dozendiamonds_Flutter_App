@@ -21,6 +21,7 @@ import 'package:provider/provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
+import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../create_ladder/screens/show_ladder_creation_option_dialog_new.dart';
 import '../../create_ladder_easy/utils/utility.dart';
 import '../../global/stateManagement/progress_provider.dart';
@@ -60,6 +61,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
   late ProgressProvider progressProvider;
 
   late ThemeProvider themeProvider;
+  late TradeMainProvider tradeMainProvider;
 
   bool showFormula = false;
 
@@ -150,6 +152,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
     _stateProvider = Provider.of<CreateLadderProvider>(context, listen: true);
     createLadderEasyProvider =
         Provider.of<CreateLadderEasyProvider>(context, listen: true);
+    tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: true);
 
     return PopScope(
       onPopInvokedWithResult: ((value, result) async {
@@ -426,44 +429,47 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                         SizedBox(
                           height: 30,
                           width: screenWidth * 0.3,
-                          child: MyTextField(
-                            // controller: TextEditingController(text: "${currencyConstantsProvider.currency}${_stateProvider!.initialBuyPrice}"),
-                            controller: _stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!,
-                            labelText: "",
-                            isEnabled: true,
-                            maxLength: 14,
-                            elevation: 0,
-                            textInputFormatters: <TextInputFormatter>[
-                              FilteringTextInputFormatter.allow(
-                                RegExp(r'^[0-9,\.]+$'),
+                          child: IgnorePointer(
+                            ignoring: (tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash),
+                            child: MyTextField(
+                              // controller: TextEditingController(text: "${currencyConstantsProvider.currency}${_stateProvider!.initialBuyPrice}"),
+                              controller: _stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!,
+                              labelText: "",
+                              isEnabled: true,
+                              maxLength: 14,
+                              elevation: 0,
+                              textInputFormatters: <TextInputFormatter>[
+                                FilteringTextInputFormatter.allow(
+                                  RegExp(r'^[0-9,\.]+$'),
+                                ),
+                                NumberToCurrencyFormatter()
+                              ],
+                              keyboardType: TextInputType.number,
+                              textStyle: GoogleFonts.poppins(
+                                fontWeight: FontWeight.w400,
+                                fontSize: 14,
+                                color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                               ),
-                              NumberToCurrencyFormatter()
-                            ],
-                            keyboardType: TextInputType.number,
-                            textStyle: GoogleFonts.poppins(
-                              fontWeight: FontWeight.w400,
-                              fontSize: 14,
-                              color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                              borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                              fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                              isFilled: true,
+                              margin: EdgeInsets.zero,
+                              contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                              focusedBorderColor: Color(0xff5cbbff),
+                              showLeadingWidget: false  ,
+                              showTrailingWidget: false,
+                              // prefixText: currencyConstantsProvider.currency,
+
+                              counterText: "",
+                              borderRadius: 8,
+                              hintText: '',
+                              onChanged: (value) {
+
+                              },
+                              onFieldSubmitted: (value) {
+
+                              },
                             ),
-                            borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-                            fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-                            isFilled: true,
-                            margin: EdgeInsets.zero,
-                            contentPadding: EdgeInsets.only(left: 12, bottom: 5),
-                            focusedBorderColor: Color(0xff5cbbff),
-                            showLeadingWidget: false  ,
-                            showTrailingWidget: false,
-                            // prefixText: currencyConstantsProvider.currency,
-
-                            counterText: "",
-                            borderRadius: 8,
-                            hintText: '',
-                            onChanged: (value) {
-
-                            },
-                            onFieldSubmitted: (value) {
-
-                            },
                           ),
                         ),
                       // )
