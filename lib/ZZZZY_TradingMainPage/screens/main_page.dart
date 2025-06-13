@@ -41,6 +41,7 @@ import '../../AD_orders/screens/orders_tab.dart';
 import '../../AA_positions/screens/position_tab.dart';
 import '../../AC_trades/screens/trade_tab.dart';
 import '../../global/constants/shared_preferences_manager.dart';
+import '../../global/functions/utils.dart';
 import '../../global/widgets/3d_button.dart';
 import '../models/start_trading_request.dart';
 import '../services/trade_main_rest_api_service.dart';
@@ -1601,7 +1602,10 @@ class _MainPageState extends State<MainPage>
                 style: ButtonStyle(
                     backgroundColor: MaterialStatePropertyAll(Colors.purple)),
                 onPressed: () {
-                  activateAllLadderDialog(context, true);
+                  if(Utility().checkForSubscription(context)) {
+                    activateAllLadderDialog(context, true);
+                  }
+
                 },
                 child: Text("Deactivate All the Ladders",
                     style: TextStyle(fontSize: 12, color: Colors.white)))

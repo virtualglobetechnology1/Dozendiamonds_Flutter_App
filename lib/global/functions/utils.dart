@@ -9,7 +9,11 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
+import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../create_ladder_easy/widgets/custom_container.dart';
+import '../../subscriptions/screens/subscriptions_list_screen.dart';
+import '../../subscriptions/stateManagement/subscription_provider.dart';
 import '../stateManagement/user_config_provider.dart';
 
 class Utility {
@@ -384,5 +388,89 @@ class Utility {
       return 2.0;
       // throw error;
     }
+  }
+
+  bool checkForSubscription(BuildContext context) {
+
+    UserConfigProvider userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
+    TradeMainProvider tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+
+    if(tradeMainProvider.tradingOptions != TradingOptions.tradingWithRealCash) {
+      return true;
+    }
+
+    if(userConfigProvider.userConfigData.userSubscriptionVerified == false) {
+      if((tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash)) {
+
+        showDialog(
+          context: context,
+          builder: (context) {
+            return noSubscriptionDialog(context);
+          },
+        );
+
+        return userConfigProvider.userConfigData.userSubscriptionVerified ?? false;
+      }
+
+      return userConfigProvider.userConfigData.userSubscriptionVerified ?? false;
+    }
+
+
+    return userConfigProvider.userConfigData.userSubscriptionVerified ?? false;
+  }
+
+  Widget noSubscriptionDialog(BuildContext context) {
+    ThemeProvider themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    return AlertDialog(
+      backgroundColor: (themeProvider.defaultTheme)?Color(0xfff0f0f0):Color(0xFF15181F),
+      title: Text(
+        "Subscribe to a plan",
+        style: TextStyle(
+          color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
+        ),
+      ),
+      content: Text(
+        "To activate ladder you need to subscribe to a plan.",
+        style: TextStyle(
+          color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
+        ),
+      ),
+      actions: [
+        Consumer<TradeMainProvider>(builder: (context, value, child) {
+          return ElevatedButton(
+            child: Text(
+              "Subscribe",
+              style: TextStyle(
+                color: (themeProvider.defaultTheme)?Color(0xFFf0f0f0):Color(0xFFf0f0f0),
+              ),
+            ),
+            onPressed: () {
+              Navigator.pop(context);
+              SubscriptionProvider subscriptionProvider = Provider.of<SubscriptionProvider>(context, listen: false);
+              subscriptionProvider.getSubscriptionPlans();
+
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => SubscriptionsListScreen(),
+                ),
+              );
+
+
+            },
+          );
+        }),
+        ElevatedButton(
+          child: Text(
+            "Cancel",
+            style: TextStyle(
+              color: (themeProvider.defaultTheme)?Color(0xFFf0f0f0):Color(0xFFf0f0f0),
+            ),
+          ),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        )
+      ],
+    );
   }
 }
