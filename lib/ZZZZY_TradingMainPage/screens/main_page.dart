@@ -19,6 +19,7 @@ import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../AD_Orders/screens/hidden_order_tab.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
 import '../../AB_ladder/widgets/ladder_csv_confirm_dialog.dart';
@@ -1853,7 +1854,8 @@ class _MainPageState extends State<MainPage>
                 child: Scaffold(
                   key: _key,
                   drawer:
-                      NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                      // NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                      NavDrawerNew(updateIndex: widget.updateIndex),
                   floatingActionButtonLocation:
                       FloatingActionButtonLocation.miniEndFloat,
                   body: SafeArea(
