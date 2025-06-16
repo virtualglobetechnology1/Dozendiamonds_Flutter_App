@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../ZI_Search/models/selected_stock_model.dart';
@@ -62,6 +63,13 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
       return _formattedCurrentTime();
     });
     // searchStockFocusNode = FocusNode();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(context, listen: false);
+      if(webSocketServiceProvider.status != "Connected") {
+        webSocketServiceProvider.startFetching();
+      }
+
+    });
   }
 
   String _formattedCurrentTime() {
@@ -138,7 +146,8 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                   : Colors.transparent,
               width: screenWidth,
               child: Scaffold(
-                drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                // drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                drawer: NavDrawerNew(updateIndex: widget.updateIndex),
                 key: _key,
                 // backgroundColor: Colors.red,
                 backgroundColor: (themeProvider.defaultTheme)
