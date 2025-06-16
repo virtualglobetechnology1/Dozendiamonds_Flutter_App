@@ -150,7 +150,9 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                       backgroundColor: Colors.transparent,
                     ),
               // resizeToAvoidBottomInset: false,
-              backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.black, //Colors.transparent,
+              backgroundColor: (themeProvider.defaultTheme)
+                  ? Colors.white
+                  : Colors.black, //Colors.transparent,
               body: ListView(
                 children: [
                   Padding(
@@ -189,8 +191,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                                 "Please enter your Credential\nfor resetting your Mpin.",
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
-                                    color: Colors.lightBlueAccent,
-                                    height: 1.3),
+                                    color: Colors.lightBlueAccent, height: 1.3),
                               ),
                             ),
                             const SizedBox(
@@ -249,12 +250,15 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                 child: MyTextField(
                   isFilled: true,
                   fillColor: (themeProvider.defaultTheme)
-                      ?Color(0xffCACAD3):Color(0xff2c2c31),
+                      ? Color(0xffCACAD3)
+                      : Color(0xff2c2c31),
                   borderColor: (themeProvider.defaultTheme)
-                      ?Color(0xffCACAD3):Color(0xff2c2c31),
+                      ? Color(0xffCACAD3)
+                      : Color(0xff2c2c31),
                   textStyle: TextStyle(
                     color: (themeProvider.defaultTheme)
-                        ?Colors.black:Colors.white,
+                        ? Colors.black
+                        : Colors.white,
                   ),
                   controller: firstNameController,
                   autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -330,12 +334,15 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                 child: MyTextField(
                   isFilled: true,
                   fillColor: (themeProvider.defaultTheme)
-                      ?Color(0xffCACAD3):Color(0xff2c2c31),
+                      ? Color(0xffCACAD3)
+                      : Color(0xff2c2c31),
                   borderColor: (themeProvider.defaultTheme)
-                      ?Color(0xffCACAD3):Color(0xff2c2c31),
+                      ? Color(0xffCACAD3)
+                      : Color(0xff2c2c31),
                   textStyle: TextStyle(
                     color: (themeProvider.defaultTheme)
-                        ?Colors.black:Colors.white,
+                        ? Colors.black
+                        : Colors.white,
                   ),
                   autovalidateMode: AutovalidateMode.onUserInteraction,
                   elevation: 0,
@@ -420,12 +427,13 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
           child: MyTextField(
             isFilled: true,
             fillColor: (themeProvider.defaultTheme)
-                ?Color(0xffCACAD3):Color(0xff2c2c31),
+                ? Color(0xffCACAD3)
+                : Color(0xff2c2c31),
             borderColor: (themeProvider.defaultTheme)
-                ?Color(0xffCACAD3):Color(0xff2c2c31),
+                ? Color(0xffCACAD3)
+                : Color(0xff2c2c31),
             textStyle: TextStyle(
-              color: (themeProvider.defaultTheme)
-                  ?Colors.black:Colors.white,
+              color: (themeProvider.defaultTheme) ? Colors.black : Colors.white,
             ),
             controller: emailController,
             elevation: 0,
@@ -489,12 +497,13 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
           child: MyTextField(
             isFilled: true,
             fillColor: (themeProvider.defaultTheme)
-                ?Color(0xffCACAD3):Color(0xff2c2c31),
+                ? Color(0xffCACAD3)
+                : Color(0xff2c2c31),
             borderColor: (themeProvider.defaultTheme)
-                ?Color(0xffCACAD3):Color(0xff2c2c31),
+                ? Color(0xffCACAD3)
+                : Color(0xff2c2c31),
             textStyle: TextStyle(
-              color: (themeProvider.defaultTheme)
-                  ?Colors.black:Colors.white,
+              color: (themeProvider.defaultTheme) ? Colors.black : Colors.white,
             ),
             controller: passwordController,
             autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -592,12 +601,13 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
           child: MyTextField(
             isFilled: true,
             fillColor: (themeProvider.defaultTheme)
-                ?Color(0xffCACAD3):Color(0xff2c2c31),
+                ? Color(0xffCACAD3)
+                : Color(0xff2c2c31),
             borderColor: (themeProvider.defaultTheme)
-                ?Color(0xffCACAD3):Color(0xff2c2c31),
+                ? Color(0xffCACAD3)
+                : Color(0xff2c2c31),
             textStyle: TextStyle(
-              color: (themeProvider.defaultTheme)
-                  ?Colors.black:Colors.white,
+              color: (themeProvider.defaultTheme) ? Colors.black : Colors.white,
             ),
             controller: confirmpasswordController,
             autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -610,8 +620,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
             borderRadius: 8,
             labelText: '',
             validator: (value4) {
-              if (confirmpasswordController.text !=
-                  passwordController.text) {
+              if (confirmpasswordController.text != passwordController.text) {
                 rePasswordFieldError = "Password Mismatch";
                 showRePasswordFieldError = true;
                 WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
@@ -692,7 +701,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
             onChanged: (value) {
               setState(
                 () {
-                  confirmpasswordController.text = value;
+                  // confirmpasswordController.text = value;
                 },
               );
             },
@@ -719,12 +728,13 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
           child: MyTextField(
             isFilled: true,
             fillColor: (themeProvider.defaultTheme)
-                ?Color(0xffCACAD3):Color(0xff2c2c31),
+                ? Color(0xffCACAD3)
+                : Color(0xff2c2c31),
             borderColor: (themeProvider.defaultTheme)
-                ?Color(0xffCACAD3):Color(0xff2c2c31),
+                ? Color(0xffCACAD3)
+                : Color(0xff2c2c31),
             textStyle: TextStyle(
-              color: (themeProvider.defaultTheme)
-                  ?Colors.black:Colors.white,
+              color: (themeProvider.defaultTheme) ? Colors.black : Colors.white,
             ),
             selectedCountryCode: selectedCountryCode,
             onChangedForNumber: (MobileNumberCodeModel? newValue) {
@@ -814,7 +824,6 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
               text: TextSpan(
                 children: [
                   TextSpan(
-
                     text: strings.termsAndConditions,
                     style: strings.aboveFieldText,
                   ),
@@ -822,8 +831,10 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                     recognizer: TapGestureRecognizer()
                       ..onTap = () async {
                         // Handle the tap event
-                        final Uri url = Uri.parse("https://dozendiamonds.com/terms-of-use/");
-                        await launchUrl(url, mode: LaunchMode.externalApplication);
+                        final Uri url = Uri.parse(
+                            "https://dozendiamonds.com/terms-of-use/");
+                        await launchUrl(url,
+                            mode: LaunchMode.externalApplication);
                       },
                     text: strings.termsOfUse,
                     style: strings.linkTextWithUnderline,
@@ -845,15 +856,19 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                   TextSpan(
                     text: ' ${strings.and} ',
                     style: strings.aboveFieldText.copyWith(
-                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                      color: (themeProvider.defaultTheme)
+                          ? Colors.black
+                          : Colors.white,
                     ),
                   ),
                   TextSpan(
                     recognizer: TapGestureRecognizer()
                       ..onTap = () async {
                         // Handle the tap event
-                        final Uri url = Uri.parse("https://dozendiamonds.com/privacy-policy/");
-                        await launchUrl(url, mode: LaunchMode.externalApplication);
+                        final Uri url = Uri.parse(
+                            "https://dozendiamonds.com/privacy-policy/");
+                        await launchUrl(url,
+                            mode: LaunchMode.externalApplication);
                       },
                     text: strings.privacyPolicy,
                     style: strings.linkTextWithUnderline,
