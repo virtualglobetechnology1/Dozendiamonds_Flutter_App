@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:dozen_diamond/Settings/models/get_trading_mode_status_response.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_response.dart';
@@ -16,6 +17,8 @@ import '../../global/constants/shared_preferences_manager.dart';
 import '../models/get_multiple_ladder_support_response.dart';
 import '../models/multiple_ladder_support_request.dart';
 import '../models/multiple_ladder_support_response.dart';
+import 'package:path/path.dart' as p;
+import 'package:http_parser/http_parser.dart';
 
 class SettingRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -144,41 +147,117 @@ class SettingRestApiService {
     }
   }
 
-  Future<String> SendContactSupport(Map<String, dynamic> contactSupportRequest) async {
+  Future<String> SendContactSupport(Map<String, dynamic> contactSupportRequest, File? imageFile,) async {
     try {
-      // var accessToken = await _generateToken;
-      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
+      print("1");
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       var userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/contact-support");
-      // var payload = json.encode(contactSupportRequest.toJson());
-      var payload = json.encode(contactSupportRequest);
 
-      print("below is contact support api data");
-      print(url);
-      print(payload);
+      print("2");
 
-      var response = await http.post(body: payload, url, headers: {
-        'Content-Type': 'application/json',
-        // ApiConstant.authorizationHeaderKeyName: accessToken
-        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
+      var request = http.MultipartRequest('POST', url);
+
+      print("3");
+
+      request.headers.addAll({
+        'Authorization': "${ApiConstant.bearer} $userAccessToken",
       });
 
+      print("4");
+      print(imageFile);
+
+      // Add image
+      if (imageFile != null) {
+        if(imageFile.path != ""){
+
+          String ext = p.extension(imageFile.path).toLowerCase();
+          MediaType contentType;
+
+          switch (ext) {
+            case '.png':
+              contentType = MediaType('image', 'png');
+              break;
+            case '.jpg':
+            case '.jpeg':
+              contentType = MediaType('image', 'jpeg');
+              break;
+            case '.gif':
+              contentType = MediaType('image', 'gif');
+              break;
+            default:
+              contentType = MediaType('application', 'octet-stream');
+          }
+
+          request.files.add(await http.MultipartFile.fromPath(
+            'bug_image', // ✅ This key should match backend's expected key
+            imageFile.path,
+            contentType: contentType,
+          ));
+        }
+
+      }
+
+      print("5");
+
+      // Add text fields
+      contactSupportRequest.forEach((key, value) {
+        if (value != null) {
+          request.fields[key] = value.toString();
+        }
+      });
+
+      print("before request send");
+
+      var streamedResponse = await request.send();
+      var response = await http.Response.fromStream(streamedResponse);
 
       print(response.body);
       print(response.statusCode);
+
       if (httpStatusChecker(response)) {
-        if(response.statusCode == 200) {
-          return "true";
-        } else {
-          return response.body;
-        }
-        // return (SwitchingTradingModeResponse()
-        //     .fromJson(jsonDecode(response.body)));
+        return response.statusCode == 200 ? "true" : response.body;
       } else {
-        // throw HttpApiException(errorCode: 404);
         return "Something went wrong";
       }
+
+
+
+
+      // // var accessToken = await _generateToken;
+      // String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
+      //
+      // var userId = await _getUserID;
+      // var url = Uri.parse("$baseUrl_v2$userId/contact-support");
+      // // var payload = json.encode(contactSupportRequest.toJson());
+      // var payload = json.encode(contactSupportRequest);
+      //
+      // print("below is contact support api data");
+      // print(url);
+      // print(payload);
+      //
+      // var response = await http.post(body: payload, url, headers: {
+      //   'Content-Type': 'application/json',
+      //   // ApiConstant.authorizationHeaderKeyName: accessToken
+      //   ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
+      // });
+      //
+      //
+      // print(response.body);
+      // print(response.statusCode);
+      // if (httpStatusChecker(response)) {
+      //   if(response.statusCode == 200) {
+      //     return "true";
+      //   } else {
+      //     return response.body;
+      //   }
+      //   // return (SwitchingTradingModeResponse()
+      //   //     .fromJson(jsonDecode(response.body)));
+      // } else {
+      //   // throw HttpApiException(errorCode: 404);
+      //   return "Something went wrong";
+      // }
     } catch (e) {
       // throw e;
       return "Something went wrong";

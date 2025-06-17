@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -14,6 +16,24 @@ class SettingProvider extends ChangeNotifier {
 
   TextEditingController subjectTextEditingController = TextEditingController(text: "");
   TextEditingController messageTextEditingController = TextEditingController(text: "");
+
+  String _selectedContactSupportCategory = "Select Category";
+
+  String get selectedContactSupportCategory => _selectedContactSupportCategory;
+
+  set selectedContactSupportCategory(String value) {
+    _selectedContactSupportCategory = value;
+    notifyListeners();
+  }
+
+  File _bugImage = File('');
+
+  File get bugImage => _bugImage;
+
+  set bugImage(File value) {
+    _bugImage = value;
+    notifyListeners();
+  }
 
   set selectedLadderCreationType(String value) {
     _selectedLadderCreationType = value;
@@ -74,8 +94,9 @@ class SettingProvider extends ChangeNotifier {
     Map<String, dynamic> request = {
       "subject": subject,
       "message": message,
+      "category": selectedContactSupportCategory,
     };
-    return await SettingRestApiService().SendContactSupport(request);
+    return await SettingRestApiService().SendContactSupport(request, bugImage);
 
   }
 }

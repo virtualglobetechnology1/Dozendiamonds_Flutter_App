@@ -20,6 +20,7 @@ import '../../global/widgets/custom_bottom_sheets.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../localization/translation_keys.dart';
 import '../stateManagement/profile_provider.dart';
+import 'package:sms_autofill/sms_autofill.dart';
 
 class ProfileScreen extends StatefulWidget {
   final Function updateIndex;
@@ -33,7 +34,7 @@ class ProfileScreen extends StatefulWidget {
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen> {
+class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
 
   final GlobalKey<ScaffoldState> _key = GlobalKey();
 
@@ -55,9 +56,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
     //   profileProvider.getProfileData();
     // });
 
+    _listenForOtp();
+
   }
 
+  void _listenForOtp() async {
+    await SmsAutoFill().listenForCode;
+    listenForCode();
+  }
 
+  @override
+  void codeUpdated() {
+    setState((){
+      print(code);
+    });
+
+    // submit otp here
+  }
+
+  @override
+  void dispose() {
+    cancel();
+    super.dispose();
+  }
 
 
   @override
