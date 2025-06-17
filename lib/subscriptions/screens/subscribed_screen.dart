@@ -83,7 +83,7 @@ class _SubscribedScreenState extends State<SubscribedScreen> {
                           height: 10,
                         ),
 
-                        subscribedCard(subscriptionProvider.subscriptionList[0], context)
+                        subscribedCard(context)
 
                         // (subscriptionProvider.subscriptionList.isNotEmpty)
                         //     ?subscribedCard(subscriptionProvider.subscriptionList[0], context):Container(),
@@ -106,7 +106,7 @@ class _SubscribedScreenState extends State<SubscribedScreen> {
     );
   }
 
-  Widget subscribedCard(SubscriptionPlanData subscription, BuildContext context) {
+  Widget subscribedCard(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 12, right: 12.0, bottom: 0),
       child: CustomContainer(

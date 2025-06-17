@@ -5,6 +5,7 @@ import 'package:dozen_diamond/global/widgets/loading_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -342,6 +343,128 @@ class Utility {
                         },
                         child: const Text(
                           'Submit',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Color(0xFFffffff),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 10,
+                      )
+                    ]),
+                  ),
+                ],
+              ),
+            ),
+          );
+        });
+  }
+
+  Future<dynamic> showPlanExpiringPopUp(BuildContext context, DateTime expiryDate) {
+    UserConfigProvider userConfigProvider =
+    Provider.of<UserConfigProvider>(context, listen: false);
+    return showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (BuildContext context) {
+          double screenWidth = screenWidthRecognizer(context);
+          return Dialog(
+            shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            child: Container(
+              padding: const EdgeInsets.only(bottom: 5),
+              width: screenWidth,
+              decoration: BoxDecoration(
+                color: Color(
+                    0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: Colors.white54,
+                ),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // Padding(
+                      //   padding: const EdgeInsets.only(left: 8.0),
+                      //   child: InkWell(
+                      //     onTap: () {
+                      //       Navigator.of(context).pop();
+                      //     },
+                      //     child: Icon(
+                      //         Icons.clear,
+                      //         color: Colors.white
+                      //     ),
+                      //   ),
+                      // ),
+
+                      Container(
+                        margin: const EdgeInsets.symmetric(
+                          vertical: 20,
+                          horizontal: 10,
+                        ),
+                        child: const Text(
+                          "Plan Expiring",
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFFffffff),
+                          ),
+                        ),
+                      ),
+
+                      SizedBox(width: 10),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 10.0, right: 10),
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Your plan is going to expire on ${DateFormat('dd MMM yyyy, hh:mm a').format(expiryDate)}, renew your plan to continue using our services.",
+                              style: TextStyle(
+                                fontSize: 18,
+                                color: Color(0xFFffffff),
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      ElevatedButton(
+                        style: OutlinedButton.styleFrom(
+                          padding:
+                          EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          side: const BorderSide(
+                            color: Color(0xFF0099CC),
+                          ),
+                        ),
+                        onPressed: () async {
+                          SubscriptionProvider subscriptionProvider = Provider.of<SubscriptionProvider>(context, listen: false);
+                          subscriptionProvider.getSubscriptionPlans();
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (context) => SubscriptionsListScreen(),
+                            ),
+                          );
+                        },
+                        child: const Text(
+                          'Renew',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: Color(0xFFffffff),

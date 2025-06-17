@@ -261,12 +261,33 @@ class _CommonScreenState extends State<CommonScreen> {
 
       final userConfigProvider =
           Provider.of<UserConfigProvider>(context, listen: false);
-      userConfigProvider.getUserConfigData().then((onValue) {
+
+      userConfigProvider.getUserConfigData().then((onValue) async {
+        print("after colling getUserConfigData");
+        await tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
+        print("after colling getUserConfigData2");
+        print(tradeMainProvider.tradingOptions);
         if (tradeMainProvider.tradingOptions ==
             TradingOptions.tradingWithRealCash) {
+
+          if(userConfigProvider.userConfigData.planExpiryDateTime != null) {
+            print("inside planExpiryDateTime");
+            DateTime now = DateTime.now();
+            Duration difference = userConfigProvider.userConfigData.planExpiryDateTime!.difference(now);
+            print(difference.inDays);
+            print(difference.isNegative);
+            if (difference.inDays <= 5 && difference.isNegative == false) {
+              Utility().showPlanExpiringPopUp(context, userConfigProvider.userConfigData.planExpiryDateTime!);
+            }
+
+          }
+
+          print("inside real trading code");
           if (userConfigProvider.userConfigData.brokerExpired ?? false) {
             Utility().showEnterBrokerOtpPopUp(context);
           }
+
+
         }
       });
       ;

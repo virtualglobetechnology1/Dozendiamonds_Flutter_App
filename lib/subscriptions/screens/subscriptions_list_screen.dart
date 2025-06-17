@@ -106,6 +106,7 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
       if (kIsWeb) {
         subscriptionProvider.isSubscriptionButtonLoading = false;
         openRazorpayCheckoutWeb(options);
+
         // js.context.callMethod('openRazorpayCheckout', [jsonEncode(options)]);
       } else {
         _razorpay.open(options);
@@ -416,7 +417,7 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                           text:
                           (subscription.subscriptionPlanAmount == null)
                               ?"-"
-                              :"${currencyConstantsProvider.currency}${(subscription.subscriptionPlanAmount!.toDouble() / 100)} ",
+                              :"${currencyConstantsProvider.currency}${(subscription.subscriptionPlanAmount!.toDouble() / 100).toStringAsFixed(2)} ",
                           style: TextStyle(
                               fontSize: 16,
                               color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
