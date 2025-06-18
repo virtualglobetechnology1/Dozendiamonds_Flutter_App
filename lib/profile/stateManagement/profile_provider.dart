@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dozen_diamond/profile/model/update_profile_data_response.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sms_autofill/sms_autofill.dart';
 
 import '../../ZL_Register/constants/countryCodeFlags.dart';
 import '../../ZL_Register/models/mobile_number_codes_model.dart';
@@ -149,8 +150,13 @@ class ProfileProvider extends ChangeNotifier {
 
     try {
 
+      final hash = await SmsAutoFill().getAppSignature;
+      print("App Signature");
+      print(hash);
+
       Map<String, dynamic> request = {
-        "otp": phoneVerificationOtp,
+        // "app_signature": phoneVerificationOtp,
+        "app_signature": hash,
       };
 
       PhoneVerifyDataResponse? res =

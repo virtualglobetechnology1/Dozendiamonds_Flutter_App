@@ -95,7 +95,8 @@ class ProfileRestApiService {
 
       var payload = json.encode(requestBody);
 
-      var response = await http.get(url, headers: {
+      // var response = await http.get(url, headers: {
+      var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });

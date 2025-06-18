@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:get/get.dart' as getx;
 import 'package:http/http.dart';
-
+import '../../global/functions/utils.dart';
 import '../../ZZZZ_main/mainFile/main.dart';
 import '../widgets/custom_bottom_sheets.dart';
 import 'error_message_bottom_sheet.dart';
@@ -118,16 +118,21 @@ bool httpStatusChecker(Response response) {
               }
             }
 
-            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                ErrorMessageBottomSheet(
-                  status: "500",
-                  errorTitle: errTitle,
-                  errorDescription: errSuggestion,
-                  request: response.request?.toString(),
-                ),
-                getx.Get.context ?? globalNavigatorKey.currentContext!,
-                height: 300
-            );
+            if(response.request!.toString().contains("switch-trading-mode") && errTitle.toString().contains("Your session has expired. Please log in again to continue.")) {
+              Utility().showEnterBrokerOtpPopUp(getx.Get.context ?? globalNavigatorKey.currentContext!);
+            } else {
+              CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                  ErrorMessageBottomSheet(
+                    status: "500",
+                    errorTitle: errTitle,
+                    errorDescription: errSuggestion,
+                    request: response.request?.toString(),
+                  ),
+                  getx.Get.context ?? globalNavigatorKey.currentContext!,
+                  height: 300
+              );
+            }
+
             throw HttpApiException(
                 errorCode: 401,
                 errorTitle: errTitle,

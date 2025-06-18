@@ -19,6 +19,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import '../../global/functions/utils.dart';
 import '../../global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
@@ -2389,13 +2390,34 @@ class _LadderTabState extends State<LadderTab> {
                   onPressed: () async {
                     if (ladderData.noFollowup == false) {
                       if (!modifyBtnClick) {
-                        modifyBtnClick = true;
-                        toggleLadderStatus(
-                            stockIndex,
-                            stockLadder.selectedFilter,
-                            ladderData,
-                            ladderData.ladStatus,
-                            ladderData.ladStatus == FilterOption.inactive);
+
+                        if(ladderData.ladStatus == FilterOption.inactive) {
+                          if(Utility().checkForSubscription(context)) {
+                            modifyBtnClick = true;
+                            toggleLadderStatus(
+                                stockIndex,
+                                stockLadder.selectedFilter,
+                                ladderData,
+                                ladderData.ladStatus,
+                                ladderData.ladStatus == FilterOption.inactive);
+                          }
+                        } else {
+                          modifyBtnClick = true;
+                          toggleLadderStatus(
+                              stockIndex,
+                              stockLadder.selectedFilter,
+                              ladderData,
+                              ladderData.ladStatus,
+                              ladderData.ladStatus == FilterOption.inactive);
+                        }
+
+                        // modifyBtnClick = true;
+                        // toggleLadderStatus(
+                        //     stockIndex,
+                        //     stockLadder.selectedFilter,
+                        //     ladderData,
+                        //     ladderData.ladStatus,
+                        //     ladderData.ladStatus == FilterOption.inactive);
                       }
                     }
                   },

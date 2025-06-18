@@ -67,7 +67,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             child: topImageSection(
                                 context,
                                 welcomeScreensProvider
-                                    .welcomeScreenData[index]),
+                                    .welcomeScreenData[index], index),
                           ),
                           Expanded(
                             flex: 30,
@@ -92,12 +92,42 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   }
 
   Widget topImageSection(
-      BuildContext context, WelcomeScreenData welcomeScreensData) {
+      BuildContext context, WelcomeScreenData welcomeScreensData, int index) {
     return Container(
       color: Colors.transparent,
       child: Padding(
         padding: const EdgeInsets.only(top: 15.0),
         child: (kIsWeb == false)
+            // ? FadeInImage(
+            //     placeholder: AssetImage("lib/welcome_screens/assets/images/welcome_image_1.png"), // Your asset image
+            //     image: NetworkImage(welcomeScreensData.imageUrl ?? ""),
+            //     fit: BoxFit.cover,
+            //     width: screenWidthRecognizer(context),
+            //     imageErrorBuilder: (context, error, stackTrace) {
+            //       // In case of an error loading the image
+            //       return Image.asset(
+            //         "lib/welcome_screens/assets/images/welcome_image_1.png",
+            //         fit: BoxFit.cover,
+            //         width: screenWidthRecognizer(context),
+            //       );
+            //     },
+            //   )
+            // : FadeInImage(
+            //     placeholder: AssetImage(
+            //         "lib/welcome_screens/assets/images/welcome_image_1.png"
+            //     ), // Your asset image
+            //     image: NetworkImage(welcomeScreensData.imageUrl ?? ""),
+            //     fit: BoxFit.cover,
+            //     width: screenWidthRecognizer(context),
+            //     imageErrorBuilder: (context, error, stackTrace) {
+            //       // In case of an error loading the image
+            //       return Image.asset(
+            //         "lib/welcome_screens/assets/images/welcome_image_1.png",
+            //         fit: BoxFit.cover,
+            //         width: screenWidthRecognizer(context),
+            //       );
+            //     },
+            //   )
             ? Image.network(
                 welcomeScreensData.imageUrl ?? "",
                 // "https://dozendiamonds.com/app/wellcome_image_1.png",
@@ -106,7 +136,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 width: screenWidthRecognizer(context),
               )
             : Image.asset(
-                welcomeScreensData.imageUrl ?? "",
+            // : Image.network(
+                (index == 0)
+                    ?"lib/welcome_screens/assets/images/welcome_image_1.png"
+                    :(index == 1)
+                    ?"lib/welcome_screens/assets/images/welcome_image_2.png"
+                    :"lib/welcome_screens/assets/images/welcome_image_3.png",
                 // "https://dozendiamonds.com/app/wellcome_image_1.png",
                 // "lib/welcome_screens/assets/images/wellcome_image_1.png",
                 fit: BoxFit.cover,

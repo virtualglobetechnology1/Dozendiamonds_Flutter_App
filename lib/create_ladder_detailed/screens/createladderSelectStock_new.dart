@@ -28,6 +28,7 @@ import 'package:provider/provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../ZI_Search/stateManagement/search_provider.dart';
+import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../create_ladder/screens/show_ladder_creation_option_dialog_new.dart';
 import '../../global/stateManagement/progress_provider.dart';
 import '../../global/widgets/custom_container.dart';
@@ -55,6 +56,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
   late ProgressProvider progressProvider;
   late CurrencyConstants currencyConstants;
   late CreateLadderProvider createLadderProvider;
+  late TradeMainProvider tradeMainProvider;
 
   StockPriceListener? _stockPriceListener;
   RestApiService restApiService = RestApiService();
@@ -188,6 +190,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
         Provider.of<CreateLadderEasyProvider>(context, listen: true);
     progressProvider = Provider.of<ProgressProvider>(context, listen: true);
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
+    tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: true);
 
     return PopScope(
       onPopInvokedWithResult: ((value, result) {
@@ -861,7 +864,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                   ),
                                 ),
                                 SizedBox(width: 5),
-                                InkWell(
+                                (tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash)?Container():InkWell(
                                     onTap: () {
                                       setState(() {
                                         showEditPriceField[stockListIndex] = true;

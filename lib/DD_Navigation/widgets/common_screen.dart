@@ -35,10 +35,15 @@ import '../../global/functions/utils.dart';
 import '../../global/screens/no_internet_screen.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
 import '../../global/stateManagement/user_config_provider.dart';
+import '../../ladder_add_or_withdraw_cash/screens/ladder_add_or_withdraw_cash_screen_new.dart';
+import '../../modify_ladder_target_price/screen/adjust_order_size_screen_new.dart';
+import '../../modify_ladder_target_price/screen/adjust_step_size_screen_new.dart';
+import '../../modify_ladder_target_price/screen/adjust_target_price_screen_new.dart';
 import '../../monitor/screens/monitor_screen.dart';
 import '../../profile/screens/profile_screen.dart';
 import '../../profile/stateManagement/profile_provider.dart';
 import '../../questionnaire/screens/questionnaire_screen.dart';
+import '../../replicate_or_reduce/screens/replicate_or_reduce_screen_new.dart';
 import '../../strategies/screens/strategies_screen.dart';
 import '../../watchlist/screens/watchlist_screen_new.dart';
 import './bottom_nav_bar.dart';
@@ -150,13 +155,18 @@ class _CommonScreenState extends State<CommonScreen> {
         CreateLadderEasyScreenNew(),
         // StockBySectorPage(refreshProviderState: true),
         StockBySectorPageNew(refreshProviderState: true),
-        LadderAddOrWithdrawCashScreen(),
+        // LadderAddOrWithdrawCashScreen(),
+        LadderAddOrWithdrawCashScreenNew(),
         MergeLadderScreen(),
         BrokerSetupSuccessfull(),
-        ReplicateOrReduceScreen(),
-        ModifyLadderTargetPriceScreen(),
-        AdjustStepSizeScreen(),
-        AdjustOrderSizeScreen(),
+        // ReplicateOrReduceScreen(),
+        ReplicateOrReduceScreenNew(),
+        // ModifyLadderTargetPriceScreen(),
+        AdjustTargetPriceScreenNew(),
+        // AdjustStepSizeScreen(),
+        AdjustStepSizeScreenNew(),
+        // AdjustOrderSizeScreen(),
+        AdjustOrderSizeScreenNew(),
         MoveFundsToLadderScreen(),
         // WatchlistScreen(
         //   updateIndex: navigationProvider.onItemTapped,
@@ -251,12 +261,33 @@ class _CommonScreenState extends State<CommonScreen> {
 
       final userConfigProvider =
           Provider.of<UserConfigProvider>(context, listen: false);
-      userConfigProvider.getUserConfigData().then((onValue) {
+
+      userConfigProvider.getUserConfigData().then((onValue) async {
+        print("after colling getUserConfigData");
+        await tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
+        print("after colling getUserConfigData2");
+        print(tradeMainProvider.tradingOptions);
         if (tradeMainProvider.tradingOptions ==
             TradingOptions.tradingWithRealCash) {
+
+          if(userConfigProvider.userConfigData.planExpiryDateTime != null) {
+            print("inside planExpiryDateTime");
+            DateTime now = DateTime.now();
+            Duration difference = userConfigProvider.userConfigData.planExpiryDateTime!.difference(now);
+            print(difference.inDays);
+            print(difference.isNegative);
+            if (difference.inDays <= 5 && difference.isNegative == false) {
+              Utility().showPlanExpiringPopUp(context, userConfigProvider.userConfigData.planExpiryDateTime!);
+            }
+
+          }
+
+          print("inside real trading code");
           if (userConfigProvider.userConfigData.brokerExpired ?? false) {
             Utility().showEnterBrokerOtpPopUp(context);
           }
+
+
         }
       });
       ;

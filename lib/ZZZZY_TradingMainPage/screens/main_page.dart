@@ -19,6 +19,7 @@ import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../AD_Orders/screens/hidden_order_tab.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
 import '../../AB_ladder/widgets/ladder_csv_confirm_dialog.dart';
@@ -41,6 +42,7 @@ import '../../AD_orders/screens/orders_tab.dart';
 import '../../AA_positions/screens/position_tab.dart';
 import '../../AC_trades/screens/trade_tab.dart';
 import '../../global/constants/shared_preferences_manager.dart';
+import '../../global/functions/utils.dart';
 import '../../global/widgets/3d_button.dart';
 import '../models/start_trading_request.dart';
 import '../services/trade_main_rest_api_service.dart';
@@ -1601,7 +1603,10 @@ class _MainPageState extends State<MainPage>
                 style: ButtonStyle(
                     backgroundColor: MaterialStatePropertyAll(Colors.purple)),
                 onPressed: () {
-                  activateAllLadderDialog(context, true);
+                  if(Utility().checkForSubscription(context)) {
+                    activateAllLadderDialog(context, true);
+                  }
+
                 },
                 child: Text("Deactivate All the Ladders",
                     style: TextStyle(fontSize: 12, color: Colors.white)))
@@ -1849,7 +1854,8 @@ class _MainPageState extends State<MainPage>
                 child: Scaffold(
                   key: _key,
                   drawer:
-                      NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                      // NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                      NavDrawerNew(updateIndex: widget.updateIndex),
                   floatingActionButtonLocation:
                       FloatingActionButtonLocation.miniEndFloat,
                   body: SafeArea(

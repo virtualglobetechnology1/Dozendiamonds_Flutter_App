@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dozen_diamond/Settings/models/multiple_ladder_support_request.dart';
 import 'package:dozen_diamond/Settings/screens/trading_options_info.dart';
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
@@ -9,6 +11,8 @@ import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/kyc/kyc_main.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:dozen_diamond/global/widgets/my_text_field.dart';
@@ -50,6 +54,7 @@ class _SettingPageState extends State<SettingPage> {
   late SubscriptionProvider subscriptionProvider;
   late AppConfigProvider appConfigProvider;
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
+  late UserConfigProvider userConfigProvider;
   //
   late CurrencyConstants currencyConstants;
 
@@ -489,6 +494,7 @@ class _SettingPageState extends State<SettingPage> {
     appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
     navigateAuthenticationProvider =
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
+    userConfigProvider = Provider.of<UserConfigProvider>(context, listen: true);
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -977,12 +983,23 @@ class _SettingPageState extends State<SettingPage> {
         children: [
           InkWell(
             onTap: () {
-              subscriptionProvider.getSubscriptionPlans();
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (context) => SubscriptionsListScreen(),
-                ),
-              );
+
+              if(userConfigProvider.userConfigData.userSubscriptionVerified ?? false) {
+                subscriptionProvider.getSubscribedDetails();
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => SubscribedScreen(),
+                  ),
+                );
+              } else {
+                subscriptionProvider.getSubscriptionPlans();
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => SubscriptionsListScreen(),
+                  ),
+                );
+              }
+
 
               // Navigator.of(context).push(
               //   MaterialPageRoute(
@@ -1250,6 +1267,190 @@ class _SettingPageState extends State<SettingPage> {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: themeProvider.defaultTheme ? Colors.black : Colors.white,
+                        ),
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      height: 45,
+                      margin: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                      child: Consumer<SettingProvider>(builder: (context, value, child) {
+                        return DropdownButtonHideUnderline(
+                          child: DropdownButton<String>(
+                            padding: EdgeInsets.zero,
+                            iconSize: 24.0,
+                            hint: Text(value.selectedContactSupportCategory,
+                              style: TextStyle(
+                                  color: (themeProvider.defaultTheme)?Colors.black:Colors.white
+                              ),
+                            ),
+                            value: value.selectedContactSupportCategory,
+                            onChanged: (valuee) {
+                              setState(() {
+                                value.selectedContactSupportCategory = valuee ?? "";
+                              });
+
+                            },
+                            dropdownColor: themeProvider.defaultTheme ? Colors.white : Colors.black,
+                            items: [
+                              "Select Category",
+                              "Ladder Creation",
+                              "Orders",
+                              "Analytics",
+                              "Watchlist",
+                              "Report a Bug",
+                              "Feedback",
+                              "Suggestion",
+                            ].map(
+                                  (String? option) => DropdownMenuItem<String>(
+                                child: Text(option!),
+                                value: option,
+                              ),
+                            )
+                                .toList(),
+                          ),
+                        );
+                      }
+                      ),
+                    ),
+
+                    Consumer<SettingProvider>(builder: (context, value, child) {
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 4.0),
+                        child: Column(
+                          children: [
+                            (value.bugImage.path != "")?Container():InkWell(
+                              onTap: () async {
+                                final image = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 10);
+
+                                if(image!.path.split(".").last == "png" || image.path.split(".").last == "PNG" || image.path.split(".").last == "jpeg" || image.path.split(".").last == "jpg"){
+                                  // verificationController.droneImage1.value = File(image.path);
+                                  value.bugImage = File(image.path);
+
+                                }else{
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(content: Text('Invalid Image format')),
+                                  );
+                                }
+                              },
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    Icons.attach_file,
+                                    size: 20,
+                                  ),
+
+                                  // Image.asset(
+                                  //   AssetConstants.attacheIconImage,
+                                  //   height: 20,
+                                  //   width: 20,
+                                  // ),
+
+                                  SizedBox(
+                                    width: 5,
+                                  ),
+
+                                  Text(
+                                    "Add Attachment",
+                                    textScaleFactor: 0.9,
+                                    style: GoogleFonts.inter(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w500
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+
+                            (value.bugImage.path != "")?Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+
+                                SizedBox(
+                                  height: 5,
+                                ),
+
+                                Text(
+                                  "Image -1",
+                                  textScaleFactor: 0.9,
+                                  style: GoogleFonts.inter(
+                                      fontSize: 14,
+                                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white
+                                  ),
+                                ),
+
+                                SizedBox(
+                                  height: 4,
+                                ),
+
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Container(
+                                      width: 100,
+                                      child: Text(
+                                        "${value.bugImage.path.split('/').last}",
+                                        textScaleFactor: 0.9,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: GoogleFonts.inter(
+                                            fontSize: 10,
+                                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white
+
+                                        ),
+                                      ),
+                                    ),
+
+                                    Row(
+                                      children: [
+                                        InkWell(
+                                          onTap: () {
+                                            value.bugImage = File("");
+                                            // verificationController.droneImages.removeAt(index);
+                                          },
+                                          child: Icon(
+                                            Icons.delete,
+                                            size: 16,
+                                          ),
+                                          // child: Image.asset(
+                                          //   AssetConstants.deleteIconImage,
+                                          //   height: 16,
+                                          // ),
+                                        ),
+
+                                        // SizedBox(
+                                        //   width: 16,
+                                        // ),
+                                        //
+                                        // Icon(
+                                        //   Icons.check_circle,
+                                        //   size: 16,
+                                        // )
+
+                                        // Image.asset(
+                                        //   AssetConstants.circleCheckImage,
+                                        //   height: 16,
+                                        // )
+                                      ],
+                                    )
+                                  ],
+                                ),
+                              ],
+                            ):Container(),
+                          ],
+                        ),
+                      );
+                    }
+                    )
+                  ],
+                ),
+
                 MyTextField(
                     isFilled: true,
                     fillColor: (themeProvider.defaultTheme)

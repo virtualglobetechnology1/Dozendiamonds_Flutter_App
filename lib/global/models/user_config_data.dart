@@ -10,6 +10,7 @@ class UserConfigData {
   bool? brokerExpired;
   bool? realTradingEnable;
   bool? phoneVerified;
+  DateTime? planExpiryDateTime;
   String? createdAt;
   String? updatedAt;
 
@@ -25,6 +26,7 @@ class UserConfigData {
         this.brokerExpired,
         this.realTradingEnable = true,
         this.phoneVerified = false,
+        this.planExpiryDateTime,
         this.createdAt,
         this.updatedAt});
 
@@ -40,6 +42,7 @@ class UserConfigData {
     brokerExpired = (json['broker_expired'] == 1 || json['broker_expired'] == true) ? true : false;
     realTradingEnable = (json['is_real_trading_enable'] == 1 || json['is_real_trading_enable'] == true) ? true : false;
     phoneVerified = (json['phone_number_verify'] == 1 || json['phone_number_verify'] == true) ? true : false;
+    planExpiryDateTime = (json['plan_expiry_date_time'] == "null" || json['plan_expiry_date_time'] == "" || json['plan_expiry_date_time'] == null) ? null : DateTime.parse(json['plan_expiry_date_time']);
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
   }
@@ -57,6 +60,7 @@ class UserConfigData {
     data['broker_expired'] = this.brokerExpired;
     data['is_real_trading_enable'] = this.realTradingEnable;
     data['phone_number_verify'] = this.phoneVerified;
+    data['plan_expiry_date_time'] = this.planExpiryDateTime;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     return data;

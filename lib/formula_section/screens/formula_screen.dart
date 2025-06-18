@@ -139,14 +139,14 @@ class _FormulaScreenState extends State<FormulaScreen> {
 <!--              <hr>-->
 <!--              <br>-->
               <p>6. calculate Order Size:</p>
-              $$\text{Order Size} = \left\lfloor \frac{\text{Target Price} - \text{Initial Buy Price}}{\text{Number of Steps above}} \right\rfloor$$
+              $$\text{Order Size} = \frac{\text{Initial Buy Quantity}}{\text{Number of Steps above}}$$
               <hr>
               <br>
 <!--              <p>7. calculate Step Size:</p>-->
 <!--              <hr>-->
 <!--              <br>-->
               <p>7. calculate Step Size:</p>
-              $$\text{Step Size} = \frac{\text{Initial Buy Price}}{\text{Number of Steps above}}$$
+              $$\text{Step Size} = \left\lfloor \frac{\text{Target Price} - \text{Initial Buy Price}}{\text{Number of Steps above}} \right\rfloor$$
               <hr>
               <br>
 <!--              <p>8. calculate Number of Steps Below:</p>-->

@@ -9,10 +9,13 @@ import '../models/generate_order_data.dart';
 import '../models/generate_order_data_response.dart';
 import '../models/subscribe_data.dart';
 import '../models/subscribe_data_response.dart';
+import '../models/subscribed_data.dart';
+import '../models/subscribed_data_response.dart';
 import '../models/subscription_plan_data.dart';
 import '../models/subscription_plan_data_response.dart';
 import '../models/verify_payment_response.dart';
 import '../models/verify_subscription_payment_response.dart';
+import '../screens/subscribed_screen.dart';
 import '../service/subscription_rest_api_service.dart';
 
 class SubscriptionProvider extends ChangeNotifier {
@@ -39,6 +42,15 @@ class SubscriptionProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  SubscribedData _subscribedData = SubscribedData();
+
+  SubscribedData get subscribedData => _subscribedData;
+
+  set subscribedData(SubscribedData value) {
+    _subscribedData = value;
+    notifyListeners();
+  }
+
   SubscriptionPlanData _selectedSubscribeData = SubscriptionPlanData();
 
   SubscriptionPlanData get selectedSubscribeData => _selectedSubscribeData;
@@ -59,6 +71,15 @@ class SubscriptionProvider extends ChangeNotifier {
     _generateOrderData = value;
     notifyListeners();
 
+  }
+
+  bool _isSubscriptionButtonLoading = false;
+
+  bool get isSubscriptionButtonLoading => _isSubscriptionButtonLoading;
+
+  set isSubscriptionButtonLoading(bool value) {
+    _isSubscriptionButtonLoading = value;
+    notifyListeners();
   }
 
   SubscriptionProvider(this.navigatorKey) {
@@ -143,9 +164,13 @@ class SubscriptionProvider extends ChangeNotifier {
         subscribeData = res.data!;
 
         // 2. Open Razorpay Checkout for authentication transaction
+
+        print("below is subscribeData.id");
+        print(subscribeData.id);
         final options = {
+          'key': 'rzp_test_7xgb6XiL2s3DFC',
           // 'key': 'rzp_test_q7aB5O2oetukBz',
-          'key': 'rzp_live_obtwaSdefyy35Y', // Replace with your Razorpay live key
+          // 'key': 'rzp_live_obtwaSdefyy35Y', // Replace with your Razorpay live key
           'subscription_id': subscribeData.id,
           'name': 'Dozen Diamonds',
           'description': selectedSubscribeData.subscriptionPlanDescription,
@@ -154,6 +179,7 @@ class SubscriptionProvider extends ChangeNotifier {
           //   'email': 'user_email',
           // },
         };
+        print(jsonEncode(options));
         _razorpay.open(options);
         return true;
       } else {
@@ -234,7 +260,7 @@ class SubscriptionProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> verifyPayment(String? orderId, String? paymentId, String? signature) async {
+  Future<bool> verifyPayment(String? orderId, String? paymentId, String? signature, BuildContext context) async {
     print("in verifyPayment");
     print(orderId);
     print(paymentId);
@@ -254,8 +280,16 @@ class SubscriptionProvider extends ChangeNotifier {
       if(res.status!) {
 
         Fluttertoast.showToast(msg: res.message ?? "Payment successfully done");
+        getSubscribedDetails();
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(
+            builder: (context) => SubscribedScreen(),
+          ),
+        );
+        isSubscriptionButtonLoading = false;
         return true;
       } else {
+        isSubscriptionButtonLoading = false;
         return false;
       }
 
@@ -264,6 +298,7 @@ class SubscriptionProvider extends ChangeNotifier {
       print(err.errorTitle);
       print(err.errorCode);
       Fluttertoast.showToast(msg: err.errorTitle);
+      isSubscriptionButtonLoading = false;
       return false;
     }
   }
@@ -293,6 +328,34 @@ class SubscriptionProvider extends ChangeNotifier {
 
     } on HttpApiException catch (err) {
       isPaymentLoading[subscribeData.planId.toString()] = false;
+      print(err.errorSuggestion);
+      print(err.errorTitle);
+      print(err.errorCode);
+      Fluttertoast.showToast(msg: err.errorTitle);
+      return false;
+    }
+  }
+
+
+  Future<bool> getSubscribedDetails() async {
+    print("in getSubscribedDetails");
+
+    try {
+
+      SubscribedDataResponse? res =
+      await SubscriptionRestApiService().getSubscribedDetails();
+
+      if(res.status ?? false) {
+
+        subscribedData = res.data ?? SubscribedData();
+        return true;
+      } else {
+
+        return false;
+      }
+
+    } on HttpApiException catch (err) {
+
       print(err.errorSuggestion);
       print(err.errorTitle);
       print(err.errorCode);

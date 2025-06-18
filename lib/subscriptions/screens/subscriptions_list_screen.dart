@@ -15,7 +15,7 @@ import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.da
 import '../../create_ladder_easy/widgets/custom_container.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../helper/razorpay_web_helper.dart'
-    if (dart.library.io) '../helper/razorpay_mobile_helper.dart';
+if (dart.library.io) '../helper/razorpay_mobile_helper.dart';
 import '../models/subscription_plan_data.dart';
 import '../stateManagement/subscription_provider.dart';
 
@@ -39,18 +39,18 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
     super.initState();
 
     if (kIsWeb) {
-      // setupRazorpayHandlers(
-      //   onSuccess: (paymentId, orderId, signature) {
-      //     print("Payment successful: ${paymentId} ${paymentId} ${signature}");
-      //     subscriptionProvider.verifyPayment(orderId, paymentId, signature);
-      //     // Handle success in your app (e.g., update UI, send to backend)
-      //   },
-      //   onFailure: () {
-      //     print("Payment failed or dismissed by the user");
-      //     Fluttertoast.showToast(msg: "Payment Failed");
-      //     // Handle failure or cancellation (e.g., show a message)
-      //   },
-      // );
+      setupRazorpayHandlers(
+        onSuccess: (paymentId, orderId, signature) {
+          print("Payment successful: ${paymentId} ${paymentId} ${signature}");
+          subscriptionProvider.verifyPayment(orderId, paymentId, signature, context);
+          // Handle success in your app (e.g., update UI, send to backend)
+        },
+        onFailure: () {
+          print("Payment failed or dismissed by the user");
+          Fluttertoast.showToast(msg: "Payment Failed");
+          // Handle failure or cancellation (e.g., show a message)
+        },
+      );
     } else {
       _razorpay = Razorpay();
       _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
@@ -83,7 +83,8 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
 
     var options = {
       // 'key': 'rzp_test_q7aB5O2oetukBz',
-      'key': 'rzp_live_obtwaSdefyy35Y', // Replace with your Razorpay live key
+      'key': 'rzp_test_7xgb6XiL2s3DFC',
+      // 'key': 'rzp_live_obtwaSdefyy35Y', // Replace with your Razorpay live key
       'amount':
           subscriptionProvider.generateOrderData.amount, // Amount in paise
       'currency': subscriptionProvider.generateOrderData.currency,
@@ -103,12 +104,15 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
 
     try {
       if (kIsWeb) {
+        subscriptionProvider.isSubscriptionButtonLoading = false;
         openRazorpayCheckoutWeb(options);
+
         // js.context.callMethod('openRazorpayCheckout', [jsonEncode(options)]);
       } else {
         _razorpay.open(options);
       }
     } catch (e) {
+      subscriptionProvider.isSubscriptionButtonLoading = false;
       print(e.toString());
     }
   }
@@ -117,11 +121,12 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
     print(
         "Payment successful: ${response.paymentId} ${response.paymentId} ${response.signature}");
     subscriptionProvider.verifyPayment(
-        response.orderId, response.paymentId, response.signature);
+        response.orderId, response.paymentId, response.signature, context);
     // Handle successful subscription activation here.
   }
 
   void _handlePaymentError(PaymentFailureResponse response) {
+    subscriptionProvider.isSubscriptionButtonLoading = false;
     print("Payment failed: ${response.code} | ${response.message}");
     // Handle subscription error here.
   }
@@ -144,73 +149,81 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
     currencyConstantsProvider =
         Provider.of<CurrencyConstants>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
-    return Scaffold(
-      backgroundColor: (themeProvider.defaultTheme)
-          ? Color(0xfff0f0f0) //Color(0XFFF5F5F5)
-          : Color(0xFF15181F),
-      body: SingleChildScrollView(
-        child: SafeArea(
-          child: Stack(
-            children: [
-              Center(
-                child: Container(
-                  width: screenWidth == 0 ? null : screenWidth,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(
-                        height: 45,
-                      ),
+    return PopScope(
+      onPopInvokedWithResult: ((value, result) async {
 
-                      SizedBox(
-                        height: 10,
-                      ),
-                      // SizedBox(
-                      //   height: AppBar().preferredSize.height * 1.5,
-                      // ),
-
-                      Container(
-                        margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
-                        child: Text(
-                          "Subscription",
-                          style: TextStyle(
-                              fontSize: 22,
-                              fontFamily: 'Britanica',
-                              color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xFFffffff),
-                              fontWeight: FontWeight.w400),
+        Navigator.pop(context);
+        // return false;
+      }),
+      canPop: false,
+      child: Scaffold(
+        backgroundColor: (themeProvider.defaultTheme)
+            ? Color(0xfff0f0f0) //Color(0XFFF5F5F5)
+            : Color(0xFF15181F),
+        body: SingleChildScrollView(
+          child: SafeArea(
+            child: Stack(
+              children: [
+                Center(
+                  child: Container(
+                    width: screenWidth == 0 ? null : screenWidth,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          height: 45,
                         ),
-                      ),
 
-                      SizedBox(
-                        height: 10,
-                      ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        // SizedBox(
+                        //   height: AppBar().preferredSize.height * 1.5,
+                        // ),
 
-                      // ...subscriptionProvider.subscriptionList
-                      //     .map((subscription) => subscriptionCardNew(subscription, context))
-                      //     .toList(),
-                      //
-                      // SizedBox(
-                      //   height: 10,
-                      // ),
+                        Container(
+                          margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
+                          child: Text(
+                            "Subscription",
+                            style: TextStyle(
+                                fontSize: 22,
+                                fontFamily: 'Britanica',
+                                color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xFFffffff),
+                                fontWeight: FontWeight.w400),
+                          ),
+                        ),
 
-                      ...(subscriptionProvider.subscriptionList.isNotEmpty)
-                          ? subscriptionProvider.subscriptionList
-                              .map((subscription) =>
-                                  // subscriptionCard(subscription, context))
-                                  subscriptionCardNew(subscription, context))
-                              .toList()
-                          : [],
-                    ],
+                        SizedBox(
+                          height: 10,
+                        ),
+
+                        // ...subscriptionProvider.subscriptionList
+                        //     .map((subscription) => subscriptionCardNew(subscription, context))
+                        //     .toList(),
+                        //
+                        // SizedBox(
+                        //   height: 10,
+                        // ),
+
+                        ...(subscriptionProvider.subscriptionList.isNotEmpty)
+                            ? subscriptionProvider.subscriptionList
+                                .map((subscription) =>
+                                    // subscriptionCard(subscription, context))
+                                    subscriptionCardNew(subscription, context))
+                                .toList()
+                            : [],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              CustomHomeAppBarWithProviderNew(
-                backButton: true,
-                widthOfWidget: screenWidth,
-                isForPop:
-                    true, //these leadingAction button is not working, I have tired making it work, but it isn't.
-              )
-            ],
+                CustomHomeAppBarWithProviderNew(
+                  backButton: true,
+                  widthOfWidget: screenWidth,
+                  isForPop:
+                      true, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                )
+              ],
+            ),
           ),
         ),
       ),
@@ -404,7 +417,7 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                           text:
                           (subscription.subscriptionPlanAmount == null)
                               ?"-"
-                              :"${currencyConstantsProvider.currency}${(subscription.subscriptionPlanAmount!.toDouble() / 100)} ",
+                              :"${currencyConstantsProvider.currency}${(subscription.subscriptionPlanAmount!.toDouble() / 100).toStringAsFixed(2)} ",
                           style: TextStyle(
                               fontSize: 16,
                               color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
@@ -428,32 +441,50 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                         borderRadius: 10,
                         backgroundColor: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xffffffff),
                         onTap: () async {
-                          // final value = await subscriptionProvider.subscribe(subscription.planId.toString());
-                          final value = await subscriptionProvider.createOrder(
-                              subscription.subscriptionPlanId.toString());
+                          if(subscriptionProvider.isSubscriptionButtonLoading == false) {
 
-                          print("below is vlaue");
-                          print(value);
-                          if (value) {
-                            // if(subscriptionProvider.subscribeData.id != null){
-                            //   openCheckout(subscriptionProvider.subscribeData.id!);
-                            // } else {
-                            //   Fluttertoast.showToast(msg: "Something When Wrong");
-                            // }
+                            subscriptionProvider.isSubscriptionButtonLoading = true;
 
-                            if (subscriptionProvider.generateOrderData.id != null) {
-                              openCheckout(
-                                  subscriptionProvider.generateOrderData.id!);
+                            // final value = await subscriptionProvider.subscribe(subscription.planId.toString());
+                            final value = await subscriptionProvider.createOrder(
+                                subscription.subscriptionPlanId.toString());
+
+                            print("below is vlaue");
+                            print(value);
+                            if (value) {
+                              // if(subscriptionProvider.subscribeData.id != null){
+                              //   openCheckout(subscriptionProvider.subscribeData.id!);
+                              // } else {
+                              //   Fluttertoast.showToast(msg: "Something When Wrong");
+                              // }
+
+                              if (subscriptionProvider.generateOrderData.id != null) {
+                                openCheckout(
+                                    subscriptionProvider.generateOrderData.id!);
+                              } else {
+                                subscriptionProvider.isSubscriptionButtonLoading = false;
+                                Fluttertoast.showToast(msg: "Something When Wrong");
+                              }
                             } else {
-                              Fluttertoast.showToast(msg: "Something When Wrong");
+                              // Fluttertoast.showToast(msg: "Something When Wrong");
                             }
-                          } else {
-                            // Fluttertoast.showToast(msg: "Something When Wrong");
+
                           }
+
                         },
                         child: Padding(
                           padding: const EdgeInsets.only(left: 10, right: 10, top: 6, bottom: 6.0),
-                          child: Text(
+                          child: (subscriptionProvider.isSubscriptionButtonLoading)
+                              ?Padding(
+                                padding: const EdgeInsets.only(left: 15, right: 15.0),
+                                child: SizedBox(
+                                  height: 15,
+                                  width: 15,
+                                  child: CircularProgressIndicator(
+                                    color: (themeProvider.defaultTheme)?Color(0xff1a94f2):Color(0xff141414),
+                                  ),
+                                ),
+                              ):Text(
                             // "Subscribe & Pay",
                             "Subscribe",
                             style: GoogleFonts.poppins(
