@@ -1035,6 +1035,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                               ? Color(0xff0f0f0f)
                                               : Color(0xfff0f0f0),
                                         ),
+
                                         SizedBox(
                                           width: 10,
                                         ),
@@ -1147,6 +1148,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                               ? Color(0xff0f0f0f)
                                               : Color(0xfff0f0f0),
                                           size: 16,
+
                                         ),
                                         SizedBox(
                                           width: 10,
@@ -1421,6 +1423,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                               : Color(0xfff0f0f0),
                                           size: 16,
                                         ),
+
                                         SizedBox(
                                           width: 10,
                                         ),
@@ -1442,6 +1445,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                     ),
                                   ),
                                 ),
+
 
                                 SizedBox(
                                   height: 150,
