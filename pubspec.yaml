@@ -82,6 +82,7 @@ dependencies:
   google_sign_in:
   flutter_facebook_auth:
   shimmer: ^3.0.0
+  sms_autofill:
 #  google_sign_in_web: ^0.12.4+4
 
 dependency_overrides:
