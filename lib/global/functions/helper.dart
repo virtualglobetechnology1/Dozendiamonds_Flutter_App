@@ -7,7 +7,8 @@ late BuildContext loaderContext;
 Future<void> progressbar(BuildContext context) async {
   await showDialog(
     barrierDismissible: false,
-    context: loaderContext,
+    // context: loaderContext,
+    context: context,
     builder: (ctx) => const Center(
       child: CircularProgressIndicator(),
     ),
@@ -15,7 +16,8 @@ Future<void> progressbar(BuildContext context) async {
 }
 
 Future<void> hideBar(BuildContext context) async {
-  Navigator.pop(loaderContext);
+  // Navigator.pop(loaderContext);
+  Navigator.pop(context);
 }
 
 double floorToSpecifiedPrecision({required double value, int precision = 2}) {

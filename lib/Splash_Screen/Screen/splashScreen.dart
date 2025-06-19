@@ -27,6 +27,7 @@ import '../../ZZZZ_main/stateManagement/notification_provider.dart';
 import '../../global/screens/no_internet_screen.dart';
 import '../../global/screens/server_under_maintenance_screen.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
+import '../../profile/stateManagement/profile_provider.dart';
 import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
 import '../../welcome_screens/screens/welcome_screen.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -55,6 +56,7 @@ class _SplashScreenState extends State<SplashScreen> {
   late AppConfigProvider appConfigProvider;
   late WelcomeScreensProvider welcomeScreensProvider;
   late ConnectivityProvider connectivityProvider;
+  late ProfileProvider profileProvider;
 
   late NotificationProvider notificationProvider =
       Provider.of<NotificationProvider>(context);
@@ -75,6 +77,7 @@ class _SplashScreenState extends State<SplashScreen> {
     appConfigProvider = Provider.of(context, listen: false);
     welcomeScreensProvider = Provider.of(context, listen: false);
     connectivityProvider = Provider.of(context, listen: false);
+    profileProvider = Provider.of(context, listen: false);
 
     // if (webSocketServiceProvider.status == "Disconnected") {
     //   webSocketServiceProvider.connect("ws://pxkjng5f-3000.inc1.devtunnels.ms/selected-stocks?userId=717");
@@ -135,6 +138,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
           if(userId != 0) {
             _customHomeAppBarProvider!.callInitialApi();
+            profileProvider.getProfileData();
             _customHomeAppBarProvider!.getUserAccountDetails;
           }
 

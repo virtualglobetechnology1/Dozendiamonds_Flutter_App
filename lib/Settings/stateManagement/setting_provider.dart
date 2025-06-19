@@ -26,11 +26,11 @@ class SettingProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  File _bugImage = File('');
+  dynamic _bugImage;
 
-  File get bugImage => _bugImage;
+  dynamic get bugImage => _bugImage;
 
-  set bugImage(File value) {
+  set bugImage(dynamic value) {
     _bugImage = value;
     notifyListeners();
   }

@@ -9,6 +9,9 @@ class ProfileData {
   String? regDateTime;
   String? brokerName;
   String? clientCode;
+  bool? emailVerified;
+  bool? phoneVerified;
+  bool? isMpinGenerated;
 
 
   ProfileData(
@@ -22,6 +25,9 @@ class ProfileData {
         this.regDateTime,
         this.brokerName,
         this.clientCode,
+        this.emailVerified,
+        this.phoneVerified,
+        this.isMpinGenerated,
       });
 
   ProfileData.fromJson(Map<String, dynamic> json) {
@@ -35,6 +41,18 @@ class ProfileData {
     regDateTime = json['reg_datetime'] ?? DateTime.now().toString();
     brokerName = json['broker_name'];
     clientCode = json['client_code'];
+    emailVerified = (json['email_verified'] == null)
+        ? true
+        : (json['email_verified'].toString() == 'false')
+        ? false : true;
+    phoneVerified = (json['phone_verified'] == null)
+        ? true
+        : (json['phone_verified'].toString() == 'false')
+        ? false : true;
+    isMpinGenerated = (json['mpin_exist'] == null)
+        ? true
+        : (json['mpin_exist'].toString() == 'false')
+        ? false : true;
   }
 
   Map<String, dynamic> toJson() {
@@ -49,6 +67,9 @@ class ProfileData {
     data['reg_datetime'] = this.regDateTime;
     data['broker_name'] = this.brokerName;
     data['client_code'] = this.clientCode;
+    data['email_verified'] = this.emailVerified;
+    data['phone_verified'] = this.phoneVerified;
+    data['mpin_exist'] = this.isMpinGenerated;
     return data;
   }
 }

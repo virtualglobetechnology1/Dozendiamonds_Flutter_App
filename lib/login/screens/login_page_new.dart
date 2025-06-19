@@ -17,6 +17,7 @@ import '../../global/widgets/my_text_field.dart';
 import '../../localization/translation_keys.dart';
 import '../../navigateAuthentication/screens/navigate_authentication_screen.dart';
 import '../../navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
+import '../../profile/stateManagement/profile_provider.dart';
 import '../../terms_of_use/screens/terms_of_use_screen.dart';
 import '../models/login_user_request.dart';
 import '../services/login_rest_api_service.dart';
@@ -39,6 +40,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
   late AuthProvider authProvider;
   late ThemeProvider themeProvider;
+  late ProfileProvider profileProvider;
 
   bool _isObscure = true;
 
@@ -57,11 +59,19 @@ class _LoginPageNewState extends State<LoginPageNew> {
     super.initState();
     navigateAuthenticationProvider =
         Provider.of<NavigateAuthenticationProvider>(context, listen: false);
+    profileProvider = Provider.of<ProfileProvider>(context, listen: false);
     SharedPreferences.getInstance().then((value) async {
       if (value.getInt("reg_id") != null && !widget.forgotMpin) {
-        navigateAuthenticationProvider.previousIndex =
-            navigateAuthenticationProvider.selectedIndex;
-        navigateAuthenticationProvider.selectedIndex = 3;
+        if(profileProvider.profileData.emailVerified == false || profileProvider.profileData.phoneVerified == false) {
+          // navigateAuthenticationProvider.previousIndex =
+          //     navigateAuthenticationProvider.selectedIndex;
+          // navigateAuthenticationProvider.selectedIndex = 7;
+        } else {
+          navigateAuthenticationProvider.previousIndex =
+              navigateAuthenticationProvider.selectedIndex;
+          navigateAuthenticationProvider.selectedIndex = 3;
+        }
+
       }
     });
     _apiStateProvider = Provider.of(context, listen: false);
@@ -102,7 +112,36 @@ class _LoginPageNewState extends State<LoginPageNew> {
         .then((res) {
       ApiStateProvider().resetApiRetry();
       SharedPreferences.getInstance().then((pref) async {
-        if (widget.forgotMpin || !res!.data!.regMpinExist!) {
+        if(res!.data!.emailVerified == false || res.data!.phoneVerified == false) {
+
+          pref.setString("reg_user", res.data?.regUsername ?? "");
+          pref.setString("reg_user_email", res.data?.regEmail ?? "");
+          pref.setString(
+              "reg_account_status", res.data?.regAccountStatus ?? "");
+          pref.setInt("reg_id", res.data!.regId!);
+
+          if(res.data!.phoneVerified == false) {
+
+            profileProvider.getProfileData();
+            profileProvider.sendVerifyPhoneNumberOtp(context);
+          }
+
+          if(res.data!.emailVerified == false) {
+
+            verifyEmailShootOtp();
+
+          }
+
+
+
+          navigateAuthenticationProvider.selectedEmail =
+              textEditingController.text;
+
+          navigateAuthenticationProvider.previousIndex =
+              navigateAuthenticationProvider.selectedIndex;
+          navigateAuthenticationProvider.selectedIndex = 7;
+
+        } else if (widget.forgotMpin || !res!.data!.regMpinExist!) {
           print("in if");
           navigateAuthenticationProvider.previousIndex =
               navigateAuthenticationProvider.selectedIndex;
@@ -191,9 +230,43 @@ class _LoginPageNewState extends State<LoginPageNew> {
           pref.setString(
               "reg_account_status", res.data?.regAccountStatus ?? "");
           pref.setInt("reg_id", res.data!.regId!);
-          navigateAuthenticationProvider.previousIndex =
-              navigateAuthenticationProvider.selectedIndex;
-          navigateAuthenticationProvider.selectedIndex = 3;
+
+          if(res.data!.emailVerified == false || res.data!.phoneVerified == false) {
+
+            if(res.data!.phoneVerified == false) {
+
+              profileProvider.getProfileData();
+              profileProvider.sendVerifyPhoneNumberOtp(context);
+            }
+
+            if(res.data!.emailVerified == false) {
+
+              verifyEmailShootOtp();
+
+            }
+
+
+
+            navigateAuthenticationProvider.selectedEmail =
+                textEditingController.text;
+
+            navigateAuthenticationProvider.previousIndex =
+                navigateAuthenticationProvider.selectedIndex;
+            navigateAuthenticationProvider.selectedIndex = 7;
+
+          } else {
+
+            navigateAuthenticationProvider.previousIndex =
+                navigateAuthenticationProvider.selectedIndex;
+            navigateAuthenticationProvider.selectedIndex = 3;
+
+          }
+
+          // navigateAuthenticationProvider.previousIndex =
+          //     navigateAuthenticationProvider.selectedIndex;
+          // navigateAuthenticationProvider.selectedIndex = 3;
+
+
         }
       });
     }).catchError((err) {
@@ -204,7 +277,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
         Fluttertoast.showToast(
           msg: 'Email sent to registered email ID containing verification pin!',
         );
-        verifyEmailShootOtp();
+        // verifyEmailShootOtp();
       } else {
         print("hello from the error dialog");
         restApiErrorDialog(context,
@@ -220,6 +293,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     authProvider = Provider.of<AuthProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    profileProvider = Provider.of<ProfileProvider>(context, listen: true);
 
     return WillPopScope(
         onWillPop: () async {
@@ -594,6 +668,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
 
             CustomContainer(
               onTap: () async {
+                await LoginRestApiService().signOutGoogle();
                 await authProvider.loginWithGoogle(false)
                     .then((res) {
                   ApiStateProvider().resetApiRetry();
@@ -639,9 +714,39 @@ class _LoginPageNewState extends State<LoginPageNew> {
                       pref.setString(
                           "reg_account_status", res.data?.regAccountStatus ?? "");
                       pref.setInt("reg_id", res.data!.regId!);
-                      navigateAuthenticationProvider.previousIndex =
-                          navigateAuthenticationProvider.selectedIndex;
-                      navigateAuthenticationProvider.selectedIndex = 3;
+                      if(res.data!.emailVerified == false || res.data!.phoneVerified == false) {
+
+                        if(res.data!.emailVerified == false) {
+
+                          profileProvider.getProfileData();
+                          profileProvider.sendVerifyPhoneNumberOtp(context);
+                        }
+
+                        if(res.data!.emailVerified == false) {
+
+                          verifyEmailShootOtp();
+
+                        }
+
+
+
+                        navigateAuthenticationProvider.selectedEmail =
+                            textEditingController.text;
+
+                        navigateAuthenticationProvider.previousIndex =
+                            navigateAuthenticationProvider.selectedIndex;
+                        navigateAuthenticationProvider.selectedIndex = 7;
+
+                      } else {
+
+                        navigateAuthenticationProvider.previousIndex =
+                            navigateAuthenticationProvider.selectedIndex;
+                        navigateAuthenticationProvider.selectedIndex = 3;
+
+                      }
+                      // navigateAuthenticationProvider.previousIndex =
+                      //     navigateAuthenticationProvider.selectedIndex;
+                      // navigateAuthenticationProvider.selectedIndex = 3;
                     }
                   });
                 }).catchError((err) {
@@ -652,7 +757,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
                     Fluttertoast.showToast(
                       msg: 'Email sent to registered email ID containing verification pin!',
                     );
-                    verifyEmailShootOtp();
+                    // verifyEmailShootOtp();
                   } else {
                     print("hello from the error dialog");
                     restApiErrorDialog(context,

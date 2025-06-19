@@ -204,20 +204,25 @@ class _CommonScreenState extends State<CommonScreen> {
   @override
   void initState() {
     super.initState();
+    initFunction();
+  }
+
+  initFunction() {
     _checkIfBlocked(); // Async check for block status
     _checkIfBlocked(); // Async check for block status
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      webSocketServiceProvider =
-          Provider.of<WebSocketServiceProvider>(context, listen: false);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+
+      tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+      webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(context, listen: false);
       webSocketServiceProvider.startFetching();
-      AppConfigProvider appConfigProvider =
-          Provider.of<AppConfigProvider>(context, listen: false);
+
+      AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
       orderProvider = Provider.of<OrderProvider>(context, listen: false);
 
       webSocketServiceProvider.accountBlockage();
 
-      Provider.of<WebSocketServiceProvider>(context, listen: false)
-          .startFetching();
+      Provider.of<WebSocketServiceProvider>(context, listen: false).startFetching();
+
       appConfigProvider.getAppConfig().then((onValue) {
         // if(Platform.isIOS || Platform.isAndroid) {
         //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
@@ -229,46 +234,17 @@ class _CommonScreenState extends State<CommonScreen> {
 
       checkIfSuperUser();
 
-      tradeMainProvider =
-          Provider.of<TradeMainProvider>(context, listen: false);
-      // depositoriesVerificationProvider =
-      //     Provider.of<DepositoriesVerificationProvider>(context, listen: false);
-      // tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
-      // depositoriesVerificationProvider
-      //     .getDepositoriesVerificationStatus()
-      //     .then((onValue) {
-      //   // if(Platform.isIOS || Platform.isAndroid) {
-      //   //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
-      //   //   appConfigProvider.handleAppUpdate(context);
-      //   // }
-
-      //   if (depositoriesVerificationProvider.depositoriesVerificationStatus !=
-      //       "authorized") {
-      //     tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
-
-      //     if (tradeMainProvider.tradingOptions ==
-      //         TradingOptions.tradingWithRealCash) {
-      //       showDialog(
-      //           context: context,
-      //           builder: (ctx) => NotAuthorizedDialog(),
-      //           // builder: (ctx) => InProgressDialog(),
-      //           barrierDismissible: false);
-      //     }
-      //   }
-      // });
 
       print("came here in common screen initstate");
 
-      final userConfigProvider =
-          Provider.of<UserConfigProvider>(context, listen: false);
+      final userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
 
       userConfigProvider.getUserConfigData().then((onValue) async {
         print("after colling getUserConfigData");
         await tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
         print("after colling getUserConfigData2");
         print(tradeMainProvider.tradingOptions);
-        if (tradeMainProvider.tradingOptions ==
-            TradingOptions.tradingWithRealCash) {
+        if (tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash) {
 
           if(userConfigProvider.userConfigData.planExpiryDateTime != null) {
             print("inside planExpiryDateTime");
@@ -290,15 +266,38 @@ class _CommonScreenState extends State<CommonScreen> {
 
         }
       });
-      ;
 
-      final profileProvider =
-          Provider.of<ProfileProvider>(context, listen: false);
+      depositoriesVerificationProvider = Provider.of<DepositoriesVerificationProvider>(context, listen: false);
+      await tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
+      depositoriesVerificationProvider.getDepositoriesVerificationStatus().then((onValue) {
+        // if(Platform.isIOS || Platform.isAndroid) {
+        //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+        //   appConfigProvider.handleAppUpdate(context);
+        // }
+
+        print("in onValue");
+        print(depositoriesVerificationProvider.depositoriesVerificationStatus);
+        if (depositoriesVerificationProvider.depositoriesVerificationStatus != "authorized") {
+
+          print("inside tradeMainProvider.getTradeMenuButtonsVisibilityStatus()");
+          print(tradeMainProvider.tradingOptions);
+          if (tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash) {
+
+            print("inside if if if if");
+            showDialog(
+                context: context,
+                builder: (ctx) => NotAuthorizedDialog(),
+                // builder: (ctx) => InProgressDialog(),
+                barrierDismissible: false);
+          }
+        }
+      });
+
+      final profileProvider = Provider.of<ProfileProvider>(context, listen: false);
       profileProvider.getProfileData();
 
       if (kIsWeb) {
-        notificationProvider =
-            Provider.of<NotificationProvider>(context, listen: false);
+        notificationProvider = Provider.of<NotificationProvider>(context, listen: false);
       }
     });
   }

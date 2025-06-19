@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -39,6 +40,9 @@ import '../../run_revert/screens/runRevertScreen.dart';
 import '../../run_revert/stateManagement/runRevertProvider.dart';
 import '../services/drawer_rest_api_service.dart';
 import '../stateManagement/navigation_provider.dart';
+
+// import 'dart:html' as html; // Only for web
+// import 'dart:io' as io;
 
 class NavDrawerNew extends StatefulWidget {
   final Function? updateIndex;
@@ -417,19 +421,45 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                           padding: const EdgeInsets.only(right: 4.0),
                           child: Column(
                             children: [
-                              (value.bugImage.path != "")?Container():InkWell(
+                              (value.bugImage != null)?Container():InkWell(
                                 onTap: () async {
-                                  final image = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 10);
+                                  if(kIsWeb) {
 
-                                  if(image!.path.split(".").last == "png" || image.path.split(".").last == "PNG" || image.path.split(".").last == "jpeg" || image.path.split(".").last == "jpg"){
-                                    // verificationController.droneImage1.value = File(image.path);
-                                    value.bugImage = File(image.path);
+                                    // final uploadInput = html.FileUploadInputElement();
+                                    // uploadInput.accept = 'image/*';
+                                    // uploadInput.click();
+                                    //
+                                    // uploadInput.onChange.listen((e) async {
+                                    //   final file = uploadInput.files?.first;
+                                    //   if (file == null) return;
+                                    //
+                                    //   final ext = file.name.split('.').last.toLowerCase();
+                                    //   if (['png', 'jpeg', 'jpg'].contains(ext)) {
+                                    //     // onImagePicked(file, ext); // Pass html.File to the caller
+                                    //     value.bugImage = file; // from dart:html
+                                    //   } else {
+                                    //     ScaffoldMessenger.of(context).showSnackBar(
+                                    //       SnackBar(content: Text('Invalid Image format')),
+                                    //     );
+                                    //   }
+                                    // });
 
-                                  }else{
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(content: Text('Invalid Image format')),
-                                    );
+                                  } else {
+
+                                    final image = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 10);
+
+                                    print(image!.path.split(".").last);
+                                    if(image!.path.split(".").last == "png" || image.path.split(".").last == "PNG" || image.path.split(".").last == "jpeg" || image.path.split(".").last == "jpg"){
+                                      // verificationController.droneImage1.value = File(image.path);
+                                      value.bugImage = File(image.path);
+
+                                    }else{
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(content: Text('Invalid Image format')),
+                                      );
+                                    }
                                   }
+
                                 },
                                 child: Row(
                                   children: [
@@ -460,7 +490,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                 ),
                               ),
 
-                              (value.bugImage.path != "")?Column(
+                              (value.bugImage != null)?Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
 
@@ -487,7 +517,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                       Container(
                                         width: 100,
                                         child: Text(
-                                          "${value.bugImage.path.split('/').last}",
+                                          (kIsWeb)?"":"${value.bugImage.path.split('/').last}",
                                           textScaleFactor: 0.9,
                                           overflow: TextOverflow.ellipsis,
                                           style: GoogleFonts.inter(
@@ -502,7 +532,8 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                         children: [
                                           InkWell(
                                             onTap: () {
-                                              value.bugImage = File("");
+                                              // value.bugImage = File("");
+                                              value.bugImage = null;
                                               // verificationController.droneImages.removeAt(index);
                                             },
                                             child: Icon(

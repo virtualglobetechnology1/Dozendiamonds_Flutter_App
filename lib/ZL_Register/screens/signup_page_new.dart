@@ -756,7 +756,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                 return null;
               } else if (value5.length < 10) {
                 phoneNumberFieldError =
-                    "Mobile number cannot be less than 9 characters";
+                    "Mobile number cannot be less than 10 characters";
                 showPhoneNumberFieldError = true;
                 WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
                   setState(() {});

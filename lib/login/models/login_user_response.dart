@@ -34,9 +34,11 @@ class Data implements ApiRequestResponse {
   String? regEmail;
   String? regAccountStatus;
   bool? isSuper;
+  bool? emailVerified;
+  bool? phoneVerified;
   String? token;
 
-  Data({this.regId, this.regUsername, this.regMpinExist, this.token});
+  Data({this.regId, this.regUsername, this.regMpinExist, this.token, this.emailVerified, this.phoneVerified});
 
   @override
   Data fromJson(Map<String, dynamic> json) {
@@ -49,6 +51,14 @@ class Data implements ApiRequestResponse {
                 ? false
                 : (json['is_super'].toString() == 'false')
                     ? false : true;
+    emailVerified = (json['email_verified'] == null)
+        ? true
+        : (json['email_verified'].toString() == 'false')
+        ? false : true;
+    phoneVerified = (json['phone_verified'] == null)
+        ? true
+        : (json['phone_verified'].toString() == 'false')
+        ? false : true;
     token = json['token'] ?? "";
     return this;
   }
@@ -62,6 +72,8 @@ class Data implements ApiRequestResponse {
     data['reg_email'] = this.regEmail;
     data['reg_account_status'] = this.regAccountStatus;
     data['is_super'] = this.isSuper;
+    data['email_verified'] = this.emailVerified;
+    data['phone_verified'] = this.phoneVerified;
     data['token'] = this.token;
     return data;
   }
