@@ -323,8 +323,7 @@ class TradeMainProvider extends ChangeNotifier {
   Future<void> getTradeMenuButtonsVisibilityStatus() async {
     print("inside getTradeMenuButtonsVisibilityStatus");
     try {
-      GetTradeMenuButtonVisibilityResponse? res =
-          await TradeMainRestApiService().getTradeMenuButtonVisibility();
+      GetTradeMenuButtonVisibilityResponse? res = await TradeMainRestApiService().getTradeMenuButtonVisibility();
       if (res.status == true) {
         updateTradingStatus = res.data?.isStartTradingOn ?? false;
         _singleActiveLadderStatus = res.data?.anyLadderActive ?? false;
@@ -345,7 +344,11 @@ class TradeMainProvider extends ChangeNotifier {
         }
         notifyListeners();
       }
+
+
+
       _savePreferences();
+      print("after _savePreferences");
       notifyListeners();
     } catch (e) {
       print("paneer $e");

@@ -455,6 +455,7 @@ class Utility {
                           ),
                         ),
                         onPressed: () async {
+                          Navigator.pop(context);
                           SubscriptionProvider subscriptionProvider = Provider.of<SubscriptionProvider>(context, listen: false);
                           subscriptionProvider.getSubscriptionPlans();
                           Navigator.of(context).push(

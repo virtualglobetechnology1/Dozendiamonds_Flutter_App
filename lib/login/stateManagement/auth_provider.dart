@@ -16,9 +16,13 @@ class AuthProvider with ChangeNotifier {
   final GlobalKey<NavigatorState> navigatorKey;
 
   Future<LoginUserResponse?> loginWithGoogle(bool isSignup) async {
+    print("inside login with google");
     final googleAccount = await LoginRestApiService().signInWithGoogle();
     // final googleAccount = await LoginRestApiService().signOutGoogle();
+    print("below is googleAccount");
+    print(googleAccount);
     if (googleAccount != null) {
+      print("inside googleAccount if condition");
       final auth = await googleAccount.authentication;
       final idToken = auth.idToken;
 

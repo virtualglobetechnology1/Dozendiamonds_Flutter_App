@@ -2,9 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 
 import '../../global/models/http_api_exception.dart';
+import '../../global/stateManagement/user_config_provider.dart';
 import '../models/generate_order_data.dart';
 import '../models/generate_order_data_response.dart';
 import '../models/subscribe_data.dart';
@@ -280,7 +282,7 @@ class SubscriptionProvider extends ChangeNotifier {
       if(res.status!) {
 
         Fluttertoast.showToast(msg: res.message ?? "Payment successfully done");
-        getSubscribedDetails();
+        getSubscribedDetails(context);
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
             builder: (context) => SubscribedScreen(),
@@ -337,7 +339,7 @@ class SubscriptionProvider extends ChangeNotifier {
   }
 
 
-  Future<bool> getSubscribedDetails() async {
+  Future<bool> getSubscribedDetails(BuildContext context) async {
     print("in getSubscribedDetails");
 
     try {
@@ -348,6 +350,8 @@ class SubscriptionProvider extends ChangeNotifier {
       if(res.status ?? false) {
 
         subscribedData = res.data ?? SubscribedData();
+        UserConfigProvider userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
+        userConfigProvider.getUserConfigData();
         return true;
       } else {
 

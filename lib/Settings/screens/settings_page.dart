@@ -985,7 +985,7 @@ class _SettingPageState extends State<SettingPage> {
             onTap: () {
 
               if(userConfigProvider.userConfigData.userSubscriptionVerified ?? false) {
-                subscriptionProvider.getSubscribedDetails();
+                subscriptionProvider.getSubscribedDetails(context);
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => SubscribedScreen(),
