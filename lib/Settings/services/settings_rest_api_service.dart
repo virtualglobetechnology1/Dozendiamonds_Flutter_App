@@ -7,6 +7,7 @@ import 'package:dozen_diamond/Settings/models/toggle_country_request.dart';
 import 'package:dozen_diamond/Settings/models/toggle_country_response.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../global/constants/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
@@ -19,6 +20,8 @@ import '../models/multiple_ladder_support_request.dart';
 import '../models/multiple_ladder_support_response.dart';
 import 'package:path/path.dart' as p;
 import 'package:http_parser/http_parser.dart';
+import 'dart:io' as io; // for mobile
+// import 'dart:html' as html; // for web
 
 class SettingRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -147,7 +150,7 @@ class SettingRestApiService {
     }
   }
 
-  Future<String> SendContactSupport(Map<String, dynamic> contactSupportRequest, File? imageFile,) async {
+  Future<String> SendContactSupport(Map<String, dynamic> contactSupportRequest, dynamic imageFile,) async {
     try {
 
       print("1");
@@ -170,32 +173,97 @@ class SettingRestApiService {
 
       // Add image
       if (imageFile != null) {
-        if(imageFile.path != ""){
 
-          String ext = p.extension(imageFile.path).toLowerCase();
-          MediaType contentType;
+        String fileName;
+        String ext;
+        MediaType contentType;
 
-          switch (ext) {
-            case '.png':
-              contentType = MediaType('image', 'png');
-              break;
-            case '.jpg':
-            case '.jpeg':
-              contentType = MediaType('image', 'jpeg');
-              break;
-            case '.gif':
-              contentType = MediaType('image', 'gif');
-              break;
-            default:
-              contentType = MediaType('application', 'octet-stream');
+        if (kIsWeb) {
+          // final html.File webFile = imageFile;
+          // fileName = webFile.name;
+          // ext = p.extension(fileName).toLowerCase();
+          //
+          // switch (ext) {
+          //   case '.png':
+          //     contentType = MediaType('image', 'png');
+          //     break;
+          //   case '.jpg':
+          //   case '.jpeg':
+          //     contentType = MediaType('image', 'jpeg');
+          //     break;
+          //   case '.gif':
+          //     contentType = MediaType('image', 'gif');
+          //     break;
+          //   default:
+          //     contentType = MediaType('application', 'octet-stream');
+          // }
+          //
+          // final reader = html.FileReader();
+          // reader.readAsArrayBuffer(webFile);
+          // await reader.onLoad.first;
+          // final Uint8List fileBytes = reader.result as Uint8List;
+          //
+          // request.files.add(http.MultipartFile.fromBytes(
+          //   'bug_image',
+          //   fileBytes,
+          //   filename: fileName,
+          //   contentType: contentType,
+          // ));
+        } else {
+          final io.File mobileFile = imageFile;
+          if (mobileFile.path != "") {
+            fileName = p.basename(mobileFile.path);
+            ext = p.extension(fileName).toLowerCase();
+
+            switch (ext) {
+              case '.png':
+                contentType = MediaType('image', 'png');
+                break;
+              case '.jpg':
+              case '.jpeg':
+                contentType = MediaType('image', 'jpeg');
+                break;
+              case '.gif':
+                contentType = MediaType('image', 'gif');
+                break;
+              default:
+                contentType = MediaType('application', 'octet-stream');
+            }
+
+            request.files.add(await http.MultipartFile.fromPath(
+              'bug_image',
+              mobileFile.path,
+              contentType: contentType,
+            ));
           }
-
-          request.files.add(await http.MultipartFile.fromPath(
-            'bug_image', // ✅ This key should match backend's expected key
-            imageFile.path,
-            contentType: contentType,
-          ));
         }
+
+        // if(imageFile.path != ""){
+        //
+        //   String ext = p.extension(imageFile.path).toLowerCase();
+        //   MediaType contentType;
+        //
+        //   switch (ext) {
+        //     case '.png':
+        //       contentType = MediaType('image', 'png');
+        //       break;
+        //     case '.jpg':
+        //     case '.jpeg':
+        //       contentType = MediaType('image', 'jpeg');
+        //       break;
+        //     case '.gif':
+        //       contentType = MediaType('image', 'gif');
+        //       break;
+        //     default:
+        //       contentType = MediaType('application', 'octet-stream');
+        //   }
+        //
+        //   request.files.add(await http.MultipartFile.fromPath(
+        //     'bug_image', // ✅ This key should match backend's expected key
+        //     imageFile.path,
+        //     contentType: contentType,
+        //   ));
+        // }
 
       }
 
