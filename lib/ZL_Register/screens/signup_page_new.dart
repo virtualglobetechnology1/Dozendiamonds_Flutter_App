@@ -118,14 +118,16 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
 
-    return WillPopScope(
-        onWillPop: () async {
-          navigateAuthenticationProvider.selectedIndex =
-              navigateAuthenticationProvider.previousIndex;
-          navigateAuthenticationProvider.previousIndex =
-              navigateAuthenticationProvider.selectedIndex;
-          return false;
-        },
+    return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: ((value, result) async {
+
+          // navigateAuthenticationProvider.selectedIndex =
+          //     navigateAuthenticationProvider.previousIndex;
+          // navigateAuthenticationProvider.previousIndex =
+          //     navigateAuthenticationProvider.selectedIndex;
+          // return false;
+        }),
         child: Center(
           child: Container(
             width: screenWidth,

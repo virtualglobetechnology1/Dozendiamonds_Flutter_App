@@ -295,14 +295,16 @@ class _LoginPageNewState extends State<LoginPageNew> {
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     profileProvider = Provider.of<ProfileProvider>(context, listen: true);
 
-    return WillPopScope(
-        onWillPop: () async {
-          navigateAuthenticationProvider.selectedIndex =
-              navigateAuthenticationProvider.previousIndex;
-          navigateAuthenticationProvider.previousIndex =
-              navigateAuthenticationProvider.selectedIndex;
-          return false;
-        },
+    return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: ((value, result) async {
+
+          // navigateAuthenticationProvider.selectedIndex =
+          //     navigateAuthenticationProvider.previousIndex;
+          // navigateAuthenticationProvider.previousIndex =
+          //     navigateAuthenticationProvider.selectedIndex;
+          // return false;
+        }),
         child: Center(
           child: Container(
             width: screenWidth,
