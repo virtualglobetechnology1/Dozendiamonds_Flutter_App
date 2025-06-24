@@ -19,7 +19,7 @@ class PositionProvider extends ChangeNotifier {
     "LIMIT",
   ];
 
-  String _selectedProductType = "MARKET";
+  String _selectedProductType = "LIMIT";
 
   String get selectedProductType => _selectedProductType;
 
@@ -46,7 +46,7 @@ class PositionProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool _showLimitPriceTextField = false;
+  bool _showLimitPriceTextField = true;
 
   bool get showLimitPriceTextField => _showLimitPriceTextField;
 

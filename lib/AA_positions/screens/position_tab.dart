@@ -91,13 +91,16 @@ class _PositionsTabState extends State<PositionsTab> {
               ),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Select Product type'),
-                  SizedBox(
-                    height: 5,
-                  ),
-                  buildClosePositionDropDown(context, setStateSB),
+                  // Text('Select Product type'),
+                  // SizedBox(
+                  //   height: 5,
+                  // ),
+                  // buildClosePositionDropDown(context, setStateSB),
+
+                  Text('Enter Limit Price'),
+
                   SizedBox(
                     height: 5,
                   ),
@@ -146,7 +149,12 @@ class _PositionsTabState extends State<PositionsTab> {
 
                             setStateSB(() {});
                           },
-                          child: Text('Proceed')),
+                          child: Text(
+                              'Proceed',
+                            style: TextStyle(
+                              color: Colors.white
+                            ),
+                          )),
                     ),
                     SizedBox(
                       width: 10,
@@ -156,7 +164,12 @@ class _PositionsTabState extends State<PositionsTab> {
                         onPressed: () {
                           Navigator.pop(context);
                         },
-                        child: Text('Cancel'),
+                        child: Text(
+                            'Cancel',
+                          style: TextStyle(
+                              color: Colors.blue
+                          ),
+                        ),
                         style: OutlinedButton.styleFrom(
                             side: BorderSide(
                           color: Colors.blue,
@@ -187,47 +200,96 @@ class _PositionsTabState extends State<PositionsTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        MyTextField(
-          textInputFormatters: <TextInputFormatter>[
-            FilteringTextInputFormatter.digitsOnly
-          ],
-          borderRadius: 5,
+        SizedBox(
+          height: 40,
+          child: MyTextField(
+            isFilled: true,
+            fillColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            textStyle: TextStyle(
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white,
+            ),
+            maxLength: 9,
+            elevation: 0,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            keyboardType: TextInputType.number,
+            // textStyle: (themeProvider.defaultTheme)
+            //     ? TextStyle(color: Colors.black)
+            //     : kBodyText,
+            // borderColor: Color(0xff2c2c31),
+            margin: EdgeInsets.zero,
+            focusedBorderColor: ((positionProvider.limitPriceErrorText != ""))
+                ? Color(0xffd41f1f)
+                : Color(0xff5cbbff),
+            counterText: "",
+            textInputFormatters: [
+              FilteringTextInputFormatter.digitsOnly
 
-          currencyFormat: false,
-          isFilled: true,
-          elevation: 0,
-          isLabelEnabled: false,
-          borderWidth: 1,
-          fillColor: Colors.transparent,
-          contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+              // FilteringTextInputFormatter.allow(
+              //   RegExp(r'^[0-9,\.]+$'),
+              // ),
+            ],
+            borderRadius: 8,
 
-          onChanged: (value) {
-            print(value);
+            labelText: '',
+            onChanged: (value) {
+              print(value);
 
-            if (value.isEmpty) {
-              positionProvider.limitPrice = 'null';
-            } else {
-              positionProvider.limitPrice = value;
-            }
-          },
-          borderColor: Colors.white,
-          labelText: "Enter Price",
-          hintText: "Enter Price",
-          maxLength: 9,
-          counterText: "",
+              print(value);
 
-          overrideHintText: true,
-
-          focusedBorderColor: Colors.white,
-          isPasswordField: false,
-
-          isEnabled: true,
-          // showLeadingWidget: true,
-
-          keyboardType: TextInputType.number,
-
-          validator: (value) {},
+              if (value.isEmpty) {
+                positionProvider.limitPrice = 'null';
+              } else {
+                positionProvider.limitPrice = value;
+              }
+            },
+          ),
         ),
+
+        // MyTextField(
+        //   textInputFormatters: <TextInputFormatter>[
+        //     FilteringTextInputFormatter.digitsOnly
+        //   ],
+        //   borderRadius: 5,
+        //
+        //   currencyFormat: false,
+        //   isFilled: true,
+        //   elevation: 0,
+        //   isLabelEnabled: false,
+        //   borderWidth: 1,
+        //   fillColor: Colors.transparent,
+        //   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+        //
+        //   onChanged: (value) {
+        //     print(value);
+        //
+        //     if (value.isEmpty) {
+        //       positionProvider.limitPrice = 'null';
+        //     } else {
+        //       positionProvider.limitPrice = value;
+        //     }
+        //   },
+        //   borderColor: Colors.white,
+        //   labelText: "Enter Price",
+        //   hintText: "Enter Price",
+        //   maxLength: 9,
+        //   counterText: "",
+        //
+        //   overrideHintText: true,
+        //
+        //   focusedBorderColor: Colors.white,
+        //   isPasswordField: false,
+        //
+        //   isEnabled: true,
+        //   // showLeadingWidget: true,
+        //
+        //   keyboardType: TextInputType.number,
+        //
+        //   validator: (value) {},
+        // ),
         (positionProvider.limitPriceErrorText == "")
             ? Container()
             : Text(positionProvider.limitPriceErrorText,

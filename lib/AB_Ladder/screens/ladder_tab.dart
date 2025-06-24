@@ -1128,13 +1128,21 @@ class _LadderTabState extends State<LadderTab> {
               ),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Select Product type'),
+                  // Text('Select Product type'),
+                  // SizedBox(
+                  //   height: 5,
+                  // ),
+                  //
+                  // buildLimitAndMarketDropDown(context, setStateSB),
+
                   SizedBox(
                     height: 5,
                   ),
-                  buildLimitAndMarketDropDown(context, setStateSB),
+
+                  Text('Enter Limit Price'),
+
                   SizedBox(
                     height: 5,
                   ),
@@ -1188,7 +1196,12 @@ class _LadderTabState extends State<LadderTab> {
 
                             setStateSB(() {});
                           },
-                          child: Text('Proceed')),
+                          child: Text(
+                              'Proceed',
+                            style: TextStyle(
+                              color: Colors.white,
+                            ),
+                          )),
                     ),
                     SizedBox(
                       width: 10,
@@ -1198,7 +1211,12 @@ class _LadderTabState extends State<LadderTab> {
                         onPressed: () {
                           Navigator.pop(context);
                         },
-                        child: Text('Cancel'),
+                        child: Text(
+                            'Cancel',
+                            style: TextStyle(
+                              color: Colors.blue,
+                            ),
+                        ),
                         style: OutlinedButton.styleFrom(
                             side: BorderSide(
                           color: Colors.blue,
@@ -1229,47 +1247,94 @@ class _LadderTabState extends State<LadderTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        MyTextField(
-          textInputFormatters: <TextInputFormatter>[
-            FilteringTextInputFormatter.digitsOnly
-          ],
-          borderRadius: 5,
 
-          currencyFormat: false,
-          isFilled: true,
-          elevation: 0,
-          isLabelEnabled: false,
-          borderWidth: 1,
-          fillColor: Colors.transparent,
-          contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+        SizedBox(
+          height: 40,
+          child: MyTextField(
+            isFilled: true,
+            fillColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            textStyle: TextStyle(
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white,
+            ),
+            maxLength: 9,
+            elevation: 0,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            keyboardType: TextInputType.number,
+            // textStyle: (themeProvider.defaultTheme)
+            //     ? TextStyle(color: Colors.black)
+            //     : kBodyText,
+            // borderColor: Color(0xff2c2c31),
+            margin: EdgeInsets.zero,
+            focusedBorderColor: ((ladderProvider.limitPriceErrorText != ""))
+                ? Color(0xffd41f1f)
+                : Color(0xff5cbbff),
+            counterText: "",
+            textInputFormatters: [
+              FilteringTextInputFormatter.digitsOnly
 
-          onChanged: (value) {
-            print(value);
+              // FilteringTextInputFormatter.allow(
+              //   RegExp(r'^[0-9,\.]+$'),
+              // ),
+            ],
+            borderRadius: 8,
 
-            if (value.isEmpty) {
-              ladderProvider.limitPrice = 'null';
-            } else {
-              ladderProvider.limitPrice = value;
-            }
-          },
-          borderColor: Colors.white,
-          labelText: "Enter Price",
-          hintText: "Enter Price",
-          maxLength: 9,
-          counterText: "",
+            labelText: '',
+            onChanged: (value) {
+              print(value);
 
-          overrideHintText: true,
-
-          focusedBorderColor: Colors.white,
-          isPasswordField: false,
-
-          isEnabled: true,
-          // showLeadingWidget: true,
-
-          keyboardType: TextInputType.number,
-
-          validator: (value) {},
+              if (value.isEmpty) {
+                ladderProvider.limitPrice = 'null';
+              } else {
+                ladderProvider.limitPrice = value;
+              }
+            },
+          ),
         ),
+        // MyTextField(
+        //   textInputFormatters: <TextInputFormatter>[
+        //     FilteringTextInputFormatter.digitsOnly
+        //   ],
+        //   borderRadius: 5,
+        //
+        //   currencyFormat: false,
+        //   isFilled: true,
+        //   elevation: 0,
+        //   isLabelEnabled: false,
+        //   borderWidth: 1,
+        //   fillColor: Colors.transparent,
+        //   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+        //
+        //   onChanged: (value) {
+        //     print(value);
+        //
+        //     if (value.isEmpty) {
+        //       ladderProvider.limitPrice = 'null';
+        //     } else {
+        //       ladderProvider.limitPrice = value;
+        //     }
+        //   },
+        //   borderColor: Colors.white,
+        //   labelText: "Enter Price",
+        //   hintText: "Enter Price",
+        //   maxLength: 9,
+        //   counterText: "",
+        //
+        //   overrideHintText: true,
+        //
+        //   focusedBorderColor: Colors.white,
+        //   isPasswordField: false,
+        //
+        //   isEnabled: true,
+        //   // showLeadingWidget: true,
+        //
+        //   keyboardType: TextInputType.number,
+        //
+        //   validator: (value) {},
+        // ),
         (ladderProvider.limitPriceErrorText == "")
             ? Container()
             : Text(ladderProvider.limitPriceErrorText,
@@ -1279,42 +1344,46 @@ class _LadderTabState extends State<LadderTab> {
   }
 
   Widget buildLimitAndMarketDropDown(BuildContext context, setStateSB) {
-    return CustomContainer(
-      borderColor: Colors.white,
-      borderWidth: 1,
-      backgroundColor: Colors.transparent,
-      height: 40,
-      child: Padding(
-        padding: const EdgeInsets.only(left: 8, right: 8.0),
-        child: DropdownButtonHideUnderline(
-            child: DropdownButton<String?>(
-          onChanged: (String? value) {
-            // tradeMainState.updateSelectedTickerForSimulation =
-            //     value;
-            ladderProvider.selectedProductType = value!;
+    return IgnorePointer(
+      ignoring: true,
+      child: CustomContainer(
+        borderColor: Colors.white,
+        borderWidth: 1,
+        backgroundColor: Colors.transparent,
+        height: 40,
+        child: Padding(
+          padding: const EdgeInsets.only(left: 8, right: 8.0),
+          child: DropdownButtonHideUnderline(
+              child: DropdownButton<String?>(
+            onChanged: (String? value) {
+              // tradeMainState.updateSelectedTickerForSimulation =
+              //     value;
+              ladderProvider.selectedProductType = value!;
 
-            print(ladderProvider.selectedProductType);
+              print(ladderProvider.selectedProductType);
 
-            if (ladderProvider.selectedProductType == "MARKET") {
-              ladderProvider.limitPrice = 'null';
-            }
+              if (ladderProvider.selectedProductType == "MARKET") {
+                ladderProvider.limitPrice = 'null';
+              }
 
-            if (ladderProvider.selectedProductType == "LIMIT") {
-              ladderProvider.showLimitPriceTextField = true;
-            } else {
-              ladderProvider.showLimitPriceTextField = false;
-            }
-            setStateSB(() {});
-          },
-          dropdownColor: Colors.black,
-          value: ladderProvider.selectedProductType,
-          items: ladderProvider.productType
-              .map((sortType) => DropdownMenuItem<String>(
-                    child: Text(sortType!),
-                    value: sortType,
-                  ))
-              .toList(),
-        )),
+              if (ladderProvider.selectedProductType == "LIMIT") {
+                ladderProvider.showLimitPriceTextField = true;
+              } else {
+                ladderProvider.showLimitPriceTextField = false;
+              }
+              setStateSB(() {});
+            },
+            dropdownColor: Colors.black,
+            value: ladderProvider.selectedProductType,
+                icon: Container(),
+            items: ladderProvider.productType
+                .map((sortType) => DropdownMenuItem<String>(
+                      child: Text(sortType!),
+                      value: sortType,
+                    ))
+                .toList(),
+          )),
+        ),
       ),
     );
   }
