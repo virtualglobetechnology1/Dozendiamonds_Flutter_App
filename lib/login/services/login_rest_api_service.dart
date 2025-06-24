@@ -28,8 +28,8 @@ class LoginRestApiService {
   Future<int> get _getUserID => authentication.getUserID();
 
   final GoogleSignIn _googleSignIn = GoogleSignIn(
-    clientId: "http://1044513120066-ilfrajov5ie6iipjgt3apco53j67flq7.apps.googleusercontent.com",
-    serverClientId: "1044513120066-omqslede5hcqoot6pn4okdn8ccsfvr6t.apps.googleusercontent.com",
+    // clientId: "http://1044513120066-ilfrajov5ie6iipjgt3apco53j67flq7.apps.googleusercontent.com",
+    // serverClientId: "1044513120066-omqslede5hcqoot6pn4okdn8ccsfvr6t.apps.googleusercontent.com",
   );
 
   Future<String> get _generateToken => authentication.generateToken();
