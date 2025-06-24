@@ -58,13 +58,17 @@ class Data {
   double? averageCost;
   double? price;
   int? numberOfStocks;
+  String? type;
+
 
   Data(
       {this.tradeNumber,
         this.stockName,
         this.averageCost,
         this.price,
-        this.numberOfStocks});
+        this.numberOfStocks,
+        this.type
+      });
 
   Data.fromJson(Map<String, dynamic> json) {
     tradeNumber = json['trade_number'];
@@ -72,6 +76,7 @@ class Data {
     averageCost = json['average cost'].toDouble();
     price = json['price'].toDouble();
     numberOfStocks = json['number_of_stocks'];
+    type = json['type'];
   }
 
   Map<String, dynamic> toJson() {
@@ -81,6 +86,7 @@ class Data {
     data['average cost'] = this.averageCost;
     data['price'] = this.price;
     data['number_of_stocks'] = this.numberOfStocks;
+    data['type'] = this.type;
     return data;
   }
 }
