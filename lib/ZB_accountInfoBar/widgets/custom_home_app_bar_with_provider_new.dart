@@ -277,6 +277,8 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
           mainAxisSize: MainAxisSize.min,
 
           children: [
+            _currencyFieldsWidget("Withdrawable Cash", customHomeAppBarProvider.getUserAccountDetails?.data?.withdrawableCash),
+
             _currencyFieldsWidget("Position Value", positionValues),
 
             _currencyFieldsWidget("Unsold stocks cost", customHomeAppBarProvider.getUserAccountDetails?.data?.accountUnsoldStocksCost),
