@@ -41,6 +41,9 @@ class Data extends ApiRequestResponse {
   double accountCashForNewLadders;
   double accountUnsoldStocksCashGain;
   double accountCashNeededForInactiveLadders;
+  double withdrawableCash;
+  double accountBrokerage;
+  double accountOtherCharges;
   int accountCashEmptyCount;
   int accountSelectedTickersCount;
   int accountActiveLaddersCount;
@@ -53,29 +56,32 @@ class Data extends ApiRequestResponse {
 
   Data(
       {this.accountId,
-      this.accountCashEmptyCount = 0,
-      this.accountRealizedProfit = 0.0,
-      this.accountUserId,
-      this.accountCashLeft = 0.0,
-      this.accountCashDeposit = 0.0,
-      this.accountCashGain = 0.0,
-      this.accountFundsInPlay = 0.0,
-      this.accountUnallocatedCash = 0.0,
-      this.accountCashLeftInActiveLadders = 0.0,
-      this.accountCashNeededForActiveLadders = 0.0,
-      this.accountCashNeededForInactiveLadders = 0.0,
-      this.accountExtraCashLeft = 0.0,
-      this.accountExtraCashGenerated = 0.0,
-      this.accountCashForNewLadders = 0.0,
-      this.accountUnsoldStocksCashGain = 0.0,
-      this.accountActiveLaddersCount = 0,
-      this.accountInactiveLaddersCount = 0,
-      this.accountOpenOrdersCount = 0,
-      this.accountSelectedTickersCount = 0,
-      this.accountUnsettledTradesCount = 0,
-      this.positionValueRequiredParameters = const [],
-      // this.unrealizedProfitRequiredParameters,
-      this.currentPrices = const []});
+        this.accountCashEmptyCount = 0,
+        this.accountRealizedProfit = 0.0,
+        this.withdrawableCash = 0.0,
+        this.accountBrokerage = 0.0,
+        this.accountOtherCharges = 0.0,
+        this.accountUserId,
+        this.accountCashLeft = 0.0,
+        this.accountCashDeposit = 0.0,
+        this.accountCashGain = 0.0,
+        this.accountFundsInPlay = 0.0,
+        this.accountUnallocatedCash = 0.0,
+        this.accountCashLeftInActiveLadders = 0.0,
+        this.accountCashNeededForActiveLadders = 0.0,
+        this.accountCashNeededForInactiveLadders = 0.0,
+        this.accountExtraCashLeft = 0.0,
+        this.accountExtraCashGenerated = 0.0,
+        this.accountCashForNewLadders = 0.0,
+        this.accountUnsoldStocksCashGain = 0.0,
+        this.accountActiveLaddersCount = 0,
+        this.accountInactiveLaddersCount = 0,
+        this.accountOpenOrdersCount = 0,
+        this.accountSelectedTickersCount = 0,
+        this.accountUnsettledTradesCount = 0,
+        this.positionValueRequiredParameters = const [],
+        // this.unrealizedProfitRequiredParameters,
+        this.currentPrices = const []});
 
   double? get accountUnsoldStocksCost => accountUnsoldStocksCashGain < 0
       ? -accountUnsoldStocksCashGain
@@ -104,6 +110,12 @@ class Data extends ApiRequestResponse {
     accountId = json['account_id'];
     accountRealizedProfit =
         double.tryParse(json['account_realized_profit'] ?? "0.0") ?? 0.0;
+    withdrawableCash =
+        double.tryParse(json['withdrawable_cash'] ?? "0.0") ?? 0.0;
+    accountBrokerage =
+        double.tryParse(json['account_brokerage'] ?? "0.0") ?? 0.0;
+    accountOtherCharges =
+        double.tryParse(json['account_other_charges'] ?? "0.0") ?? 0.0;
     accountUserId = json['account_user_id'];
     accountCashLeft =
         double.tryParse(json['account_cash_left'] ?? "0.0") ?? 0.0;
@@ -119,10 +131,10 @@ class Data extends ApiRequestResponse {
         double.tryParse(json['account_cash_left_in_active_ladders'] ?? "0.0") ??
             0.0;
     accountCashNeededForActiveLadders = double.tryParse(
-            json['account_cash_needed_for_active_ladders'] ?? "0.0") ??
+        json['account_cash_needed_for_active_ladders'] ?? "0.0") ??
         0.0;
     accountCashNeededForInactiveLadders = double.tryParse(
-            json['account_cash_needed_for_inactive_ladders'] ?? "0.0") ??
+        json['account_cash_needed_for_inactive_ladders'] ?? "0.0") ??
         0.0;
 
     accountExtraCashLeft =
@@ -189,6 +201,9 @@ class Data extends ApiRequestResponse {
     data['account_inactive_ladders_count'] = this.accountInactiveLaddersCount;
     data['account_unsettled_trades_count'] = this.accountUnsettledTradesCount;
     data['account_open_orders_count'] = this.accountOpenOrdersCount;
+    data['withdrawable_cash'] = this.withdrawableCash;
+    data['account_brokerage'] = this.accountBrokerage;
+    data['account_other_charges'] = this.accountOtherCharges;
     // if (this.positionValueRequiredParameters != null) {
     //   data['position_value_required_parameters'] =
     //       this.positionValueRequiredParameters!.map((v) => v.toJson()).toList();
@@ -217,11 +232,11 @@ class PositionValueRequiredParameters extends ApiRequestResponse {
 
   PositionValueRequiredParameters(
       {this.postnId,
-      this.postnTotalQuantity = 0,
-      this.postnTicker,
-      this.postnTickerId,
-      this.postnUserId,
-      this.postnCashLeft});
+        this.postnTotalQuantity = 0,
+        this.postnTicker,
+        this.postnTickerId,
+        this.postnUserId,
+        this.postnCashLeft});
 
   PositionValueRequiredParameters fromJson(Map<String, dynamic> json) {
     postnId = json['postn_id'];
@@ -255,11 +270,11 @@ class UnrealizedProfitRequiredParameters extends ApiRequestResponse {
 
   UnrealizedProfitRequiredParameters(
       {this.tradeId,
-      this.tradeExecutionPrice,
-      this.tradeUnsettledTradeUnits,
-      this.tradeTicker,
-      this.tradeTickerId,
-      this.tradeUserId});
+        this.tradeExecutionPrice,
+        this.tradeUnsettledTradeUnits,
+        this.tradeTicker,
+        this.tradeTickerId,
+        this.tradeUserId});
 
   UnrealizedProfitRequiredParameters fromJson(Map<String, dynamic> json) {
     tradeId = json['trade_id'];
@@ -291,9 +306,9 @@ class CurrentPrices extends ApiRequestResponse {
 
   CurrentPrices(
       {this.usTickerId,
-      this.userId,
-      this.usSimulatedPrice,
-      this.usLtpProvidedByBroker});
+        this.userId,
+        this.usSimulatedPrice,
+        this.usLtpProvidedByBroker});
 
   CurrentPrices fromJson(Map<String, dynamic> json) {
     usTickerId = ((json['us_ticker_id'] is int))?json['us_ticker_id']:0;
