@@ -206,7 +206,7 @@ class WebSocketServiceProvider with ChangeNotifier {
 
       print("connected to the url ${url}");
       _channel!.stream.listen((event) {
-        // print("inside connect socket event $event");
+        print("inside connect socket event $event");
 
         try {
           final decodedJson = jsonDecode(event) as Map<String, dynamic>;
@@ -241,11 +241,13 @@ class WebSocketServiceProvider with ChangeNotifier {
       }, onDone: () {
         print("on done call socket");
         _status = "Disconnected";
+        connect();
         notifyListeners();
       }, onError: (error) {
         print("on error socket");
         print(error.toString());
         _status = "Error: $error";
+        connect();
         notifyListeners();
       });
     } catch (err) {
@@ -254,12 +256,20 @@ class WebSocketServiceProvider with ChangeNotifier {
   }
 
   void sendMessage(Map<String, dynamic> data) {
+
     if (_channel != null) {
+
+      if(_status == "Disconnected") {
+        connect();
+      }
+
       print("inside sendMessagge");
       // _channel!.sink.add(jsonEncode({'message': message}));
       String jsonData = jsonEncode(data); // Convert Map to JSON String
       _channel!.sink.add(jsonData);
       print("Sent: $jsonData");
+    } else {
+      connect();
     }
   }
 
