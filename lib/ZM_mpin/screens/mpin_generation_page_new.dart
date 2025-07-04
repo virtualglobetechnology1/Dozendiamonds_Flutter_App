@@ -40,6 +40,8 @@ class _MpinGenerationPageNewState extends State<MpinGenerationPageNew> {
 
   ApiStateProvider? _apiStateProvider;
 
+  bool submitMpinButtonLoading = false;
+
   @override
   void initState() {
     super.initState();
@@ -48,7 +50,11 @@ class _MpinGenerationPageNewState extends State<MpinGenerationPageNew> {
 
   Future<void> _submitUserMpin() async {
     if (textEditingController.text.length < 6) return;
-    progressbar(context);
+    setState(() {
+      submitMpinButtonLoading = true;
+    });
+
+    // progressbar(context);
     final pref = await SharedPreferences.getInstance();
     MpinRestApiService()
         .generateNewMpinRequest(
@@ -60,6 +66,10 @@ class _MpinGenerationPageNewState extends State<MpinGenerationPageNew> {
     )
         .then((value) {
       Navigator.of(context).canPop();
+      setState(() {
+        submitMpinButtonLoading = false;
+      });
+
       showDialog(
         context: context,
         builder: (context) => AlertDialog(
@@ -104,6 +114,10 @@ class _MpinGenerationPageNewState extends State<MpinGenerationPageNew> {
         ),
       );
     }).catchError((err) {
+      setState(() {
+        submitMpinButtonLoading = false;
+      });
+
       textEditingController.clear();
       textEditingController2.clear();
       Navigator.canPop(context);
@@ -408,7 +422,7 @@ class _MpinGenerationPageNewState extends State<MpinGenerationPageNew> {
                   height: 52,
                   width: screenWidth - 34,
                   child: Center(
-                    child: Text(
+                    child: (submitMpinButtonLoading)?CircularProgressIndicator():Text(
                       "Confirm MPIN",
                       style: GoogleFonts.poppins(
                           color: Colors.black,

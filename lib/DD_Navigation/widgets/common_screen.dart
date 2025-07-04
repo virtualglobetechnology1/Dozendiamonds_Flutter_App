@@ -219,7 +219,8 @@ class _CommonScreenState extends State<CommonScreen> {
       AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
       orderProvider = Provider.of<OrderProvider>(context, listen: false);
 
-      webSocketServiceProvider.accountBlockage();
+      deviceUniqueId = await GenericRestApiService().getPlatformUniqueId();
+      webSocketServiceProvider.accountBlockage(context, deviceUniqueId);
 
       Provider.of<WebSocketServiceProvider>(context, listen: false).startFetching();
 
@@ -229,6 +230,8 @@ class _CommonScreenState extends State<CommonScreen> {
         //   appConfigProvider.handleAppUpdate(context);
         // }
       });
+
+      appConfigProvider.getGradedOrderList(context);
 
       print("before calling getDes");
 
@@ -312,10 +315,10 @@ class _CommonScreenState extends State<CommonScreen> {
   }
 
   Future<void> _checkIfBlocked() async {
-    deviceUniqueId = await GenericRestApiService().getPlatformUniqueId();
-    isBlocked =
-        await GenericRestApiService().genericSocketRestService(deviceUniqueId);
-    print("isBlocked is here $isBlocked");
+    // deviceUniqueId = await GenericRestApiService().getPlatformUniqueId();
+    // isBlocked =
+    //     await GenericRestApiService().genericSocketRestService(deviceUniqueId, context);
+    // print("isBlocked is here $isBlocked");
     setState(() {}); // Update UI based on block status
   }
 

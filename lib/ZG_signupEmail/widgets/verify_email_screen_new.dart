@@ -442,7 +442,7 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNew> with CodeAu
       children: [
         Text(
           // "8888743341",
-          profileProvider.profileData.regMobile ?? "-",
+          profileProvider.profileData.regMobile ?? "Enter Phone Number",
           style: GoogleFonts.poppins(
             fontWeight: FontWeight.w400,
             fontSize: 14,

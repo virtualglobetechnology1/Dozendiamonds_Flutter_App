@@ -116,7 +116,7 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
 
   Future<void> _submitUserMpin() async {
     if (textEditingController.text.length < 6) return;
-    progressbar(context);
+    // progressbar(context);
     final pref = await SharedPreferences.getInstance();
     MpinRestApiService()
         .getValidateMpin(
@@ -126,7 +126,7 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
       ),
     )
         .then((value) {
-      hideBar(context);
+      // hideBar(context);
       // Navigator.of(context).pop();
       if (value!.status!) {
         Navigator.pushReplacement(
@@ -137,7 +137,7 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
     }).catchError((err) {
       textEditingController.clear();
       // Navigator.pop(context);
-      hideBar(context);
+      // hideBar(context);
       if (err is HttpApiException) {
         if (err.errorTitle == "User not found") {
           Fluttertoast.showToast(msg: err.errorTitle);

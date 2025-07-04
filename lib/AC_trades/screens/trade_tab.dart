@@ -381,7 +381,7 @@ class _TradesTabState extends State<TradesTab> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "${tradeData.tradeTicker} Lad ${tradeData.tradeLadderName}: ${tradeData.tradeUnsettledTradeUnits} UNITS",
+                          "${tradeData.tradeTicker} (${tradeData.tradeExchange}) Lad ${tradeData.tradeLadderName}: ${tradeData.tradeUnsettledTradeUnits} UNITS",
                           style: TextStyle(
                             fontSize: 16,
                             color: (themeProvider.defaultTheme)?Colors.black:Colors.white,

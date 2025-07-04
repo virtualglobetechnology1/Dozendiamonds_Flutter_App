@@ -258,7 +258,7 @@ class _OrdersTabState extends State<OrdersTab> {
                               Expanded(
                                 child: Text(
                                   //  ${orderData.opoBuyLadderName?.trim()}
-                                  "${orderData.orderStockName?.trim()} :Lad-${orderData.orderLadName} ${orderData.orderUnits}UNITS",
+                                  "${orderData.orderStockName?.trim()} (${orderData.orderExchange}) :Lad-${orderData.orderLadName} ${orderData.orderUnits}UNITS",
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
@@ -270,7 +270,7 @@ class _OrdersTabState extends State<OrdersTab> {
                               Expanded(
                                 child: Text(
                                   //  ${orderData.opoSellLadName?.trim()}
-                                  "${orderData.orderStockName?.trim()} Lad-${orderData.orderLadName}: ${orderData.orderUnits}UNITS",
+                                  "${orderData.orderStockName?.trim()} (${orderData.orderExchange}) Lad-${orderData.orderLadName}: ${orderData.orderUnits}UNITS",
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: (themeProvider.defaultTheme)?Colors.black:Colors.white,

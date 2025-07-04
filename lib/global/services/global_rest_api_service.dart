@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:dozen_diamond/global/models/graded_order_list_response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
@@ -10,8 +11,10 @@ import '../../global/models/http_api_exception.dart';
 
 import 'package:http/http.dart' as http;
 
+import '../constants/shared_preferences_manager.dart';
 import '../models/app_config_response.dart';
 import '../models/broker_totp_response.dart';
+import '../models/update_graded_order_response.dart';
 import '../models/user_config_data_response.dart';
 
 class GlobalRestApiService {
@@ -45,6 +48,34 @@ class GlobalRestApiService {
       print(response.body);
       if (httpStatusChecker(response)) {
         return AppConfigResponse.fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<GradedOrderListResponse> getGradedOrderList() async {
+    try {
+
+      // final userId = await getUserID();
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
+
+      var accessToken = await _generateToken;
+      // var url = Uri.parse("${baseUrl_v2}$userId/order/getGradedOrderList");
+      var url = Uri.parse("${baseUrl_v2}order/getGradedOrderList");
+      print(url);
+      var response = await http.get(url,headers: {
+        "Content-Type": "application/json",
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
+      });
+
+      print(url);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return GradedOrderListResponse.fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }
@@ -125,6 +156,36 @@ class GlobalRestApiService {
       print(response.body);
       if (httpStatusChecker(response)) {
         return BrokerTotpResponse.fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<UpdateGradedOrderResponse> updateGradedOrder(
+      Map<String, dynamic>? requestBody) async {
+    // String tempbaseUrl_v2 = "https://2fw8x25q-3000.inc1.devtunnels.ms/api/v1/user/";
+    try {
+      var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
+
+      // final userId = await getUserID();
+      // var url = Uri.parse("$baseUrl_v2$userId/order/updateGradedOrder");
+      var url = Uri.parse("${baseUrl_v2}order/updateGradedOrder");
+      var payload = json.encode(requestBody);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
+      });
+
+      print(url);
+      print(payload);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return UpdateGradedOrderResponse.fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

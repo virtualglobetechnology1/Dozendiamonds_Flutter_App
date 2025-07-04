@@ -37,12 +37,30 @@ class PositionProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  String _limitPriceTimeInMin = "null";
+
+  String get limitPriceTimeInMin => _limitPriceTimeInMin;
+
+  set limitPriceTimeInMin(String value) {
+    _limitPriceTimeInMin = value;
+    notifyListeners();
+  }
+
   String _limitPriceErrorText = "";
 
   String get limitPriceErrorText => _limitPriceErrorText;
 
   set limitPriceErrorText(String value) {
     _limitPriceErrorText = value;
+    notifyListeners();
+  }
+
+  String _limitPriceTimeInMinErrorText = "";
+
+  String get limitPriceTimeInMinErrorText => _limitPriceTimeInMinErrorText;
+
+  set limitPriceTimeInMinErrorText(String value) {
+    _limitPriceTimeInMinErrorText = value;
     notifyListeners();
   }
 

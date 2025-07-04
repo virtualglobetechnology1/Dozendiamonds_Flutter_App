@@ -5,12 +5,14 @@ class DeleteLadderRequest implements ApiRequestResponse {
   String? ladName;
   String? stockName;
   String? productType;
-  double? limitPrice;
+  double? minLimitPrice;
+  int? timeInMin;
 
   DeleteLadderRequest({
     required this.ladId,
     this.productType,
-    this.limitPrice
+    this.minLimitPrice,
+    this.timeInMin
   });
 
   @override
@@ -18,7 +20,8 @@ class DeleteLadderRequest implements ApiRequestResponse {
     return DeleteLadderRequest(
       ladId: json['lad_id'],
       productType: json['productType'],
-      limitPrice: json['pos_lad_name'],
+      minLimitPrice: json['minimumLimitPrice'],
+      timeInMin: json['timeInMinutes']
     );
   }
 
@@ -27,7 +30,8 @@ class DeleteLadderRequest implements ApiRequestResponse {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['lad_id'] = ladId;
     data['productType'] = this.productType;
-    data['limitPrice'] = this.limitPrice;
+    data['minimumLimitPrice'] = this.minLimitPrice;
+    data['timeInMinutes'] = this.timeInMin;
     return data;
   }
 }

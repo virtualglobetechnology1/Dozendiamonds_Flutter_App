@@ -9,6 +9,8 @@ class AddCashRequest implements ApiRequestResponse {
   int? time;
   double? newStepSize;
   int? newOrderSize;
+  double? minLimitPrice;
+  int? timeInMin;
 
   AddCashRequest(
       {this.ladId,
@@ -18,7 +20,10 @@ class AddCashRequest implements ApiRequestResponse {
       this.newInitialBuyQuantity,
       this.newStepSize,
       this.newOrderSize,
-      this.time});
+      this.time,
+        this.minLimitPrice,
+        this.timeInMin
+      });
 
   AddCashRequest fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];
@@ -29,6 +34,8 @@ class AddCashRequest implements ApiRequestResponse {
     newOrderSize = json['new_order_size'];
     newStepSize = json['new_step_size'];
     time = json['time'];
+    minLimitPrice = json['minimumLimitPrice'];
+    timeInMin = json['timeInMinutes'];
     return this;
   }
 
@@ -42,6 +49,8 @@ class AddCashRequest implements ApiRequestResponse {
     data['new_order_size'] = this.newOrderSize ?? 0;
     data['new_step_size'] = this.newStepSize ?? 0.0;
     data['time'] = this.time;
+    data['minimumLimitPrice'] = this.minLimitPrice;
+    data['timeInMinutes'] = this.timeInMin;
     return data;
   }
 }

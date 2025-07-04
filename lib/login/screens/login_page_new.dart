@@ -675,7 +675,36 @@ class _LoginPageNewState extends State<LoginPageNew> {
                     .then((res) {
                   ApiStateProvider().resetApiRetry();
                   SharedPreferences.getInstance().then((pref) {
-                    if (widget.forgotMpin || !res!.data!.regMpinExist!) {
+                    if(res!.data!.emailVerified == false || res.data!.phoneVerified == false) {
+
+                      pref.setString("reg_user", res.data?.regUsername ?? "");
+                      pref.setString("reg_user_email", res.data?.regEmail ?? "");
+                      pref.setString(
+                          "reg_account_status", res.data?.regAccountStatus ?? "");
+                      pref.setInt("reg_id", res.data!.regId!);
+
+                      if(res.data!.phoneVerified == false) {
+
+                        profileProvider.getProfileData();
+                        profileProvider.sendVerifyPhoneNumberOtp(context);
+                      }
+
+                      if(res.data!.emailVerified == false) {
+
+                        verifyEmailShootOtp();
+
+                      }
+
+
+
+                      navigateAuthenticationProvider.selectedEmail =
+                          textEditingController.text;
+
+                      navigateAuthenticationProvider.previousIndex =
+                          navigateAuthenticationProvider.selectedIndex;
+                      navigateAuthenticationProvider.selectedIndex = 7;
+
+                    } else if (widget.forgotMpin || !res!.data!.regMpinExist!) {
                       print("in if");
                       navigateAuthenticationProvider.previousIndex =
                           navigateAuthenticationProvider.selectedIndex;

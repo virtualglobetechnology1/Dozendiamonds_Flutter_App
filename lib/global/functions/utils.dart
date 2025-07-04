@@ -13,9 +13,12 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../create_ladder_easy/widgets/custom_container.dart';
+import '../../modify_ladder_target_price/stateManagment/modifyLadderTargetPriceProvider.dart';
 import '../../subscriptions/screens/subscriptions_list_screen.dart';
 import '../../subscriptions/stateManagement/subscription_provider.dart';
+import '../stateManagement/app_config_provider.dart';
 import '../stateManagement/user_config_provider.dart';
+import '../widgets/my_text_field.dart';
 
 class Utility {
   Future<void> openAppStore(String appUrl) async {
@@ -516,8 +519,14 @@ class Utility {
 
   bool checkForSubscription(BuildContext context) {
 
+    print("inside checkForSubscription");
+
     UserConfigProvider userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
     TradeMainProvider tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+
+    print(tradeMainProvider.tradingOptions);
+    print(TradingOptions.tradingWithRealCash);
+    print(userConfigProvider.userConfigData.userSubscriptionVerified);
 
     if(tradeMainProvider.tradingOptions != TradingOptions.tradingWithRealCash) {
       return true;
@@ -594,6 +603,350 @@ class Utility {
             Navigator.pop(context);
           },
         )
+      ],
+    );
+  }
+
+  Future<void> minLimitPriceAndTimeInMinDialog(BuildContext context, String type, String orderId, String message) {
+
+    AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+
+    return showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setStateSB) {
+            return AlertDialog(
+              title: Text(
+                // 'Delete Ladder',
+                type,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.blue,
+                ),
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Text('Select Product type'),
+                  // SizedBox(
+                  //   height: 5,
+                  // ),
+                  //
+                  // buildLimitAndMarketDropDown(context, setStateSB),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  Text(message),
+
+                  SizedBox(
+                    height: 15,
+                  ),
+
+                  Text('Enter Minimum Limit Price'),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  buildLimitPriceTextField(context),
+
+                  SizedBox(
+                    height: 10,
+                  ),
+
+                  Text('Enter Time in Min'),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+                  buildLimitPriceTimeInMinTextField(context),
+                ],
+              ),
+              actions: [
+                Row(
+                  children: [
+                    SizedBox(
+                      width: 5,
+                    ),
+                    Expanded(
+                      child: ElevatedButton(
+                          onPressed: () async {
+                            // ClosePositionRequest closePositionReq;
+                            // stockName = stock;
+
+                            if (appConfigProvider.limitPrice == 'null' || appConfigProvider.limitPriceTimeInMin == 'null') {
+
+                              if(appConfigProvider.limitPrice == 'null') {
+                                appConfigProvider.limitPriceErrorText = "Please enter min limit price";
+                              }
+
+                              if(appConfigProvider.limitPriceTimeInMin == 'null') {
+                                appConfigProvider.limitPriceTimeInMinErrorText = "Please enter time in min";
+                              }
+                            } else {
+
+                              Navigator.pop(context);
+                              appConfigProvider.updateGradedOrder(orderId, double.parse(appConfigProvider.limitPrice), int.parse(appConfigProvider.limitPriceTimeInMin));
+                              // appConfigProvider.modifyTargetPriceBusinessLogic(context);
+                            }
+
+                            setStateSB(() {});
+                          },
+                          child: Text(
+                            'Proceed',
+                            style: TextStyle(
+                              color: Colors.white,
+                            ),
+                          )),
+                    ),
+                    SizedBox(
+                      width: 10,
+                    ),
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                        child: Text(
+                          'Cancel',
+                          style: TextStyle(
+                            color: Colors.blue,
+                          ),
+                        ),
+                        style: OutlinedButton.styleFrom(
+                            side: BorderSide(
+                              color: Colors.blue,
+                            )),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 5,
+                    ),
+                  ],
+                )
+              ],
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(7),
+                side: const BorderSide(
+                  color: Colors.white,
+                  width: 1,
+                ),
+              ),
+              actionsAlignment: MainAxisAlignment.center,
+              backgroundColor: const Color(0xFF15181F),
+            );
+          });
+        });
+  }
+
+  Widget buildLimitPriceTextField(BuildContext context) {
+
+    ThemeProvider themeProvider = Provider.of<ThemeProvider>(context, listen: false);
+    AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+
+        SizedBox(
+          height: 40,
+          child: MyTextField(
+            isFilled: true,
+            fillColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            textStyle: TextStyle(
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white,
+            ),
+            maxLength: 9,
+            elevation: 0,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            keyboardType: TextInputType.number,
+            // textStyle: (themeProvider.defaultTheme)
+            //     ? TextStyle(color: Colors.black)
+            //     : kBodyText,
+            // borderColor: Color(0xff2c2c31),
+            margin: EdgeInsets.zero,
+            focusedBorderColor: ((appConfigProvider.limitPriceErrorText != ""))
+                ? Color(0xffd41f1f)
+                : Color(0xff5cbbff),
+            counterText: "",
+            textInputFormatters: [
+              FilteringTextInputFormatter.digitsOnly
+
+              // FilteringTextInputFormatter.allow(
+              //   RegExp(r'^[0-9,\.]+$'),
+              // ),
+            ],
+            borderRadius: 8,
+
+            labelText: '',
+            onChanged: (value) {
+              print(value);
+
+              if (value.isEmpty) {
+                appConfigProvider.limitPrice = 'null';
+              } else {
+                appConfigProvider.limitPrice = value;
+              }
+            },
+          ),
+        ),
+        // MyTextField(
+        //   textInputFormatters: <TextInputFormatter>[
+        //     FilteringTextInputFormatter.digitsOnly
+        //   ],
+        //   borderRadius: 5,
+        //
+        //   currencyFormat: false,
+        //   isFilled: true,
+        //   elevation: 0,
+        //   isLabelEnabled: false,
+        //   borderWidth: 1,
+        //   fillColor: Colors.transparent,
+        //   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+        //
+        //   onChanged: (value) {
+        //     print(value);
+        //
+        //     if (value.isEmpty) {
+        //       ladderProvider.limitPrice = 'null';
+        //     } else {
+        //       ladderProvider.limitPrice = value;
+        //     }
+        //   },
+        //   borderColor: Colors.white,
+        //   labelText: "Enter Price",
+        //   hintText: "Enter Price",
+        //   maxLength: 9,
+        //   counterText: "",
+        //
+        //   overrideHintText: true,
+        //
+        //   focusedBorderColor: Colors.white,
+        //   isPasswordField: false,
+        //
+        //   isEnabled: true,
+        //   // showLeadingWidget: true,
+        //
+        //   keyboardType: TextInputType.number,
+        //
+        //   validator: (value) {},
+        // ),
+        (appConfigProvider.limitPriceErrorText == "")
+            ? Container()
+            : Text(appConfigProvider.limitPriceErrorText,
+            style: TextStyle(color: Colors.red))
+      ],
+    );
+  }
+
+  Widget buildLimitPriceTimeInMinTextField(BuildContext context) {
+
+    ThemeProvider themeProvider = Provider.of<ThemeProvider>(context, listen: false);
+    AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          height: 40,
+          child: MyTextField(
+            isFilled: true,
+            fillColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            textStyle: TextStyle(
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white,
+            ),
+            maxLength: 4,
+            elevation: 0,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            keyboardType: TextInputType.number,
+            // textStyle: (themeProvider.defaultTheme)
+            //     ? TextStyle(color: Colors.black)
+            //     : kBodyText,
+            // borderColor: Color(0xff2c2c31),
+            margin: EdgeInsets.zero,
+            focusedBorderColor: ((appConfigProvider.limitPriceTimeInMinErrorText != ""))
+                ? Color(0xffd41f1f)
+                : Color(0xff5cbbff),
+            counterText: "",
+            textInputFormatters: [
+              FilteringTextInputFormatter.digitsOnly
+
+              // FilteringTextInputFormatter.allow(
+              //   RegExp(r'^[0-9,\.]+$'),
+              // ),
+            ],
+            borderRadius: 8,
+
+            labelText: '',
+            onChanged: (value) {
+              print(value);
+
+              print(value);
+
+              if (value.isEmpty) {
+                appConfigProvider.limitPriceTimeInMin = 'null';
+              } else {
+                appConfigProvider.limitPriceTimeInMin = value;
+              }
+            },
+          ),
+        ),
+
+        // MyTextField(
+        //   textInputFormatters: <TextInputFormatter>[
+        //     FilteringTextInputFormatter.digitsOnly
+        //   ],
+        //   borderRadius: 5,
+        //
+        //   currencyFormat: false,
+        //   isFilled: true,
+        //   elevation: 0,
+        //   isLabelEnabled: false,
+        //   borderWidth: 1,
+        //   fillColor: Colors.transparent,
+        //   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+        //
+        //   onChanged: (value) {
+        //     print(value);
+        //
+        //     if (value.isEmpty) {
+        //       positionProvider.limitPrice = 'null';
+        //     } else {
+        //       positionProvider.limitPrice = value;
+        //     }
+        //   },
+        //   borderColor: Colors.white,
+        //   labelText: "Enter Price",
+        //   hintText: "Enter Price",
+        //   maxLength: 9,
+        //   counterText: "",
+        //
+        //   overrideHintText: true,
+        //
+        //   focusedBorderColor: Colors.white,
+        //   isPasswordField: false,
+        //
+        //   isEnabled: true,
+        //   // showLeadingWidget: true,
+        //
+        //   keyboardType: TextInputType.number,
+        //
+        //   validator: (value) {},
+        // ),
+        (appConfigProvider.limitPriceTimeInMinErrorText == "")
+            ? Container()
+            : Text(appConfigProvider.limitPriceTimeInMinErrorText,
+            style: TextStyle(color: Colors.red))
       ],
     );
   }

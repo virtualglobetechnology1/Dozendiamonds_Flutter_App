@@ -9,6 +9,8 @@ class ModifyTargetPriceRequest implements ApiRequestResponse {
   int? stockToBeBought;
   double? ladNumOfStepsAbove;
   int? ladNumOfStepsBelow;
+  double? minLimitPrice;
+  int? timeInMin;
 
   ModifyTargetPriceRequest(
       {this.ladId,
@@ -18,7 +20,9 @@ class ModifyTargetPriceRequest implements ApiRequestResponse {
       this.ladCashNeeded,
       this.stockToBeBought,
       this.ladNumOfStepsAbove,
-      this.ladNumOfStepsBelow});
+      this.ladNumOfStepsBelow,
+      this.minLimitPrice,
+        this.timeInMin});
 
   ModifyTargetPriceRequest fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];
@@ -29,6 +33,8 @@ class ModifyTargetPriceRequest implements ApiRequestResponse {
     stockToBeBought = json['stock_to_be_bought'];
     ladNumOfStepsAbove = json['lad_num_of_steps_above'];
     ladNumOfStepsBelow = json['lad_num_of_steps_below'];
+    minLimitPrice = json['minimumLimitPrice'];
+    timeInMin = json['timeInMinutes'];
     return this;
   }
 
@@ -42,6 +48,8 @@ class ModifyTargetPriceRequest implements ApiRequestResponse {
     data['stock_to_be_bought'] = this.stockToBeBought;
     data['lad_num_of_steps_above'] = this.ladNumOfStepsAbove;
     data['lad_num_of_steps_below'] = this.ladNumOfStepsBelow;
+    data['minimumLimitPrice'] = this.minLimitPrice;
+    data['timeInMinutes'] = this.timeInMin;
     return data;
   }
 }

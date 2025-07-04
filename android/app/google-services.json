@@ -12,7 +12,20 @@
           "package_name": "com.dozen_diamonds.kosh"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "486769585980-snk3mckvbc5c9tus8ajs1fj613cflgp5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dozen_diamonds.kosh",
+            "certificate_hash": "fd280789018a7e0631793b2240b13936e1583548"
+          }
+        },
+        {
+          "client_id": "486769585980-9pdlherrdr1ihv8tbp8v1qgjip1r070n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyChqu7Hx4tw3CrVUeisA8iVXgwdUE908uk"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "486769585980-9pdlherrdr1ihv8tbp8v1qgjip1r070n.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "486769585980-k3i1n8tqdlhk71coei5ufvfgfisvgrug.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.dozendiamonds.kosh"
+              }
+            }
+          ]
         }
       }
     }
