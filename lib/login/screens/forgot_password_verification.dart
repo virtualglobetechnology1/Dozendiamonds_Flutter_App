@@ -10,6 +10,7 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../DD_Navigation/widgets/common_screen.dart';
 import '../../global/functions/helper.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
@@ -53,6 +54,7 @@ class _ForgotPasswordVerificationScreenState
 
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
   late WebSocketServiceProvider webSocketServiceProvider;
+  late ThemeProvider themeProvider;
 
   bool showMpinFieldError = false;
   String mpinFieldError = "";
@@ -159,6 +161,7 @@ class _ForgotPasswordVerificationScreenState
         Provider.of<AuthenticationProvider>(context, listen: true);
     navigateAuthenticationProvider =
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
 
     return Center(
@@ -224,7 +227,9 @@ class _ForgotPasswordVerificationScreenState
                     RichText(
                       text: TextSpan(
                         text: strings.sixDigitVerification,
-                        style: strings.subtitleStyleForSignup,
+                        style: strings.subtitleStyleForSignup.copyWith(
+                          color: themeProvider.defaultTheme ? Colors.white : Colors.black,
+                        ),
                         children: <TextSpan>[
                           TextSpan(
                             text: maskEmail(authenticationProvider!
