@@ -10,6 +10,7 @@ import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -96,7 +97,7 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
       }),
       canPop: false,
       child: SafeArea(
-        bottom: (Platform.isIOS)?false:true,
+        bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
         child: Stack(
           children: [
             Center(

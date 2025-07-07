@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dozen_diamond/kyc/widgets/custom_bottom_sheets.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -277,7 +278,7 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
         }),
         canPop: false,
         child: SafeArea(
-          bottom: (Platform.isIOS)?false:true,
+          bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
           child: Stack(
             children: [
               Center(

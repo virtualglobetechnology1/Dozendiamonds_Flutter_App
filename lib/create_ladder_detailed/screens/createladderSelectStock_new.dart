@@ -208,7 +208,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
       //   return false;
       // },
       child: SafeArea(
-        bottom: (Platform.isIOS)?false:true,
+        bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
           child: Center(
               child: Stack(
                 children: [

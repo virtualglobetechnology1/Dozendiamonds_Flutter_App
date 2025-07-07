@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -407,7 +408,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
     double screenWidth = screenWidthRecognizer(context);
 
     return SafeArea(
-      bottom: (Platform.isIOS)?false:true,
+      bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
       child: Center(
         child: Stack(
           children: [

@@ -19,6 +19,7 @@ import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -129,7 +130,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
         }),
       canPop: false,
       child: SafeArea(
-        bottom: (Platform.isIOS)?false:true,
+        bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
         child: Stack(
           children: [
             Center(
