@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
-import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
+// import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 
 import '../model/aadhaar_data.dart';
 import '../screens/enter_verification_opt.dart';
@@ -122,14 +122,15 @@ class KycProvider extends ChangeNotifier {
   }
 
   Future<String> recognizeTextFromImage(XFile imageFile) async {
-    final textRecognizer = TextRecognizer();
-    final inputImage = InputImage.fromFilePath(imageFile.path);
-
-    final RecognizedText recognizedText = await textRecognizer.processImage(inputImage);
-    await textRecognizer.close();
-
-    // Combine all blocks of text into a single string
-    return recognizedText.blocks.map((block) => block.text).join('\n');
+    // final textRecognizer = TextRecognizer();
+    // final inputImage = InputImage.fromFilePath(imageFile.path);
+    //
+    // final RecognizedText recognizedText = await textRecognizer.processImage(inputImage);
+    // await textRecognizer.close();
+    //
+    // // Combine all blocks of text into a single string
+    // return recognizedText.blocks.map((block) => block.text).join('\n');
+    return "";
   }
 
   Future<void> sendAadhaarOtp(BuildContext context) async {

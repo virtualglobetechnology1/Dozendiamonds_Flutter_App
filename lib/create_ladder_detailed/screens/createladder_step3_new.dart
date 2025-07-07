@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
@@ -94,6 +96,7 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
       }),
       canPop: false,
       child: SafeArea(
+        bottom: (Platform.isIOS)?false:true,
         child: Stack(
           children: [
             Center(

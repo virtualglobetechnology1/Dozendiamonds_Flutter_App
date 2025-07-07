@@ -78,7 +78,7 @@ class Utility {
                       style: TextStyle(
                           // fontWeight: FontWeight.bold,
                           fontSize: 20,
-                          color: Colors.white),
+                          color: Colors.black),
                     ),
 
                     SizedBox(
@@ -91,7 +91,7 @@ class Utility {
                       style: TextStyle(
                           // fontWeight: FontWeight.bold,
                           fontSize: 12,
-                          color: Colors.white),
+                          color: Colors.black),
                     ),
                     SizedBox(
                       height: 20,

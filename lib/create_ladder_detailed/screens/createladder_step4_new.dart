@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AB_Ladder/widgets/review_ladder_dialog.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
@@ -127,6 +129,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
         }),
       canPop: false,
       child: SafeArea(
+        bottom: (Platform.isIOS)?false:true,
         child: Stack(
           children: [
             Center(

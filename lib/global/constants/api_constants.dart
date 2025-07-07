@@ -10,8 +10,8 @@ class ApiConstant {
   // static const domain = 'https://uat.dozendiamonds.com'; //app.dozendiamonds.com
   static const domain =
       // "http://localhost:3000";
-      'https://dev.dozendiamonds.com';
-  // 'https://uat.dozendiamonds.com'; //app.dozendiamonds.com
+      // 'https://dev.dozendiamonds.com';
+  'https://uat.dozendiamonds.com'; //app.dozendiamonds.com
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; // chaitanya
   // 'https://jhthkkgf-3000.inc1.devtunnels.ms'; // saif
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; //app.dozendiamonds.com

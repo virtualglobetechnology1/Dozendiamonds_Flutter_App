@@ -198,7 +198,7 @@ class LoginRestApiService {
         // Get the user data
         final userData = await FacebookAuth.instance.getUserData();
         // The access token can be obtained as well:
-        final accessToken = result.accessToken?.token;
+        final accessToken = result.accessToken?.tokenString;
         // You can include the access token with the userData if needed
         return {'userData': userData, 'accessToken': accessToken};
       } else {

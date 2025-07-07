@@ -124,15 +124,7 @@ class _CommonScreenState extends State<CommonScreen> {
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
         ),
-        MainPage(
-          enableBackButton: false,
-          enableMenuButton: true,
-          updateIndex: navigationProvider.onItemTapped,
-          goToIndex: widget.goToIndex,
-          initiallyExpanded: widget.initiallyExpanded,
-          selectedTicker: widget.selectedTicker,
-        ),
-        // MainPageNew(
+        // MainPage(
         //   enableBackButton: false,
         //   enableMenuButton: true,
         //   updateIndex: navigationProvider.onItemTapped,
@@ -140,6 +132,14 @@ class _CommonScreenState extends State<CommonScreen> {
         //   initiallyExpanded: widget.initiallyExpanded,
         //   selectedTicker: widget.selectedTicker,
         // ),
+        MainPageNew(
+          enableBackButton: false,
+          enableMenuButton: true,
+          updateIndex: navigationProvider.onItemTapped,
+          goToIndex: widget.goToIndex,
+          initiallyExpanded: widget.initiallyExpanded,
+          selectedTicker: widget.selectedTicker,
+        ),
         SelectAnalysisType(),
         // SearchPage(updateIndex: () {}, refreshProviderState: true),
         SearchPageNew(updateIndex: () {}, refreshProviderState: true),

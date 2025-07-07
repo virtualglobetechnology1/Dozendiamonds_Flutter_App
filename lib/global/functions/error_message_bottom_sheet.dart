@@ -72,6 +72,7 @@ class ErrorMessageBottomSheet extends StatelessWidget {
                     child: Text(
                       errorTitle ?? "-",
                       textAlign: TextAlign.center,
+                      maxLines: 1,
                       style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w400,
                         color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),

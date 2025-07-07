@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
@@ -206,6 +208,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
       //   return false;
       // },
       child: SafeArea(
+        bottom: (Platform.isIOS)?false:true,
           child: Center(
               child: Stack(
                 children: [

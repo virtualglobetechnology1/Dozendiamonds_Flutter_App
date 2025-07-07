@@ -39,18 +39,18 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
     super.initState();
 
     if (kIsWeb) {
-      setupRazorpayHandlers(
-        onSuccess: (paymentId, orderId, signature) {
-          print("Payment successful: ${paymentId} ${paymentId} ${signature}");
-          subscriptionProvider.verifyPayment(orderId, paymentId, signature, context);
-          // Handle success in your app (e.g., update UI, send to backend)
-        },
-        onFailure: () {
-          print("Payment failed or dismissed by the user");
-          Fluttertoast.showToast(msg: "Payment Failed");
-          // Handle failure or cancellation (e.g., show a message)
-        },
-      );
+      // setupRazorpayHandlers(
+      //   onSuccess: (paymentId, orderId, signature) {
+      //     print("Payment successful: ${paymentId} ${paymentId} ${signature}");
+      //     subscriptionProvider.verifyPayment(orderId, paymentId, signature, context);
+      //     // Handle success in your app (e.g., update UI, send to backend)
+      //   },
+      //   onFailure: () {
+      //     print("Payment failed or dismissed by the user");
+      //     Fluttertoast.showToast(msg: "Payment Failed");
+      //     // Handle failure or cancellation (e.g., show a message)
+      //   },
+      // );
     } else {
       _razorpay = Razorpay();
       _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
@@ -105,7 +105,7 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
     try {
       if (kIsWeb) {
         subscriptionProvider.isSubscriptionButtonLoading = false;
-        openRazorpayCheckoutWeb(options);
+        // openRazorpayCheckoutWeb(options);
 
         // js.context.callMethod('openRazorpayCheckout', [jsonEncode(options)]);
       } else {

@@ -52,6 +52,7 @@ import '../services/trade_main_rest_api_service.dart';
 import '../stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/ZS_simulate/models/simulate_ticker_list.dart';
 import '../../global/widgets/my_text_field.dart';
+import 'dart:io';
 
 class MainPageNew extends StatefulWidget {
   final bool initiallyExpanded;
@@ -406,6 +407,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
     double screenWidth = screenWidthRecognizer(context);
 
     return SafeArea(
+      bottom: (Platform.isIOS)?false:true,
       child: Center(
         child: Stack(
           children: [
