@@ -14,6 +14,22 @@
       },
       "oauth_client": [
         {
+          "client_id": "486769585980-31u32d5bjk1o0n4104ao25dpfi6qus8o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dozen_diamonds.kosh",
+            "certificate_hash": "a1e774e320a0d4a74246e9cd94f9eb662036b428"
+          }
+        },
+        {
+          "client_id": "486769585980-pj9lp06mgjos8p881s7eh08k4ngp233l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dozen_diamonds.kosh",
+            "certificate_hash": "5f511c895bffd7f5d8c3571123fe3e9718661c24"
+          }
+        },
+        {
           "client_id": "486769585980-snk3mckvbc5c9tus8ajs1fj613cflgp5.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {

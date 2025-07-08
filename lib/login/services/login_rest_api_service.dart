@@ -1,6 +1,8 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:dozen_diamond/global/constants/shared_preferences_manager.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 
 import '../../global/constants/app_modules.dart';
@@ -27,10 +29,11 @@ class LoginRestApiService {
 
   Future<int> get _getUserID => authentication.getUserID();
 
-  final GoogleSignIn _googleSignIn = GoogleSignIn(
-    // clientId: "http://1044513120066-ilfrajov5ie6iipjgt3apco53j67flq7.apps.googleusercontent.com",
-    // serverClientId: "1044513120066-omqslede5hcqoot6pn4okdn8ccsfvr6t.apps.googleusercontent.com",
-  );
+  final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
+  // final GoogleSignIn _googleSignIn = GoogleSignIn(
+  //   // clientId: "http://1044513120066-ilfrajov5ie6iipjgt3apco53j67flq7.apps.googleusercontent.com",
+  //   // serverClientId: "1044513120066-omqslede5hcqoot6pn4okdn8ccsfvr6t.apps.googleusercontent.com",
+  // );
 
   Future<String> get _generateToken => authentication.generateToken();
 
@@ -176,9 +179,33 @@ class LoginRestApiService {
   Future<GoogleSignInAccount?> signInWithGoogle() async {
     try {
       // Trigger the authentication flow
-      final GoogleSignInAccount? account = await _googleSignIn.signIn(
+      if(kIsWeb == false){
+        if(Platform.isAndroid) {
+          print("inside android google sign initialize");
+          await _googleSignIn.initialize(
+            // clientId: "486769585980-snk3mckvbc5c9tus8ajs1fj613cflgp5.apps.googleusercontent.com",
+            // serverClientId: "http://486769585980-snk3mckvbc5c9tus8ajs1fj613cflgp5.apps.googleusercontent.com",
 
-      );
+            // clientId: "486769585980-31u32d5bjk1o0n4104ao25dpfi6qus8o.apps.googleusercontent.com",
+            // serverClientId: "http://486769585980-31u32d5bjk1o0n4104ao25dpfi6qus8o.apps.googleusercontent.com",
+
+            // clientId: "486769585980-pj9lp06mgjos8p881s7eh08k4ngp233l.apps.googleusercontent.com",
+            // serverClientId: "http://486769585980-pj9lp06mgjos8p881s7eh08k4ngp233l.apps.googleusercontent.com",
+
+            clientId: "http://486769585980-31u32d5bjk1o0n4104ao25dpfi6qus8o.apps.googleusercontent.com",
+            serverClientId: "486769585980-9pdlherrdr1ihv8tbp8v1qgjip1r070n.apps.googleusercontent.com",
+
+            // clientId: "http://1044513120066-ilfrajov5ie6iipjgt3apco53j67flq7.apps.googleusercontent.com",
+            // serverClientId: "1044513120066-omqslede5hcqoot6pn4okdn8ccsfvr6t.apps.googleusercontent.com",
+          );
+        }
+      }
+
+      final GoogleSignInAccount? account = await _googleSignIn.authenticate();
+
+      // final GoogleSignInAccount? account = await _googleSignIn.signIn(
+      //
+      // );
       return account;
     } catch (error) {
       print("Google sign in error: $error");

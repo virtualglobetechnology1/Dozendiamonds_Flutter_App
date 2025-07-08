@@ -231,7 +231,7 @@ class _CommonScreenState extends State<CommonScreen> {
         // }
       });
 
-      // appConfigProvider.getGradedOrderList(context);
+      appConfigProvider.getGradedOrderList(context);
 
       print("before calling getDes");
 

@@ -22,7 +22,10 @@
         <!-- Facebook SDK configuration -->
         <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@string/facebook_app_id"/>
         <meta-data android:name="com.facebook.sdk.ClientToken" android:value="@string/facebook_client_token"/>
-        <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="http://1044513120066-ilfrajov5ie6iipjgt3apco53j67flq7.apps.googleusercontent.com/"/>
+<!--        <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="http://1044513120066-ilfrajov5ie6iipjgt3apco53j67flq7.apps.googleusercontent.com/"/>-->
+<!--        <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="http://486769585980-pj9lp06mgjos8p881s7eh08k4ngp233l.apps.googleusercontent.com/"/>-->
+        <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="http://486769585980-31u32d5bjk1o0n4104ao25dpfi6qus8o.apps.googleusercontent.com/"/>
+<!--        <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="http://486769585980-snk3mckvbc5c9tus8ajs1fj613cflgp5.apps.googleusercontent.com/"/>-->
 
         <activity
             android:name=".MainActivity"
