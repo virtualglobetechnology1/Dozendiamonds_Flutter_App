@@ -162,7 +162,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
               return AlertDialog(
                 title: Text("Account Blocked"),
                 content: Text(
-                    "Your account is blocked. Please log in with another account."),
+                    "Your account is blocked. Please login with another account."),
                 actions: [
                   TextButton(
                     onPressed: () {
@@ -346,7 +346,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
                       backgroundColor: Colors.transparent,
                     ),
               // resizeToAvoidBottomInset: false,
-              backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.black, //Colors.transparent,
+              backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.transparent, //Colors.transparent,
               body: SingleChildScrollView(
                 child: Padding(
                   padding: const EdgeInsets.only(left: 16, right: 16.0),
@@ -725,7 +725,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
                           return AlertDialog(
                             title: Text("Account Blocked"),
                             content: Text(
-                                "Your account is blocked. Please log in with another account."),
+                                "Your account is blocked. Please login with another account."),
                             actions: [
                               TextButton(
                                 onPressed: () {

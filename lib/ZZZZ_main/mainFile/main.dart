@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
@@ -25,10 +27,13 @@ import 'package:dozen_diamond/ladder_add_or_withdraw_cash/stateManagement/ladder
 import 'package:dozen_diamond/manage_brokers/IIFL/stateManagement/iifl_broker_provider.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 import 'package:dozen_diamond/run_revert/stateManagement/runRevertProvider.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_tex/flutter_tex.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import '../../access_real_time_trading_otp/stateManagement/webinar_otp_provider.dart';
@@ -121,7 +126,20 @@ void main() async {
     DeviceOrientation.portraitUp,
   ]);
   HttpOverrides.global = MyHttpOverrides();
-  runApp(const MyApp());
+  TeXRenderingServer.start();
+
+  // Initialize Analytics instance
+  FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+
+  // Handle Flutter framework errors
+  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+
+  // Handle errors from Dart Zones
+  runZonedGuarded(() {
+    runApp(MyApp());
+  }, FirebaseCrashlytics.instance.recordError);
+
+  // runApp(const MyApp());
 }
 
 class MyApp extends StatefulWidget {
@@ -233,7 +251,8 @@ class _MyAppState extends State<MyApp> {
             });
           },
           debugShowCheckedModeBanner: false,
-          title: 'Flutter LoginPage',
+          title: 'Dozen Diamonds Kosh',
+          // title: 'Flutter LoginPage',
           theme: value.defaultTheme
               ? themeManager.defaultThemeData
               : themeManager.darkThemeData,

@@ -314,7 +314,7 @@ class CurrentPrices extends ApiRequestResponse {
     usTickerId = ((json['us_ticker_id'] is int))?json['us_ticker_id']:0;
     userId = json['user_id'];
     usSimulatedPrice = double.tryParse(json['us_simulated_price'] ?? "0.0");
-    usLtpProvidedByBroker = double.tryParse(json['us_ltp_provided_by_broker'] ?? "0.0");
+    usLtpProvidedByBroker = (json['us_ltp_provided_by_broker'] == null)?0.0:double.tryParse(json['us_ltp_provided_by_broker'].toString() ?? "0.0");
     return this;
   }
 

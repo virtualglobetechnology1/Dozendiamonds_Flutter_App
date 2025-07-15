@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -51,7 +52,8 @@ class ErrorMessageBottomSheet extends StatelessWidget {
                   color: Color(0xffff9e37),
                   size: 30,
                 ),
-                Container(
+
+                (kDebugMode)?Container(
                   width: screenWidth * 0.9,
                   child: Center(
                     child: Text(
@@ -64,7 +66,7 @@ class ErrorMessageBottomSheet extends StatelessWidget {
                       ),
                     ),
                   ),
-                ),
+                ):Container(),
 
                 Container(
                   width: screenWidth * 0.9,

@@ -16,11 +16,11 @@ bool httpStatusChecker(Response response) {
   //    401
   String fourNotOneTitle = "The token provided is invalid or has expired.";
   String fourNotOneSuggestion =
-      "Please provide a valid token with your request or log in again to obtain a new token. Contact support if you continue to experience issues.";
+      "Please provide a valid token with your request or login again to obtain a new token. Contact support if you continue to experience issues.";
   //    403
   String fourNotThreeTitle = "A token is required for authentication.";
   String fourNotThreeSuggestion =
-      "Please provide a valid token with your request or log in again to obtain a new token. Contact support if you continue to experience issues.";
+      "Please provide a valid token with your request or login again to obtain a new token. Contact support if you continue to experience issues.";
   //    404
   String fourNotFourTitle = "We couldn't find what you're looking for.";
   String fourNotFourSuggestion =
@@ -118,7 +118,7 @@ bool httpStatusChecker(Response response) {
               }
             }
 
-            if(response.request!.toString().contains("switch-trading-mode") && errTitle.toString().contains("Your session has expired. Please log in again to continue.")) {
+            if(response.request!.toString().contains("switch-trading-mode") && errTitle.toString().contains("Your session has expired. Please login again to continue.")) {
               Utility().showEnterBrokerOtpPopUp(getx.Get.context ?? globalNavigatorKey.currentContext!);
             } else {
               CustomBottomSheets.showBottomSheetWithHeightWithoutClose(

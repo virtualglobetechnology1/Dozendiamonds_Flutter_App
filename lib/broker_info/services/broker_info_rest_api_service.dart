@@ -58,6 +58,7 @@ class BrokerInfoRestApiService {
       }
     } catch (e) {
       print("error in the rest api $e");
+      throw HttpApiException(errorCode: 404);
     }
   }
 
@@ -88,6 +89,7 @@ class BrokerInfoRestApiService {
       }
     } catch (e) {
       print("error in the rest api $e");
+      throw HttpApiException(errorCode: 404);
     }
   }
 

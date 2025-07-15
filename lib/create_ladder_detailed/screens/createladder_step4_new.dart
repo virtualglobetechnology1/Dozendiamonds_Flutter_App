@@ -251,66 +251,75 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
             ],
           ),
 
-          Row(
-            children: [
+          InkWell(
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            onTap: () {
+              setState(() {
+                showFormula = !showFormula;
+              });
+            },
+            child: Row(
+              children: [
 
-              (showFormula)?CustomContainer(
-                onTap: () {
-                  setState(() {
-                    showFormula = !showFormula;
-                  });
-                },
-                borderRadius: 50,
-                borderColor: Color(0xff1a94f2),
-                padding: 0,
-                paddingEdge: EdgeInsets.zero,
-                margin: EdgeInsets.zero,
-                backgroundColor: Colors.transparent,
-                borderWidth: 1,
-                child: Padding(
-                  padding: const EdgeInsets.all(3.0),
-                  child: Icon(
-                    Icons.circle,
-                    size: 8,
-                    color: Color(0xff1a94f2),
+                (showFormula)?CustomContainer(
+                  onTap: () {
+                    setState(() {
+                      showFormula = !showFormula;
+                    });
+                  },
+                  borderRadius: 50,
+                  borderColor: Color(0xff1a94f2),
+                  padding: 0,
+                  paddingEdge: EdgeInsets.zero,
+                  margin: EdgeInsets.zero,
+                  backgroundColor: Colors.transparent,
+                  borderWidth: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.all(3.0),
+                    child: Icon(
+                      Icons.circle,
+                      size: 8,
+                      color: Color(0xff1a94f2),
+                    ),
+                  ),
+                ):CustomContainer(
+                  onTap: () {
+                    setState(() {
+                      showFormula = !showFormula;
+                    });
+                  },
+                  borderRadius: 50,
+                  borderColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0), // Color(0xff1a94f2),
+                  padding: 0,
+                  paddingEdge: EdgeInsets.zero,
+                  margin: EdgeInsets.zero,
+                  backgroundColor: Colors.transparent,
+                  borderWidth: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.all(3.0),
+                    child: Icon(
+                      Icons.circle,
+                      size: 8,
+                      color: Colors.transparent, // Color(0xff1a94f2),
+                    ),
                   ),
                 ),
-              ):CustomContainer(
-                onTap: () {
-                  setState(() {
-                    showFormula = !showFormula;
-                  });
-                },
-                borderRadius: 50,
-                borderColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0), // Color(0xff1a94f2),
-                padding: 0,
-                paddingEdge: EdgeInsets.zero,
-                margin: EdgeInsets.zero,
-                backgroundColor: Colors.transparent,
-                borderWidth: 1,
-                child: Padding(
-                  padding: const EdgeInsets.all(3.0),
-                  child: Icon(
-                    Icons.circle,
-                    size: 8,
-                    color: Colors.transparent, // Color(0xff1a94f2),
+
+                SizedBox(
+                  width: 5,
+                ),
+
+                Text(
+                  TranslationKeys.viewFormulas,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w300,
+                    fontSize: 14,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
-                ),
-              ),
-
-              SizedBox(
-                width: 5,
-              ),
-
-              Text(
-                TranslationKeys.viewFormulas,
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w300,
-                  fontSize: 14,
-                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                ),
-              )
-            ],
+                )
+              ],
+            ),
           )
         ],
       ),

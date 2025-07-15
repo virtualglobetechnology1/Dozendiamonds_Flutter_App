@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dozen_diamond/broker_info/models/get_customer_funds_and_margins_response.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -51,6 +53,15 @@ class BrokerInfoProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool _closeTimer = false;
+
+  bool get closeTimer => _closeTimer;
+
+  set closeTimer(bool value) {
+    _closeTimer = value;
+    notifyListeners();
+  }
+
   Future<bool> getHoldings() async {
     try {
 
@@ -64,16 +75,22 @@ class BrokerInfoProvider extends ChangeNotifier {
       if(res!.data!.message!.toLowerCase() == "success") {
         holdingData = res.data!.data!;
         // Fluttertoast.showToast(msg: "");
+        log("inside getHoldings if");
+        closeTimer = false;
         return true;
       } else {
+        log("inside getHoldings else");
+        closeTimer = true;
         return false;
       }
 
     } on HttpApiException catch (err) {
+      log("inside getHoldings error");
       print(err.errorSuggestion);
       print(err.errorTitle);
       print(err.errorCode);
       Fluttertoast.showToast(msg: err.errorTitle);
+      closeTimer = true;
       return false;
     }
   }
@@ -92,16 +109,22 @@ class BrokerInfoProvider extends ChangeNotifier {
 
         holdingData = res.data!.data!.holdings!;
         // Fluttertoast.showToast(msg: "");
+        log("inside getAllHoldings if");
+        closeTimer = false;
         return true;
       } else {
+        log("inside getAllHoldings else");
+        closeTimer = true;
         return false;
       }
 
     } on HttpApiException catch (err) {
+      log("inside getAllHoldings error");
       print(err.errorSuggestion);
       print(err.errorTitle);
       print(err.errorCode);
       Fluttertoast.showToast(msg: err.errorTitle);
+      closeTimer = true;
       return false;
     }
   }
@@ -121,8 +144,10 @@ class BrokerInfoProvider extends ChangeNotifier {
         fundsAndMarginsData = res.data!.data!;
         // Fluttertoast.showToast(msg: "");
 
+        closeTimer = false;
         return true;
       } else {
+        closeTimer = true;
         return false;
       }
 
@@ -131,6 +156,7 @@ class BrokerInfoProvider extends ChangeNotifier {
       print(err.errorTitle);
       print(err.errorCode);
       Fluttertoast.showToast(msg: err.errorTitle);
+      closeTimer = true;
       return false;
     }
   }
@@ -148,8 +174,10 @@ class BrokerInfoProvider extends ChangeNotifier {
       if(res!.data!.message!.toLowerCase() == "success") {
         brokerProfileData = res.data!.data!;
         // Fluttertoast.showToast(msg: "");
+        closeTimer = false;
         return true;
       } else {
+        closeTimer = true;
         return false;
       }
 
@@ -158,6 +186,7 @@ class BrokerInfoProvider extends ChangeNotifier {
       print(err.errorTitle);
       print(err.errorCode);
       Fluttertoast.showToast(msg: err.errorTitle);
+      closeTimer = true;
       return false;
     }
   }

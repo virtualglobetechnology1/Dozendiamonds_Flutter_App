@@ -572,10 +572,10 @@ class AdjustTargetPriceScreenNew extends StatelessWidget {
           onPressed: () async {
             if (modifyLadderTargetPriceProvider.targetPriceError == "") {
 
-              minLimitPriceAndTimeInMinDialog(context);
+              // minLimitPriceAndTimeInMinDialog(context);
 
-              // modifyLadderTargetPriceProvider
-              //     .modifyTargetPriceBusinessLogic(context);
+              modifyLadderTargetPriceProvider
+                  .modifyTargetPriceBusinessLogic(context);
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(

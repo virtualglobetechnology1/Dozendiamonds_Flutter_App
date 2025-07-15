@@ -1326,7 +1326,7 @@ class _SettingPageState extends State<SettingPage> {
                         padding: const EdgeInsets.only(right: 4.0),
                         child: Column(
                           children: [
-                            (value.bugImage.path != "")?Container():InkWell(
+                            (value.bugImage != null)?Container():InkWell(
                               onTap: () async {
                                 final image = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 10);
 
@@ -1369,7 +1369,7 @@ class _SettingPageState extends State<SettingPage> {
                               ),
                             ),
 
-                            (value.bugImage.path != "")?Column(
+                            (value.bugImage != null)?Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
 
@@ -1396,7 +1396,7 @@ class _SettingPageState extends State<SettingPage> {
                                     Container(
                                       width: 100,
                                       child: Text(
-                                        "${value.bugImage.path.split('/').last}",
+                                        "${value.bugImage?.path.split('/').last}",
                                         textScaleFactor: 0.9,
                                         overflow: TextOverflow.ellipsis,
                                         style: GoogleFonts.inter(

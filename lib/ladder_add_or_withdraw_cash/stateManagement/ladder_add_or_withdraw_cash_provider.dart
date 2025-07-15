@@ -373,8 +373,25 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
 
     double extra_cash_generated_per_trade = d * step_size / 2;
 
+    double reteOfSale = currentStockOwn / (target - current_price);
+    double initialButPrice = target - (initialBuyQuantity / reteOfSale);
+
+    print("below is initialButPrice");
+    print(initialButPrice);
+    double averagePurchasePrice = (initialButPrice - ( (currentStockOwn + X) - initialBuyQuantity ) * step_size / d)/ 2;
+
+    print("below is averagePurchasePrice");
+    print(averagePurchasePrice);
+
     double new_cash_needed =
         calculated_number_of_steps_below * current_price / 2 * d;
+        // calculated_number_of_steps_below * averagePurchasePrice * d;
+
+    print("below is new_cash_needed");
+    print(new_cash_needed);
+
+    print("below is step_size");
+    print(step_size);
 
     double cash_to_be_returned =
         Ca - (current_price * X + (new_cash_needed - old_cash_needed));

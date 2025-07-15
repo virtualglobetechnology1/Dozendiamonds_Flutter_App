@@ -208,7 +208,7 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
                   ),
 
                   Text(
-                    "Enter your MPIN to log in.",
+                    "Enter your MPIN to login.",
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w400,
@@ -280,6 +280,9 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
 
   Widget buildBiometricSection(BuildContext context, screenWidget) {
     return InkWell(
+      highlightColor: Colors.transparent,
+      splashColor: Colors.transparent,
+
       onTap: () async {
 
         bool authenticated = await _authService.authenticateWithBiometrics(context);
@@ -306,7 +309,7 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
           ),
 
           Text(
-            "Log in with Biometric",
+            "Login with Biometric",
             style: GoogleFonts.poppins(
               fontSize: 14.5,
               fontWeight: FontWeight.w500,

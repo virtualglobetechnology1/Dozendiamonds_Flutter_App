@@ -47,7 +47,8 @@ class _LoginMainState extends State<LoginMain> {
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: 'Flutter LoginPage',
+        title: 'Dozen Diamonds Kosh',
+        // title: 'Flutter LoginPage',
         theme: ThemeData(
           scaffoldBackgroundColor: const Color(0xFF15181F),
           textTheme: const TextTheme(

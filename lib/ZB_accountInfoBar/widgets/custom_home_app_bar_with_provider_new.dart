@@ -143,6 +143,8 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
                   ),
                   centerTitle: true,
                   title: InkWell(
+                    highlightColor: Colors.transparent,
+                    splashColor: Colors.transparent,
                     onTap: () {
                       setState(() {
                         isNAVExpanded = !isNAVExpanded;
@@ -277,7 +279,7 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
           mainAxisSize: MainAxisSize.min,
 
           children: [
-            _currencyFieldsWidget("Withdrawable Cash", customHomeAppBarProvider.getUserAccountDetails?.data?.withdrawableCash),
+            // _currencyFieldsWidget("Withdrawable Cash", customHomeAppBarProvider.getUserAccountDetails?.data?.withdrawableCash),
 
             _currencyFieldsWidget("Position Value", positionValues),
 

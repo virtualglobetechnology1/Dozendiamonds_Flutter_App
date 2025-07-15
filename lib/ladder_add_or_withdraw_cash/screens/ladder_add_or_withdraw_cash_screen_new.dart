@@ -716,21 +716,21 @@ class LadderAddOrWithdrawCashScreenNew extends StatelessWidget {
                 ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
                     "") {
 
-              minLimitPriceAndTimeInMinDialog(context);
+              // minLimitPriceAndTimeInMinDialog(context);
 
-              // if (ladderAddOrWithdrawCashProvider.isWithdraw) {
-              //   await ladderAddOrWithdrawCashProvider.withdrawCashToLadder();
-              // } else {
-              //   await ladderAddOrWithdrawCashProvider.addCashToLadder();
-              // }
-              // ScaffoldMessenger.of(context).showSnackBar(
-              //   SnackBar(
-              //     content: Text(
-              //       "Change Accepted Successfully",
-              //     ),
-              //   ),
-              // );
-              // navigationProvider.selectedIndex = 1;
+              if (ladderAddOrWithdrawCashProvider.isWithdraw) {
+                await ladderAddOrWithdrawCashProvider.withdrawCashToLadder();
+              } else {
+                await ladderAddOrWithdrawCashProvider.addCashToLadder();
+              }
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    "Change Accepted Successfully",
+                  ),
+                ),
+              );
+              navigationProvider.selectedIndex = 1;
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
@@ -965,9 +965,9 @@ class LadderAddOrWithdrawCashScreenNew extends StatelessWidget {
     );
   }
 
-  Future<void> minLimitPriceAndTimeInMinDialog(BuildContext context) {
+  Future<void> minLimitPriceAndTimeInMinDialog(BuildContext contextt) {
     return showDialog(
-        context: context,
+        context: contextt,
         builder: (BuildContext context) {
           return StatefulBuilder(builder: (context, setStateSB) {
             return AlertDialog(
@@ -1045,7 +1045,7 @@ class LadderAddOrWithdrawCashScreenNew extends StatelessWidget {
                               } else {
                                 await ladderAddOrWithdrawCashProvider.addCashToLadder();
                               }
-                              ScaffoldMessenger.of(context).showSnackBar(
+                              ScaffoldMessenger.of(contextt).showSnackBar(
                                 SnackBar(
                                   content: Text(
                                     "Change Accepted Successfully",

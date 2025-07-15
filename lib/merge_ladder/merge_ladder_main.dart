@@ -34,7 +34,8 @@ class _MergeLadderMainState extends State<MergeLadderMain> {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         navigatorKey: navigatorKey,
-        title: '',
+        title: 'Dozen Diamonds Kosh',
+        // title: '',
         theme: ThemeData(
           scaffoldBackgroundColor: const Color(0xFF15181F),
           textTheme: const TextTheme(

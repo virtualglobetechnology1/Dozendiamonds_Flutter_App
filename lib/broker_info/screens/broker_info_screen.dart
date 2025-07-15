@@ -39,8 +39,19 @@ class _BrokerInfoScreenState extends State<BrokerInfoScreen> {
   void _startApiCall() {
     _timer = Timer.periodic(Duration(seconds: 5), (timer) async {
       brokerInfoProvider = Provider.of<BrokerInfoProvider>(context, listen: false);
-      brokerInfoProvider.getHoldings();
-      brokerInfoProvider.getAllHoldings();
+
+      print("below is closeTimer");
+      print(brokerInfoProvider.closeTimer);
+      if(brokerInfoProvider.closeTimer) {
+        _timer?.cancel();
+      } else {
+
+        brokerInfoProvider.getHoldings();
+        brokerInfoProvider.getAllHoldings();
+
+      }
+
+
     });
   }
 
@@ -203,7 +214,7 @@ class _BrokerInfoScreenState extends State<BrokerInfoScreen> {
                   brokerInfoProvider.brokerProfileData.clientcode ?? "Not Available",
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    fontWeight: FontWeight.w100,
+                    fontWeight: FontWeight.w300,
                   ),
                 ),
               )
@@ -235,7 +246,7 @@ class _BrokerInfoScreenState extends State<BrokerInfoScreen> {
                   brokerInfoProvider.brokerProfileData.name ?? "Not Available",
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    fontWeight: FontWeight.w100,
+                    fontWeight: FontWeight.w300,
                   ),
                 ),
               )
@@ -267,7 +278,7 @@ class _BrokerInfoScreenState extends State<BrokerInfoScreen> {
                   brokerInfoProvider.brokerProfileData.email ?? "Not Available",
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    fontWeight: FontWeight.w100,
+                    fontWeight: FontWeight.w300,
                   ),
                 ),
               )
@@ -300,7 +311,7 @@ class _BrokerInfoScreenState extends State<BrokerInfoScreen> {
                   textAlign: TextAlign.right,
                   style: TextStyle(
 
-                    fontWeight: FontWeight.w100,
+                    fontWeight: FontWeight.w300,
                   ),
                 ),
               )
@@ -332,7 +343,7 @@ class _BrokerInfoScreenState extends State<BrokerInfoScreen> {
                   brokerInfoProvider.brokerProfileData.exchanges.toString().replaceAll("]", "").replaceAll("[", ""),
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    fontWeight: FontWeight.w100,
+                    fontWeight: FontWeight.w300,
                   ),
                 ),
               )
@@ -364,7 +375,7 @@ class _BrokerInfoScreenState extends State<BrokerInfoScreen> {
                   brokerInfoProvider.brokerProfileData.products.toString().replaceAll("]", "").replaceAll("[", ""),
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    fontWeight: FontWeight.w100,
+                    fontWeight: FontWeight.w300,
                   ),
                 ),
               )
@@ -396,7 +407,7 @@ class _BrokerInfoScreenState extends State<BrokerInfoScreen> {
                   brokerInfoProvider.brokerProfileData.lastlogintime ?? "Not Available",
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    fontWeight: FontWeight.w100,
+                    fontWeight: FontWeight.w300,
                   ),
                 ),
               )
@@ -428,7 +439,7 @@ class _BrokerInfoScreenState extends State<BrokerInfoScreen> {
                   brokerInfoProvider.brokerProfileData.broker ?? "Not Available",
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    fontWeight: FontWeight.w100,
+                    fontWeight: FontWeight.w300,
                   ),
                 ),
               )
@@ -470,7 +481,7 @@ class _BrokerInfoScreenState extends State<BrokerInfoScreen> {
                   "${currencyConstantsProvider.currency}${brokerInfoProvider.fundsAndMarginsData.net ?? 'Not Available'}",
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    fontWeight: FontWeight.w100,
+                    fontWeight: FontWeight.w300,
                   ),
                 ),
               )
@@ -502,7 +513,7 @@ class _BrokerInfoScreenState extends State<BrokerInfoScreen> {
                   "${currencyConstantsProvider.currency}${brokerInfoProvider.fundsAndMarginsData.availablecash ?? 'Not Available'}",
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    fontWeight: FontWeight.w100,
+                    fontWeight: FontWeight.w300,
                   ),
                 ),
               )
@@ -534,7 +545,7 @@ class _BrokerInfoScreenState extends State<BrokerInfoScreen> {
                   "${currencyConstantsProvider.currency}${brokerInfoProvider.fundsAndMarginsData.availableintradaypayin ?? 'Not Available'}",
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    fontWeight: FontWeight.w100,
+                    fontWeight: FontWeight.w300,
                   ),
                 ),
               )
@@ -566,7 +577,7 @@ class _BrokerInfoScreenState extends State<BrokerInfoScreen> {
                   brokerInfoProvider.fundsAndMarginsData.availablelimitmargin ?? "Not Available",
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    fontWeight: FontWeight.w100,
+                    fontWeight: FontWeight.w300,
                   ),
                 ),
               )
@@ -598,7 +609,7 @@ class _BrokerInfoScreenState extends State<BrokerInfoScreen> {
                   brokerInfoProvider.fundsAndMarginsData.collateral ?? "Not Available",
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    fontWeight: FontWeight.w100,
+                    fontWeight: FontWeight.w300,
                   ),
                 ),
               )

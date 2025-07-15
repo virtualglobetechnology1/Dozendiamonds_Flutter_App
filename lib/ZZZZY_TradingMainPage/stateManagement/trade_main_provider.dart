@@ -341,7 +341,7 @@ class TradeMainProvider extends ChangeNotifier {
           tradingOptions = TradingOptions.simulationTradingWithSimulatedPrices;
         } else if ((res.data!.currentTradingStatus ?? "").toUpperCase() ==
             "REALTIME-PAPER") {
-          // "PRACTICEMARKET") {
+          // "PRACTICE MARKET") {
           tradingOptions = TradingOptions.simulationTradingWithRealValues;
         } else {
           tradingOptions = TradingOptions.tradingWithRealCash;

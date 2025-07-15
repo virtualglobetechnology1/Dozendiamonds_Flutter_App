@@ -228,13 +228,15 @@ class _ForgotPasswordVerificationScreenState
                       text: TextSpan(
                         text: strings.sixDigitVerification,
                         style: strings.subtitleStyleForSignup.copyWith(
-                          color: themeProvider.defaultTheme ? Colors.white : Colors.black,
+                          color: themeProvider.defaultTheme ? Colors.black : Colors.white,
                         ),
                         children: <TextSpan>[
                           TextSpan(
                             text: maskEmail(authenticationProvider!
                                 .forgotPasswordEmailController.text),
-                            style: strings.subtitleStyleForSignup,
+                            style: strings.subtitleStyleForSignup.copyWith(
+                              color: themeProvider.defaultTheme ? Colors.black : Colors.white,
+                            ),
                           ),
                         ],
                       ),

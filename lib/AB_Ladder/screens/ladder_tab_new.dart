@@ -119,7 +119,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
         ladReinvestExtraCash: false,
       ));
       // While Deactivating a single ladder due to pop black screen was appearing
-      if (isInActive) Navigator.pop(context);
+      // if (isInActive) Navigator.pop(context);
       await _tradeMainProvider!.getActiveLadderTickers(context);
       await _ladderProvider!.fetchAllLadder(_currencyConstantsProvider!,
           filterOption: filterOption,
@@ -127,7 +127,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
       await _customHomeAppBarProvider!.fetchUserAccountDetails();
     } on HttpApiException catch (err) {
-      Navigator.canPop(context);
+      // Navigator.canPop(context);
       print("iside eorrr accestiopn");
       print(err.errorTitle);
       print(err.errorSuggestion);
@@ -215,6 +215,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                           ),
                           TextButton(
                             onPressed: () async {
+                              Navigator.of(context).pop();
+                              // Navigator.pop(context);
                               toggleLadderActivation(ladderInfo, isInActive,
                                   filterOption: stockFilterOption,
                                   indexOfStockFilterChange: indexOfStock);

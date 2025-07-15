@@ -91,7 +91,7 @@ class TranslationKeys {
   static const viewFormulas = "View formulas";
   static const initialBuyPrice = "Initial Buy Price";
   static const thePriceAtWhichTheStocksAreBoughtTheyAreSetToBeAsTheCurrentMarketPriceByDefault = "The price at which the stocks are bought. (they are set to be as the current market price by default)";
-  static const itIsTheLowestPriceAtWhichAStockCanBeBoughtInTheLadder = "It is the lowest price at which a stock can be baught in the ladder.";
+  static const itIsTheLowestPriceAtWhichAStockCanBeBoughtInTheLadder = "It is the lowest price at which a stock can be bought in the ladder.";
   static const targetPriceMultiplier = "Target Price Multiplier";
   static const theMultiplierOfTheInitialPriceThatWillLeadToTargetPrice = "The multiplier of the Initial Price that will lead to Target Price.";
   static const targetPriceDescription = "STM Strategy will gradually sell portions of your holdings at each rising step of the ladder. For eg. if you own 1000 shares of a stock at price 50Rs, with step size of 1Rs and trade size of 10 shares each at prices 50, 51, 52... with the final sale at 150Rs. \n\nThus eventually all the stock will be sold out at target price of 150Rs.";

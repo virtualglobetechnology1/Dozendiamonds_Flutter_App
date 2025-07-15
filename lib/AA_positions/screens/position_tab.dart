@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
@@ -51,10 +53,14 @@ class _PositionsTabState extends State<PositionsTab> {
   }
 
   void getPosition() {
+    print("inside getPosition");
     _positionProvider!
         .fetchPositions(_currencyConstantsProvider!)
-        .then((value) {})
+        .then((value) {
+          print("inside then");
+    })
         .catchError((err) {
+          print("inside catch error");
       print(err);
     });
   }
@@ -462,6 +468,11 @@ class _PositionsTabState extends State<PositionsTab> {
   Widget positionUI({required Data position, required int index}) {
     int newIndex = index + 1;
     double currentValue = (position.postnTotalQuantity * position.currentPrice);
+
+    print("inside positionUI");
+    print(_tradeMainProvider!.selectedTickerForSimulation.ticker);
+    print(position.postnTicker);
+    print(jsonEncode(position));
     if (_tradeMainProvider!.selectedTickerForSimulation.ticker ==
             "Select ticker" ||
         _tradeMainProvider!.selectedTickerForSimulation.ticker ==

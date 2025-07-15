@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
@@ -89,6 +91,8 @@ class PositionProvider extends ChangeNotifier {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
+      print('inside error of fetch position');
+      print(e);
       throw e;
     }
   }

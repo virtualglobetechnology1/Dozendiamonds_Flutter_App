@@ -351,7 +351,7 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNewOld> {
 
                       },
                       child: Text(
-                        "Log in",
+                        "Login",
                         style: GoogleFonts.poppins(
                           fontSize: 14.5,
                           fontWeight: FontWeight.w600,

@@ -88,6 +88,7 @@ class _FormulaScreenState extends State<FormulaScreen> {
                               height: MediaQuery.of(context).size.height * 0.8,
                               child: TeXView(
 
+
                                 // renderingEngine:
                                 //     TeXViewRenderingEngine.mathjax(),
                                 child: TeXViewDocument(

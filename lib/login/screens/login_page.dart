@@ -106,7 +106,7 @@ class _LoginPageState extends State<LoginPageOld> {
               return AlertDialog(
                 title: Text("Account Blocked"),
                 content: Text(
-                    "Your account is blocked. Please log in with another account."),
+                    "Your account is blocked. Please login with another account."),
                 actions: [
                   TextButton(
                     onPressed: () {

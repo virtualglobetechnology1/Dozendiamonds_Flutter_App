@@ -538,6 +538,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 color: value.defaultTheme ? Color(0xFFc9d9d9) : Color(0xFF141414),
                 child: Column(
                   children: [
+
                     SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.only(left: 20, right: 20.0),
