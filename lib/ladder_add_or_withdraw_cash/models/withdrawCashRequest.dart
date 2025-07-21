@@ -9,6 +9,8 @@ class WithdrawCashRequest implements ApiRequestResponse {
   int? newOrderSize;
   int? newInitialBuyQuantity;
   int? time;
+  double? minLimitPrice;
+  int? timeInMin;
 
   WithdrawCashRequest(
       {this.ladId,
@@ -18,7 +20,10 @@ class WithdrawCashRequest implements ApiRequestResponse {
       this.newInitialBuyQuantity,
       this.newCashNeeded,
       this.newOrderSize,
-      this.time});
+      this.time,
+        this.minLimitPrice,
+        this.timeInMin
+      });
 
   WithdrawCashRequest fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];
@@ -29,6 +34,8 @@ class WithdrawCashRequest implements ApiRequestResponse {
     newInitialBuyQuantity = json['new_initial_buy_quantity'];
     newOrderSize = json['new_order_size'];
     time = json['time'];
+    minLimitPrice = json['minimumLimitPrice'];
+    timeInMin = json['timeInMinutes'];
     return this;
   }
 
@@ -42,6 +49,8 @@ class WithdrawCashRequest implements ApiRequestResponse {
     data['new_initial_buy_quantity'] = newInitialBuyQuantity ?? 0;
     data['new_order_size'] = newOrderSize ?? 0;
     data['time'] = this.time;
+    data['minimumLimitPrice'] = this.minLimitPrice;
+    data['timeInMinutes'] = this.timeInMin;
     return data;
   }
 }

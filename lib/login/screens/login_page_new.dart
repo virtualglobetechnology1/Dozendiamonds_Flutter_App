@@ -162,7 +162,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
               return AlertDialog(
                 title: Text("Account Blocked"),
                 content: Text(
-                    "Your account is blocked. Please log in with another account."),
+                    "Your account is blocked. Please login with another account."),
                 actions: [
                   TextButton(
                     onPressed: () {
@@ -295,14 +295,16 @@ class _LoginPageNewState extends State<LoginPageNew> {
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     profileProvider = Provider.of<ProfileProvider>(context, listen: true);
 
-    return WillPopScope(
-        onWillPop: () async {
-          navigateAuthenticationProvider.selectedIndex =
-              navigateAuthenticationProvider.previousIndex;
-          navigateAuthenticationProvider.previousIndex =
-              navigateAuthenticationProvider.selectedIndex;
-          return false;
-        },
+    return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: ((value, result) async {
+
+          // navigateAuthenticationProvider.selectedIndex =
+          //     navigateAuthenticationProvider.previousIndex;
+          // navigateAuthenticationProvider.previousIndex =
+          //     navigateAuthenticationProvider.selectedIndex;
+          // return false;
+        }),
         child: Center(
           child: Container(
             width: screenWidth,
@@ -344,7 +346,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
                       backgroundColor: Colors.transparent,
                     ),
               // resizeToAvoidBottomInset: false,
-              backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.black, //Colors.transparent,
+              backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.transparent, //Colors.transparent,
               body: SingleChildScrollView(
                 child: Padding(
                   padding: const EdgeInsets.only(left: 16, right: 16.0),
@@ -673,7 +675,36 @@ class _LoginPageNewState extends State<LoginPageNew> {
                     .then((res) {
                   ApiStateProvider().resetApiRetry();
                   SharedPreferences.getInstance().then((pref) {
-                    if (widget.forgotMpin || !res!.data!.regMpinExist!) {
+                    if(res!.data!.emailVerified == false || res.data!.phoneVerified == false) {
+
+                      pref.setString("reg_user", res.data?.regUsername ?? "");
+                      pref.setString("reg_user_email", res.data?.regEmail ?? "");
+                      pref.setString(
+                          "reg_account_status", res.data?.regAccountStatus ?? "");
+                      pref.setInt("reg_id", res.data!.regId!);
+
+                      if(res.data!.phoneVerified == false) {
+
+                        profileProvider.getProfileData();
+                        profileProvider.sendVerifyPhoneNumberOtp(context);
+                      }
+
+                      if(res.data!.emailVerified == false) {
+
+                        verifyEmailShootOtp();
+
+                      }
+
+
+
+                      navigateAuthenticationProvider.selectedEmail =
+                          textEditingController.text;
+
+                      navigateAuthenticationProvider.previousIndex =
+                          navigateAuthenticationProvider.selectedIndex;
+                      navigateAuthenticationProvider.selectedIndex = 7;
+
+                    } else if (widget.forgotMpin || !res!.data!.regMpinExist!) {
                       print("in if");
                       navigateAuthenticationProvider.previousIndex =
                           navigateAuthenticationProvider.selectedIndex;
@@ -694,7 +725,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
                           return AlertDialog(
                             title: Text("Account Blocked"),
                             content: Text(
-                                "Your account is blocked. Please log in with another account."),
+                                "Your account is blocked. Please login with another account."),
                             actions: [
                               TextButton(
                                 onPressed: () {

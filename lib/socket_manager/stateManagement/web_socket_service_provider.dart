@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:web_socket_channel/io.dart';
 
+import '../../global/functions/utils.dart';
 import '../../global/models/http_api_exception.dart';
 import '../model/latest_price_response.dart';
 import '../model/test_socket_response.dart';
@@ -206,7 +207,7 @@ class WebSocketServiceProvider with ChangeNotifier {
 
       print("connected to the url ${url}");
       _channel!.stream.listen((event) {
-        // print("inside connect socket event $event");
+        print("inside connect socket event $event");
 
         try {
           final decodedJson = jsonDecode(event) as Map<String, dynamic>;
@@ -241,25 +242,42 @@ class WebSocketServiceProvider with ChangeNotifier {
       }, onDone: () {
         print("on done call socket");
         _status = "Disconnected";
+
+        print("below is closeReason");
+        print(_channel!.closeReason);
+        print(_channel!.closeCode);
+        if(_channel!.closeCode != 1005) {
+          connect();
+        }
+        // connect();
         notifyListeners();
       }, onError: (error) {
         print("on error socket");
         print(error.toString());
         _status = "Error: $error";
+        // connect();
         notifyListeners();
       });
     } catch (err) {
-      print("here is the error in the connection function $err");
+      print("here is the error in the connection function");
+      print(err);
     }
   }
 
   void sendMessage(Map<String, dynamic> data) {
     if (_channel != null) {
+
+      if(_status == "Disconnected") {
+        connect();
+      }
+
       print("inside sendMessagge");
       // _channel!.sink.add(jsonEncode({'message': message}));
       String jsonData = jsonEncode(data); // Convert Map to JSON String
       _channel!.sink.add(jsonData);
       print("Sent: $jsonData");
+    } else {
+      connect();
     }
   }
 
@@ -269,13 +287,18 @@ class WebSocketServiceProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void accountBlockage() async {
-    try {
+  void accountBlockage(BuildContext context, String deviceId) async {
+    print("inside accountBlockage");
+    bool isPopupOpen = false;
+    // try {
       var userId = await _getUserID;
       String domainWs = ApiConstant.wsDomain;
-      var url = Uri.parse("$domainWs/generic?userId=$userId");
+      var url = Uri.parse("$domainWs/generic?userId=$userId&deviceId=$deviceId");
       print("here is the url at the url $url");
-      _channel = IOWebSocketChannel.connect(url);
+      // _channel = IOWebSocketChannel.connect(url);
+      _channel = WebSocketChannel.connect(
+        url,
+      );
       // _channel = WebSocketChannel.connect(url);
       _channel!.stream.listen((event) {
         final decodedJson = jsonDecode(event) as Map<String, dynamic>;
@@ -287,10 +310,41 @@ class WebSocketServiceProvider with ChangeNotifier {
         showAnotherLoginButton =
             genericSocketResponse.showAnotherLoginButton ?? true;
         iconBase64 = genericSocketResponse.iconBase64 ?? "";
-      });
-    } catch (e) {
-      throw e;
-    }
+
+        print("genericSocketResponse.type");
+        print(genericSocketResponse.type);
+
+        if(genericSocketResponse.type == "CLOSE_POSITION"
+            || genericSocketResponse.type == "DELETE_LADDER"
+            || genericSocketResponse.type == "ADD_CASH"
+            || genericSocketResponse.type == "WITHDRAW_CASH"
+            || genericSocketResponse.type == "UPDATE_TARGET_PRICE") {
+
+          if(isPopupOpen == false) {
+            isPopupOpen = true;
+            Utility().minLimitPriceAndTimeInMinDialog(
+                context,
+                genericSocketResponse.type.toString(),
+                genericSocketResponse.orderId.toString(),
+                genericSocketResponse.orderMessage.toString()
+            );
+          }
+
+
+        }
+      },
+        onError: (error) {
+          print("generic WebSocket error: $error");
+          // accountBlockage();
+        },
+        onDone: () {
+          print("generic WebSocket connection closed. ");
+          accountBlockage(context, deviceId);
+        },
+      );
+    // } catch (e) {
+    //   throw e;
+    // }
   }
 
   void startFetching() async {

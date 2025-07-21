@@ -1,25 +1,38 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_advanced_switch/flutter_advanced_switch.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../AA_positions/screens/position_tab.dart';
+import '../../AA_positions/screens/position_tab_new.dart';
 import '../../AA_positions/stateManagement/position_provider.dart';
+import '../../AA_positions/widgets/position_csv_confirm_dialog.dart';
 import '../../AB_Ladder/screens/ladder_tab.dart';
+import '../../AB_Ladder/screens/ladder_tab_new.dart';
 import '../../AB_Ladder/stateManagement/ladder_provider.dart';
+import '../../AB_Ladder/widgets/ladder_csv_confirm_dialog.dart';
 import '../../AC_trades/screens/trade_tab.dart';
+import '../../AC_trades/screens/trade_tab_new.dart';
 import '../../AC_trades/stateManagement/trades_provider.dart';
+import '../../AC_trades/widgets/trade_csv_confirm_dialog.dart';
 import '../../AD_Orders/screens/hidden_order_tab.dart';
 import '../../AD_Orders/screens/orders_tab.dart';
+import '../../AD_Orders/screens/orders_tab_new.dart';
 import '../../AD_Orders/stateManagement/order_provider.dart';
+import '../../AD_Orders/widgets/order_csv_confirm_dialog.dart';
 import '../../AE_Activity/screens/activity_tab.dart';
 import '../../AE_Activity/stateManagement/activity_provider.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
@@ -29,11 +42,18 @@ import '../../create_ladder_detailed/constants/terms_info_contant.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
+import '../../global/functions/utils.dart';
 import '../../global/models/http_api_exception.dart';
+import '../../global/widgets/3d_button.dart';
+import '../../global/widgets/custom_container.dart';
+import '../../global/widgets/info_icon_display.dart';
 import '../models/start_trading_request.dart';
 import '../models/toggle_all_ladder_activation_status_request.dart';
 import '../services/trade_main_rest_api_service.dart';
 import '../stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/ZS_simulate/models/simulate_ticker_list.dart';
+import '../../global/widgets/my_text_field.dart';
+import 'dart:io';
 
 class MainPageNew extends StatefulWidget {
   final bool initiallyExpanded;
@@ -75,7 +95,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
 
   TermsInfoConstant termsInfoConstant = TermsInfoConstant();
 
-  TextEditingController _multiplierController = TextEditingController();
+  TextEditingController _multiplierController = TextEditingController(text: "1");
   VoidCallback? _getLadderDataRequest;
 
   late NavigationProvider navigationProvider;
@@ -388,6 +408,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
     double screenWidth = screenWidthRecognizer(context);
 
     return SafeArea(
+      bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
       child: Center(
         child: Stack(
           children: [
@@ -395,11 +416,12 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
               child: Container(
                 width: screenWidth,
                 child: Consumer<TradeMainProvider>(builder: (_, state, __) {
-                  Widget downloadCsv = setDownloadCsvDialog();
+                  Widget downloadCsv = setDownloadCsvDialog(context, screenWidth);
                     return DefaultTabController(
                       length: 5,
                       child: Scaffold(
-                        drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                        // drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                        drawer: NavDrawerNew(updateIndex: widget.updateIndex),
                         key: _key,
                         // backgroundColor: Colors.red,
                         floatingActionButtonLocation:
@@ -422,6 +444,46 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                                 ),
 
                                 tradeTabBarBtnWidget(),
+
+                                SizedBox(
+                                  height: 8,
+                                ),
+
+                                buildCollapseSection(context, screenWidth),
+
+
+                                buildTopOptionSection(context, screenWidth),
+
+                                SizedBox(
+                                  height: 8,
+                                ),
+
+                                (_tradeMainProvider?.tradingOptions == TradingOptions.simulationTradingWithSimulatedPrices &&
+                                    _tradeMainProvider!.singleLadderExist &&
+                                    _tradeMainProvider!.simulationVisibility)
+                                    ?buildSimulationOptionSection(context, screenWidth):Container(),
+
+
+
+                                (_tradeMainProvider?.tradingOptions == TradingOptions.simulationTradingWithSimulatedPrices &&
+                                    _tradeMainProvider!.singleLadderExist &&
+                                    _tradeMainProvider!.simulationVisibility)
+                                    ?SizedBox(
+                                  height: 8,
+                                ):Container(),
+
+                                CustomContainer(
+                                  padding: 0,
+                                  margin: EdgeInsets.zero,
+                                  borderRadius: 0,
+                                  height: 6,
+                                  width: screenWidth,
+                                  backgroundColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                                ),
+
+                                SizedBox(
+                                  height: 8,
+                                ),
 
                                 tradeTabBarChildrenWidget(tradeMainState: state),
 
@@ -451,13 +513,678 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
     );
   }
 
-  Widget setDownloadCsvDialog() {
+  Widget buildCollapseSection(BuildContext context, double screenWidth) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 16, right: 16.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          CustomContainer(
+            padding: 0,
+            margin: EdgeInsets.zero,
+            onTap: () {
+              _ladderProvider!
+                  .toggleAllVisible(!_ladderProvider!.toggleAllVisibleValue);
+            },
+            backgroundColor: Colors.transparent,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 8.0),
+              child: Row(
+                children: [
+                  Icon(
+                      Icons.expand,
+                      size: 15,
+                      color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                  ),
+
+                  SizedBox(
+                    width: 5,
+                  ),
+
+                  Text(
+                    ladderProvider.toggleAllVisibleValue
+                        ? "Collapse Ladder"
+                        : "Expand Ladder",
+                    style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w400,
+                        letterSpacing: 0,
+                        fontSize: 13,
+                        color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ),
+
+          CustomContainer(
+            padding: 0,
+            margin: EdgeInsets.zero,
+            onTap: () {
+              _tradeMainProvider!.toggleExpandWidget();
+              _ladderProvider!.toggleExpandLadderExpansionTile =
+                  _tradeMainProvider!.expandWidget;
+            },
+            backgroundColor: Colors.transparent,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 8.0),
+              child: Row(
+                children: [
+                  Icon(
+                      Icons.expand,
+                      size: 15,
+                      color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                  ),
+
+                  SizedBox(
+                    width: 5,
+                  ),
+
+                  Text(
+                    _tradeMainProvider!.expandWidget ? "Collapse All" : "Expand All",
+                    style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w400,
+                        letterSpacing: 0,
+                        fontSize: 13,
+                        color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ),
+
+        ],
+      ),
+    );
+  }
+
+  Widget buildLadderCsvOption(BuildContext context, double screenWidth) {
+    return CustomContainer(
+      padding: 0,
+      margin: EdgeInsets.zero,
+      onTap: () {
+        showDialog(
+            context: context,
+            builder: (context) {
+              return LadderCsvConfirmDialog();
+            });
+      },
+      backgroundColor: Colors.transparent,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8, bottom: 8.0),
+        child: Row(
+          children: [
+            Icon(
+                Icons.file_download_rounded,
+                size: 15,
+                color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+            ),
+
+            SizedBox(
+              width: 5,
+            ),
+
+            Text(
+              "Ladder CSV",
+              style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: 0,
+                  fontSize: 13,
+                  color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildTradesCsvOption(BuildContext context, double screenWidth) {
+    return CustomContainer(
+      padding: 0,
+      margin: EdgeInsets.zero,
+      onTap: () {
+        showDialog(
+            context: context,
+            builder: (context) {
+              return TradeCsvConfirmDialog();
+            });
+      },
+      backgroundColor: Colors.transparent,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8, bottom: 8.0),
+        child: Row(
+          children: [
+            Icon(
+                Icons.file_download_rounded,
+                size: 15,
+                color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+            ),
+
+            SizedBox(
+              width: 5,
+            ),
+
+            Text(
+              "Trades CSV",
+              style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: 0,
+                  fontSize: 13,
+                  color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildOrdersCsvOption(BuildContext context, double screenWidth) {
+    return CustomContainer(
+      padding: 0,
+      margin: EdgeInsets.zero,
+      onTap: () {
+        showDialog(
+            context: context,
+            builder: (context) {
+              return OrderCsvConfirmDialog();
+            });
+      },
+      backgroundColor: Colors.transparent,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8, bottom: 8.0),
+        child: Row(
+          children: [
+            Icon(
+                Icons.file_download_rounded,
+                size: 15,
+                color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+            ),
+
+            SizedBox(
+              width: 5,
+            ),
+
+            Text(
+              "Orders CSV",
+              style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: 0,
+                  fontSize: 13,
+                  color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildPositionCsvOption(BuildContext context, double screenWidth) {
+    return CustomContainer(
+      padding: 0,
+      margin: EdgeInsets.zero,
+      onTap: () {
+        showDialog(
+            context: context,
+            builder: (ctx) {
+              return PositionCsvConfirmDialog();
+            });
+      },
+      backgroundColor: Colors.transparent,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8, bottom: 8.0),
+        child: Row(
+          children: [
+            Icon(
+                Icons.file_download_rounded,
+                size: 15,
+                color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+            ),
+
+            SizedBox(
+              width: 5,
+            ),
+
+            Text(
+              "Position CSV",
+              style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: 0,
+                  fontSize: 13,
+                  color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildActivityCsvOption(BuildContext context, double screenWidth) {
+    return CustomContainer(
+      padding: 0,
+      margin: EdgeInsets.zero,
+      onTap: () {
+        showDialog(
+          context: context,
+          builder: (context) {
+            return StatefulBuilder(
+              builder: (context, localSetState) {
+                return AlertDialog(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(7),
+                    side: const BorderSide(
+                      color: Colors.white,
+                      width: 1,
+                    ),
+                  ),
+                  actionsAlignment: MainAxisAlignment.center,
+                  backgroundColor: const Color(0xFF15181F),
+                  title: const Text(
+                    "Download As CSV",
+                    style: TextStyle(color: Colors.white),
+                  ),
+                  content: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        "Dear user you will recieve a CSV file in your email (${email}) with detailed information of the Activity ",
+                        style: TextStyle(color: Colors.white),
+                      ),
+                      const SizedBox(height: 5),
+                    ],
+                  ),
+                  actions: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            margin: const EdgeInsets.all(5),
+                            child: ElevatedButton(
+                              style: OutlinedButton.styleFrom(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(5),
+                                ),
+                                side: const BorderSide(
+                                  color: Color(0xFF0099CC),
+                                ),
+                              ),
+                              onPressed: () async {
+                                _activityDownloadCsv();
+                              },
+                              child: const Text('Ok'),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Container(
+                            margin: const EdgeInsets.all(5),
+                            child: OutlinedButton(
+                              style: OutlinedButton.styleFrom(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(5),
+                                ),
+                                side: const BorderSide(
+                                  color: Color(0xFF0099CC),
+                                ),
+                              ),
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: const Text(
+                                'Cancel',
+                                style: TextStyle(color: Color(0xFF0099CC)),
+                              ),
+                            ),
+                          ),
+                        )
+                      ],
+                    )
+                  ],
+                );
+              },
+            );
+          },
+        );
+      },
+      backgroundColor: Colors.transparent,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8, bottom: 8.0),
+        child: Row(
+          children: [
+            Icon(
+                Icons.file_download_rounded,
+                size: 15,
+                color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+            ),
+
+            SizedBox(
+              width: 5,
+            ),
+
+            Text(
+              "Activity CSV",
+              style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: 0,
+                  fontSize: 13,
+                  color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildTopOptionSection(BuildContext context, double screenWidth) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 16, right: 16.0),
+      child: Column(
+        children: [
+
+          buildMiddleOptions(context, screenWidth),
+
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+
+              setDownloadCsvDialog(context, screenWidth),
+
+              // ConstrainedBox(
+              //   constraints: BoxConstraints(
+              //     minWidth: screenWidth * 0.01,
+              //     maxWidth: screenWidth * 0.1,
+              //   ),
+              // ),
+
+              // SizedBox(
+              //   width: screenWidth * 0.05,
+              // ),
+
+              // buildMiddleOptions(context, screenWidth),
+
+              // SizedBox(
+              //   width: screenWidth * 0.05,
+              // ),
+
+              buildStartStopTradingOption(context, screenWidth)
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildStartStopTradingOption(BuildContext context, double screenWidth) {
+    return (_tradeMainProvider?.tradingStatus == null)
+        ? const SizedBox(
+            height: 15,
+            width: 15,
+            child: CircularProgressIndicator(),
+          )
+        : (_tradeMainProvider?.tradingStatus == true)
+        ? CustomContainer(
+            padding: 0,
+            margin: EdgeInsets.zero,
+            onTap: () {
+              _startTrading();
+            },
+            // backgroundColor: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff),
+            backgroundColor: Color(0xffff2200).withOpacity(0.24),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 8.0, left: 8, right: 8),
+              child: Row(
+                children: [
+                  Icon(
+                      Icons.pause,
+                      size: 18,
+                      color: Color(0xffe21e00)
+                    // color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                  ),
+
+                  SizedBox(
+                    width: 5,
+                  ),
+
+                  Text(
+                    "Stop Trading",
+                    style: GoogleFonts.poppins(
+                        letterSpacing: 0,
+                        fontWeight: FontWeight.w400,
+                        fontSize: 13,
+                        color: Color(0xffffffff)
+                        // color: (themeProvider.defaultTheme)?Color(0xffffffff):Color(0xff000000)
+                    ),
+                  )
+                ],
+              ),
+            ),
+          )
+        : !_tradeMainProvider!.singleLadderExist
+        ? const SizedBox()
+        :CustomContainer(
+            padding: 0,
+            margin: EdgeInsets.zero,
+            onTap: () {
+
+              if(_tradeMainProvider?.singleActiveLadderStatus ?? false) {
+                _tradeMainProvider?.updateTradingStatus =
+                null;
+
+                TradeMainRestApiService()
+                    .startTrading(
+                  StartTradingRequest(
+                    actTradingStatus: true,
+                  ),
+                )
+                    .then((res) async {
+                  _tradeMainProvider!
+                      .getTradeMenuButtonsVisibilityStatus();
+                  _tradeMainProvider!
+                      .getActiveLadderTickers(context);
+                  refreshDataAtSimulation();
+
+                  // Map<String, dynamic> request = {
+                  //   "websocket": true,
+                  // };
+
+                  // StartStopSmartApiWebsocketResponse? res =
+                  //     await TradeMainRestApiService()
+                  //         .startStopSmartApiWebsocket(
+                  //             request);
+                });
+              } else {
+                Fluttertoast.showToast(
+                    msg:
+                    "Active any ladder to start trading");
+              }
+
+            },
+            backgroundColor: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 8.0, left: 8, right: 8),
+              child: Row(
+                children: [
+                  Icon(
+                      Icons.play_arrow,
+                      size: 18,
+                      color: Color(0xff1a94f2)
+                      // color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                  ),
+
+                  SizedBox(
+                    width: 5,
+                  ),
+
+                  Text(
+                    "Start Trading",
+                    style: GoogleFonts.poppins(
+                      letterSpacing: 0,
+                        fontWeight: FontWeight.w400,
+                        fontSize: 13,
+                        color: (themeProvider.defaultTheme)?Color(0xffffffff):Color(0xff000000)
+                    ),
+                  )
+                ],
+              ),
+            ),
+    );
+  }
+
+  Widget buildDeactivateAllLaddersOption(BuildContext context, double screenWidth) {
+    return CustomContainer(
+      padding: 0,
+      margin: EdgeInsets.zero,
+      onTap: () {
+        if(_tradeMainProvider?.singleActiveLadderStatus ?? false) {
+          if(Utility().checkForSubscription(context)) {
+            activateAllLadderDialog(context, true);
+          }
+
+        } else {
+          activateAllLadderDialog(
+              context, false);
+          _tradeMainProvider!
+              .getTradeMenuButtonsVisibilityStatus();
+        }
+      },
+      backgroundColor: Colors.transparent,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8, bottom: 8.0),
+        child: Row(
+          children: [
+            Icon(
+                Icons.remove_circle_outline,
+                size: 15,
+                color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+            ),
+
+            SizedBox(
+              width: 5,
+            ),
+
+            Text(
+              (_tradeMainProvider?.singleActiveLadderStatus ?? false)
+                  ?"Deactivate all ladders"
+                  :"Activate all ladders",
+              style: GoogleFonts.poppins(
+                letterSpacing: 0,
+                  fontWeight: FontWeight.w400,
+                  fontSize: 13,
+                  color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildTradeReturnOption(BuildContext context, double screenWidth) {
+    return Container(
+      margin: const EdgeInsets.only(right: 0),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: AdvancedSwitch(
+          controller: _toggleController,
+          activeColor: const Color(0xFF15181F),
+          inactiveColor: const Color(0xFF15181F),
+          activeChild: FittedBox(
+            child: Text(
+              "Price above",
+              style: GoogleFonts.poppins(
+                  letterSpacing: 0,
+                  fontWeight: FontWeight.w400,
+                  fontSize: 13,
+                  color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+              ),
+              softWrap: true,
+            ),
+          ),
+          inactiveChild: FittedBox(
+            child: Text(
+              "Trade return",
+              style: GoogleFonts.poppins(
+                  letterSpacing: 0,
+                  fontWeight: FontWeight.w400,
+                  fontSize: 13,
+                  color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+              ),
+              softWrap: true,
+            ),
+          ),
+          thumb: Icon(
+            Icons.sync,
+            // color: Color(0xFF0099CC),
+              size: 15,
+              color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+          ),
+          borderRadius: BorderRadius.circular(5),
+          height: 35,
+          width: 110,
+        ),
+      ),
+    );
+  }
+
+  Widget buildMiddleOptions(BuildContext context, double screenWidth) {
+    switch (_tabController.index) {
+      case 0:
+        {
+          return (_tradeMainProvider!.singleLadderExist &&
+              !_tradeMainProvider!.simulationVisibility)
+              ?buildDeactivateAllLaddersOption(context, screenWidth)
+              :Container(height: 8,);
+        }
+      case 1:
+        {
+          return (_tabController.index == 1 &&
+              tradeMainProvider.singleLadderExist &&
+              _tradesProvider!.trades != null &&
+              _tradesProvider!.trades!.data!.isNotEmpty)
+              ?buildTradeReturnOption(context, screenWidth):Container(
+            height: 8,
+          );
+        }
+      case 2:
+        {
+          return Container(
+            height: 8,
+          );
+        }
+      case 3:
+        {
+          return Container(
+            height: 8,
+          );
+        }
+      case 4:
+        {
+          return Container(
+            height: 8,
+          );
+        }
+      default:
+        {
+          return Container(
+            height: 8,
+          );
+        }
+    }
+  }
+
+  Widget setDownloadCsvDialog(BuildContext context, double screenWidth) {
     switch (_tabController.index) {
       case 3:
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
             return _tradeMainProvider?.isAbleToSendCsv.position ?? false
-                ? Container() // positionCsvDialog(value.defaultTheme)
+                ? buildPositionCsvOption(context, screenWidth) // positionCsvDialog(value.defaultTheme)
                 : SizedBox(
               height: 10,
             );
@@ -467,7 +1194,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
             return _tradeMainProvider?.isAbleToSendCsv.ladder ?? false
-                ? Container() // ladderCsvDialog(value.defaultTheme)
+                ? buildLadderCsvOption(context, screenWidth) // ladderCsvDialog(value.defaultTheme)
                 : SizedBox(
               height: 10,
             );
@@ -477,7 +1204,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
             return _tradeMainProvider?.isAbleToSendCsv.trade ?? false
-                ? Container() // tradeCsvDialog(value.defaultTheme)
+                ? buildTradesCsvOption(context, screenWidth) // tradeCsvDialog(value.defaultTheme)
                 : SizedBox(height: 10);
           });
         }
@@ -485,7 +1212,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
             return _tradeMainProvider?.isAbleToSendCsv.openOrder ?? false
-                ? Container() // orderCsvDialog(value.defaultTheme)
+                ? buildOrdersCsvOption(context, screenWidth) // orderCsvDialog(value.defaultTheme)
                 : SizedBox(
               height: 10,
             );
@@ -495,7 +1222,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
             return _tradeMainProvider?.isAbleToSendCsv.activity ?? false
-                ? Container() // activityDownloadCsvDialog(value.defaultTheme)
+                ? buildActivityCsvOption(context, screenWidth) // activityDownloadCsvDialog(value.defaultTheme)
                 : SizedBox(
               height: 10,
             );
@@ -505,11 +1232,417 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
             return _tradeMainProvider?.isAbleToSendCsv.ladder ?? false
-                ? Container() // ladderCsvDialog(value.defaultTheme)
+                ? buildLadderCsvOption(context, screenWidth) // ladderCsvDialog(value.defaultTheme)
                 : SizedBox();
           });
         }
     }
+  }
+
+  Widget buildSimulationOptionSection(BuildContext context, double screenWidth) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 16, right: 16.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              buildTickByTickOption(context, screenWidth),
+
+              SizedBox(
+                width: 8,
+              ),
+
+              buildMultiplierOption(context, screenWidth),
+
+            ],
+          ),
+
+          buildUpAndDownTickerPriceButton(context, screenWidth)
+        ],
+      ),
+    );
+  }
+
+  Widget buildTickByTickOption(BuildContext context, double screenWidth) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Tick by Tick",
+          style: GoogleFonts.poppins(
+            fontSize: 14,
+            fontWeight: FontWeight.w400,
+            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff8f8f9),
+          ),
+        ),
+
+        SizedBox(
+          height: 5,
+        ),
+
+        (tradeMainProvider.isLoading)?SizedBox(height: 20, width: 20, child: CircularProgressIndicator()):CustomContainer(
+          padding: 0,
+          margin: EdgeInsets.zero,
+          borderColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+          borderWidth: 1,
+          backgroundColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+          height: 40,
+          borderRadius: 8,
+          child: Padding(
+            padding: const EdgeInsets.only(left: 8, right: 8.0),
+            child: DropdownButtonHideUnderline(
+                child: DropdownButton<SimulateTicker>(
+                  onChanged: (SimulateTicker? value) {
+                    tradeMainProvider.updateSelectedTickerForSimulation =
+                        value;
+                  },
+                  dropdownColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                  value: tradeMainProvider.selectedTickerForSimulation,
+                  icon: Icon(
+                    Icons.keyboard_arrow_down_outlined
+                  ),
+                  items: tradeMainProvider.activeLadderTickers
+                      .map((tickerDetail) =>
+                      DropdownMenuItem<SimulateTicker>(
+                        child: Text(
+                            tickerDetail.ticker,
+                          style: GoogleFonts.poppins(
+                            color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                        value: tickerDetail,
+                      ))
+                      .toList(),
+                )),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget buildMultiplierOption(BuildContext context, double screenWidth) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              "Multiplier",
+              style: GoogleFonts.poppins(
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff8f8f9),
+              ),
+            ),
+
+            SizedBox(
+              width: 3,
+            ),
+
+            InkWell(
+              onTap: () {
+
+                showDialog(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return InfoIconDisplay().infoDialog(termsInfoConstant.titleStepSizeMultipler, termsInfoConstant.messageStepSizeMultipler);
+                  },
+                );
+
+              },
+              child: Icon(
+                  Icons.info_outline,
+                  size: 15,
+                  color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+              ),
+            ),
+          ],
+        ),
+
+        SizedBox(
+          height: 5,
+        ),
+
+        SizedBox(
+          height: 40,
+          width: 100,
+          child: MyTextField(
+            isFilled: true,
+            fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Colors.transparent,
+            labelText: "",
+            maxLength: 14,
+            elevation: 0,
+            controller: _multiplierController,
+            textInputFormatters: <TextInputFormatter>[
+              FilteringTextInputFormatter.allow(
+                RegExp(r'^[0-9,\.]+$'),
+              ),
+            ],
+            keyboardType: TextInputType.number,
+            textStyle: GoogleFonts.poppins(
+              fontWeight: FontWeight.w400,
+              fontSize: 14,
+              color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+            ),
+            borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+            margin: EdgeInsets.zero,
+            contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+            focusedBorderColor: Color(0xff5cbbff),
+            showLeadingWidget: false  ,
+            showTrailingWidget: false,
+
+            prefixText: "X ",
+
+            counterText: "",
+            borderRadius: 8,
+            hintText: '1',
+            onChanged: (value) {
+
+            },
+            validator: (value) {
+              if (value == null || value.isEmpty) {
+                return 'Please enter a number';
+              }
+              if (value.length < 2) {
+                // Adjusted to check for a 2-digit number
+                return 'Please enter a 2-digit number';
+              }
+              return null;
+            },
+            onFieldSubmitted: (value) {
+
+            },
+          ),
+        )
+      ],
+    );
+  }
+
+  Widget buildUpAndDownTickerPriceButton(BuildContext context, double screenWidth) {
+    return Column(
+      children: [
+        Row(
+          children: [
+            if (_tradeMainProvider?.simulationVisibility == true)
+              Container(
+                  height: 30,
+                  width: 30,
+                  // decoration: BoxDecoration(
+                  //     color: Colors.white,
+                  //     borderRadius: BorderRadius.circular(1000)),
+                  child: threeDButton(
+                      height: 20,
+                      onTap: () async {
+                        if (_isWaiting) {
+                          return; // Prevent further actions during delay
+                        }
+
+                        _isWaiting =
+                        true; // Set the flag to true to indicate waiting state
+                        // await Future.delayed(
+                        //     Duration(seconds: 2)); // Add the delay
+                        try {
+                          if (_tradeMainProvider!
+                              .selectedTickerForSimulation.ticker !=
+                              "Select ticker" &&
+                              _tradeMainProvider?.simulationVisibility ==
+                                  true) {
+                            // await Future.delayed(Duration(seconds: 2));
+                            double multiplierValue =
+                                double.tryParse(_multiplierController.text) ??
+                                    1;
+                            await simulation(
+                                multiplierValue,
+                                _tradeMainProvider!
+                                    .selectedTickerForSimulation.tickerId,
+                                context);
+                            refreshDataAtSimulation();
+                            tradeMainProvider.getActiveLadderTickers(context,
+                                fromSimulationButtonUPAndDown: true);
+                            Fluttertoast.showToast(
+                                msg: "Price increased",
+                                backgroundColor: Colors.green);
+                          } else {
+                            Fluttertoast.showToast(
+                                msg:
+                                "Please select ticker from dropdown for simulation");
+                          }
+                        } catch (error) {
+                          print("Here is the error: ${error}");
+                        } finally {
+                          _isWaiting = false;
+                        }
+                      },
+                      backgroundColor:
+                      _tradeMainProvider?.colorOfIncrementButton,
+                      child: Container(
+                        height: 30,
+                        width: 30,
+                        child: Center(
+                          child: FaIcon(
+                            // FontAwesomeIcons.circleArrowUp,
+                            FontAwesomeIcons.arrowUp,
+                            color: Colors
+                                .white, //_tradeMainProvider?.colorOfIncrementButton,
+                            size: 15,
+                          ),
+                        ),
+                      ))
+
+              ),
+            SizedBox(
+              width: 10,
+            ),
+
+            if (_tradeMainProvider?.simulationVisibility == true)
+              Container(
+                  height: 30,
+                  width: 30,
+                  // decoration: BoxDecoration(
+                  //     color: Colors.white,
+                  //     borderRadius: BorderRadius.circular(100)),
+
+                  child: threeDButton(
+                      height: 20,
+                      onTap: () async {
+                        if (_isWaiting) {
+                          return; // Prevent further actions during delay
+                        }
+
+                        _isWaiting =
+                        true; // Set the flag to true to indicate waiting state
+                        // await Future.delayed(
+                        //     Duration(seconds: 2)); // Add the delay
+
+                        try {
+                          if (_tradeMainProvider!
+                              .selectedTickerForSimulation.ticker !=
+                              "Select ticker") {
+                            double multiplierValue =
+                                double.tryParse(_multiplierController.text) ??
+                                    1;
+                            await simulation(
+                                -multiplierValue,
+                                _tradeMainProvider!
+                                    .selectedTickerForSimulation.tickerId,
+                                context);
+                            refreshDataAtSimulation();
+                            tradeMainProvider.getActiveLadderTickers(context,
+                                fromSimulationButtonUPAndDown: true);
+                            Fluttertoast.showToast(
+                                msg: "Price dropped",
+                                backgroundColor: Colors.red);
+                          } else {
+                            Fluttertoast.showToast(
+                                msg:
+                                "Please select ticker from dropdown for simulation");
+                          }
+                        } catch (error) {
+                          print("Error in the body: ${error}");
+                        } finally {
+                          _isWaiting = false;
+                        }
+                      },
+                      backgroundColor:
+                      _tradeMainProvider?.colorOfDecrementButton,
+                      child: Container(
+                        height: 30,
+                        width: 30,
+                        child: Center(
+                          child: FaIcon(
+                            // FontAwesomeIcons.circleArrowUp,
+                            FontAwesomeIcons.arrowDown,
+                            color: Colors
+                                .white, //_tradeMainProvider?.colorOfIncrementButton,
+                            size: 15,
+                          ),
+                        ),
+                      ))
+              ),
+            SizedBox(
+              width: 10,
+            ),
+            if (_tradeMainProvider?.simulationVisibility == true)
+              Container(
+                height: 30,
+                width: 30,
+                child: threeDButton(
+                    height: 20,
+                    onTap: () async {
+                      if (_isWaiting) {
+                        return; // Prevent further actions during delay
+                      }
+
+                      _isWaiting =
+                      true; // Set the flag to true to indicate waiting state
+                      // await Future.delayed(
+                      //     Duration(seconds: 2)); // Add the delay
+                      try {
+                        if (_tradeMainProvider!
+                            .selectedTickerForSimulation.ticker !=
+                            "Select ticker" &&
+                            _tradeMainProvider?.simulationVisibility ==
+                                true) {
+                          // await Future.delayed(Duration(seconds: 2));
+                          double multiplierValue = 0;
+                          await simulation(
+                              multiplierValue,
+                              _tradeMainProvider!
+                                  .selectedTickerForSimulation.tickerId,
+                              context);
+                          refreshDataAtSimulation();
+                          tradeMainProvider.getActiveLadderTickers(context,
+                              fromSimulationButtonUPAndDown: true);
+                          Fluttertoast.showToast(
+                              msg: "New Price updated",
+                              backgroundColor: Colors.blue);
+                        } else {
+                          Fluttertoast.showToast(
+                              msg:
+                              "Please select ticker from dropdown for simulation");
+                        }
+                      } catch (error) {
+                        print("Here is the error: ${error}");
+                      } finally {
+                        _isWaiting = false;
+                      }
+                    },
+                    backgroundColor: Colors.blue,
+                    child: Container(
+                      height: 30,
+                      width: 30,
+                      child: Center(
+                        child: FaIcon(
+                          // FontAwesomeIcons.circleArrowUp,
+                          FontAwesomeIcons.arrowsLeftRight,
+                          color: Colors
+                              .white, //_tradeMainProvider?.colorOfIncrementButton,
+                          size: 15,
+                        ),
+                      ),
+                    )),
+              ),
+          ],
+        ),
+
+        SizedBox(
+          height: 6,
+        ),
+
+        _tradeMainProvider!.selectedTickerForSimulation.ticker !=
+            "Select ticker"
+            ? Container(
+          width: screenWidthRecognizer(context) * 0.3,
+          child: Text(
+              "${((tradeMainProvider.ladCurrentPrice - tradeMainProvider.firstLadderInitialBuyPrice) / tradeMainProvider.ladStepSize).toStringAsFixed(2)} / ${(tradeMainProvider.ladCurrentPrice - tradeMainProvider.firstLadderInitialBuyPrice).toStringAsFixed(2)}"),
+        )
+            : SizedBox(),
+      ],
+    );
   }
 
   Widget tradeTabBarBtnWidget() {
@@ -572,11 +1705,11 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
 
 
     return Container(
-      color: Color(0xff2c2c31),
+      color: (themeProvider.defaultTheme)?Color(0xffdadde6): Color(0xff2c2c31),
       child: Padding(
         padding: const EdgeInsets.only(top: 6, bottom: 6.0),
         child: Container(
-          color: Color(0xff1d1d1f),
+          color: (themeProvider.defaultTheme)?Color(0xfff0f0f0):Color(0xff1d1d1f),
           height: 35,
           child: TabBar(
             isScrollable: false,
@@ -615,7 +1748,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                           style: GoogleFonts.poppins(
                               color: (tradeMainProvider.tabBarIndex == 0)
                                   ? Colors.white
-                                  : Color(0xffA2B0BC)
+                                  : (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xffA2B0BC)
                             // color: (tradeMainProvider.tabBarIndex == 0)
                             //     ? Colors.blue
                             //     : value.defaultTheme
@@ -636,7 +1769,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                           style: GoogleFonts.poppins(
                               color: (tradeMainProvider.tabBarIndex == 1)
                                   ? Colors.white
-                                  : Color(0xffA2B0BC)
+                                  : (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xffA2B0BC)
                               // color: (tradeMainProvider.tabBarIndex == 1)
                               //     ? Colors.blue
                               //     : value.defaultTheme
@@ -653,7 +1786,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                           style: GoogleFonts.poppins(
                               color: (tradeMainProvider.tabBarIndex == 2)
                                   ? Colors.white
-                                  : Color(0xffA2B0BC)
+                                  : (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xffA2B0BC)
                               // color: (tradeMainProvider.tabBarIndex == 2)
                               //     ? Colors.blue
                               //     : value.defaultTheme
@@ -672,7 +1805,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                                   ? Colors.white
                                   : (_orderProvider!.isSuperUser == false && tradeMainProvider.tabBarIndex == 2)
                                   ? Colors.white
-                                  : Color(0xffA2B0BC)
+                                  : (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xffA2B0BC)
                               // color: (_orderProvider!.isSuperUser && tradeMainProvider.tabBarIndex == 3 )
                               //     ? Colors.blue
                               //     : (_orderProvider!.isSuperUser == false && tradeMainProvider.tabBarIndex == 2)
@@ -693,7 +1826,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                                   ? Colors.white
                                   : (_orderProvider!.isSuperUser == false && tradeMainProvider.tabBarIndex == 3)
                                   ? Colors.white
-                                  : Color(0xffA2B0BC)
+                                  : (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xffA2B0BC)
                               // color: (_orderProvider!.isSuperUser && tradeMainProvider.tabBarIndex == 4 )
                               //     ? Colors.blue
                               //     : (_orderProvider!.isSuperUser == false && tradeMainProvider.tabBarIndex == 3)
@@ -713,7 +1846,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                                 ? Colors.white
                                 : (_orderProvider!.isSuperUser == false && tradeMainProvider.tabBarIndex == 4)
                                 ? Colors.white
-                                : Color(0xffA2B0BC)
+                                : (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xffA2B0BC)
                             // color: (_orderProvider!.isSuperUser && tradeMainProvider.tabBarIndex == 5 )
                             //     ? Colors.blue
                             //     : (_orderProvider!.isSuperUser == false && tradeMainProvider.tabBarIndex == 4)
@@ -732,7 +1865,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                         style: TextStyle(
                             color: (tradeMainProvider.tabBarIndex == 0)
                                 ? Colors.white
-                                : Color(0xffA2B0BC)
+                                : (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xffA2B0BC)
                             // color: (tradeMainProvider.tabBarIndex == 0)
                             //     ? Colors.blue
                             //     : value.defaultTheme
@@ -750,7 +1883,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                           style: GoogleFonts.poppins(
                               color: (tradeMainProvider.tabBarIndex == 1)
                                   ? Colors.white
-                                  : Color(0xffA2B0BC)
+                                  : (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xffA2B0BC)
                               // color: (tradeMainProvider.tabBarIndex == 1)
                               //     ? Colors.blue
                               //     : value.defaultTheme
@@ -767,7 +1900,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                           style: GoogleFonts.poppins(
                               color: (tradeMainProvider.tabBarIndex == 2)
                                   ? Colors.white
-                                  : Color(0xffA2B0BC)
+                                  : (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xffA2B0BC)
                               // color: (tradeMainProvider.tabBarIndex == 2)
                               //     ? Colors.blue
                               //     : value.defaultTheme
@@ -784,7 +1917,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                           style: GoogleFonts.poppins(
                               color: (tradeMainProvider.tabBarIndex == 3)
                                   ? Colors.white
-                                  : Color(0xffA2B0BC)
+                                  : (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xffA2B0BC)
                               // color: (tradeMainProvider.tabBarIndex == 3)
                               //     ? Colors.blue
                               //     : value.defaultTheme
@@ -801,7 +1934,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                           style: GoogleFonts.poppins(
                               color: (tradeMainProvider.tabBarIndex == 4)
                                   ? Colors.white
-                                  : Color(0xffA2B0BC)
+                                  : (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xffA2B0BC)
                               // color: (tradeMainProvider.tabBarIndex == 4)
                               //     ? Colors.blue
                               //     : value.defaultTheme
@@ -825,19 +1958,35 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
         physics: NeverScrollableScrollPhysics(),
         dragStartBehavior: DragStartBehavior.down,
         children: (_orderProvider!.isSuperUser)?[
-          LadderTab(
+          // LadderTab(
+          //     initiallyExpanded: tradeMainState.expandWidget,
+          //     ladderlist: ladderlist1,
+          //     ladderDataRequest: getLadderDataRequest,
+          //     selectedTicker: selectedTickerSimulation != "Select ticker"
+          //         ? selectedTickerSimulation
+          //         : null),
+          LadderTabNew(
               initiallyExpanded: tradeMainState.expandWidget,
               ladderlist: ladderlist1,
               ladderDataRequest: getLadderDataRequest,
               selectedTicker: selectedTickerSimulation != "Select ticker"
                   ? selectedTickerSimulation
                   : null),
-          TradesTab(
+          // TradesTab(
+          //     toggleReturnPrice: _toggledOption,
+          //     selectedTicker: selectedTickerSimulation != "Select ticker"
+          //         ? selectedTickerSimulation
+          //         : null),
+          TradeTabNew(
               toggleReturnPrice: _toggledOption,
               selectedTicker: selectedTickerSimulation != "Select ticker"
                   ? selectedTickerSimulation
                   : null),
-          OrdersTab(
+          // OrdersTab(
+          //     selectedTicker: selectedTickerSimulation != "Select ticker"
+          //         ? selectedTickerSimulation
+          //         : null),
+          OrdersTabNew(
               selectedTicker: selectedTickerSimulation != "Select ticker"
                   ? selectedTickerSimulation
                   : null),
@@ -847,7 +1996,11 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                   ? selectedTickerSimulation
                   : null),
 
-          PositionsTab(
+          // PositionsTab(
+          //     selectedTicker: selectedTickerSimulation != "Select ticker"
+          //         ? selectedTickerSimulation
+          //         : null),
+          PositionTabNew(
               selectedTicker: selectedTickerSimulation != "Select ticker"
                   ? selectedTickerSimulation
                   : null),
@@ -856,24 +2009,45 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
 
           // const FavoriteTab()
         ]:[
-          LadderTab(
+          // LadderTab(
+          //     initiallyExpanded: tradeMainState.expandWidget,
+          //     ladderlist: ladderlist1,
+          //     ladderDataRequest: getLadderDataRequest,
+          //     selectedTicker: selectedTickerSimulation != "Select ticker"
+          //         ? selectedTickerSimulation
+          //         : null),
+          LadderTabNew(
               initiallyExpanded: tradeMainState.expandWidget,
               ladderlist: ladderlist1,
               ladderDataRequest: getLadderDataRequest,
               selectedTicker: selectedTickerSimulation != "Select ticker"
                   ? selectedTickerSimulation
                   : null),
-          TradesTab(
+          // TradesTab(
+          //     toggleReturnPrice: _toggledOption,
+          //     selectedTicker: selectedTickerSimulation != "Select ticker"
+          //         ? selectedTickerSimulation
+          //         : null),
+          TradeTabNew(
               toggleReturnPrice: _toggledOption,
               selectedTicker: selectedTickerSimulation != "Select ticker"
                   ? selectedTickerSimulation
                   : null),
-          OrdersTab(
+          // OrdersTab(
+          //     selectedTicker: selectedTickerSimulation != "Select ticker"
+          //         ? selectedTickerSimulation
+          //         : null),
+          OrdersTabNew(
               selectedTicker: selectedTickerSimulation != "Select ticker"
                   ? selectedTickerSimulation
                   : null),
 
-          PositionsTab(
+          // PositionsTab(
+          //     selectedTicker: selectedTickerSimulation != "Select ticker"
+          //         ? selectedTickerSimulation
+          //         : null),
+
+          PositionTabNew(
               selectedTicker: selectedTickerSimulation != "Select ticker"
                   ? selectedTickerSimulation
                   : null),

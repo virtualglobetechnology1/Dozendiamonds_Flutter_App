@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
@@ -51,10 +53,14 @@ class _PositionsTabState extends State<PositionsTab> {
   }
 
   void getPosition() {
+    print("inside getPosition");
     _positionProvider!
         .fetchPositions(_currencyConstantsProvider!)
-        .then((value) {})
+        .then((value) {
+          print("inside then");
+    })
         .catchError((err) {
+          print("inside catch error");
       print(err);
     });
   }
@@ -91,19 +97,33 @@ class _PositionsTabState extends State<PositionsTab> {
               ),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Select Product type'),
-                  SizedBox(
-                    height: 5,
-                  ),
-                  buildClosePositionDropDown(context, setStateSB),
+                  // Text('Select Product type'),
+                  // SizedBox(
+                  //   height: 5,
+                  // ),
+                  // buildClosePositionDropDown(context, setStateSB),
+
+                  Text('Enter Minimum Limit Price'),
+
                   SizedBox(
                     height: 5,
                   ),
                   (positionProvider.showLimitPriceTextField)
                       ? buildClosePositionPriceTextField(context)
                       : Container(),
+
+                  SizedBox(
+                    height: 10,
+                  ),
+
+                  Text('Enter Time in Min'),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+                  buildClosePositionTimeInMinTextField(context),
                 ],
               ),
               actions: [
@@ -118,26 +138,33 @@ class _PositionsTabState extends State<PositionsTab> {
                             ClosePositionRequest closePositionReq;
                             // stockName = stock;
 
-                            if (positionProvider.selectedProductType ==
-                                    "LIMIT" &&
-                                positionProvider.limitPrice == 'null') {
-                              positionProvider.limitPriceErrorText =
-                                  "Please enter limit price";
+                            if (positionProvider.selectedProductType == "LIMIT" && (positionProvider.limitPrice == 'null' || positionProvider.limitPriceTimeInMin == 'null')) {
+
+                              if(positionProvider.limitPrice == 'null') {
+                                positionProvider.limitPriceErrorText = "Please enter min limit price";
+                              }
+
+                              if(positionProvider.limitPriceTimeInMin == 'null') {
+                                positionProvider.limitPriceTimeInMinErrorText = "Please enter time in min";
+                              }
+
+
                             } else {
                               if (positionProvider.selectedProductType ==
                                   "LIMIT") {
                                 closePositionReq = ClosePositionRequest(
                                     postnId: int.parse(positionId ?? "0"),
-                                    productType:
-                                        positionProvider.selectedProductType,
-                                    limitPrice: double.parse(
-                                        positionProvider.limitPrice));
+                                    productType: positionProvider.selectedProductType,
+                                    minLimitPrice: double.parse(positionProvider.limitPrice),
+                                    timeInMin: int.parse(positionProvider.limitPriceTimeInMin)
+
+                                );
                               } else {
                                 closePositionReq = ClosePositionRequest(
                                   postnId: int.parse(positionId ?? "0"),
                                   productType:
                                       positionProvider.selectedProductType,
-                                  limitPrice: null,
+                                  minLimitPrice: null,
                                 );
                               }
                               Navigator.pop(context);
@@ -146,7 +173,12 @@ class _PositionsTabState extends State<PositionsTab> {
 
                             setStateSB(() {});
                           },
-                          child: Text('Proceed')),
+                          child: Text(
+                              'Proceed',
+                            style: TextStyle(
+                              color: Colors.white
+                            ),
+                          )),
                     ),
                     SizedBox(
                       width: 10,
@@ -156,7 +188,12 @@ class _PositionsTabState extends State<PositionsTab> {
                         onPressed: () {
                           Navigator.pop(context);
                         },
-                        child: Text('Cancel'),
+                        child: Text(
+                            'Cancel',
+                          style: TextStyle(
+                              color: Colors.blue
+                          ),
+                        ),
                         style: OutlinedButton.styleFrom(
                             side: BorderSide(
                           color: Colors.blue,
@@ -187,51 +224,202 @@ class _PositionsTabState extends State<PositionsTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        MyTextField(
-          textInputFormatters: <TextInputFormatter>[
-            FilteringTextInputFormatter.digitsOnly
-          ],
-          borderRadius: 5,
+        SizedBox(
+          height: 40,
+          child: MyTextField(
+            isFilled: true,
+            fillColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            textStyle: TextStyle(
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white,
+            ),
+            maxLength: 9,
+            elevation: 0,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            keyboardType: TextInputType.number,
+            // textStyle: (themeProvider.defaultTheme)
+            //     ? TextStyle(color: Colors.black)
+            //     : kBodyText,
+            // borderColor: Color(0xff2c2c31),
+            margin: EdgeInsets.zero,
+            focusedBorderColor: ((positionProvider.limitPriceErrorText != ""))
+                ? Color(0xffd41f1f)
+                : Color(0xff5cbbff),
+            counterText: "",
+            textInputFormatters: [
+              FilteringTextInputFormatter.digitsOnly
 
-          currencyFormat: false,
-          isFilled: true,
-          elevation: 0,
-          isLabelEnabled: false,
-          borderWidth: 1,
-          fillColor: Colors.transparent,
-          contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+              // FilteringTextInputFormatter.allow(
+              //   RegExp(r'^[0-9,\.]+$'),
+              // ),
+            ],
+            borderRadius: 8,
 
-          onChanged: (value) {
-            print(value);
+            labelText: '',
+            onChanged: (value) {
+              print(value);
 
-            if (value.isEmpty) {
-              positionProvider.limitPrice = 'null';
-            } else {
-              positionProvider.limitPrice = value;
-            }
-          },
-          borderColor: Colors.white,
-          labelText: "Enter Price",
-          hintText: "Enter Price",
-          maxLength: 9,
-          counterText: "",
+              print(value);
 
-          overrideHintText: true,
-
-          focusedBorderColor: Colors.white,
-          isPasswordField: false,
-
-          isEnabled: true,
-          // showLeadingWidget: true,
-
-          keyboardType: TextInputType.number,
-
-          validator: (value) {},
+              if (value.isEmpty) {
+                positionProvider.limitPrice = 'null';
+              } else {
+                positionProvider.limitPrice = value;
+              }
+            },
+          ),
         ),
+
+        // MyTextField(
+        //   textInputFormatters: <TextInputFormatter>[
+        //     FilteringTextInputFormatter.digitsOnly
+        //   ],
+        //   borderRadius: 5,
+        //
+        //   currencyFormat: false,
+        //   isFilled: true,
+        //   elevation: 0,
+        //   isLabelEnabled: false,
+        //   borderWidth: 1,
+        //   fillColor: Colors.transparent,
+        //   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+        //
+        //   onChanged: (value) {
+        //     print(value);
+        //
+        //     if (value.isEmpty) {
+        //       positionProvider.limitPrice = 'null';
+        //     } else {
+        //       positionProvider.limitPrice = value;
+        //     }
+        //   },
+        //   borderColor: Colors.white,
+        //   labelText: "Enter Price",
+        //   hintText: "Enter Price",
+        //   maxLength: 9,
+        //   counterText: "",
+        //
+        //   overrideHintText: true,
+        //
+        //   focusedBorderColor: Colors.white,
+        //   isPasswordField: false,
+        //
+        //   isEnabled: true,
+        //   // showLeadingWidget: true,
+        //
+        //   keyboardType: TextInputType.number,
+        //
+        //   validator: (value) {},
+        // ),
         (positionProvider.limitPriceErrorText == "")
             ? Container()
             : Text(positionProvider.limitPriceErrorText,
                 style: TextStyle(color: Colors.red))
+      ],
+    );
+  }
+
+  Widget buildClosePositionTimeInMinTextField(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          height: 40,
+          child: MyTextField(
+            isFilled: true,
+            fillColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            textStyle: TextStyle(
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white,
+            ),
+            maxLength: 4,
+            elevation: 0,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            keyboardType: TextInputType.number,
+            // textStyle: (themeProvider.defaultTheme)
+            //     ? TextStyle(color: Colors.black)
+            //     : kBodyText,
+            // borderColor: Color(0xff2c2c31),
+            margin: EdgeInsets.zero,
+            focusedBorderColor: ((positionProvider.limitPriceTimeInMinErrorText != ""))
+                ? Color(0xffd41f1f)
+                : Color(0xff5cbbff),
+            counterText: "",
+            textInputFormatters: [
+              FilteringTextInputFormatter.digitsOnly
+
+              // FilteringTextInputFormatter.allow(
+              //   RegExp(r'^[0-9,\.]+$'),
+              // ),
+            ],
+            borderRadius: 8,
+
+            labelText: '',
+            onChanged: (value) {
+              print(value);
+
+              print(value);
+
+              if (value.isEmpty) {
+                positionProvider.limitPriceTimeInMin = 'null';
+              } else {
+                positionProvider.limitPriceTimeInMin = value;
+              }
+            },
+          ),
+        ),
+
+        // MyTextField(
+        //   textInputFormatters: <TextInputFormatter>[
+        //     FilteringTextInputFormatter.digitsOnly
+        //   ],
+        //   borderRadius: 5,
+        //
+        //   currencyFormat: false,
+        //   isFilled: true,
+        //   elevation: 0,
+        //   isLabelEnabled: false,
+        //   borderWidth: 1,
+        //   fillColor: Colors.transparent,
+        //   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+        //
+        //   onChanged: (value) {
+        //     print(value);
+        //
+        //     if (value.isEmpty) {
+        //       positionProvider.limitPrice = 'null';
+        //     } else {
+        //       positionProvider.limitPrice = value;
+        //     }
+        //   },
+        //   borderColor: Colors.white,
+        //   labelText: "Enter Price",
+        //   hintText: "Enter Price",
+        //   maxLength: 9,
+        //   counterText: "",
+        //
+        //   overrideHintText: true,
+        //
+        //   focusedBorderColor: Colors.white,
+        //   isPasswordField: false,
+        //
+        //   isEnabled: true,
+        //   // showLeadingWidget: true,
+        //
+        //   keyboardType: TextInputType.number,
+        //
+        //   validator: (value) {},
+        // ),
+        (positionProvider.limitPriceTimeInMinErrorText == "")
+            ? Container()
+            : Text(positionProvider.limitPriceTimeInMinErrorText,
+            style: TextStyle(color: Colors.red))
       ],
     );
   }
@@ -280,6 +468,11 @@ class _PositionsTabState extends State<PositionsTab> {
   Widget positionUI({required Data position, required int index}) {
     int newIndex = index + 1;
     double currentValue = (position.postnTotalQuantity * position.currentPrice);
+
+    print("inside positionUI");
+    print(_tradeMainProvider!.selectedTickerForSimulation.ticker);
+    print(position.postnTicker);
+    print(jsonEncode(position));
     if (_tradeMainProvider!.selectedTickerForSimulation.ticker ==
             "Select ticker" ||
         _tradeMainProvider!.selectedTickerForSimulation.ticker ==
@@ -317,7 +510,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              "${position.postnTicker}",
+                              "${position.postnTicker} (${position.postnExchange})",
                               style: TextStyle(
                                 fontSize: 16,
                                 color: (themeProvider.defaultTheme)

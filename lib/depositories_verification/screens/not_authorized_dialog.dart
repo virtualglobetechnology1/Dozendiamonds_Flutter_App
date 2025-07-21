@@ -77,17 +77,19 @@ class NotAuthorizedDialog extends StatelessWidget {
           icon: Icon(Icons.close),
           iconSize: 20,
         ),
-        Container(
-          margin: const EdgeInsets.symmetric(
-            vertical: 20,
-            horizontal: 10,
-          ),
-          child: Text(
-            "CDSL & NSDL Verification status",
-            style: GoogleFonts.poppins(
-                fontSize: 18,
-                fontWeight: FontWeight.w500,
-                color: Color(0xfff0f0f0)
+        Expanded(
+          child: Container(
+            margin: const EdgeInsets.symmetric(
+              vertical: 20,
+              horizontal: 10,
+            ),
+            child: Text(
+              "CDSL & NSDL Verification status",
+              style: GoogleFonts.poppins(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xfff0f0f0)
+              ),
             ),
           ),
         ),

@@ -93,8 +93,11 @@ class _NavigateAuthenticationScreenState
       //   connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
       //   connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
       //   connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn))?
-      (true)?Scaffold(
-      body: pages[navigateAuthenticationProvider.selectedIndex],
-    ):NoInternetScreen();
+      (true)?Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+        child: Scaffold(
+        body: pages[navigateAuthenticationProvider.selectedIndex],
+            ),
+      ):NoInternetScreen();
   }
 }

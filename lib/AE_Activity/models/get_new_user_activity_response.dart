@@ -145,7 +145,7 @@ class ActMessageSubtitle implements ApiRequestResponse {
     tradeExePrice = double.tryParse(json['trade_exe_price'].toString()) ?? 0.0;
     buyQuantity = int.tryParse(json['buyQuantity'].toString()) ?? 0;
     sellQuantity = json['sellQuantity'];
-    profit = json['profit'] ?? 0.0;
+    profit = (json['profit'] == null || json['profit'] == "null" || json['profit'] == "")?0.0:double.parse(json['profit'].toString());
     totalQuantity = int.tryParse(json['totalQuantity'].toString()) ?? 0;
     totalReturn = double.tryParse(json['totalReturn'].toString()) ?? 0.0;
     ticketNumber = json['ticketNumber'].toString();

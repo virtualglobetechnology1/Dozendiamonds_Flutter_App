@@ -110,7 +110,7 @@ class Data implements ApiRequestResponse {
         double.tryParse(json['postn_extra_cash_generated'] ?? "0.0") ?? 0.0;
     postnNumberOfLadders = json['postn_number_of_ladders'];
     postnTickerId = json['postn_ticker_id'];
-    currentPrice = double.tryParse(json['current_price'] ?? "0.0") ?? 0.0;
+    currentPrice = (json['current_price'] == null || json['current_price'] == "null")?0.0:double.tryParse(json['current_price'].toString()) ?? 0.0;
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
 

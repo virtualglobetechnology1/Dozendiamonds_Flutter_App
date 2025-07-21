@@ -3,6 +3,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'dart:io';
 
 class NotificationProvider with ChangeNotifier {
   FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
@@ -35,7 +36,13 @@ class NotificationProvider with ChangeNotifier {
       print("User granted permission for notifications");
 
       // Get FCM token
-      _fcmToken = await _firebaseMessaging.getToken();
+      if (Platform.isIOS) {
+        _fcmToken = await _firebaseMessaging.getAPNSToken();
+        print('📲 APNs Token: $_fcmToken');
+      } else {
+        _fcmToken = await _firebaseMessaging.getToken();
+      }
+
       print("FCM Token: $_fcmToken");
 
       SharedPreferenceManager.saveFCMToken(_fcmToken ?? "");

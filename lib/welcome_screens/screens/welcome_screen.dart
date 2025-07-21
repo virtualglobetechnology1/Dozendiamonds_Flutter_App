@@ -42,49 +42,52 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     }
 
     double screenWidth = screenWidthRecognizer(context);
-    return Scaffold(
-      // backgroundColor: Colors.white,
-      body: Center(
-        child: Container(
-          width: screenWidth,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                flex: 90,
-                child: PageView.builder(
-                    onPageChanged: (index) {
-                      welcomeScreensProvider.selectedPageIndex = index;
-                    },
-                    controller: welcomeScreensProvider.pageController,
-                    itemCount: welcomeScreensProvider.welcomeScreenData.length,
-                    itemBuilder: (context, index) {
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            flex: 60,
-                            child: topImageSection(
-                                context,
-                                welcomeScreensProvider
-                                    .welcomeScreenData[index], index),
-                          ),
-                          Expanded(
-                            flex: 30,
-                            child: middleTextSection(
-                                context,
-                                welcomeScreensProvider.welcomeScreenData[index],
-                                screenWidth),
-                          ),
-                        ],
-                      );
-                    }),
-              ),
-              Expanded(
-                flex: 8,
-                child: bottomButtonSection(context),
-              ),
-            ],
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+      child: Scaffold(
+        // backgroundColor: Colors.white,
+        body: Center(
+          child: Container(
+            width: screenWidth,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 90,
+                  child: PageView.builder(
+                      onPageChanged: (index) {
+                        welcomeScreensProvider.selectedPageIndex = index;
+                      },
+                      controller: welcomeScreensProvider.pageController,
+                      itemCount: welcomeScreensProvider.welcomeScreenData.length,
+                      itemBuilder: (context, index) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              flex: 60,
+                              child: topImageSection(
+                                  context,
+                                  welcomeScreensProvider
+                                      .welcomeScreenData[index], index),
+                            ),
+                            Expanded(
+                              flex: 30,
+                              child: middleTextSection(
+                                  context,
+                                  welcomeScreensProvider.welcomeScreenData[index],
+                                  screenWidth),
+                            ),
+                          ],
+                        );
+                      }),
+                ),
+                Expanded(
+                  flex: 8,
+                  child: bottomButtonSection(context),
+                ),
+              ],
+            ),
           ),
         ),
       ),

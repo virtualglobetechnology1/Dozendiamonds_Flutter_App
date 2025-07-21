@@ -81,7 +81,7 @@ class _AccountBlockedScreenState extends State<AccountBlockedScreen> {
                       backgroundColor: Colors.red,
                       // primary: Colors.red, // Button color
                     ),
-                    child: Text('Log in with another account',
+                    child: Text('Login with another account',
                         style: TextStyle(color: Colors.white)))
                 : Container()
           ],

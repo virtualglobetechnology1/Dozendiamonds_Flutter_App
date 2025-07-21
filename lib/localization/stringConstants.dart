@@ -31,7 +31,7 @@ class StringConstants {
 
   String continueButton = "Continue";
   String alreadyHaveAccount = "Already a user? Click here to ";
-  String logInText = "Log In";
+  String logInText = "Login";
   String forgotPassword = "Forgot Password";
   String forgotPasswordSubTitle =
       "Enter the email associated with your account.";
@@ -50,13 +50,13 @@ class StringConstants {
     fontWeight: FontWeight.w300,
   );
   TextStyle linkText = GoogleFonts.poppins(
-    fontSize: 14.5,
+    fontSize: 13, //14.5,
     fontWeight: FontWeight.w600,
     color: Color(0xff1a94f2),
   );
   TextStyle linkTextWithUnderline = GoogleFonts.poppins(
     decoration: TextDecoration.underline,
-    fontSize: 14.5,
+    fontSize: 13, // 14.5,
     fontWeight: FontWeight.w600,
     color: Color(0xff1a94f2),
   );

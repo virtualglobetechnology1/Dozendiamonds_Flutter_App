@@ -202,6 +202,42 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  String _limitPrice = "null";
+
+  String get limitPrice => _limitPrice;
+
+  set limitPrice(String value) {
+    _limitPrice = value;
+    notifyListeners();
+  }
+
+  String _limitPriceTimeInMin = "null";
+
+  String get limitPriceTimeInMin => _limitPriceTimeInMin;
+
+  set limitPriceTimeInMin(String value) {
+    _limitPriceTimeInMin = value;
+    notifyListeners();
+  }
+
+  String _limitPriceErrorText = "";
+
+  String get limitPriceErrorText => _limitPriceErrorText;
+
+  set limitPriceErrorText(String value) {
+    _limitPriceErrorText = value;
+    notifyListeners();
+  }
+
+  String _limitPriceTimeInMinErrorText = "";
+
+  String get limitPriceTimeInMinErrorText => _limitPriceTimeInMinErrorText;
+
+  set limitPriceTimeInMinErrorText(String value) {
+    _limitPriceTimeInMinErrorText = value;
+    notifyListeners();
+  }
+
   int modifyTargetPrice() {
     if (targetPriceCheckBox) {
       targetPriceCheckBox = false;
@@ -319,6 +355,13 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
   }
 
   void modifyTargetPriceBusinessLogic(BuildContext context) async {
+
+    double? tempLimitPrice = null;
+    int? timeInMin = null;
+
+    tempLimitPrice = double.parse(limitPrice);
+    timeInMin = int.parse(limitPriceTimeInMin);
+
     ModifyTargetPriceRequest _modifyTargetPriceRequest =
         ModifyTargetPriceRequest(
       ladCashNeeded: newCashNeeded,
@@ -330,6 +373,8 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
       ladTargetPrice: modifiedTargetPrice,
       stockToBeBought:
           modifiedTargetPrice > targetPrice ? stocksToBuy : stocksToSell,
+      minLimitPrice: tempLimitPrice,
+      timeInMin: timeInMin,
     );
     await ModifyLadderTargetPriceService()
         .changeTargetPrice(_modifyTargetPriceRequest, context);

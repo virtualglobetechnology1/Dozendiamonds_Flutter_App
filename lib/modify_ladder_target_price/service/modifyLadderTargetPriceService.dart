@@ -50,15 +50,16 @@ class ModifyLadderTargetPriceService {
         ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
+        final navigationProvider = Provider.of<NavigationProvider>(context, listen: false);
+        navigationProvider.selectedIndex = 1;
         showDialog(
             context: context,
             builder: (context) {
               return showModifyLadderDialog(
-                  "Ladder Target Price Modified successfully",
+                  "Ladder Target Price Modified suc123456cessfully",
                   context);
             }).whenComplete(() {
-          final navigationProvider = Provider.of<NavigationProvider>(context, listen: false);
-          navigationProvider.selectedIndex = 1;
+
         });
         return ModifyTargetPriceResponse().fromJson(jsonDecode(response.body));
       } else {

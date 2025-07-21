@@ -118,14 +118,19 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
 
-    return WillPopScope(
-        onWillPop: () async {
-          navigateAuthenticationProvider.selectedIndex =
-              navigateAuthenticationProvider.previousIndex;
-          navigateAuthenticationProvider.previousIndex =
-              navigateAuthenticationProvider.selectedIndex;
-          return false;
-        },
+    return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: ((value, result) async {
+
+          navigateAuthenticationProvider.selectedIndex = 1;
+
+
+          // navigateAuthenticationProvider.selectedIndex =
+          //     navigateAuthenticationProvider.previousIndex;
+          // navigateAuthenticationProvider.previousIndex =
+          //     navigateAuthenticationProvider.selectedIndex;
+          // return false;
+        }),
         child: Center(
           child: Container(
             width: screenWidth,
@@ -150,7 +155,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                       backgroundColor: Colors.transparent,
                     ),
               // resizeToAvoidBottomInset: false,
-              backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.black, //Colors.transparent,
+              backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.transparent, //Colors.transparent,
               body: ListView(
                 children: [
                   Padding(
@@ -361,7 +366,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                       });
                       return null;
                     } else if (value1.contains(" ")) {
-                      lastNameFieldError = "Space is not allowed in password";
+                      lastNameFieldError = "Space is not allowed in last name";
                       showLastNameFieldError = true;
                       WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
                         setState(() {});

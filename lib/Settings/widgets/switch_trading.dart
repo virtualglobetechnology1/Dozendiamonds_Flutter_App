@@ -185,8 +185,8 @@ Widget switchTarding() {
                       ],
                     ),
 
-                    (appConfigProvider.appConfigData.data?.realTradingEnable != null)
-                        ? (appConfigProvider.appConfigData.data?.realTradingEnable! == false  ||
+                    (appConfigProvider.appConfigData.data?.realTradingEnable != true)
+                        ? (appConfigProvider.appConfigData.data?.realTradingEnable == false  ||
                             userConfigProvider.userConfigData.realTradingEnable == false)
                             ? Container()
                             : Row(

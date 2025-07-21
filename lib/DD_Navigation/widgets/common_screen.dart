@@ -5,6 +5,7 @@ import 'package:dozen_diamond/F_Funds/screens/add_funds_new_new.dart';
 import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step4_new.dart';
 import 'package:dozen_diamond/global/constants/shared_preferences_manager.dart';
 import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -110,6 +111,8 @@ class _CommonScreenState extends State<CommonScreen> {
   late OrderProvider orderProvider;
   late TradeMainProvider tradeMainProvider;
   late DepositoriesVerificationProvider depositoriesVerificationProvider;
+
+  // final FirebaseAnalytics analytics = FirebaseAnalytics.instance;
 
   List get pages => [
         // AddFunds(
@@ -219,7 +222,8 @@ class _CommonScreenState extends State<CommonScreen> {
       AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
       orderProvider = Provider.of<OrderProvider>(context, listen: false);
 
-      webSocketServiceProvider.accountBlockage();
+      deviceUniqueId = await GenericRestApiService().getPlatformUniqueId();
+      webSocketServiceProvider.accountBlockage(context, deviceUniqueId);
 
       Provider.of<WebSocketServiceProvider>(context, listen: false).startFetching();
 
@@ -229,6 +233,8 @@ class _CommonScreenState extends State<CommonScreen> {
         //   appConfigProvider.handleAppUpdate(context);
         // }
       });
+
+      appConfigProvider.getGradedOrderList(context);
 
       print("before calling getDes");
 
@@ -300,6 +306,11 @@ class _CommonScreenState extends State<CommonScreen> {
         notificationProvider = Provider.of<NotificationProvider>(context, listen: false);
       }
     });
+
+    // analytics.logEvent(
+    //   name: 'common_screen',
+    //   parameters: {'screen_name': 'inside_common_screen'},
+    // );
   }
 
   checkIfSuperUser() async {
@@ -312,10 +323,10 @@ class _CommonScreenState extends State<CommonScreen> {
   }
 
   Future<void> _checkIfBlocked() async {
-    deviceUniqueId = await GenericRestApiService().getPlatformUniqueId();
-    isBlocked =
-        await GenericRestApiService().genericSocketRestService(deviceUniqueId);
-    print("isBlocked is here $isBlocked");
+    // deviceUniqueId = await GenericRestApiService().getPlatformUniqueId();
+    // isBlocked =
+    //     await GenericRestApiService().genericSocketRestService(deviceUniqueId, context);
+    // print("isBlocked is here $isBlocked");
     setState(() {}); // Update UI based on block status
   }
 
@@ -341,31 +352,34 @@ class _CommonScreenState extends State<CommonScreen> {
         (true)
             ? (webSocketServiceProvider.isBlocked)
                 ? Scaffold(body: AccountBlockedScreen())
-                : Scaffold(
-                    backgroundColor: const Color(0xFF15181F),
-                    drawer:
-                        NavigationDrawerWidget(updateIndex: widget.updateIndex),
-                    body: Stack(
-                      children: [
-                        Column(
-                          children: [
-                            Expanded(
-                              child: pages[navigationProvider.selectedIndex],
-                            ),
-                            const BottomNavBarNew(),
-                          ],
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            (kIsWeb == true) ? "${dataStrings.version}" : "",
-                            style: const TextStyle(
-                                fontSize: 22, color: Colors.white),
+                : Padding(
+                  padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+                  child: Scaffold(
+                      backgroundColor: const Color(0xFF15181F),
+                      drawer:
+                          NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                      body: Stack(
+                        children: [
+                          Column(
+                            children: [
+                              Expanded(
+                                child: pages[navigationProvider.selectedIndex],
+                              ),
+                              const BottomNavBarNew(),
+                            ],
                           ),
-                        ),
-                      ],
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Text(
+                              (kIsWeb == true) ? "${dataStrings.version}" : "",
+                              style: const TextStyle(
+                                  fontSize: 22, color: Colors.white),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  )
+                )
             : NoInternetScreen();
   }
 }

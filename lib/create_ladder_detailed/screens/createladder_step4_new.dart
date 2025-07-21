@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AB_Ladder/widgets/review_ladder_dialog.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
@@ -17,6 +19,7 @@ import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -127,6 +130,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
         }),
       canPop: false,
       child: SafeArea(
+        bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
         child: Stack(
           children: [
             Center(
@@ -247,66 +251,75 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
             ],
           ),
 
-          Row(
-            children: [
+          InkWell(
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            onTap: () {
+              setState(() {
+                showFormula = !showFormula;
+              });
+            },
+            child: Row(
+              children: [
 
-              (showFormula)?CustomContainer(
-                onTap: () {
-                  setState(() {
-                    showFormula = !showFormula;
-                  });
-                },
-                borderRadius: 50,
-                borderColor: Color(0xff1a94f2),
-                padding: 0,
-                paddingEdge: EdgeInsets.zero,
-                margin: EdgeInsets.zero,
-                backgroundColor: Colors.transparent,
-                borderWidth: 1,
-                child: Padding(
-                  padding: const EdgeInsets.all(3.0),
-                  child: Icon(
-                    Icons.circle,
-                    size: 8,
-                    color: Color(0xff1a94f2),
+                (showFormula)?CustomContainer(
+                  onTap: () {
+                    setState(() {
+                      showFormula = !showFormula;
+                    });
+                  },
+                  borderRadius: 50,
+                  borderColor: Color(0xff1a94f2),
+                  padding: 0,
+                  paddingEdge: EdgeInsets.zero,
+                  margin: EdgeInsets.zero,
+                  backgroundColor: Colors.transparent,
+                  borderWidth: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.all(3.0),
+                    child: Icon(
+                      Icons.circle,
+                      size: 8,
+                      color: Color(0xff1a94f2),
+                    ),
+                  ),
+                ):CustomContainer(
+                  onTap: () {
+                    setState(() {
+                      showFormula = !showFormula;
+                    });
+                  },
+                  borderRadius: 50,
+                  borderColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0), // Color(0xff1a94f2),
+                  padding: 0,
+                  paddingEdge: EdgeInsets.zero,
+                  margin: EdgeInsets.zero,
+                  backgroundColor: Colors.transparent,
+                  borderWidth: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.all(3.0),
+                    child: Icon(
+                      Icons.circle,
+                      size: 8,
+                      color: Colors.transparent, // Color(0xff1a94f2),
+                    ),
                   ),
                 ),
-              ):CustomContainer(
-                onTap: () {
-                  setState(() {
-                    showFormula = !showFormula;
-                  });
-                },
-                borderRadius: 50,
-                borderColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0), // Color(0xff1a94f2),
-                padding: 0,
-                paddingEdge: EdgeInsets.zero,
-                margin: EdgeInsets.zero,
-                backgroundColor: Colors.transparent,
-                borderWidth: 1,
-                child: Padding(
-                  padding: const EdgeInsets.all(3.0),
-                  child: Icon(
-                    Icons.circle,
-                    size: 8,
-                    color: Colors.transparent, // Color(0xff1a94f2),
+
+                SizedBox(
+                  width: 5,
+                ),
+
+                Text(
+                  TranslationKeys.viewFormulas,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w300,
+                    fontSize: 14,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
-                ),
-              ),
-
-              SizedBox(
-                width: 5,
-              ),
-
-              Text(
-                TranslationKeys.viewFormulas,
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w300,
-                  fontSize: 14,
-                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                ),
-              )
-            ],
+                )
+              ],
+            ),
           )
         ],
       ),

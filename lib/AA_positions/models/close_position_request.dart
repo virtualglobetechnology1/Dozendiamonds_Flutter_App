@@ -3,16 +3,18 @@ import '../../global/models/api_request_response.dart';
 class ClosePositionRequest implements ApiRequestResponse {
   int? postnId;
   String? productType;
-  double? limitPrice;
+  double? minLimitPrice;
+  int? timeInMin;
 
-  ClosePositionRequest({this.postnId, this.productType, this.limitPrice});
+  ClosePositionRequest({this.postnId, this.productType, this.minLimitPrice, this.timeInMin});
 
   @override
   ClosePositionRequest fromJson(Map<String, dynamic> json) {
     return ClosePositionRequest(
       postnId: json['postnId'],
       productType: json['productType'],
-      limitPrice: json['pos_lad_name'],
+      minLimitPrice: json['minimumLimitPrice'],
+      timeInMin: json['timeInMinutes']
     );
   }
 
@@ -21,7 +23,8 @@ class ClosePositionRequest implements ApiRequestResponse {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['postnId'] = this.postnId;
     data['productType'] = this.productType;
-    data['limitPrice'] = this.limitPrice;
+    data['minimumLimitPrice'] = this.minLimitPrice;
+    data['timeInMinutes'] = this.timeInMin;
     return data;
   }
 }

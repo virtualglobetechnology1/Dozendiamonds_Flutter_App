@@ -217,7 +217,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPageOld> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               const Text(
-                                "Log in using 6-digit M-pin",
+                                "Login using 6-digit M-pin",
                                 style: TextStyle(
                                     color: Colors.white,
                                     fontSize: 26,

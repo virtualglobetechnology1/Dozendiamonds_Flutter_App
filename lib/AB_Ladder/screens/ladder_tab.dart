@@ -114,7 +114,7 @@ class _LadderTabState extends State<LadderTab> {
         ladReinvestExtraCash: false,
       ));
       // While Deactivating a single ladder due to pop black screen was appearing
-      if (isInActive) Navigator.pop(context);
+      // if (isInActive) Navigator.pop(context);
       await _tradeMainProvider!.getActiveLadderTickers(context);
       await _ladderProvider!.fetchAllLadder(_currencyConstantsProvider!,
           filterOption: filterOption,
@@ -122,7 +122,7 @@ class _LadderTabState extends State<LadderTab> {
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
       await _customHomeAppBarProvider!.fetchUserAccountDetails();
     } on HttpApiException catch (err) {
-      Navigator.canPop(context);
+      // Navigator.canPop(context);
       print("iside eorrr accestiopn");
       print(err.errorTitle);
       print(err.errorSuggestion);
@@ -210,6 +210,7 @@ class _LadderTabState extends State<LadderTab> {
                           ),
                           TextButton(
                             onPressed: () async {
+                              Navigator.of(context).pop();
                               toggleLadderActivation(ladderInfo, isInActive,
                                   filterOption: stockFilterOption,
                                   indexOfStockFilterChange: indexOfStock);
@@ -1128,19 +1129,38 @@ class _LadderTabState extends State<LadderTab> {
               ),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Select Product type'),
+                  // Text('Select Product type'),
+                  // SizedBox(
+                  //   height: 5,
+                  // ),
+                  //
+                  // buildLimitAndMarketDropDown(context, setStateSB),
+
                   SizedBox(
                     height: 5,
                   ),
-                  buildLimitAndMarketDropDown(context, setStateSB),
+
+                  Text('Enter Minimum Limit Price'),
+
                   SizedBox(
                     height: 5,
                   ),
                   (ladderProvider.showLimitPriceTextField)
                       ? buildLimitPriceTextField(context)
                       : Container(),
+
+                  SizedBox(
+                    height: 10,
+                  ),
+
+                  Text('Enter Time in Min'),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+                  buildLimitPriceTimeInMinTextField(context),
                 ],
               ),
               actions: [
@@ -1155,10 +1175,15 @@ class _LadderTabState extends State<LadderTab> {
                             // ClosePositionRequest closePositionReq;
                             // stockName = stock;
 
-                            if (ladderProvider.selectedProductType == "LIMIT" &&
-                                ladderProvider.limitPrice == 'null') {
-                              ladderProvider.limitPriceErrorText =
-                                  "Please enter limit price";
+                            if (ladderProvider.selectedProductType == "LIMIT" && (ladderProvider.limitPrice == 'null' || ladderProvider.limitPriceTimeInMin == 'null')) {
+
+                              if(ladderProvider.limitPrice == 'null') {
+                                ladderProvider.limitPriceErrorText = "Please enter min limit price";
+                              }
+
+                              if(ladderProvider.limitPriceTimeInMin == 'null') {
+                                ladderProvider.limitPriceTimeInMinErrorText = "Please enter time in min";
+                              }
                             } else {
                               if (ladderProvider.selectedProductType ==
                                   "LIMIT") {
@@ -1188,7 +1213,12 @@ class _LadderTabState extends State<LadderTab> {
 
                             setStateSB(() {});
                           },
-                          child: Text('Proceed')),
+                          child: Text(
+                              'Proceed',
+                            style: TextStyle(
+                              color: Colors.white,
+                            ),
+                          )),
                     ),
                     SizedBox(
                       width: 10,
@@ -1198,7 +1228,12 @@ class _LadderTabState extends State<LadderTab> {
                         onPressed: () {
                           Navigator.pop(context);
                         },
-                        child: Text('Cancel'),
+                        child: Text(
+                            'Cancel',
+                            style: TextStyle(
+                              color: Colors.blue,
+                            ),
+                        ),
                         style: OutlinedButton.styleFrom(
                             side: BorderSide(
                           color: Colors.blue,
@@ -1229,47 +1264,94 @@ class _LadderTabState extends State<LadderTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        MyTextField(
-          textInputFormatters: <TextInputFormatter>[
-            FilteringTextInputFormatter.digitsOnly
-          ],
-          borderRadius: 5,
 
-          currencyFormat: false,
-          isFilled: true,
-          elevation: 0,
-          isLabelEnabled: false,
-          borderWidth: 1,
-          fillColor: Colors.transparent,
-          contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+        SizedBox(
+          height: 40,
+          child: MyTextField(
+            isFilled: true,
+            fillColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            textStyle: TextStyle(
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white,
+            ),
+            maxLength: 9,
+            elevation: 0,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            keyboardType: TextInputType.number,
+            // textStyle: (themeProvider.defaultTheme)
+            //     ? TextStyle(color: Colors.black)
+            //     : kBodyText,
+            // borderColor: Color(0xff2c2c31),
+            margin: EdgeInsets.zero,
+            focusedBorderColor: ((ladderProvider.limitPriceErrorText != ""))
+                ? Color(0xffd41f1f)
+                : Color(0xff5cbbff),
+            counterText: "",
+            textInputFormatters: [
+              FilteringTextInputFormatter.digitsOnly
 
-          onChanged: (value) {
-            print(value);
+              // FilteringTextInputFormatter.allow(
+              //   RegExp(r'^[0-9,\.]+$'),
+              // ),
+            ],
+            borderRadius: 8,
 
-            if (value.isEmpty) {
-              ladderProvider.limitPrice = 'null';
-            } else {
-              ladderProvider.limitPrice = value;
-            }
-          },
-          borderColor: Colors.white,
-          labelText: "Enter Price",
-          hintText: "Enter Price",
-          maxLength: 9,
-          counterText: "",
+            labelText: '',
+            onChanged: (value) {
+              print(value);
 
-          overrideHintText: true,
-
-          focusedBorderColor: Colors.white,
-          isPasswordField: false,
-
-          isEnabled: true,
-          // showLeadingWidget: true,
-
-          keyboardType: TextInputType.number,
-
-          validator: (value) {},
+              if (value.isEmpty) {
+                ladderProvider.limitPrice = 'null';
+              } else {
+                ladderProvider.limitPrice = value;
+              }
+            },
+          ),
         ),
+        // MyTextField(
+        //   textInputFormatters: <TextInputFormatter>[
+        //     FilteringTextInputFormatter.digitsOnly
+        //   ],
+        //   borderRadius: 5,
+        //
+        //   currencyFormat: false,
+        //   isFilled: true,
+        //   elevation: 0,
+        //   isLabelEnabled: false,
+        //   borderWidth: 1,
+        //   fillColor: Colors.transparent,
+        //   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+        //
+        //   onChanged: (value) {
+        //     print(value);
+        //
+        //     if (value.isEmpty) {
+        //       ladderProvider.limitPrice = 'null';
+        //     } else {
+        //       ladderProvider.limitPrice = value;
+        //     }
+        //   },
+        //   borderColor: Colors.white,
+        //   labelText: "Enter Price",
+        //   hintText: "Enter Price",
+        //   maxLength: 9,
+        //   counterText: "",
+        //
+        //   overrideHintText: true,
+        //
+        //   focusedBorderColor: Colors.white,
+        //   isPasswordField: false,
+        //
+        //   isEnabled: true,
+        //   // showLeadingWidget: true,
+        //
+        //   keyboardType: TextInputType.number,
+        //
+        //   validator: (value) {},
+        // ),
         (ladderProvider.limitPriceErrorText == "")
             ? Container()
             : Text(ladderProvider.limitPriceErrorText,
@@ -1278,43 +1360,149 @@ class _LadderTabState extends State<LadderTab> {
     );
   }
 
+  Widget buildLimitPriceTimeInMinTextField(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          height: 40,
+          child: MyTextField(
+            isFilled: true,
+            fillColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            textStyle: TextStyle(
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white,
+            ),
+            maxLength: 4,
+            elevation: 0,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            keyboardType: TextInputType.number,
+            // textStyle: (themeProvider.defaultTheme)
+            //     ? TextStyle(color: Colors.black)
+            //     : kBodyText,
+            // borderColor: Color(0xff2c2c31),
+            margin: EdgeInsets.zero,
+            focusedBorderColor: ((ladderProvider.limitPriceTimeInMinErrorText != ""))
+                ? Color(0xffd41f1f)
+                : Color(0xff5cbbff),
+            counterText: "",
+            textInputFormatters: [
+              FilteringTextInputFormatter.digitsOnly
+
+              // FilteringTextInputFormatter.allow(
+              //   RegExp(r'^[0-9,\.]+$'),
+              // ),
+            ],
+            borderRadius: 8,
+
+            labelText: '',
+            onChanged: (value) {
+              print(value);
+
+              print(value);
+
+              if (value.isEmpty) {
+                ladderProvider.limitPriceTimeInMin = 'null';
+              } else {
+                ladderProvider.limitPriceTimeInMin = value;
+              }
+            },
+          ),
+        ),
+
+        // MyTextField(
+        //   textInputFormatters: <TextInputFormatter>[
+        //     FilteringTextInputFormatter.digitsOnly
+        //   ],
+        //   borderRadius: 5,
+        //
+        //   currencyFormat: false,
+        //   isFilled: true,
+        //   elevation: 0,
+        //   isLabelEnabled: false,
+        //   borderWidth: 1,
+        //   fillColor: Colors.transparent,
+        //   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+        //
+        //   onChanged: (value) {
+        //     print(value);
+        //
+        //     if (value.isEmpty) {
+        //       positionProvider.limitPrice = 'null';
+        //     } else {
+        //       positionProvider.limitPrice = value;
+        //     }
+        //   },
+        //   borderColor: Colors.white,
+        //   labelText: "Enter Price",
+        //   hintText: "Enter Price",
+        //   maxLength: 9,
+        //   counterText: "",
+        //
+        //   overrideHintText: true,
+        //
+        //   focusedBorderColor: Colors.white,
+        //   isPasswordField: false,
+        //
+        //   isEnabled: true,
+        //   // showLeadingWidget: true,
+        //
+        //   keyboardType: TextInputType.number,
+        //
+        //   validator: (value) {},
+        // ),
+        (ladderProvider.limitPriceTimeInMinErrorText == "")
+            ? Container()
+            : Text(ladderProvider.limitPriceTimeInMinErrorText,
+            style: TextStyle(color: Colors.red))
+      ],
+    );
+  }
+
   Widget buildLimitAndMarketDropDown(BuildContext context, setStateSB) {
-    return CustomContainer(
-      borderColor: Colors.white,
-      borderWidth: 1,
-      backgroundColor: Colors.transparent,
-      height: 40,
-      child: Padding(
-        padding: const EdgeInsets.only(left: 8, right: 8.0),
-        child: DropdownButtonHideUnderline(
-            child: DropdownButton<String?>(
-          onChanged: (String? value) {
-            // tradeMainState.updateSelectedTickerForSimulation =
-            //     value;
-            ladderProvider.selectedProductType = value!;
+    return IgnorePointer(
+      ignoring: true,
+      child: CustomContainer(
+        borderColor: Colors.white,
+        borderWidth: 1,
+        backgroundColor: Colors.transparent,
+        height: 40,
+        child: Padding(
+          padding: const EdgeInsets.only(left: 8, right: 8.0),
+          child: DropdownButtonHideUnderline(
+              child: DropdownButton<String?>(
+            onChanged: (String? value) {
+              // tradeMainState.updateSelectedTickerForSimulation =
+              //     value;
+              ladderProvider.selectedProductType = value!;
 
-            print(ladderProvider.selectedProductType);
+              print(ladderProvider.selectedProductType);
 
-            if (ladderProvider.selectedProductType == "MARKET") {
-              ladderProvider.limitPrice = 'null';
-            }
+              if (ladderProvider.selectedProductType == "MARKET") {
+                ladderProvider.limitPrice = 'null';
+              }
 
-            if (ladderProvider.selectedProductType == "LIMIT") {
-              ladderProvider.showLimitPriceTextField = true;
-            } else {
-              ladderProvider.showLimitPriceTextField = false;
-            }
-            setStateSB(() {});
-          },
-          dropdownColor: Colors.black,
-          value: ladderProvider.selectedProductType,
-          items: ladderProvider.productType
-              .map((sortType) => DropdownMenuItem<String>(
-                    child: Text(sortType!),
-                    value: sortType,
-                  ))
-              .toList(),
-        )),
+              if (ladderProvider.selectedProductType == "LIMIT") {
+                ladderProvider.showLimitPriceTextField = true;
+              } else {
+                ladderProvider.showLimitPriceTextField = false;
+              }
+              setStateSB(() {});
+            },
+            dropdownColor: Colors.black,
+            value: ladderProvider.selectedProductType,
+                icon: Container(),
+            items: ladderProvider.productType
+                .map((sortType) => DropdownMenuItem<String>(
+                      child: Text(sortType!),
+                      value: sortType,
+                    ))
+                .toList(),
+          )),
+        ),
       ),
     );
   }
@@ -1492,9 +1680,18 @@ class _LadderTabState extends State<LadderTab> {
                             Row(
                               children: [
                                 Text(
-                                  "${stockData.stockName}  ${ladderData.ladName}",
+                                  "${stockData.stockName} ${ladderData.ladName}",
                                   style: TextStyle(
                                     fontSize: 16,
+                                    color: !value.defaultTheme
+                                        ? Colors.white
+                                        : Colors.black,
+                                  ),
+                                ),
+                                Text(
+                                  " (${ladderData.ladExchange})",
+                                  style: TextStyle(
+                                    fontSize: 14,
                                     color: !value.defaultTheme
                                         ? Colors.white
                                         : Colors.black,
@@ -1919,6 +2116,7 @@ class _LadderTabState extends State<LadderTab> {
                               children: [
                                 Text(
                                   "Realized profit/ Total Profit:",
+                                  // "",
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: !value.defaultTheme
@@ -1951,6 +2149,7 @@ class _LadderTabState extends State<LadderTab> {
                     children: [
                       Text(
                         "Number of steps above/below:",
+                        // "",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
@@ -1960,7 +2159,8 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        "${((ladderData.ladCurrentQuantity == 0 ? ladderData.ladInitialBuyQuantity : ladderData.ladCurrentQuantity) / ladderData.ladDefaultBuySellQuantity).toStringAsFixed(2)}/${(stockData.currentPrice / ladderData.ladStepSize).floor()}",
+                        "${((ladderData.ladCurrentQuantity == 0 ? ladderData.ladInitialBuyQuantity : ladderData.ladCurrentQuantity) / ladderData.ladDefaultBuySellQuantity).toStringAsFixed(2)}/${(stockData.currentPrice == 0 || ladderData.ladStepSize == 0)?"NA":(stockData.currentPrice / ladderData.ladStepSize).floor()}",
+                        // "${ladderData.ladCurrentQuantity} ${ladderData.ladInitialBuyQuantity} ${ladderData.ladCurrentQuantity} ${ladderData.ladDefaultBuySellQuantity} ${stockData.currentPrice} ${ladderData.ladStepSize}",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
@@ -2388,6 +2588,9 @@ class _LadderTabState extends State<LadderTab> {
               Expanded(
                 child: ElevatedButton(
                   onPressed: () async {
+                    print("below is status");
+                    print(ladderData.ladStatus);
+                    print(FilterOption.inactive);
                     if (ladderData.noFollowup == false) {
                       if (!modifyBtnClick) {
 
@@ -2797,17 +3000,23 @@ class _LadderTabState extends State<LadderTab> {
       }
 
       double? tempLimitPrice;
+      int? timeInMin;
 
       if (ladderProvider.selectedProductType == "LIMIT") {
+        print("below is limitprice");
+        print(ladderProvider.limitPrice);
         tempLimitPrice = double.parse(ladderProvider.limitPrice);
+        timeInMin = int.parse(ladderProvider.limitPriceTimeInMin);
       } else {
         tempLimitPrice = null;
+        timeInMin = null;
       }
       String? res =
           await LadderRestApiService().deleteLadder(DeleteLadderRequest(
         ladId: ladderData.ladId,
         productType: ladderProvider.selectedProductType,
-        limitPrice: tempLimitPrice,
+        minLimitPrice: tempLimitPrice,
+        timeInMin: timeInMin,
       ));
       Fluttertoast.showToast(msg: res);
       callInitialApi();

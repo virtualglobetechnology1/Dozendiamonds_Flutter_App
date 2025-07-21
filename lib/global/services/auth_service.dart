@@ -3,6 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:flutter/material.dart';
 
+import '../functions/error_message_bottom_sheet.dart';
+import '../widgets/custom_bottom_sheets.dart';
+
 class AuthService {
   final LocalAuthentication _localAuth = LocalAuthentication();
   // final FlutterSecureStorage _secureStorage = FlutterSecureStorage();
@@ -53,18 +56,30 @@ class AuthService {
   }
 
   void _showPopup(BuildContext context, String title, String message) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(title),
-        content: Text(message),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text('OK'),
-          ),
-        ],
-      ),
+
+    CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+        ErrorMessageBottomSheet(
+          status: "400",
+          errorTitle: title,
+          errorDescription: message,
+          request: "",
+        ),
+        context,
+        height: 300
     );
+
+    // showDialog(
+    //   context: context,
+    //   builder: (context) => AlertDialog(
+    //     title: Text(title),
+    //     content: Text(message),
+    //     actions: [
+    //       TextButton(
+    //         onPressed: () => Navigator.of(context).pop(),
+    //         child: Text('OK'),
+    //       ),
+    //     ],
+    //   ),
+    // );
   }
 }

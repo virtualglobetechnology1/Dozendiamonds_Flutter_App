@@ -62,6 +62,7 @@ class AuthProvider with ChangeNotifier {
 
         print("before saving issuper");
         print(data.data!.isSuper);
+        SharedPreferenceManager.saveUserAccessToken(data.data!.token ?? "");
         SharedPreferenceManager.saveIsSuper(data.data!.isSuper ?? false);
 
         return LoginUserResponse().fromJson(apiResponse);

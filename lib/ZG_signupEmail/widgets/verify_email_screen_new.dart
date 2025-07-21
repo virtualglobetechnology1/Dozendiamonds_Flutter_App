@@ -85,14 +85,14 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNew> with CodeAu
 
   Future<void> verifyEmailOtp() async {
     // Navigator.of(context).pop();
-    progressbar(context);
+    // progressbar(context);
     print("before calling");
     try {
       final result = await SignupEmailRestApiService()
           .verifyEmailOtp(VerifyEmailOtpRequest(
         otp: otpController.text,
       ));
-      Navigator.of(context).canPop();
+      // Navigator.of(context).canPop();
       if (result?.status == true) {
         SharedPreferences.getInstance().then((pref) {
           // Navigator.of(context).pop();
@@ -120,7 +120,7 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNew> with CodeAu
     } catch (e) {
       print("inside view catch");
 
-      Navigator.of(context).canPop();
+      // Navigator.of(context).canPop();
       otpController.clear();
       showCustomAlertDialogFromHelper(
           context, "The provided OTP is invalid or has expired.");
@@ -200,8 +200,16 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNew> with CodeAu
                       SizedBox(
                         height: 10,
                       ),
-                
-                      Text(
+
+                      (profileProvider.profileData.emailVerified ?? false)
+                          ?Text(
+                        "Email Already Verified",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w400,
+                          fontFamily: "Britanica",
+                        ),
+                      ) :Text(
                         "We have sent you a 6-digit verification code \nat you email.",
                         style: TextStyle(
                           fontSize: 16,
@@ -213,8 +221,10 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNew> with CodeAu
                       SizedBox(
                         height: 15,
                       ),
-                
-                      IgnorePointer(
+
+                      (profileProvider.profileData.emailVerified ?? false)
+                          ?Container()
+                          :IgnorePointer(
                         ignoring: profileProvider.profileData.emailVerified ?? false,
                           child: buildVerificationCodeSection(context, screenWidth)
                       ),
@@ -279,7 +289,16 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNew> with CodeAu
           height: 20,
         ),
 
-        Text(
+        (profileProvider.profileData.phoneVerified ?? false)
+            ?Text(
+          "Phone Number Already Verified",
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w400,
+            fontFamily: "Britanica",
+          ),
+        )
+            :Text(
           "We have sent you a 6-digit verification code \nat you phone number.",
           style: TextStyle(
             fontSize: 16,
@@ -298,7 +317,9 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNew> with CodeAu
           height: 10,
         ),
 
-        IgnorePointer(
+        (profileProvider.profileData.phoneVerified ?? false)
+            ?Container()
+            :IgnorePointer(
           ignoring: profileProvider.profileData.phoneVerified ?? false,
             child: buildVerificationPhoneCodeSection(context, screenWidth)
         ),
@@ -442,7 +463,7 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNew> with CodeAu
       children: [
         Text(
           // "8888743341",
-          profileProvider.profileData.regMobile ?? "-",
+          profileProvider.profileData.regMobile ?? "Enter Phone Number",
           style: GoogleFonts.poppins(
             fontWeight: FontWeight.w400,
             fontSize: 14,
@@ -754,7 +775,7 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNew> with CodeAu
 
                       },
                       child: Text(
-                        "Log in",
+                        "Login",
                         style: GoogleFonts.poppins(
                           fontSize: 14.5,
                           fontWeight: FontWeight.w600,

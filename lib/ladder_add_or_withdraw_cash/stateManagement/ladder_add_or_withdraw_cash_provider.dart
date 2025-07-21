@@ -165,6 +165,42 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  String _limitPrice = "null";
+
+  String get limitPrice => _limitPrice;
+
+  set limitPrice(String value) {
+    _limitPrice = value;
+    notifyListeners();
+  }
+
+  String _limitPriceTimeInMin = "null";
+
+  String get limitPriceTimeInMin => _limitPriceTimeInMin;
+
+  set limitPriceTimeInMin(String value) {
+    _limitPriceTimeInMin = value;
+    notifyListeners();
+  }
+
+  String _limitPriceErrorText = "";
+
+  String get limitPriceErrorText => _limitPriceErrorText;
+
+  set limitPriceErrorText(String value) {
+    _limitPriceErrorText = value;
+    notifyListeners();
+  }
+
+  String _limitPriceTimeInMinErrorText = "";
+
+  String get limitPriceTimeInMinErrorText => _limitPriceTimeInMinErrorText;
+
+  set limitPriceTimeInMinErrorText(String value) {
+    _limitPriceTimeInMinErrorText = value;
+    notifyListeners();
+  }
+
   Future<void> resetValues(BuildContext context) async {
     availableCashInAccount = 1000000;
     target = 0.0;
@@ -337,8 +373,25 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
 
     double extra_cash_generated_per_trade = d * step_size / 2;
 
+    double reteOfSale = currentStockOwn / (target - current_price);
+    double initialButPrice = target - (initialBuyQuantity / reteOfSale);
+
+    print("below is initialButPrice");
+    print(initialButPrice);
+    double averagePurchasePrice = (initialButPrice - ( (currentStockOwn + X) - initialBuyQuantity ) * step_size / d)/ 2;
+
+    print("below is averagePurchasePrice");
+    print(averagePurchasePrice);
+
     double new_cash_needed =
         calculated_number_of_steps_below * current_price / 2 * d;
+        // calculated_number_of_steps_below * averagePurchasePrice * d;
+
+    print("below is new_cash_needed");
+    print(new_cash_needed);
+
+    print("below is step_size");
+    print(step_size);
 
     double cash_to_be_returned =
         Ca - (current_price * X + (new_cash_needed - old_cash_needed));
@@ -450,6 +503,13 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
 
   Future<void> addCashToLadder() async {
     try {
+
+      double? tempLimitPrice = null;
+      int? timeInMin = null;
+
+      tempLimitPrice = double.parse(limitPrice);
+      timeInMin = int.parse(limitPriceTimeInMin);
+
       AddCashRequest addCashRequest;
       if (initialBuyExecuted) {
         addCashRequest = AddCashRequest(
@@ -459,7 +519,10 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
             newCashNeeded: newCashNeeded,
             newStepSize: newStepSize,
             newOrderSize: newOrderSize,
-            time: 5);
+            time: 5,
+          minLimitPrice: tempLimitPrice,
+          timeInMin: timeInMin,
+        );
       } else {
         addCashRequest = AddCashRequest(
             ladId: ladId,
@@ -468,7 +531,10 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
             newCashNeeded: newCashNeeded,
             newStepSize: newStepSize,
             newOrderSize: newOrderSize,
-            time: 5);
+            time: 5,
+          minLimitPrice: tempLimitPrice,
+          timeInMin: timeInMin,
+        );
       }
       await LadderAddOrWithdrawCashService()
           .addCashToLadderService(addCashRequest);
@@ -480,6 +546,13 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
 
   Future<void> withdrawCashToLadder() async {
     try {
+
+      double? tempLimitPrice = null;
+      int? timeInMin = null;
+
+      tempLimitPrice = double.parse(limitPrice);
+      timeInMin = int.parse(limitPriceTimeInMin);
+
       WithdrawCashRequest withdrawCashRequest;
       if (initialBuyExecuted) {
         withdrawCashRequest = WithdrawCashRequest(
@@ -489,7 +562,10 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
             newCashNeeded: newCashNeeded,
             newStepSize: newStepSize,
             newOrderSize: newOrderSize,
-            time: 5);
+            time: 5,
+          minLimitPrice: tempLimitPrice,
+          timeInMin: timeInMin,
+        );
       } else {
         withdrawCashRequest = WithdrawCashRequest(
             ladId: ladId,
@@ -499,7 +575,10 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
             newCashNeeded: newCashNeeded,
             newStepSize: newStepSize,
             newOrderSize: newOrderSize,
-            time: 5);
+            time: 5,
+          minLimitPrice: tempLimitPrice,
+          timeInMin: timeInMin,
+        );
       }
       await LadderAddOrWithdrawCashService()
           .withdrawCashToLadderService(withdrawCashRequest);

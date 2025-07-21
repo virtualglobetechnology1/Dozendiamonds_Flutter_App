@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -559,6 +560,7 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
                   children: [
                     InkWell(
                       onTap: () {
+
                         double screenWidth = screenWidthRecognizer(context);
                         CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
                             buildAddCashBottomSheet(context, screenWidth),

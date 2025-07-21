@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +21,7 @@ class PositionProvider extends ChangeNotifier {
     "LIMIT",
   ];
 
-  String _selectedProductType = "MARKET";
+  String _selectedProductType = "LIMIT";
 
   String get selectedProductType => _selectedProductType;
 
@@ -37,6 +39,15 @@ class PositionProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  String _limitPriceTimeInMin = "null";
+
+  String get limitPriceTimeInMin => _limitPriceTimeInMin;
+
+  set limitPriceTimeInMin(String value) {
+    _limitPriceTimeInMin = value;
+    notifyListeners();
+  }
+
   String _limitPriceErrorText = "";
 
   String get limitPriceErrorText => _limitPriceErrorText;
@@ -46,7 +57,16 @@ class PositionProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool _showLimitPriceTextField = false;
+  String _limitPriceTimeInMinErrorText = "";
+
+  String get limitPriceTimeInMinErrorText => _limitPriceTimeInMinErrorText;
+
+  set limitPriceTimeInMinErrorText(String value) {
+    _limitPriceTimeInMinErrorText = value;
+    notifyListeners();
+  }
+
+  bool _showLimitPriceTextField = true;
 
   bool get showLimitPriceTextField => _showLimitPriceTextField;
 
@@ -71,6 +91,8 @@ class PositionProvider extends ChangeNotifier {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
+      print('inside error of fetch position');
+      print(e);
       throw e;
     }
   }

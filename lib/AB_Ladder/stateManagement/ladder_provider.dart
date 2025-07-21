@@ -47,7 +47,7 @@ class LadderProvider extends ChangeNotifier {
     "LIMIT",
   ];
 
-  String _selectedProductType = "MARKET";
+  String _selectedProductType = "LIMIT";
 
   String get selectedProductType => _selectedProductType;
 
@@ -65,6 +65,15 @@ class LadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  String _limitPriceTimeInMin = "null";
+
+  String get limitPriceTimeInMin => _limitPriceTimeInMin;
+
+  set limitPriceTimeInMin(String value) {
+    _limitPriceTimeInMin = value;
+    notifyListeners();
+  }
+
   String _limitPriceErrorText = "";
 
   String get limitPriceErrorText => _limitPriceErrorText;
@@ -74,7 +83,16 @@ class LadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool _showLimitPriceTextField = false;
+  String _limitPriceTimeInMinErrorText = "";
+
+  String get limitPriceTimeInMinErrorText => _limitPriceTimeInMinErrorText;
+
+  set limitPriceTimeInMinErrorText(String value) {
+    _limitPriceTimeInMinErrorText = value;
+    notifyListeners();
+  }
+
+  bool _showLimitPriceTextField = true;
 
   bool get showLimitPriceTextField => _showLimitPriceTextField;
 

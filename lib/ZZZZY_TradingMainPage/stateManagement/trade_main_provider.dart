@@ -231,6 +231,10 @@ class TradeMainProvider extends ChangeNotifier {
         print(i);
         print(value.data);
 
+        if(value.data?.length == 0) {
+          return true;
+        }
+
         _firstLadderInitialBuyPrice =
             value.data![i == -1 ? 0 : i].ladInitialBuyPrice ?? 0.0;
         _ladCurrentPrice = value.data![i == -1 ? 0 : i].ladCurrentPrice ?? 0.0;
@@ -337,7 +341,7 @@ class TradeMainProvider extends ChangeNotifier {
           tradingOptions = TradingOptions.simulationTradingWithSimulatedPrices;
         } else if ((res.data!.currentTradingStatus ?? "").toUpperCase() ==
             "REALTIME-PAPER") {
-          // "PRACTICEMARKET") {
+          // "PRACTICE MARKET") {
           tradingOptions = TradingOptions.simulationTradingWithRealValues;
         } else {
           tradingOptions = TradingOptions.tradingWithRealCash;

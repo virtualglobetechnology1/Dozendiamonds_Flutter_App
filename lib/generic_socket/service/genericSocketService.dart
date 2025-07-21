@@ -6,11 +6,14 @@ import 'package:android_id/android_id.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dozen_diamond/generic_socket/models/genericSocketModel.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 
 import '../../global/constants/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
+
+import '../../global/functions/utils.dart';
 
 class GenericRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -61,54 +64,78 @@ class GenericRestApiService {
     }
   }
 
-  Future<bool> genericSocketRestService(String deviceId) async {
-    try {
-      var userId = await _getUserID;
-      var url =
-          Uri.parse("$domainWs/generic?userId=$userId&deviceId=$deviceId");
-
-      print("here is the domain $url");
-
-      _channel = WebSocketChannel.connect(url);
-      print("here is the channel $_channel");
-
-      final completer = Completer<bool>();
-
-      _channel!.stream.listen(
-        (event) {
-          final decodedJson = jsonDecode(event) as Map<String, dynamic>;
-          print("here is the event $event");
-
-          GenericSocketResponse genericSocketResponse =
-              GenericSocketResponse().fromJson(decodedJson);
-
-          print(
-              "here is the response from generic socket ${genericSocketResponse.isBlocked} and ${genericSocketResponse.toJson()}");
-
-          // Complete the future when we get a response
-          if (!completer.isCompleted) {
-            completer.complete(genericSocketResponse.isBlocked ?? false);
-          }
-        },
-        onError: (error) {
-          print("WebSocket error: $error");
-          if (!completer.isCompleted) {
-            completer.complete(false);
-          }
-        },
-        onDone: () {
-          print("WebSocket connection closed.");
-          if (!completer.isCompleted) {
-            completer.complete(false);
-          }
-        },
-      );
-
-      // Wait for the WebSocket response
-      return completer.future;
-    } catch (e) {
-      print("Error in genericSocketRestService: $e");
-      return false;
-    }
-  }
+  // Future<bool> genericSocketRestService(String deviceId, BuildContext context) async {
+  //   try {
+  //     var userId = await _getUserID;
+  //     var url =
+  //         Uri.parse("$domainWs/generic?userId=$userId&deviceId=$deviceId");
+  //
+  //     print("here is the domain $url");
+  //
+  //     _channel = WebSocketChannel.connect(url);
+  //     print("here is the channel $_channel");
+  //
+  //     final completer = Completer<bool>();
+  //
+  //     bool isPopupOpen = false;
+  //
+  //     _channel!.stream.listen(
+  //       (event) {
+  //         final decodedJson = jsonDecode(event) as Map<String, dynamic>;
+  //         print("here is the event $event");
+  //
+  //         GenericSocketResponse genericSocketResponse =
+  //             GenericSocketResponse().fromJson(decodedJson);
+  //
+  //         print(
+  //             "here is the response from generic socket ${genericSocketResponse.isBlocked} and ${genericSocketResponse.toJson()}");
+  //
+  //         // Complete the future when we get a response
+  //         if (!completer.isCompleted) {
+  //           completer.complete(genericSocketResponse.isBlocked ?? false);
+  //         }
+  //
+  //         if(genericSocketResponse.type == "CLOSE_POSITION"
+  //         || genericSocketResponse.type == "DELETE_LADDER"
+  //             || genericSocketResponse.type == "ADD_CASH"
+  //             || genericSocketResponse.type == "WITHDRAW_CASH"
+  //             || genericSocketResponse.type == "UPDATE_TARGET_PRICE") {
+  //
+  //           if(isPopupOpen == false) {
+  //             isPopupOpen = true;
+  //             Utility().minLimitPriceAndTimeInMinDialog(
+  //                 context,
+  //                 genericSocketResponse.type.toString(),
+  //                 genericSocketResponse.orderId.toString(),
+  //                 genericSocketResponse.orderMessage.toString()
+  //             );
+  //           }
+  //
+  //
+  //         }
+  //       },
+  //       onError: (error) {
+  //         print("WebSocket error: $error");
+  //         if (!completer.isCompleted) {
+  //           completer.complete(false);
+  //
+  //         }
+  //         // genericSocketRestService(deviceId, context);
+  //       },
+  //       onDone: () {
+  //         print("WebSocket connection closed.");
+  //         if (!completer.isCompleted) {
+  //           completer.complete(false);
+  //         }
+  //         genericSocketRestService(deviceId, context);
+  //       },
+  //     );
+  //
+  //     // Wait for the WebSocket response
+  //     return completer.future;
+  //   } catch (e) {
+  //     print("Error in genericSocketRestService: $e");
+  //     return false;
+  //   }
+  // }
 }

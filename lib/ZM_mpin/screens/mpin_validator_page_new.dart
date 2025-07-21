@@ -116,7 +116,7 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
 
   Future<void> _submitUserMpin() async {
     if (textEditingController.text.length < 6) return;
-    progressbar(context);
+    // progressbar(context);
     final pref = await SharedPreferences.getInstance();
     MpinRestApiService()
         .getValidateMpin(
@@ -126,7 +126,7 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
       ),
     )
         .then((value) {
-      hideBar(context);
+      // hideBar(context);
       // Navigator.of(context).pop();
       if (value!.status!) {
         Navigator.pushReplacement(
@@ -137,7 +137,7 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
     }).catchError((err) {
       textEditingController.clear();
       // Navigator.pop(context);
-      hideBar(context);
+      // hideBar(context);
       if (err is HttpApiException) {
         if (err.errorTitle == "User not found") {
           Fluttertoast.showToast(msg: err.errorTitle);
@@ -208,7 +208,7 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
                   ),
 
                   Text(
-                    "Enter your MPIN to log in.",
+                    "Enter your MPIN to login.",
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w400,
@@ -280,6 +280,9 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
 
   Widget buildBiometricSection(BuildContext context, screenWidget) {
     return InkWell(
+      highlightColor: Colors.transparent,
+      splashColor: Colors.transparent,
+
       onTap: () async {
 
         bool authenticated = await _authService.authenticateWithBiometrics(context);
@@ -306,7 +309,7 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
           ),
 
           Text(
-            "Log in with Biometric",
+            "Login with Biometric",
             style: GoogleFonts.poppins(
               fontSize: 14.5,
               fontWeight: FontWeight.w500,

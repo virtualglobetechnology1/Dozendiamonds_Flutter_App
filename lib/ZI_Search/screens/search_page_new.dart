@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:dozen_diamond/global/widgets/selected_stock_warning_dialog.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -183,6 +186,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
 
     return SafeArea(
+      bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
       child: Center(
         child: Stack(
           children: [

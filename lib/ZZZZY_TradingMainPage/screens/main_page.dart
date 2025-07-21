@@ -872,8 +872,11 @@ class _MainPageState extends State<MainPage>
                   Row(
                     children: [
                       Container(
-                          width: screenWidthRecognizer(context) * 0.13,
-                          child: Text("Multiplier")),
+                          width: screenWidthRecognizer(context) * 0.14,
+                          child: Text(
+                              "Multiplier",
+                            overflow: TextOverflow.ellipsis,
+                          )),
                       SizedBox(
                         height: 27,
                         width: 27,

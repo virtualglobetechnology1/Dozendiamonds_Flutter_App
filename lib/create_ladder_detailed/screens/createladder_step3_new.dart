@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
@@ -8,6 +10,7 @@ import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -94,6 +97,7 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
       }),
       canPop: false,
       child: SafeArea(
+        bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
         child: Stack(
           children: [
             Center(
@@ -200,68 +204,78 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
             ],
           ),
 
-          Row(
-            children: [
+          InkWell(
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            onTap: () {
+              setState(() {
+                showInitialBuyCashFormula = !showInitialBuyCashFormula;
+                showBuyQtyFormula = !showBuyQtyFormula;
+              });
+            },
+            child: Row(
+              children: [
 
-              (showInitialBuyCashFormula)?CustomContainer(
-                onTap: () {
-                  setState(() {
-                    showInitialBuyCashFormula = !showInitialBuyCashFormula;
-                    showBuyQtyFormula = !showBuyQtyFormula;
-                  });
-                },
-                borderRadius: 50,
-                borderColor: Color(0xff1a94f2),
-                padding: 0,
-                paddingEdge: EdgeInsets.zero,
-                margin: EdgeInsets.zero,
-                backgroundColor: Colors.transparent,
-                borderWidth: 1,
-                child: Padding(
-                  padding: const EdgeInsets.all(3.0),
-                  child: Icon(
-                    Icons.circle,
-                    size: 8,
-                    color: Color(0xff1a94f2),
+                (showInitialBuyCashFormula)?CustomContainer(
+                  onTap: () {
+                    setState(() {
+                      showInitialBuyCashFormula = !showInitialBuyCashFormula;
+                      showBuyQtyFormula = !showBuyQtyFormula;
+                    });
+                  },
+                  borderRadius: 50,
+                  borderColor: Color(0xff1a94f2),
+                  padding: 0,
+                  paddingEdge: EdgeInsets.zero,
+                  margin: EdgeInsets.zero,
+                  backgroundColor: Colors.transparent,
+                  borderWidth: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.all(3.0),
+                    child: Icon(
+                      Icons.circle,
+                      size: 8,
+                      color: Color(0xff1a94f2),
+                    ),
+                  ),
+                ):CustomContainer(
+                  onTap: () {
+                    setState(() {
+                      showInitialBuyCashFormula = !showInitialBuyCashFormula;
+                      showBuyQtyFormula = !showBuyQtyFormula;
+                    });
+                  },
+                  borderRadius: 50,
+                  borderColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0), // Color(0xff1a94f2),
+                  padding: 0,
+                  paddingEdge: EdgeInsets.zero,
+                  margin: EdgeInsets.zero,
+                  backgroundColor: Colors.transparent,
+                  borderWidth: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.all(3.0),
+                    child: Icon(
+                      Icons.circle,
+                      size: 8,
+                      color: Colors.transparent, // Color(0xff1a94f2),
+                    ),
                   ),
                 ),
-              ):CustomContainer(
-                onTap: () {
-                  setState(() {
-                    showInitialBuyCashFormula = !showInitialBuyCashFormula;
-                    showBuyQtyFormula = !showBuyQtyFormula;
-                  });
-                },
-                borderRadius: 50,
-                borderColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0), // Color(0xff1a94f2),
-                padding: 0,
-                paddingEdge: EdgeInsets.zero,
-                margin: EdgeInsets.zero,
-                backgroundColor: Colors.transparent,
-                borderWidth: 1,
-                child: Padding(
-                  padding: const EdgeInsets.all(3.0),
-                  child: Icon(
-                    Icons.circle,
-                    size: 8,
-                    color: Colors.transparent, // Color(0xff1a94f2),
+
+                SizedBox(
+                  width: 5,
+                ),
+
+                Text(
+                  TranslationKeys.viewFormulas,
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w300,
+                    fontSize: 14,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
-                ),
-              ),
-
-              SizedBox(
-                width: 5,
-              ),
-
-              Text(
-                TranslationKeys.viewFormulas,
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w300,
-                  fontSize: 14,
-                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                ),
-              )
-            ],
+                )
+              ],
+            ),
           )
         ],
       ),

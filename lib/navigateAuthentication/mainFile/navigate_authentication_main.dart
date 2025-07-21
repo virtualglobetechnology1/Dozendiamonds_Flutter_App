@@ -29,7 +29,7 @@ class _NavigateAuthenticationMainState extends State<NavigateAuthenticationMain>
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         navigatorKey: navigatorKey,
-
+        title: 'Dozen Diamonds Kosh',
         theme: ThemeData(
           scaffoldBackgroundColor: const Color(0xFF15181F),
           textTheme: const TextTheme(

@@ -3,24 +3,52 @@
 
     <queries>
         <provider android:authorities="com.facebook.katana.provider.PlatformProvider" />
+
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="sms" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="tel" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="mailto" />
+        </intent>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
+
     </queries>
 
     <uses-permission android:name="android.permission.INTERNET"/>
 
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
     <application
-        android:networkSecurityConfig="@xml/network_security_config"
-        android:label="Kosh"
+        android:label="Dozen Diamonds Kosh"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/launcher_icon"
         android:allowBackup="true"
-        android:enableOnBackInvokedCallback="true">
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:enableOnBackInvokedCallback="true"
+        android:usesCleartextTraffic="true">
 
         <!-- Facebook SDK configuration -->
         <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@string/facebook_app_id"/>
         <meta-data android:name="com.facebook.sdk.ClientToken" android:value="@string/facebook_client_token"/>
-        <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="http://1044513120066-ilfrajov5ie6iipjgt3apco53j67flq7.apps.googleusercontent.com/"/>
+<!--        <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="http://1044513120066-ilfrajov5ie6iipjgt3apco53j67flq7.apps.googleusercontent.com/"/>-->
+<!--        <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="http://486769585980-pj9lp06mgjos8p881s7eh08k4ngp233l.apps.googleusercontent.com/"/>-->
+        <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="http://486769585980-31u32d5bjk1o0n4104ao25dpfi6qus8o.apps.googleusercontent.com/"/>
+<!--        <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="http://486769585980-snk3mckvbc5c9tus8ajs1fj613cflgp5.apps.googleusercontent.com/"/>-->
 
         <activity
             android:name=".MainActivity"
@@ -41,6 +69,7 @@
             <meta-data
                 android:name="com.google.firebase.messaging.default_notification_icon"
                 android:resource="@drawable/ic_launcher_foreground" />
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
