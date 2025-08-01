@@ -96,8 +96,8 @@ class _NavigateAuthenticationScreenState
       (true)?Padding(
         padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
         child: Scaffold(
-        body: pages[navigateAuthenticationProvider.selectedIndex],
-            ),
+          body: pages[navigateAuthenticationProvider.selectedIndex],
+        ),
       ):NoInternetScreen();
   }
 }

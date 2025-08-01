@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SharedPreferenceManager {
   static const String USER_ACCESS_TOKEN = "USER_ACCESS_TOKEN";
 
-  static const String LADDER_CREATION_TYPE = "ACCESS_TOKEN";
+  static const String LADDER_CREATION_TYPE = "LADDER_CREATION_TYPE";
   static const String FIRST_TIME_IN_APP = "FIRST_TIME_IN_APP";
 
   static const String FIRST_TIME_ON_LADDER_PAGE = "FIRST_TIME_ON_LADDER_PAGE";

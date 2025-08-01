@@ -28,6 +28,7 @@ class WebSocketServiceProvider with ChangeNotifier {
 
   // IOWebSocketChannel? _channel;
   WebSocketChannel? _channel;
+  WebSocketChannel? _channel2;
   String _status = "Disconnected";
 
   String get status => _status;
@@ -71,6 +72,8 @@ class WebSocketServiceProvider with ChangeNotifier {
   }
 
   Timer? _timer;
+  Timer? _timer1;
+  Timer? _timer2;
   bool _isActive = false;
 
   bool get isActive => _isActive;
@@ -205,6 +208,18 @@ class WebSocketServiceProvider with ChangeNotifier {
       print("after cllingss ${_channel}");
       _status = "Connected";
 
+      _timer1?.cancel(); // clear previous timer if reconnecting
+      _timer1 = Timer.periodic(Duration(seconds: 25), (timer) {
+        if (_channel != null) {
+          try {
+            _channel!.sink.add(jsonEncode({"type": "ping"}));
+            print("Sent ping to keep connection alive");
+          } catch (e) {
+            print("Error sending ping: $e");
+          }
+        }
+      });
+
       print("connected to the url ${url}");
       _channel!.stream.listen((event) {
         print("inside connect socket event $event");
@@ -296,11 +311,23 @@ class WebSocketServiceProvider with ChangeNotifier {
       var url = Uri.parse("$domainWs/generic?userId=$userId&deviceId=$deviceId");
       print("here is the url at the url $url");
       // _channel = IOWebSocketChannel.connect(url);
-      _channel = WebSocketChannel.connect(
+      _channel2 = WebSocketChannel.connect(
         url,
       );
+
+    _timer2?.cancel(); // clear previous timer if reconnecting
+    _timer2 = Timer.periodic(Duration(seconds: 25), (timer) {
+      if (_channel2 != null) {
+        try {
+          _channel2!.sink.add(jsonEncode({"type": "ping"}));
+          print("Sent ping to keep connection alive");
+        } catch (e) {
+          print("Error sending ping: $e");
+        }
+      }
+    });
       // _channel = WebSocketChannel.connect(url);
-      _channel!.stream.listen((event) {
+      _channel2!.stream.listen((event) {
         final decodedJson = jsonDecode(event) as Map<String, dynamic>;
         print("here is the event $event");
         GenericSocketResponse genericSocketResponse =

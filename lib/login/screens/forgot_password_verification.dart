@@ -403,8 +403,7 @@ class _ForgotPasswordVerificationScreenState
                   ),
                   InkWell(
                     onTap: () {
-                      navigateAuthenticationProvider.previousIndex =
-                          navigateAuthenticationProvider.selectedIndex;
+                      navigateAuthenticationProvider.previousIndex = navigateAuthenticationProvider.selectedIndex;
                       navigateAuthenticationProvider.selectedIndex = 0;
                     },
                     child: Text(
