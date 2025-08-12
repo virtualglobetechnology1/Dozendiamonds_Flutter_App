@@ -2687,10 +2687,11 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   SizedBox(width: 5),
                   Text(
-                    (_tradeMainProvider?.tradingOptions ==
-                            TradingOptions.simulationTradingWithSimulatedPrices)
+                    (_tradeMainProvider?.tradingOptions == TradingOptions.simulationTradingWithSimulatedPrices)
                         ? "${amountToInrFormat(context, stockLadderData.currentPrice)}"
-                        : "${amountToInrFormat(context, double.parse((webSocketServiceProvider.lastTradedPriceResponseMap[stockLadderData.ladders[0].ladTickerId] ?? stockLadderData.currentPrice).toString()))}",
+                        : (webSocketServiceProvider.lastTradedPriceResponseMap[stockLadderData.ladders[0].ladTickerId] == null || (double.tryParse(webSocketServiceProvider.lastTradedPriceResponseMap[stockLadderData.ladders[0].ladTickerId]) ?? 0) <= 0)
+                        ?"${amountToInrFormat(context, stockLadderData.currentPrice)}"
+                        :"${amountToInrFormat(context, double.parse((webSocketServiceProvider.lastTradedPriceResponseMap[stockLadderData.ladders[0].ladTickerId] ?? stockLadderData.currentPrice).toString()))}",
                     // "${amountToInrFormat(context, stockLadderData.currentPrice)}",
                     style: TextStyle(
                         fontSize: 16,
