@@ -236,7 +236,7 @@ Widget switchTarding() {
                               ),
                               Switch(
                                 value: value.tradingOptions ==
-                                        TradingOptions.paperCash
+                                        TradingOptions.tradingWithRealCash
                                     ? true
                                     : false,
                                 onChanged: (value1) => {

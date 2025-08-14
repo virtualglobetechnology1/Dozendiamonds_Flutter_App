@@ -15,10 +15,14 @@ class WebinarOtpProvider extends ChangeNotifier {
 
     print("inside verifyWebinarOtp");
 
+
     try {
+
+      final userId = await WebinarOtpRestApiService().getUserID();
 
       Map<String, dynamic> request = {
         "otp": webinarOtpTextEditingController.text,
+        "userId": userId
       };
 
       WebinarOtpDataResponse? res =

@@ -43,7 +43,7 @@ class DepositoriesVerificationRestApiService {
 
       // var url = Uri.parse("$baseUrl_v2$userId/settings/fetchCSDL-NSDL-authenication");
       // var url = Uri.parse("${baseUrl_v2}settings/fetchCSDL-NSDL-authenication");
-      var url = Uri.parse("${baseUrl_v2}settings/fetchCDSL-NSDL-authenication");
+      var url = Uri.parse("${baseUrl_v2}settings/fetchCDSL-NSDL-authentication");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         // ApiConstant.authorizationHeaderKeyName: accessToken,
@@ -95,7 +95,7 @@ class DepositoriesVerificationRestApiService {
       final userId = await getUserID();
       // var url = Uri.parse("$baseUrl_v2$userId/settings/CSDL-NSDL-authenication");
       // var url = Uri.parse("${baseUrl_v2}settings/CSDL-NSDL-authenication");
-      var url = Uri.parse("${baseUrl_v2}settings/CDSL-NSDL-authenication");
+      var url = Uri.parse("${baseUrl_v2}settings/CDSL-NSDL-authentication");
       // var url = Uri.parse("$tempbaseUrl_v2$userId/smcTradeCustomerAccessToken");
       var payload = json.encode(requestBody);
       var response = await http.post(url, body: payload, headers: {
