@@ -129,15 +129,16 @@ void main() async {
   TeXRenderingServer.start();
 
   // Initialize Analytics instance
-  FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+  // FirebaseAnalytics analytics = FirebaseAnalytics.instance;
 
   // Handle Flutter framework errors
-  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+  // FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
 
   // Handle errors from Dart Zones
-  runZonedGuarded(() {
+  // runZonedGuarded(() {
     runApp(MyApp());
-  }, FirebaseCrashlytics.instance.recordError);
+  // } );
+  // FirebaseCrashlytics.instance.recordError);
 
   // runApp(const MyApp());
 }

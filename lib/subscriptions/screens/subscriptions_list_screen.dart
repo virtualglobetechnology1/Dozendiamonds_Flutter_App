@@ -83,8 +83,8 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
 
     var options = {
       // 'key': 'rzp_test_q7aB5O2oetukBz',
-      'key': 'rzp_test_7xgb6XiL2s3DFC',
-      // 'key': 'rzp_live_obtwaSdefyy35Y', // Replace with your Razorpay live key
+      // 'key': 'rzp_test_7xgb6XiL2s3DFC',
+      'key': 'rzp_live_obtwaSdefyy35Y', // Replace with your Razorpay live key
       'amount':
           subscriptionProvider.generateOrderData.amount, // Amount in paise
       'currency': subscriptionProvider.generateOrderData.currency,
@@ -105,7 +105,7 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
     try {
       if (kIsWeb) {
         subscriptionProvider.isSubscriptionButtonLoading = false;
-        // openRazorpayCheckoutWeb(options);
+        openRazorpayCheckoutWeb(options);
 
         // js.context.callMethod('openRazorpayCheckout', [jsonEncode(options)]);
       } else {
