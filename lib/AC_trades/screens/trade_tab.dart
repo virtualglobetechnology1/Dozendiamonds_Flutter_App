@@ -717,16 +717,68 @@ class _TradesTabState extends State<TradesTab> {
                     style: TextStyle(fontSize: 18),
                   ),
                 )
-              : ListView.builder(
-                  itemBuilder: (context, index) {
-                    return tradesUi(
-                      tradeData: state.trades!.data![index],
-                      i: index + 1,
-                      tradeState: state,
-                    );
-                  },
-                  itemCount: state.trades!.data!.length,
-                );
+              : ListView(
+                children: [
+
+                  Row(
+                    children: [
+
+                      SizedBox(
+                        height: 34,
+                        width: 24,
+                        child: Checkbox(
+                          value: (_tradesProvider!.selectedTradeFilter == "RECENT")?true:false,
+                          onChanged: (bool? checked) {
+                            setState(() {
+
+                              if(checked == true) {
+                                _tradesProvider!.selectedTradeFilter = "RECENT";
+                              } else {
+                                _tradesProvider!.selectedTradeFilter = "ALL";
+                              }
+
+                            });
+                            _tradesProvider!.fetchTrades(_currencyConstantsProvider!);
+
+                          },
+                          side: BorderSide(
+                              color: Colors.white
+                          ),
+                          checkColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                          fillColor:
+                          WidgetStateColor.resolveWith((states) {
+                            return states.contains(WidgetState.selected)
+                                ? Colors.white // Selected color
+                                : Colors
+                                .black; // Transparent when unselected
+                          }),
+                        ),
+                      ),
+                      SizedBox(width: 5),
+                      Text(
+                        "Show recent trades only",
+                        style: TextStyle(
+                            fontSize: 18,
+                            color: Colors.white
+                          // color: Color(0xFF0099CC)
+                        ),
+                      )
+                    ],
+                  ),
+
+                  ListView.builder(
+                    shrinkWrap: true,
+                      itemBuilder: (context, index) {
+                        return tradesUi(
+                          tradeData: state.trades!.data![index],
+                          i: index + 1,
+                          tradeState: state,
+                        );
+                      },
+                      itemCount: state.trades!.data!.length,
+                    ),
+                ],
+              );
     });
   }
 

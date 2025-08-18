@@ -34,14 +34,16 @@ class TradesRestApiService {
   Future<int> get _getUserID => authentication.getUserID();
 
   Future<GetAllUnsettledTradeListResponse?> getAllUnsettledTradeList(
-      CurrencyConstants currencyConstantsProvider) async {
+      CurrencyConstants currencyConstantsProvider, Map<String, dynamic> request) async {
     try {
       // var accessToken = await _generateToken;
       String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 // {{baseurl}}/api/v1/user/{{id}}/unsettled-trades/fetch-all
       final userId = await _getUserID;
+      var payload = json.encode(request);
       var url = Uri.parse("$baseUrl_v2$userId/unsettled-trades/fetch-all");
-      var response = await http.get(url, headers: {
+      // var response = await http.get(url, headers: {
+      var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
         // ApiConstant.authorizationHeaderKeyName: accessToken,
         ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
