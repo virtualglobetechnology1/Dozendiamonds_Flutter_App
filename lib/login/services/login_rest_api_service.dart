@@ -206,6 +206,8 @@ class LoginRestApiService {
       // final GoogleSignInAccount? account = await _googleSignIn.signIn(
       //
       // );
+      print("below is null");
+      print(account);
       return account;
     } catch (error) {
       print("Google sign in error: $error");

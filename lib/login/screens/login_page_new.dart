@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dozen_diamond/ZG_signupEmail/services/signup_email_rest_api_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -417,8 +419,9 @@ class _LoginPageNewState extends State<LoginPageNew> {
                         SizedBox(
                           height: 18,
                         ),
-                
-                        (kIsWeb == false)?buildFacebookAndGoogle(context):Container(),
+
+                        buildFacebookAndGoogleAndApple(context),
+                        // (kIsWeb == false)?buildFacebookAndGoogleAndApple(context):Container(),
                       ],
                     ),
                   ),
@@ -627,7 +630,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
     );
   }
 
-  Widget buildFacebookAndGoogle(BuildContext context) {
+  Widget buildFacebookAndGoogleAndApple(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -668,6 +671,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
             //   width: 16,
             // ),
 
+            // (kIsWeb)?GoogleSigninWeb(context: context, forgotMpin: widget.forgotMpin,) :
             CustomContainer(
               onTap: () async {
                 await LoginRestApiService().signOutGoogle();
@@ -809,7 +813,159 @@ class _LoginPageNewState extends State<LoginPageNew> {
                   height: 22,
                 ),
               ),
-            )
+            ),
+
+            (Platform.isIOS)?Padding(
+              padding: const EdgeInsets.only(left: 16.0),
+              child: CustomContainer(
+                onTap: () async {
+
+                  // authProvider.loginWithApple();
+                  await authProvider.loginWithApple(false)
+                      .then((res) {
+                    ApiStateProvider().resetApiRetry();
+                    SharedPreferences.getInstance().then((pref) {
+                      if(res!.data!.emailVerified == false || res.data!.phoneVerified == false) {
+
+                        pref.setString("reg_user", res.data?.regUsername ?? "");
+                        pref.setString("reg_user_email", res.data?.regEmail ?? "");
+                        pref.setString(
+                            "reg_account_status", res.data?.regAccountStatus ?? "");
+                        pref.setInt("reg_id", res.data!.regId!);
+
+                        if(res.data!.phoneVerified == false) {
+
+                          profileProvider.getProfileData();
+                          profileProvider.sendVerifyPhoneNumberOtp(context);
+                        }
+
+                        if(res.data!.emailVerified == false) {
+
+                          verifyEmailShootOtp();
+
+                        }
+
+
+
+                        navigateAuthenticationProvider.selectedEmail =
+                            textEditingController.text;
+
+                        navigateAuthenticationProvider.previousIndex =
+                            navigateAuthenticationProvider.selectedIndex;
+                        navigateAuthenticationProvider.selectedIndex = 7;
+
+                      } else if (widget.forgotMpin || !res!.data!.regMpinExist!) {
+                        print("in if");
+                        navigateAuthenticationProvider.previousIndex =
+                            navigateAuthenticationProvider.selectedIndex;
+                        navigateAuthenticationProvider.regId = res!.data!.regId!;
+                        navigateAuthenticationProvider.selectedIndex = 6;
+                        // Navigator.pushReplacement(
+                        //   context,
+                        //   MaterialPageRoute(
+                        //     builder: (context) => MpinGenerationPage(
+                        //       regId: res!.data!.regId!,
+                        //     ),
+                        //   ),
+                        // );
+                      } else if (res.data?.regAccountStatus == "BLOCKED") {
+                        showDialog(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return AlertDialog(
+                              title: Text("Account Blocked"),
+                              content: Text(
+                                  "Your account is blocked. Please login with another account."),
+                              actions: [
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.of(context).pop(); // Close the dialog
+                                  },
+                                  child: Text("OK"),
+                                ),
+                              ],
+                            );
+                          },
+                        );
+                      } else {
+                        print("in else");
+                        print(res.data?.regEmail);
+                        pref.setString("reg_user", res.data?.regUsername ?? "");
+                        pref.setString("reg_user_email", res.data?.regEmail ?? "");
+                        pref.setString(
+                            "reg_account_status", res.data?.regAccountStatus ?? "");
+                        pref.setInt("reg_id", res.data!.regId!);
+                        if(res.data!.emailVerified == false || res.data!.phoneVerified == false) {
+
+                          if(res.data!.emailVerified == false) {
+
+                            profileProvider.getProfileData();
+                            profileProvider.sendVerifyPhoneNumberOtp(context);
+                          }
+
+                          if(res.data!.emailVerified == false) {
+
+                            verifyEmailShootOtp();
+
+                          }
+
+
+
+                          navigateAuthenticationProvider.selectedEmail =
+                              textEditingController.text;
+
+                          navigateAuthenticationProvider.previousIndex =
+                              navigateAuthenticationProvider.selectedIndex;
+                          navigateAuthenticationProvider.selectedIndex = 7;
+
+                        } else {
+
+                          navigateAuthenticationProvider.previousIndex =
+                              navigateAuthenticationProvider.selectedIndex;
+                          navigateAuthenticationProvider.selectedIndex = 3;
+
+                        }
+                        // navigateAuthenticationProvider.previousIndex =
+                        //     navigateAuthenticationProvider.selectedIndex;
+                        // navigateAuthenticationProvider.selectedIndex = 3;
+                      }
+                    });
+                  }).catchError((err) {
+                    textEditingController1.clear();
+                    if (err.runtimeType == HttpApiException &&
+                        err.errorCode == 400 &&
+                        err.errorTitle == "User's email address is not verified.") {
+                      Fluttertoast.showToast(
+                        msg: 'Email sent to registered email ID containing verification pin!',
+                      );
+                      // verifyEmailShootOtp();
+                    } else {
+                      print("hello from the error dialog");
+                      restApiErrorDialog(context,
+                          error: err, action: _loginUser, apiState: _apiStateProvider!);
+                    }
+                  });
+                },
+                height: 50,
+                width: 50,
+                borderRadius: 12,
+                padding: 0,
+                paddingEdge: EdgeInsets.zero,
+                margin: EdgeInsets.zero,
+                backgroundColor: Color(0xfff1f5f9),
+                child: Center(
+                  child: Icon(
+                    Icons.apple,
+                    color: Colors.black,
+                    size: 32,
+                  )
+                  // child: Image.asset(
+                  //   'lib/login/assets/images/google_icon.png',
+                  //   height: 22,
+                  // ),
+                ),
+              ),
+            ):Container()
           ],
         )
       ],

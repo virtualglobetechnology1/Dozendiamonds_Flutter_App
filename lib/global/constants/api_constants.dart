@@ -15,8 +15,8 @@ class ApiConstant {
   static const domain =
       // "http://localhost:3000";
       // 'https://dev.dozendiamonds.com';
-      'https://temp.dozendiamonds.com';
-  // 'https://uat.dozendiamonds.com'; //app.dozendiamonds.com
+      // 'https://temp.dozendiamonds.com';
+  'https://uat.dozendiamonds.com'; //app.dozendiamonds.com
   // "https://3.109.144.93";
   // 'https://temp.dozendiamonds.com'; //app.dozendiamonds.com
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; // chaitanya

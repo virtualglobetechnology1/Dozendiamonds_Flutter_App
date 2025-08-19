@@ -75,6 +75,7 @@ class DepositoriesVerificationProvider extends ChangeNotifier {
 
       if (res.status!) {
         // Fluttertoast.showToast(msg: res.message ?? "");
+        depositoriesVerificationStatus = res.data!.brokerStatus ?? "not_authorized";
 
         return true;
       } else {

@@ -2687,10 +2687,11 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   SizedBox(width: 5),
                   Text(
-                    (_tradeMainProvider?.tradingOptions ==
-                            TradingOptions.simulationTradingWithSimulatedPrices)
+                    (_tradeMainProvider?.tradingOptions == TradingOptions.simulationTradingWithSimulatedPrices)
                         ? "${amountToInrFormat(context, stockLadderData.currentPrice)}"
-                        : "${amountToInrFormat(context, double.parse((webSocketServiceProvider.lastTradedPriceResponseMap[stockLadderData.ladders[0].ladTickerId] ?? stockLadderData.currentPrice).toString()))}",
+                        : (webSocketServiceProvider.lastTradedPriceResponseMap[stockLadderData.ladders[0].ladTickerId] == null || (double.tryParse(webSocketServiceProvider.lastTradedPriceResponseMap[stockLadderData.ladders[0].ladTickerId]) ?? 0) <= 0)
+                        ?"${amountToInrFormat(context, stockLadderData.currentPrice)}"
+                        :"${amountToInrFormat(context, double.parse((webSocketServiceProvider.lastTradedPriceResponseMap[stockLadderData.ladders[0].ladTickerId] ?? stockLadderData.currentPrice).toString()))}",
                     // "${amountToInrFormat(context, stockLadderData.currentPrice)}",
                     style: TextStyle(
                         fontSize: 16,
@@ -2956,6 +2957,7 @@ class _LadderTabState extends State<LadderTab> {
                     TextButton(
                       onPressed: () async {
                         Navigator.of(context).pop();
+                        print("after navigation");
                         deleteLadder(ladderData);
                       },
                       child: Text(
@@ -2989,6 +2991,7 @@ class _LadderTabState extends State<LadderTab> {
   }
 
   void deleteLadder(Ladder ladderData) async {
+    print("inside deleteLadder");
     try {
       if (ladderData.ladStatus == "ACTIVE") {
         await LadderRestApiService().toggleLadderActivationStatus(
@@ -3005,8 +3008,8 @@ class _LadderTabState extends State<LadderTab> {
       if (ladderProvider.selectedProductType == "LIMIT") {
         print("below is limitprice");
         print(ladderProvider.limitPrice);
-        tempLimitPrice = double.parse(ladderProvider.limitPrice);
-        timeInMin = int.parse(ladderProvider.limitPriceTimeInMin);
+        tempLimitPrice = double.tryParse(ladderProvider.limitPrice);
+        timeInMin = int.tryParse(ladderProvider.limitPriceTimeInMin);
       } else {
         tempLimitPrice = null;
         timeInMin = null;

@@ -10,6 +10,14 @@ class TradesProvider extends ChangeNotifier {
   bool _isLoading = true;
   List<bool> _tradeActionVisible = [];
 
+  String _selectedTradeFilter = "ALL";
+
+  String get selectedTradeFilter => _selectedTradeFilter;
+
+  set selectedTradeFilter(String value) {
+    _selectedTradeFilter = value;
+  }
+
   bool get isLoading => _isLoading;
   List<bool> get tradeActionVisible => _tradeActionVisible;
   GetAllUnsettledTradeListResponse? get trades => _trades;
@@ -34,8 +42,14 @@ class TradesProvider extends ChangeNotifier {
 
   Future<bool> fetchTrades(CurrencyConstants currencyConstantsProvider) async {
     try {
+
+      Map<String, dynamic> request = {
+        "ticker_name": "",
+        "type": selectedTradeFilter,
+      };
+
       GetAllUnsettledTradeListResponse? res = await TradesRestApiService()
-          .getAllUnsettledTradeList(currencyConstantsProvider);
+          .getAllUnsettledTradeList(currencyConstantsProvider, request);
       if (res?.status == true && res?.data != null) {
         _isLoading = false;
         _trades = res;

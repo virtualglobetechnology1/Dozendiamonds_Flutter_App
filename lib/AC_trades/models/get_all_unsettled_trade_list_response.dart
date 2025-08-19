@@ -121,7 +121,7 @@ class Data implements ApiRequestResponse {
     tradeTicker = json['trade_ticker'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
-    currentPrice = double.tryParse(json['current_price'] ?? "0.0") ?? 0.0;
+    currentPrice = double.tryParse(json['current_price'].toString() ?? "0.0") ?? 0.0;
     // noFollowup = json['no_followup'] ?? false;
     noFollowup = (json['order_follow_up'] == "NO_FOLLOW_UP") ? true : false;
 
