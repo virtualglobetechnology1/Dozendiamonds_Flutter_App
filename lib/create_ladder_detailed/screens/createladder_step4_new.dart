@@ -331,6 +331,34 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
       padding: const EdgeInsets.only(left: 16, right: 16),
       child: Column(
         children: [
+
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                TranslationKeys.targetPrice,
+                style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w400,
+                  fontSize: 14,
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                ),
+              ),
+
+              Text(
+                "${currencyConstantsProvider.currency} ${_stateProvider!.targetPrice}",
+                style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0)
+                ),
+              )
+            ],
+          ),
+
+          SizedBox(
+              height: 10
+          ),
+
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [

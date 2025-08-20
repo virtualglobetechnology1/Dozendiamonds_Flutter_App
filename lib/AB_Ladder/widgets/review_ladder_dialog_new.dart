@@ -1320,10 +1320,11 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   ),
                 ),
                 Text(
-                  (stateProvider.buyInSimulation >
-                          stateProvider.sellInSimulation)
-                      ? "Stocks bought"
-                      : "Stocks sold",
+                stateProvider.sellInSimulation.toStringAsFixed(2),
+                  // (stateProvider.buyInSimulation >
+                  //         stateProvider.sellInSimulation)
+                  //     ? "Stocks bought"
+                  //     : "Stocks sold",
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,

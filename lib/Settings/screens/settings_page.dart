@@ -10,6 +10,7 @@ import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/kyc/kyc_main.dart';
+import 'package:flutter/foundation.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
@@ -1326,7 +1327,7 @@ class _SettingPageState extends State<SettingPage> {
                         padding: const EdgeInsets.only(right: 4.0),
                         child: Column(
                           children: [
-                            (value.bugImage != null)?Container():InkWell(
+                            (kIsWeb)?Container():(value.bugImage != null)?Container():InkWell(
                               onTap: () async {
                                 final image = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 10);
 
@@ -1634,12 +1635,8 @@ class _SettingPageState extends State<SettingPage> {
                                           await value.remove("reg_user");
                                           print("came here");
                                           // Navigator.of(context).pop();
-                                          navigateAuthenticationProvider
-                                              .selectedIndex = 1;
+                                          navigateAuthenticationProvider.selectedIndex = 1;
 
-                                          Fluttertoast.showToast(
-                                              msg:
-                                                  "Successfully deleted the account");
                                           print("came here before navigating");
                                           // Navigator.push(
                                           //   context,
@@ -1655,6 +1652,10 @@ class _SettingPageState extends State<SettingPage> {
                                             (Route<dynamic> route) =>
                                                 false, // this removes all previous routes
                                           );
+
+                                          Fluttertoast.showToast(
+                                              msg:
+                                              "Successfully deleted the account");
                                         });
                                       });
                                     },

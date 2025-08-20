@@ -1241,7 +1241,7 @@ class _MainPageState extends State<MainPage>
                   ? Container(
                       width: screenWidthRecognizer(context) * 0.15,
                       child: Text(
-                          "${((tradeMainState.ladCurrentPrice - tradeMainState.firstLadderInitialBuyPrice) / tradeMainState.ladStepSize).toStringAsFixed(2)} / ${(tradeMainState.ladCurrentPrice - tradeMainState.firstLadderInitialBuyPrice).toStringAsFixed(2)}"),
+                          "${(((tradeMainState.ladCurrentPrice[tradeMainState.selectedTickerForSimulation.tickerId.toString()] ?? 0) - (tradeMainState.firstLadderInitialBuyPrice[tradeMainState.selectedTickerForSimulation.tickerId.toString()] ?? 0)) / (tradeMainState.ladStepSize[tradeMainState.selectedTickerForSimulation.tickerId.toString()] ?? 0)).toStringAsFixed(2)} / ${((tradeMainState.ladCurrentPrice[tradeMainState.selectedTickerForSimulation.tickerId.toString()] ?? 0) - (tradeMainState.firstLadderInitialBuyPrice[tradeMainState.selectedTickerForSimulation.tickerId.toString()] ?? 0)).toStringAsFixed(2)}"),
                     )
                   : SizedBox(),
             ],

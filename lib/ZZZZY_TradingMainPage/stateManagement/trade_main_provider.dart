@@ -54,26 +54,54 @@ class TradeMainProvider extends ChangeNotifier {
   int _tabBarIndex = 0;
   bool _singleLadderExist = false;
 
-  double _firstLadderInitialBuyPrice = 0.0;
-  double get firstLadderInitialBuyPrice => _firstLadderInitialBuyPrice;
-  set firstLadderInitialBuyPrice(double firstLadderInitialBuyPriceBunch) {
-    _firstLadderInitialBuyPrice = firstLadderInitialBuyPriceBunch;
+  Map<String, double> _firstLadderInitialBuyPrice = {};
+
+  Map<String, double> get firstLadderInitialBuyPrice =>
+      _firstLadderInitialBuyPrice;
+
+  set firstLadderInitialBuyPrice(Map<String, double> value) {
+    _firstLadderInitialBuyPrice = value;
     notifyListeners();
   }
 
-  double _ladCurrentPrice = 0.0;
-  double get ladCurrentPrice => _ladCurrentPrice;
-  set ladCurrentPrice(double ladCurrentPriceBunch) {
-    _ladCurrentPrice = ladCurrentPriceBunch;
+  Map<String, double> _ladCurrentPrice = {};
+
+  Map<String, double> get ladCurrentPrice => _ladCurrentPrice;
+
+  set ladCurrentPrice(Map<String, double> value) {
+    _ladCurrentPrice = value;
     notifyListeners();
   }
 
-  double _ladStepSize = 0.0;
-  double get ladStepSize => _ladStepSize;
-  set ladStepSize(double ladStepSizeBunch) {
-    _ladStepSize = ladStepSizeBunch;
+  Map<String, double> _ladStepSize = {};
+
+  Map<String, double> get ladStepSize => _ladStepSize;
+
+  set ladStepSize(Map<String, double> value) {
+    _ladStepSize = value;
     notifyListeners();
   }
+
+  // double _firstLadderInitialBuyPrice = 0.0;
+  // double get firstLadderInitialBuyPrice => _firstLadderInitialBuyPrice;
+  // set firstLadderInitialBuyPrice(double firstLadderInitialBuyPriceBunch) {
+  //   _firstLadderInitialBuyPrice = firstLadderInitialBuyPriceBunch;
+  //   notifyListeners();
+  // }
+  //
+  // double _ladCurrentPrice = 0.0;
+  // double get ladCurrentPrice => _ladCurrentPrice;
+  // set ladCurrentPrice(double ladCurrentPriceBunch) {
+  //   _ladCurrentPrice = ladCurrentPriceBunch;
+  //   notifyListeners();
+  // }
+  //
+  // double _ladStepSize = 0.0;
+  // double get ladStepSize => _ladStepSize;
+  // set ladStepSize(double ladStepSizeBunch) {
+  //   _ladStepSize = ladStepSizeBunch;
+  //   notifyListeners();
+  // }
 
   IsAbleToSendCsv _isAbleToSendCsv = IsAbleToSendCsv(
     position: false,
@@ -235,10 +263,17 @@ class TradeMainProvider extends ChangeNotifier {
           return true;
         }
 
-        _firstLadderInitialBuyPrice =
-            value.data![i == -1 ? 0 : i].ladInitialBuyPrice ?? 0.0;
-        _ladCurrentPrice = value.data![i == -1 ? 0 : i].ladCurrentPrice ?? 0.0;
-        _ladStepSize = value.data![i == -1 ? 0 : i].ladStepSize ?? 0.0;
+        for (int k = 0; k < (value.data ?? []).length; k++) {
+
+          _firstLadderInitialBuyPrice[value.data![k].ladTickerId.toString()] = value.data![k].ladInitialBuyPrice ?? 0.0;
+          _ladCurrentPrice[value.data![k].ladTickerId.toString()] = value.data![k].ladCurrentPrice ?? 0.0;
+          _ladStepSize[value.data![k].ladTickerId.toString()] = value.data![k].ladStepSize ?? 0.0;
+        }
+
+        // _firstLadderInitialBuyPrice =
+        //     value.data![i == -1 ? 0 : i].ladInitialBuyPrice ?? 0.0;
+        // _ladCurrentPrice = value.data![i == -1 ? 0 : i].ladCurrentPrice ?? 0.0;
+        // _ladStepSize = value.data![i == -1 ? 0 : i].ladStepSize ?? 0.0;
 
         if (fromSimulationButtonUPAndDown) {
           if (_activeLadderTickersTemp.length == 2 &&
