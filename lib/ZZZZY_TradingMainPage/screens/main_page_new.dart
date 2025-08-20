@@ -1638,7 +1638,8 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
             ? Container(
           width: screenWidthRecognizer(context) * 0.3,
           child: Text(
-              "${((tradeMainProvider.ladCurrentPrice - tradeMainProvider.firstLadderInitialBuyPrice) / tradeMainProvider.ladStepSize).toStringAsFixed(2)} / ${(tradeMainProvider.ladCurrentPrice - tradeMainProvider.firstLadderInitialBuyPrice).toStringAsFixed(2)}"),
+              "${(((tradeMainProvider.ladCurrentPrice[tradeMainProvider.selectedTickerForSimulation.tickerId.toString()] ?? 0) - (tradeMainProvider.firstLadderInitialBuyPrice[tradeMainProvider.selectedTickerForSimulation.tickerId.toString()] ?? 0)) / (tradeMainProvider.ladStepSize[tradeMainProvider.selectedTickerForSimulation.tickerId.toString()] ?? 0)).toStringAsFixed(2)} / ${((tradeMainProvider.ladCurrentPrice[tradeMainProvider.selectedTickerForSimulation.tickerId.toString()] ?? 0) - (tradeMainProvider.firstLadderInitialBuyPrice[tradeMainProvider.selectedTickerForSimulation.tickerId.toString()] ?? 0)).toStringAsFixed(2)}"),
+              // "${((tradeMainProvider.ladCurrentPrice - tradeMainProvider.firstLadderInitialBuyPrice) / tradeMainProvider.ladStepSize).toStringAsFixed(2)} / ${(tradeMainProvider.ladCurrentPrice - tradeMainProvider.firstLadderInitialBuyPrice).toStringAsFixed(2)}"),
         )
             : SizedBox(),
       ],
