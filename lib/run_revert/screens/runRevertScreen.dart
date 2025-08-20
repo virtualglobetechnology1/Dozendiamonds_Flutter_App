@@ -34,10 +34,12 @@ class _RunRevertScreenState extends State<RunRevertScreen> {
                       padding: const EdgeInsets.only(top: 55.0, right: 8),
                       child: SizedBox(
                           height: MediaQuery.of(context).size.height * 0.8,
+                          // height: screenWidthRecognizer(context) * 0.8,
                           child: SingleChildScrollView(
                             scrollDirection: Axis
                                 .vertical, // Enables horizontal scrolling for large content
                             child: DataTable(
+
                               border: TableBorder.all(
                                   color: Colors
                                       .grey), // Optional: Adds border to table
@@ -45,29 +47,134 @@ class _RunRevertScreenState extends State<RunRevertScreen> {
                                   (states) => Colors.blue.shade100),
                               columns: const [
                                 DataColumn(
-                                    label: Text('Run ID',
+                                    label: Text('Run\n ID',
                                         style: TextStyle(
-                                            fontWeight: FontWeight.bold))),
+                                            fontWeight: FontWeight.bold,
+                                          color: Colors.black
+                                        ))),
                                 DataColumn(
                                     label: Text('Start Date',
                                         style: TextStyle(
-                                            fontWeight: FontWeight.bold))),
+                                            fontWeight: FontWeight.bold,color: Colors.black))),
                                 DataColumn(
                                     label: Text('End Date',
                                         style: TextStyle(
-                                            fontWeight: FontWeight.bold))),
+                                            fontWeight: FontWeight.bold,color: Colors.black))),
                                 DataColumn(
-                                    label: Text('Ladder Count',
+                                    label: Text('Ladders',
                                         style: TextStyle(
-                                            fontWeight: FontWeight.bold))),
+                                            fontWeight: FontWeight.bold,color: Colors.black))),
+                                // DataColumn(
+                                //     label: Text('option',
+                                //         style: TextStyle(
+                                //             fontWeight: FontWeight.bold))),
                               ],
                               rows: runRevertProvider.revertRunData.map((run) {
                                 index++;
-                                return DataRow(cells: [
-                                  DataCell(Text(index.toString())),
-                                  DataCell(Text(run.createdAt.toString())),
-                                  DataCell(Text(run.updatedAt.toString())),
-                                  DataCell(Text(run.ladderCount.toString())),
+                                return DataRow(
+                                  // onSelectChanged: (value) {
+                                  //   runRevertProvider.selectedRunId = run.runId ?? -1;
+                                  //   if (runRevertProvider.selectedRunId != -1) {
+                                  //     _showConfirmationDialog(
+                                  //         context, runRevertProvider.selectedRunId);
+                                  //   } else {
+                                  //     ScaffoldMessenger.of(context).showSnackBar(
+                                  //       const SnackBar(
+                                  //         content:
+                                  //         Text('Please select a run ID first.'),
+                                  //       ),
+                                  //     );
+                                  //   }
+                                  // },
+                                    cells: [
+                                  DataCell(
+                                      Text(index.toString()),
+                                    onTap: () {
+                                      runRevertProvider.selectedRunId = run.runId ?? -1;
+                                      if (runRevertProvider.selectedRunId != -1) {
+                                        _showConfirmationDialog(
+                                            context, runRevertProvider.selectedRunId);
+                                      } else {
+                                        ScaffoldMessenger.of(context).showSnackBar(
+                                          const SnackBar(
+                                            content:
+                                            Text('Please select a run ID first.'),
+                                          ),
+                                        );
+                                      }
+                                    }
+
+                                  ),
+                                  DataCell(
+                                    Text(run.createdAt.toString()),
+                                      onTap: () {
+                                        runRevertProvider.selectedRunId = run.runId ?? -1;
+                                        if (runRevertProvider.selectedRunId != -1) {
+                                          _showConfirmationDialog(
+                                              context, runRevertProvider.selectedRunId);
+                                        } else {
+                                          ScaffoldMessenger.of(context).showSnackBar(
+                                            const SnackBar(
+                                              content:
+                                              Text('Please select a run ID first.'),
+                                            ),
+                                          );
+                                        }
+                                      }
+                                  ),
+                                  DataCell(
+                                      Text(run.updatedAt.toString()),
+                                      onTap: () {
+                                        runRevertProvider.selectedRunId = run.runId ?? -1;
+                                        if (runRevertProvider.selectedRunId != -1) {
+                                          _showConfirmationDialog(
+                                              context, runRevertProvider.selectedRunId);
+                                        } else {
+                                          ScaffoldMessenger.of(context).showSnackBar(
+                                            const SnackBar(
+                                              content:
+                                              Text('Please select a run ID first.'),
+                                            ),
+                                          );
+                                        }
+                                      }
+                                  ),
+                                  DataCell(
+                                      Text(run.ladderCount.toString()),
+                                      onTap: () {
+                                        runRevertProvider.selectedRunId = run.runId ?? -1;
+                                        if (runRevertProvider.selectedRunId != -1) {
+                                          _showConfirmationDialog(
+                                              context, runRevertProvider.selectedRunId);
+                                        } else {
+                                          ScaffoldMessenger.of(context).showSnackBar(
+                                            const SnackBar(
+                                              content:
+                                              Text('Please select a run ID first.'),
+                                            ),
+                                          );
+                                        }
+                                      }
+                                  ),
+                                  // DataCell(ElevatedButton(
+                                  //   onPressed: () {
+                                  //     if (runRevertProvider.selectedRunId != -1) {
+                                  //       _showConfirmationDialog(
+                                  //           context, runRevertProvider.selectedRunId);
+                                  //     } else {
+                                  //       ScaffoldMessenger.of(context).showSnackBar(
+                                  //         const SnackBar(
+                                  //           content:
+                                  //           Text('Please select a run ID first.'),
+                                  //         ),
+                                  //       );
+                                  //     }
+                                  //   },
+                                  //   child: const Text(
+                                  //     'Select',
+                                  //     style: TextStyle(color: Colors.white),
+                                  //   ),
+                                  // ),),
                                 ]);
                               }).toList(),
                             ),
@@ -147,7 +254,12 @@ class _RunRevertScreenState extends State<RunRevertScreen> {
               onPressed: () {
                 Navigator.of(context).pop();
               },
-              child: const Text('Cancel'),
+              child: const Text(
+                  'Cancel',
+                style: TextStyle(
+                  color: Colors.red,
+                ),
+              ),
             ),
             TextButton(
               onPressed: () {
@@ -159,7 +271,12 @@ class _RunRevertScreenState extends State<RunRevertScreen> {
                   ),
                 );
               },
-              child: const Text('Confirm'),
+              child: const Text(
+                  'Confirm',
+                style: TextStyle(
+                  color: Colors.blue,
+                ),
+              ),
             ),
           ],
         );
