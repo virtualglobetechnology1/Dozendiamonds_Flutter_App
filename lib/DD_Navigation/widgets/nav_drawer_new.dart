@@ -421,7 +421,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                           padding: const EdgeInsets.only(right: 4.0),
                           child: Column(
                             children: [
-                              (value.bugImage != null)?Container():InkWell(
+                              (kIsWeb)?Container():(value.bugImage != null)?Container():InkWell(
                                 onTap: () async {
                                   if(kIsWeb) {
 
