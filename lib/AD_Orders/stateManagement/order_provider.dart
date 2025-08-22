@@ -60,6 +60,24 @@ class OrderProvider extends ChangeNotifier {
 
   List<bool> get orderActionVisible => _orderActionVisible;
 
+  String _limitPriceErrorText = "";
+
+  String get limitPriceErrorText => _limitPriceErrorText;
+
+  set limitPriceErrorText(String value) {
+    _limitPriceErrorText = value;
+    notifyListeners();
+  }
+
+  String _limitPrice = "";
+
+  String get limitPrice => _limitPrice;
+
+  set limitPrice(String value) {
+    _limitPrice = value;
+    notifyListeners();
+  }
+
   Future<bool> fetchOrders(CurrencyConstants currencyConstantsProvider) async {
     try {
       GetAllOpenOrderListResponse? res = await OrdersRestApiService()
@@ -121,8 +139,9 @@ class OrderProvider extends ChangeNotifier {
   }
 
   Future<void> calculatePartialBuySell(
-      String type, int i, CurrencyConstants currencyConstantsProvider, double stepSize, BuildContext context) async {
-    double currentPrice = _orders!.data?[i].currentPrice ?? 0.0;
+      String type, int i, CurrencyConstants currencyConstantsProvider, double stepSize, BuildContext context, double limitPrice) async {
+    // double currentPrice = _orders!.data?[i].currentPrice ?? 0.0;
+    double currentPrice = limitPrice ?? 0.0;
 
     if (type == "Sell") {
       await _calculateSell(i, currentPrice, stepSize, context);
@@ -162,11 +181,21 @@ class OrderProvider extends ChangeNotifier {
       double currentPrice,
       double lastTradeExecutedPrice,
       BuildContext context) async {
+
+    print("inside _calculateSplitOrder");
+    print(currentPrice);
+    print(qty);
+    print(stepSize);
+    print(i);
+    print(lastTradeExecutedPrice);
+
     bool forSellOrder = (currentPrice > lastTradeExecutedPrice);
     String orderType = forSellOrder ? "Sell" : "Buy"; //"intervention-sell" : "intervention-buy";
     double difference = forSellOrder
         ? currentPrice - lastTradeExecutedPrice
         : lastTradeExecutedPrice - currentPrice;
+
+    print(difference);
 
     int orderId = forSellOrder
         ? (_orders!.data![i].orderId ?? 0)
@@ -209,5 +238,18 @@ class OrderProvider extends ChangeNotifier {
 
   double _parseToDouble(String? value) {
     return double.tryParse(value ?? '') ?? 0.0;
+  }
+
+  Future<void> cancelOrder(String orderId, CurrencyConstants currencyConstantsProvider) async {
+
+    Map<String, dynamic> request = {
+      "orderId": orderId,
+    };
+
+    await OrdersRestApiService().cancelOrder(request);
+
+    await fetchOrders(currencyConstantsProvider);
+    notifyListeners();
+
   }
 }

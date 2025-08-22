@@ -201,7 +201,14 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
                   body: Stack(
                     children: [
                       Container(
-                        color: Color(0xFF0066C0),
+                        color: (tradeMainProvider.tradingOptions == TradingOptions.simulationTradingWithSimulatedPrices)
+                            ?Color(0xFF0066C0) // Colors.green
+                            :(tradeMainProvider.tradingOptions == TradingOptions.simulationTradingWithRealValues)
+                            ?Colors.yellow[800]
+                            :(tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash)
+                            ?Colors.red
+                            :Color(0xFF0066C0),
+                        // color: Color(0xFF0066C0),
                         child: ListView(
                           shrinkWrap: true,
                           children: [

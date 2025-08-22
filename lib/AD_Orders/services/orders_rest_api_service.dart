@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:dozen_diamond/AD_Orders/constants/order_rest_api_services_dummy_data.dart';
+import 'package:dozen_diamond/AD_Orders/models/cancel_order_response.dart';
 import 'package:dozen_diamond/AD_Orders/models/get_all_open_order_list_response.dart';
 import 'package:dozen_diamond/AD_Orders/models/partial_order_generation_request.dart';
 import 'package:dozen_diamond/AD_Orders/models/partial_order_generation_response.dart';
@@ -153,6 +154,35 @@ class OrdersRestApiService {
       print(response.body);
       if (httpStatusChecker(response)) {
         return PartialOrderGenerationResponse()
+            .fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<CancelOrderResponse> cancelOrder(
+      Map<String, dynamic>? requestBody) async {
+    try {
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
+
+      final userId = await _getUserID;
+      // var payload = json.encode(partialOrderGenerationRequest.toJson());
+      var payload = json.encode(requestBody);
+      print(payload);
+      // var url = Uri.parse("$baseUrl_v2$userId/ladder/openorder/partial-order");
+      var url = Uri.parse("$baseUrl_v2$userId/order/cancelOpenOrder");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
+      });
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return CancelOrderResponse
             .fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);

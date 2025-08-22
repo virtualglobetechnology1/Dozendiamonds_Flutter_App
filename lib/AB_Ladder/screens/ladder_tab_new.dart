@@ -1528,7 +1528,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.purple[400]:Colors.yellow[200],
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       ),
 
@@ -1537,7 +1538,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.purple[400]:Colors.yellow[200],
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       )
                     ],
@@ -1555,7 +1557,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.purple[400]:Colors.yellow[200],
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       ),
 
@@ -1564,7 +1567,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.purple[400]:Colors.yellow[200],
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       )
                     ],
@@ -1582,7 +1586,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       ),
 
@@ -1591,7 +1596,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       )
                     ],
@@ -1609,7 +1615,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       ),
 
@@ -1618,7 +1625,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       )
                     ],

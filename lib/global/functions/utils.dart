@@ -53,6 +53,15 @@ class Utility {
     }
   }
 
+  BigInt toUnits(String s, int scale) {
+    // scale = number of decimal places to preserve, e.g., 2 for cents, 3 for mill, 2 for 0.05? (use 2 or 3+ as needed)
+    final parts = s.split('.');
+    final whole = BigInt.parse(parts[0]);
+    final frac = parts.length > 1 ? parts[1] : '0';
+    final padded = (frac + '0' * scale).substring(0, scale);
+    return whole * BigInt.from(10).pow(scale) + BigInt.parse(padded);
+  }
+
   Future<dynamic> showUpdate(
       BuildContext context, String isSkip, String updateUrl) {
     return showDialog(

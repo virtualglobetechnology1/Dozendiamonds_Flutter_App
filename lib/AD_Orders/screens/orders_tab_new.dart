@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -12,6 +13,7 @@ import '../../global/models/http_api_exception.dart';
 import '../../global/services/num_formatting.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/info_alert_dialog.dart';
+import '../../global/widgets/my_text_field.dart';
 import '../../global/widgets/shimmer_loading_view.dart';
 import '../models/close_order_request.dart';
 import '../models/get_all_open_order_list_response.dart';
@@ -243,6 +245,397 @@ class _OrdersTabNewState extends State<OrdersTabNew> {
         itemCount: state.orders!.data!.length,
       );
     });
+  }
+
+  Future<void> orderPartialSellBuyDialog(Data? orderData, int i) {
+    return showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setStateSB) {
+            return AlertDialog(
+              title: Text(
+                'Partial ${orderData?.orderType} Order',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.white,
+                ),
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+
+
+                  Text('Enter Minimum Limit Price'),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: 40,
+                        child: MyTextField(
+                          isFilled: true,
+                          fillColor: (themeProvider.defaultTheme)
+                              ?Color(0xffCACAD3):Color(0xff2c2c31),
+                          borderColor: (themeProvider.defaultTheme)
+                              ?Color(0xffCACAD3):Color(0xff2c2c31),
+                          textStyle: TextStyle(
+                            color: (themeProvider.defaultTheme)
+                                ?Colors.black:Colors.white,
+                          ),
+                          maxLength: 9,
+                          elevation: 0,
+                          autovalidateMode: AutovalidateMode.onUserInteraction,
+                          keyboardType: TextInputType.number,
+                          // textStyle: (themeProvider.defaultTheme)
+                          //     ? TextStyle(color: Colors.black)
+                          //     : kBodyText,
+                          // borderColor: Color(0xff2c2c31),
+                          margin: EdgeInsets.zero,
+                          focusedBorderColor: ((_orderProvider!.limitPriceErrorText != ""))
+                              ? Color(0xffd41f1f)
+                              : Color(0xff5cbbff),
+                          counterText: "",
+                          textInputFormatters: [
+                            // FilteringTextInputFormatter.digitsOnly
+
+                            FilteringTextInputFormatter.allow(
+                              RegExp(r'^[0-9,\.]+$'),
+                            ),
+                          ],
+                          borderRadius: 8,
+
+                          labelText: '',
+                          onChanged: (value) {
+                            print(value);
+
+                            print(value);
+
+                            double limitPrice = double.tryParse(value) ?? 0.0;
+
+                            if (value.isEmpty) {
+                              _orderProvider!.limitPrice = 'null';
+                            } else {
+
+                              double tickSize = 0;
+
+                              if(orderData?.orderExchange == "NSE") {
+
+                                if(limitPrice < 250) {
+                                  tickSize = 0.01;
+                                } else if(limitPrice < 1000) {
+                                  tickSize = 0.05;
+                                } else if(limitPrice < 5000) {
+                                  tickSize = 0.10;
+                                } else if(limitPrice < 10000) {
+                                  tickSize = 0.50;
+                                } else if(limitPrice < 20000) {
+                                  tickSize = 1.00;
+                                } else {
+                                  tickSize = 5.00;
+                                }
+
+                              } else if(orderData?.orderExchange == "BSE") {
+                                if(limitPrice < 100) {
+                                  tickSize = 0.01;
+                                } else {
+                                  tickSize = 0.05;
+                                }
+
+                              }
+
+                              // double remainder = (limitPrice % tickSize);
+                              // double remainder = limitPrice.remainder(tickSize);
+                              double divided = limitPrice / tickSize;
+                              // int x = divided.floor();
+
+                              double remainder = limitPrice - (tickSize * divided);
+
+                              // const scale = 2; // 2 decimals (0.05 is representable with 2 decimals)
+                              // final aUnits = Utility().toUnits(limitPrice.toString(), scale);   // 30000
+                              // final bUnits = Utility().toUnits(tickSize.toString(), scale);  // 5
+                              // final remainder = aUnits % bUnits;
+
+                              print("below is remainder");
+                              print(limitPrice);
+                              print(tickSize);
+                              print(remainder);
+
+                              if(remainder == 0) {
+
+                                _orderProvider!.limitPrice = value;
+                                _orderProvider!.limitPriceErrorText = "";
+
+                              } else {
+                                _orderProvider!.limitPrice = 'null';
+                                _orderProvider!.limitPriceErrorText = "Limit price should be multiplier of $tickSize";
+                              }
+
+                            }
+
+                            setStateSB(() {});
+                          },
+                        ),
+                      ),
+
+                      (_orderProvider!.limitPriceErrorText == "")
+                          ? Container()
+                          : Text(_orderProvider!.limitPriceErrorText,
+                          style: TextStyle(color: Colors.red))
+                    ],
+                  ),
+
+                  SizedBox(
+                    height: 10,
+                  ),
+                ],
+              ),
+              actions: [
+                Row(
+                  children: [
+                    SizedBox(
+                      width: 5,
+                    ),
+                    Expanded(
+                      child: ElevatedButton(
+                          onPressed: () async {
+                            // stockName = stock;
+
+                            if(_orderProvider!.limitPrice == 'null' || _orderProvider!.limitPrice == "") {
+                              _orderProvider!.limitPriceErrorText = "Please enter min limit price";
+                            } else {
+                              double currentPrice = (double.tryParse(_orderProvider!.limitPrice) ?? 0.0);
+                              // orderData?.currentPrice ?? 0.0;
+                              double entryPrice;
+
+                              double stepSize = 0;
+
+                              for (int i = 0;
+                              i < ladderProvider.stockLadders.length;
+                              i++) {
+                                for (int j = 0;
+                                j <
+                                    ladderProvider
+                                        .stockLadders[i].ladders.length;
+                                j++) {
+                                  if (orderData?.orderLadderId ==
+                                      ladderProvider
+                                          .stockLadders[i].ladders[j].ladId) {
+                                    stepSize = ladderProvider
+                                        .stockLadders[i].ladders[j].ladStepSize;
+                                    print("inside ifff");
+                                    print(stepSize);
+                                  }
+                                }
+                              }
+
+                              if (orderData?.orderType == 'BUY') {
+
+                                entryPrice = orderData?.orderOpenPrice ?? 0.0;
+                                // stepSize = double.tryParse(
+                                //         orderData.opoBuyStepSize ?? '') ??
+                                //     0.0;
+                                print("below are values for buy");
+                                print(currentPrice);
+                                print(entryPrice);
+                                print(stepSize);
+                                print(entryPrice + stepSize);
+                                if (currentPrice < (entryPrice + stepSize) &&
+                                    currentPrice != entryPrice) {
+                                  if(currentPrice < orderData!.orderOpenPrice) {
+
+                                    InfoAlertDialog().showInfoAlertDialog(
+                                      context,
+                                      "Warning",
+                                      "limit price must be less than last order price",
+                                    );
+
+                                  } else {
+                                    Navigator.pop(context);
+                                    await _orderProvider!.calculatePartialBuySell(
+                                        "Buy",
+                                        i - 1,
+                                        _currencyConstantsProvider!,
+                                        stepSize,
+                                        context, currentPrice);
+                                  }
+
+                                } else {
+                                  InfoAlertDialog().showInfoAlertDialog(
+                                    context,
+                                    "Warning",
+                                    "Partial Buy at this price is not possible as the current price is higher than the last trade executed price.",
+                                  );
+                                }
+                              } else {
+                                entryPrice = orderData?.orderOpenPrice ?? 0.0;
+                                // stepSize = double.tryParse(
+                                //         orderData.opoSellStepSize ?? '') ??
+                                //     0.0;
+                                print("below are values for sell");
+                                print(currentPrice);
+                                print(entryPrice);
+                                print(stepSize);
+                                print(entryPrice - stepSize);
+                                if (currentPrice > (entryPrice - stepSize) &&
+                                    currentPrice != entryPrice) {
+                                  if(currentPrice > orderData!.orderOpenPrice) {
+
+                                    InfoAlertDialog().showInfoAlertDialog(
+                                      context,
+                                      "Warning",
+                                      "limit price must be greater than last order price",
+                                    );
+
+                                  } else {
+                                    Navigator.pop(context);
+                                    await _orderProvider!.calculatePartialBuySell(
+                                        "Sell",
+                                        i - 1,
+                                        _currencyConstantsProvider!,
+                                        stepSize,
+                                        context, currentPrice);
+                                  }
+
+                                } else {
+                                  InfoAlertDialog().showInfoAlertDialog(
+                                    context,
+                                    "Warning",
+                                    "Partial Sell at this price is not possible as the current price is lower than the last trade executed price.",
+                                  );
+                                }
+                              }
+                            }
+
+                            setStateSB(() {});
+                          },
+                          child: Text(
+                            'Proceed',
+                            style: TextStyle(
+                                color: Colors.white
+                            ),
+                          )),
+                    ),
+                    SizedBox(
+                      width: 10,
+                    ),
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                        child: Text(
+                          'Cancel',
+                          style: TextStyle(
+                              color: Colors.blue
+                          ),
+                        ),
+                        style: OutlinedButton.styleFrom(
+                            side: BorderSide(
+                              color: Colors.blue,
+                            )),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 5,
+                    ),
+                  ],
+                )
+              ],
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(7),
+                side: const BorderSide(
+                  color: Colors.white,
+                  width: 1,
+                ),
+              ),
+              actionsAlignment: MainAxisAlignment.center,
+              backgroundColor: const Color(0xFF15181F),
+            );
+          });
+        });
+  }
+
+  Future<void> closeOrderDialogNew(String? stockName, String orderId) {
+    return showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text(
+              'Cancel order for $stockName',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.blue,
+              ),
+            ),
+            content: Text(
+                'Are you sure you want to cancel $stockName order ?'),
+            actions: [
+              Row(
+                children: [
+                  SizedBox(
+                    width: 5,
+                  ),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                        _orderProvider!.cancelOrder(orderId, _currencyConstantsProvider!);
+
+                      },
+                      child: Text(
+                        'Cancel order',
+                        style: TextStyle(
+                            color: Colors.white
+                        ),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 10,
+                  ),
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      child: Text(
+                          'Cancel',
+                        style: TextStyle(
+                          color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                        ),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                          side: BorderSide(
+                            color: Colors.blue,
+                          )),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 5,
+                  ),
+                ],
+              )
+            ],
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(7),
+              side: const BorderSide(
+                color: Colors.white,
+                width: 1,
+              ),
+            ),
+            actionsAlignment: MainAxisAlignment.center,
+            backgroundColor: const Color(0xFF15181F),
+          );
+        });
   }
 
   Widget buildOrderSection({required BuildContext context,
@@ -559,82 +952,85 @@ class _OrdersTabNewState extends State<OrdersTabNew> {
                                   ? Colors.orangeAccent
                                   : Colors.grey,
                               onTap: () async {
-                                double currentPrice =
-                                    orderData.currentPrice ?? 0.0;
-                                double entryPrice;
 
-                                double stepSize = 0;
+                                orderPartialSellBuyDialog(orderData, i);
 
-                                for (int i = 0;
-                                i < ladderProvider.stockLadders.length;
-                                i++) {
-                                  for (int j = 0;
-                                  j <
-                                      ladderProvider
-                                          .stockLadders[i].ladders.length;
-                                  j++) {
-                                    if (orderData.orderLadderId ==
-                                        ladderProvider
-                                            .stockLadders[i].ladders[j].ladId) {
-                                      stepSize = ladderProvider
-                                          .stockLadders[i].ladders[j].ladStepSize;
-                                      print("inside ifff");
-                                      print(stepSize);
-                                    }
-                                  }
-                                }
-
-                                if (orderData.orderType == 'BUY') {
-                                  entryPrice = orderData.orderOpenPrice ?? 0.0;
-                                  // stepSize = double.tryParse(
-                                  //         orderData.opoBuyStepSize ?? '') ??
-                                  //     0.0;
-                                  print("below are values for buy");
-                                  print(currentPrice);
-                                  print(entryPrice);
-                                  print(stepSize);
-                                  print(entryPrice + stepSize);
-                                  if (currentPrice < (entryPrice + stepSize) &&
-                                      currentPrice != entryPrice) {
-                                    await orderState.calculatePartialBuySell(
-                                        "Buy",
-                                        i - 1,
-                                        _currencyConstantsProvider!,
-                                        stepSize,
-                                        context);
-                                  } else {
-                                    InfoAlertDialog().showInfoAlertDialog(
-                                      context,
-                                      "Warning",
-                                      "Partial Buy at this price is not possible as the current price is higher than the last trade executed price.",
-                                    );
-                                  }
-                                } else {
-                                  entryPrice = orderData.orderOpenPrice ?? 0.0;
-                                  // stepSize = double.tryParse(
-                                  //         orderData.opoSellStepSize ?? '') ??
-                                  //     0.0;
-                                  print("below are values for sell");
-                                  print(currentPrice);
-                                  print(entryPrice);
-                                  print(stepSize);
-                                  print(entryPrice - stepSize);
-                                  if (currentPrice > (entryPrice - stepSize) &&
-                                      currentPrice != entryPrice) {
-                                    await orderState.calculatePartialBuySell(
-                                        "Sell",
-                                        i - 1,
-                                        _currencyConstantsProvider!,
-                                        stepSize,
-                                        context);
-                                  } else {
-                                    InfoAlertDialog().showInfoAlertDialog(
-                                      context,
-                                      "Warning",
-                                      "Partial Sell at this price is not possible as the current price is lower than the last trade executed price.",
-                                    );
-                                  }
-                                }
+                                // double currentPrice =
+                                //     orderData.currentPrice ?? 0.0;
+                                // double entryPrice;
+                                //
+                                // double stepSize = 0;
+                                //
+                                // for (int i = 0;
+                                // i < ladderProvider.stockLadders.length;
+                                // i++) {
+                                //   for (int j = 0;
+                                //   j <
+                                //       ladderProvider
+                                //           .stockLadders[i].ladders.length;
+                                //   j++) {
+                                //     if (orderData.orderLadderId ==
+                                //         ladderProvider
+                                //             .stockLadders[i].ladders[j].ladId) {
+                                //       stepSize = ladderProvider
+                                //           .stockLadders[i].ladders[j].ladStepSize;
+                                //       print("inside ifff");
+                                //       print(stepSize);
+                                //     }
+                                //   }
+                                // }
+                                //
+                                // if (orderData.orderType == 'BUY') {
+                                //   entryPrice = orderData.orderOpenPrice ?? 0.0;
+                                //   // stepSize = double.tryParse(
+                                //   //         orderData.opoBuyStepSize ?? '') ??
+                                //   //     0.0;
+                                //   print("below are values for buy");
+                                //   print(currentPrice);
+                                //   print(entryPrice);
+                                //   print(stepSize);
+                                //   print(entryPrice + stepSize);
+                                //   if (currentPrice < (entryPrice + stepSize) &&
+                                //       currentPrice != entryPrice) {
+                                //     await orderState.calculatePartialBuySell(
+                                //         "Buy",
+                                //         i - 1,
+                                //         _currencyConstantsProvider!,
+                                //         stepSize,
+                                //         context, currentPrice);
+                                //   } else {
+                                //     InfoAlertDialog().showInfoAlertDialog(
+                                //       context,
+                                //       "Warning",
+                                //       "Partial Buy at this price is not possible as the current price is higher than the last trade executed price.",
+                                //     );
+                                //   }
+                                // } else {
+                                //   entryPrice = orderData.orderOpenPrice ?? 0.0;
+                                //   // stepSize = double.tryParse(
+                                //   //         orderData.opoSellStepSize ?? '') ??
+                                //   //     0.0;
+                                //   print("below are values for sell");
+                                //   print(currentPrice);
+                                //   print(entryPrice);
+                                //   print(stepSize);
+                                //   print(entryPrice - stepSize);
+                                //   if (currentPrice > (entryPrice - stepSize) &&
+                                //       currentPrice != entryPrice) {
+                                //     await orderState.calculatePartialBuySell(
+                                //         "Sell",
+                                //         i - 1,
+                                //         _currencyConstantsProvider!,
+                                //         stepSize,
+                                //         context, currentPrice);
+                                //   } else {
+                                //     InfoAlertDialog().showInfoAlertDialog(
+                                //       context,
+                                //       "Warning",
+                                //       "Partial Sell at this price is not possible as the current price is lower than the last trade executed price.",
+                                //     );
+                                //   }
+                                // }
 
                                 if (orderData.noFollowup == false) {}
                               },
@@ -657,14 +1053,15 @@ class _OrdersTabNewState extends State<OrdersTabNew> {
                               ),
                             ),
 
-                            CustomContainer(
+                            (orderData.orderFollowUp == "PARTIAL_NO_FOLLOW_UP")?CustomContainer(
                               // backgroundColor: Colors.transparent,
                               borderRadius: 50,
                               backgroundColor: (orderData.noFollowup == false)
                                   ? Colors.red
                                   : Colors.grey,
                               onTap: () {
-                                if (orderData.noFollowup == false) {}
+                                // if (orderData.noFollowup == false) {}
+                                closeOrderDialogNew(orderData.orderStockName, orderData.orderId.toString());
                               },
                               child: Padding(
                                 padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
@@ -681,7 +1078,7 @@ class _OrdersTabNewState extends State<OrdersTabNew> {
                                   ),
                                 ),
                               ),
-                            )
+                            ):Container()
                           ],
                         )
                       ],

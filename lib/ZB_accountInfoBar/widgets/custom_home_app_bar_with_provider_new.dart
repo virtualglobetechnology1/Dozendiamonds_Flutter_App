@@ -113,7 +113,14 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
                 height: 45,
                 width: screenWidth,
                 child: AppBar(
-                  backgroundColor: Color(0xFF0066C0), // Color(0xff2C2C31),
+                  backgroundColor: (tradeMainProvider.tradingOptions == TradingOptions.simulationTradingWithSimulatedPrices)
+                      ?Color(0xFF0066C0) // Colors.green
+                      :(tradeMainProvider.tradingOptions == TradingOptions.simulationTradingWithRealValues)
+                      ?Colors.yellow[800]
+                      :(tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash)
+                      ?Colors.red
+                      :Color(0xFF0066C0),
+                  // backgroundColor: Color(0xFF0066C0), // Color(0xff2C2C31),
                   leading: (widget.backButton)?IconButton(
                     onPressed: widget.isForPop
                         ? () {

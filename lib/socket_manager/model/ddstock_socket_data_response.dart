@@ -26,8 +26,8 @@ class DdStockSocketDataResponse implements ApiRequestResponse {
 
 class DdStock implements ApiRequestResponse {
   String? updatedAt;
-  String? createdAt;
-  int? ddStockId;
+  // String? createdAt;
+  // int? ddStockId;
   int? tickerId;
   String? tickerName;
   String? tickerPrice;
@@ -40,8 +40,8 @@ class DdStock implements ApiRequestResponse {
 
   DdStock(
       {this.updatedAt,
-      this.createdAt,
-      this.ddStockId,
+      // this.createdAt,
+      // this.ddStockId,
       this.tickerId,
       this.tickerName,
       this.tickerPrice,
@@ -54,9 +54,9 @@ class DdStock implements ApiRequestResponse {
       });
 
   DdStock fromJson(Map<String, dynamic> json) {
-    createdAt = json['created_at'];
+    // createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    ddStockId = json['dd_stock_id'];
+    // ddStockId = json['dd_stock_id'];
     tickerId = json['ticker_id'];
     tickerName = json['ticker_name'];
     tickerPrice = json['ticker_price'];
@@ -71,9 +71,9 @@ class DdStock implements ApiRequestResponse {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['created_at'] = this.createdAt;
+    // data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
-    data['dd_stock_id'] = this.ddStockId;
+    // data['dd_stock_id'] = this.ddStockId;
     data['ticker_id'] = this.tickerId;
     data['ticker_name'] = this.tickerName;
     data['ticker_price'] = this.tickerPrice;

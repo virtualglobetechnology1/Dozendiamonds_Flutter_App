@@ -58,6 +58,7 @@ class Data implements ApiRequestResponse {
 
   double? estimatedBrokerageCost = 0.0;
   double? estimatedTotalTax = 0.0;
+  String? orderFollowUp = "";
 
   Data({
     this.orderLadName,
@@ -85,6 +86,7 @@ class Data implements ApiRequestResponse {
     this.noFollowup = false,
     this.estimatedBrokerageCost = 0.0,
     this.estimatedTotalTax = 0.0,
+    this.orderFollowUp = "",
   });
   @override
   Data fromJson(Map<String, dynamic> json) {
@@ -113,6 +115,7 @@ class Data implements ApiRequestResponse {
     currentPrice = double.tryParse(json['current_price'] ?? "0.0") ?? 0.0;
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
+    orderFollowUp = json['order_follow_up'];
     // noFollowup = json['no_followup'] ?? false;
     noFollowup = (json['order_follow_up'] == "NO_FOLLOW_UP") ? true : false;
 
