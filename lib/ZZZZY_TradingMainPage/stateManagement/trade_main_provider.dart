@@ -41,6 +41,34 @@ class TradeMainProvider extends ChangeNotifier {
   bool _togglePriceAboveTradeReturn = true;
   bool _isStartTrading = false;
   bool _expandWidget = true;
+
+  bool _tradeExpanded = true;
+
+  bool get tradeExpanded => _tradeExpanded;
+
+  set tradeExpanded(bool value) {
+    _tradeExpanded = value;
+    notifyListeners();
+  }
+
+  bool _ordersExpanded = true;
+
+  bool get ordersExpanded => _ordersExpanded;
+
+  set ordersExpanded(bool value) {
+    _ordersExpanded = value;
+    notifyListeners();
+  }
+
+  bool _positionsExpanded = true;
+
+  bool get positionsExpanded => _positionsExpanded;
+
+  set positionsExpanded(bool value) {
+    _positionsExpanded = value;
+    notifyListeners();
+  }
+
   List<SimulateTicker> _activeLadderTickers = [];
   List<SimulateTicker> _activeLadderTickersTemp = [];
   SimulateTicker _selectedTickerForSimulation =

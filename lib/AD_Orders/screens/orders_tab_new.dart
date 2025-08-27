@@ -235,7 +235,7 @@ class _OrdersTabNewState extends State<OrdersTabNew> {
       )
           : ListView.builder(
         itemBuilder: (context, index) {
-          return buildOrderSection(
+          return buildOrderSectionNew(
             context: context,
             orderData: state.orders!.data![index],
             i: index + 1,
@@ -266,7 +266,7 @@ class _OrdersTabNewState extends State<OrdersTabNew> {
                 children: [
 
 
-                  Text('Enter Minimum Limit Price'),
+                  Text('Enter Limit Price'),
 
                   SizedBox(
                     height: 5,
@@ -406,7 +406,7 @@ class _OrdersTabNewState extends State<OrdersTabNew> {
                             // stockName = stock;
 
                             if(_orderProvider!.limitPrice == 'null' || _orderProvider!.limitPrice == "") {
-                              _orderProvider!.limitPriceErrorText = "Please enter min limit price";
+                              _orderProvider!.limitPriceErrorText = "Please enter limit price";
                             } else {
                               double currentPrice = (double.tryParse(_orderProvider!.limitPrice) ?? 0.0);
                               // orderData?.currentPrice ?? 0.0;
@@ -762,82 +762,88 @@ class _OrdersTabNewState extends State<OrdersTabNew> {
                             ],
                           ),
 
-                          SizedBox(
-                            height: 5,
-                          ),
-
-                          Row(
+                          (orderState.isOrdersExpanded[orderData.orderId.toString()] == false)?Container():Column(
                             children: [
-                              Text(
-                                "Estimated Brokerage: ",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
+                              SizedBox(
+                                height: 5,
                               ),
-                              Text(
-                                "${amountToInrFormat(context, orderData.estimatedBrokerageCost ?? 0.0)}",
-                                // "${orderData.estimatedBrokerageCost}",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              )
-                            ],
-                          ),
 
-                          SizedBox(
-                            height: 5,
-                          ),
-
-                          Row(
-                            children: [
-                              Text(
-                                "Estimated Other Charges: ",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
+                              Row(
+                                children: [
+                                  Text(
+                                    "Estimated Brokerage: ",
+                                    style: GoogleFonts.poppins(
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 14,
+                                        color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                                    ),
+                                  ),
+                                  Text(
+                                    "${amountToInrFormat(context, orderData.estimatedBrokerageCost ?? 0.0)}",
+                                    // "${orderData.estimatedBrokerageCost}",
+                                    style: GoogleFonts.poppins(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14,
+                                        color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                                    ),
+                                  )
+                                ],
                               ),
-                              Text(
-                                  "${amountToInrFormat(context, orderData.estimatedTotalTax ?? 0.0)}",
-                                // "${orderData.estimatedTotalTax}",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              )
-                            ],
-                          ),
 
-                          SizedBox(
-                            height: 5,
-                          ),
-
-                          Row(
-                            children: [
-                              Text(
-                                "Ticket#: ",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
+                              SizedBox(
+                                height: 5,
                               ),
-                              Text(
-                                "${orderData.orderId}",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              )
+
+                              Row(
+                                children: [
+                                  Text(
+                                    "Estimated Other Charges: ",
+                                    style: GoogleFonts.poppins(
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 14,
+                                        color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                                    ),
+                                  ),
+                                  Text(
+                                    "${amountToInrFormat(context, orderData.estimatedTotalTax ?? 0.0)}",
+                                    // "${orderData.estimatedTotalTax}",
+                                    style: GoogleFonts.poppins(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14,
+                                        color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                                    ),
+                                  )
+                                ],
+                              ),
+
+                              SizedBox(
+                                height: 5,
+                              ),
+
+                              Row(
+                                children: [
+                                  Text(
+                                    "Ticket#: ",
+                                    style: GoogleFonts.poppins(
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 14,
+                                        color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                                    ),
+                                  ),
+                                  Text(
+                                    "${orderData.orderId}",
+                                    style: GoogleFonts.poppins(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14,
+                                        color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                                    ),
+                                  )
+                                ],
+                              ),
                             ],
-                          ),
+                          )
+
+
                         ],
                       ),
 
@@ -1075,6 +1081,479 @@ class _OrdersTabNewState extends State<OrdersTabNew> {
                                       //     ? Colors.red
                                       //     : Colors.grey,
                                       // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                                  ),
+                                ),
+                              ),
+                            ):Container()
+                          ],
+                        )
+                      ],
+                    ),
+                  ),
+                ],
+              )
+          ),
+        ),
+      );
+    } else {
+      return Container();
+    }
+  }
+
+  Widget buildOrderSectionNew({required BuildContext context,
+    required Data orderData,
+    required int i,
+    required OrderProvider orderState,}) {
+    if (_tradeMainProvider!.selectedTickerForSimulation.ticker == "Select ticker" ||
+        (orderData.orderType == 'BUY' && _tradeMainProvider!.selectedTickerForSimulation.ticker == orderData.orderStockName) ||
+        (orderData.orderType == 'SELL' && _tradeMainProvider!.selectedTickerForSimulation.ticker == orderData.orderStockName)) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 8.0, bottom: 8, left: 12, right: 12),
+        child: CustomContainer(
+          onTap: () {
+            orderState.toggleOrderActionBtnVisibilityAtIndex = i - 1;
+          },
+          padding: 0,
+          margin: EdgeInsets.zero,
+          borderRadius: 10,
+          backgroundColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),  //Color(0xff2c2c31),
+          child: Padding(
+              padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12, top: 12.0),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                          "#${i}  ",
+                          style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                              color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                          )
+                      ),
+
+                      Text(
+                          "${orderData.orderStockName?.trim()} (${orderData.orderExchange}) Lad-${orderData.orderLadName}: ",
+                          style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                              color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                          )
+                      ),
+
+                      Text(
+                          "${orderData.orderUnits} UNITS",
+                          style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 16,
+                              color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                          )
+                      ),
+                    ],
+                  ),
+
+                  Divider(
+                    color: Colors.grey,
+                    thickness: 0.3,
+                  ),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        orderData.orderType == "BUY"
+                            ? "Buy Entry @:"
+                            : "Sell Entry @:",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):orderData.orderType == "BUY"
+                              ? (themeProvider.defaultTheme)?Colors.green[800]:Colors.green
+                              : (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                          // color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      ),
+                      Text(
+                        "${amountToInrFormat(context, orderData.orderOpenPrice)}",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):orderData.orderType == "BUY"
+                              ? (themeProvider.defaultTheme)?Colors.green[800]:Colors.green
+                              : (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      )
+                    ],
+                  ),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        (orderData.orderType == "BUY")
+                            ?"Order cost:"
+                            :"Order return:",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
+                          // color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      ),
+                      Text(
+                        (orderData.orderType == "BUY")
+                            ?"${amountToInrFormat(context, orderData.orderOpenPrice * orderData.orderUnits)}"
+                            :"${amountToInrFormat(context, orderData.orderOpenPrice * (-orderData.orderUnits))}",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      )
+                    ],
+                  ),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        (Provider.of<TradeMainProvider>(context, listen: false).tradingOptions ==
+                            TradingOptions.simulationTradingWithSimulatedPrices)?"Simulated price":"Current price",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
+                          // color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      ),
+                      Text(
+                        "${amountToInrFormat(context, orderData.currentPrice)}",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      )
+                    ],
+                  ),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  (orderState.isOrdersExpanded[orderData.orderId.toString()] == false)?Container():Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Estimated Brokerage:",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
+                              // color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+                          Text(
+                            "${amountToInrFormat(context, orderData.estimatedBrokerageCost ?? 0.0)}",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Estimated Other Charges:",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
+                              // color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+                          Text(
+                            "${amountToInrFormat(context, orderData.estimatedTotalTax ?? 0.0)}",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Ticket#:",
+                            style: GoogleFonts.poppins(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 14, color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                              // color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+                          Text(
+                            "${orderData.orderId}",
+                            style: GoogleFonts.poppins(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 14,
+                                color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+                    ],
+                  ),
+
+
+
+                  Visibility(
+                    visible: orderState.orderActionVisible[i - 1],
+                    child: Column(
+                      children: [
+                        Divider(
+                          color: Colors.grey,
+                          thickness: 0.3,
+                        ),
+
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            CustomContainer(
+                              // backgroundColor: Colors.transparent,
+                              backgroundColor: (orderData.noFollowup == false)
+                                  ? Colors.blue
+                                  : Colors.grey,
+                              borderRadius: 50,
+                              onTap: () {
+                                // setState(() {
+                                //   orderActionVisible[index] = false;
+                                // });
+
+                                if (orderData.noFollowup == false) {
+                                  Fluttertoast.showToast(
+                                      msg: "This feature will unlock soon!");
+                                }
+
+                                // int? quantity;partial
+                                // String? stockName;
+                                // String? entryPrice;
+
+                                // if (getAllStockOrderListResponse
+                                //         ?.data?[index].orderType ==
+                                //     'BUY') {
+                                //   quantity = getAllStockOrderListResponse!
+                                //       .data![index].opoDefBuyQty;
+                                //   stockName = getAllStockOrderListResponse!
+                                //       .data![index].opoBuyStockName;
+                                //   entryPrice = getAllStockOrderListResponse
+                                //       ?.data?[index].opoBuyEntry;
+                                // } else {
+                                //   quantity = getAllStockOrderListResponse
+                                //       ?.data?[index].opoDefSellQty;
+                                //   stockName = getAllStockOrderListResponse
+                                //       ?.data?[index].opoSellStockName;
+                                //   entryPrice = getAllStockOrderListResponse
+                                //       ?.data?[index].opoSellEntry;
+                                // }
+                                // modifyOrderDialog(
+                                //     stockName,
+                                //     getAllStockOrderListResponse
+                                //         ?.data?[index].orderType,
+                                //     quantity,
+                                //     entryPrice);
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
+                                child: Text(
+                                  "Modify",
+                                  style: GoogleFonts.poppins(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
+                                    color: Colors.white,
+                                    // color: (orderData.noFollowup == false)
+                                    //     ? Colors.blue
+                                    //     : Colors.grey,
+                                    // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                                  ),
+                                ),
+                              ),
+                            ),
+
+                            CustomContainer(
+                              // backgroundColor: Colors.transparent,
+                              borderRadius: 50,
+                              backgroundColor: (orderData.noFollowup == false)
+                                  ? Colors.orangeAccent
+                                  : Colors.grey,
+                              onTap: () async {
+
+                                orderPartialSellBuyDialog(orderData, i);
+
+                                // double currentPrice =
+                                //     orderData.currentPrice ?? 0.0;
+                                // double entryPrice;
+                                //
+                                // double stepSize = 0;
+                                //
+                                // for (int i = 0;
+                                // i < ladderProvider.stockLadders.length;
+                                // i++) {
+                                //   for (int j = 0;
+                                //   j <
+                                //       ladderProvider
+                                //           .stockLadders[i].ladders.length;
+                                //   j++) {
+                                //     if (orderData.orderLadderId ==
+                                //         ladderProvider
+                                //             .stockLadders[i].ladders[j].ladId) {
+                                //       stepSize = ladderProvider
+                                //           .stockLadders[i].ladders[j].ladStepSize;
+                                //       print("inside ifff");
+                                //       print(stepSize);
+                                //     }
+                                //   }
+                                // }
+                                //
+                                // if (orderData.orderType == 'BUY') {
+                                //   entryPrice = orderData.orderOpenPrice ?? 0.0;
+                                //   // stepSize = double.tryParse(
+                                //   //         orderData.opoBuyStepSize ?? '') ??
+                                //   //     0.0;
+                                //   print("below are values for buy");
+                                //   print(currentPrice);
+                                //   print(entryPrice);
+                                //   print(stepSize);
+                                //   print(entryPrice + stepSize);
+                                //   if (currentPrice < (entryPrice + stepSize) &&
+                                //       currentPrice != entryPrice) {
+                                //     await orderState.calculatePartialBuySell(
+                                //         "Buy",
+                                //         i - 1,
+                                //         _currencyConstantsProvider!,
+                                //         stepSize,
+                                //         context, currentPrice);
+                                //   } else {
+                                //     InfoAlertDialog().showInfoAlertDialog(
+                                //       context,
+                                //       "Warning",
+                                //       "Partial Buy at this price is not possible as the current price is higher than the last trade executed price.",
+                                //     );
+                                //   }
+                                // } else {
+                                //   entryPrice = orderData.orderOpenPrice ?? 0.0;
+                                //   // stepSize = double.tryParse(
+                                //   //         orderData.opoSellStepSize ?? '') ??
+                                //   //     0.0;
+                                //   print("below are values for sell");
+                                //   print(currentPrice);
+                                //   print(entryPrice);
+                                //   print(stepSize);
+                                //   print(entryPrice - stepSize);
+                                //   if (currentPrice > (entryPrice - stepSize) &&
+                                //       currentPrice != entryPrice) {
+                                //     await orderState.calculatePartialBuySell(
+                                //         "Sell",
+                                //         i - 1,
+                                //         _currencyConstantsProvider!,
+                                //         stepSize,
+                                //         context, currentPrice);
+                                //   } else {
+                                //     InfoAlertDialog().showInfoAlertDialog(
+                                //       context,
+                                //       "Warning",
+                                //       "Partial Sell at this price is not possible as the current price is lower than the last trade executed price.",
+                                //     );
+                                //   }
+                                // }
+
+                                if (orderData.noFollowup == false) {}
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
+                                child: Text(
+                                  orderData.orderType == 'BUY'
+                                      ? 'Partial buy'
+                                      : 'Partial sell',
+                                  style: GoogleFonts.poppins(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 14,
+                                      color: Colors.white
+                                    // color: (orderData.noFollowup == false)
+                                    //     ? Colors.orangeAccent
+                                    //     : Colors.grey,
+                                    // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                                  ),
+                                ),
+                              ),
+                            ),
+
+                            (orderData.orderFollowUp == "PARTIAL_NO_FOLLOW_UP")?CustomContainer(
+                              // backgroundColor: Colors.transparent,
+                              borderRadius: 50,
+                              backgroundColor: (orderData.noFollowup == false)
+                                  ? Colors.red
+                                  : Colors.grey,
+                              onTap: () {
+                                // if (orderData.noFollowup == false) {}
+                                closeOrderDialogNew(orderData.orderStockName, orderData.orderId.toString());
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),
+                                child: Text(
+                                  "Cancel Order",
+                                  style: GoogleFonts.poppins(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 14,
+                                      color: Colors.white
+                                    // color: (orderData.noFollowup == false)
+                                    //     ? Colors.red
+                                    //     : Colors.grey,
+                                    // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                                   ),
                                 ),
                               ),

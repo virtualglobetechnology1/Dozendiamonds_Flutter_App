@@ -358,16 +358,70 @@ class _TradeTabNewState extends State<TradeTabNew> {
           style: TextStyle(fontSize: 18),
         ),
       )
-          : ListView.builder(
-        itemBuilder: (context, index) {
-          return buildTradeSectionNew(
-            tradeData: state.trades!.data![index],
-            i: index + 1,
-            tradeState: state,
+          : ListView(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 12, right: 12.0),
+                child: Row(
+                  children: [
+
+                    SizedBox(
+                      height: 34,
+                      width: 24,
+                      child: Checkbox(
+                        value: (_tradesProvider!.selectedTradeFilter == "RECENT")?true:false,
+                        onChanged: (bool? checked) {
+                          setState(() {
+
+                            if(checked == true) {
+                              _tradesProvider!.selectedTradeFilter = "RECENT";
+                            } else {
+                              _tradesProvider!.selectedTradeFilter = "ALL";
+                            }
+
+                          });
+                          _tradesProvider!.fetchTrades(_currencyConstantsProvider!);
+
+                        },
+                        side: BorderSide(
+                            color: Colors.white
+                        ),
+                        checkColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                        fillColor:
+                        WidgetStateColor.resolveWith((states) {
+                          return states.contains(WidgetState.selected)
+                              ? Colors.white // Selected color
+                              : Colors
+                              .black; // Transparent when unselected
+                        }),
+                      ),
+                    ),
+                    SizedBox(width: 5),
+                    Text(
+                      "Show recent trades only",
+                      style: TextStyle(
+                          fontSize: 18,
+                          color: Colors.white
+                        // color: Color(0xFF0099CC)
+                      ),
+                    )
+                  ],
+                ),
+              ),
+
+              ListView.builder(
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
+              return buildTradeSectionNew(
+                tradeData: state.trades!.data![index],
+                i: index + 1,
+                tradeState: state,
+              );
+                      },
+                      itemCount: state.trades!.data!.length,
+                    ),
+            ],
           );
-        },
-        itemCount: state.trades!.data!.length,
-      );
     });
   }
 
@@ -803,9 +857,9 @@ class _TradeTabNewState extends State<TradeTabNew> {
                       Text(
                         "Long@",
                         style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w400,
+                            fontWeight: FontWeight.w600,
                             fontSize: 14,
-                            color: Colors.green,
+                            color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
                             // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       ),
@@ -814,7 +868,7 @@ class _TradeTabNewState extends State<TradeTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w600,
                             fontSize: 14,
-                            color: Colors.green,
+                            color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
                             // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       )
@@ -827,240 +881,208 @@ class _TradeTabNewState extends State<TradeTabNew> {
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Text(
-                                "Long@ ",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              ),
-                              Text(
-                                "${amountToInrFormat(context, tradeData.tradeExecutionPrice)}",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              )
-                            ],
-                          ),
-
-                          SizedBox(
-                            height: 5,
-                          ),
-
-                          Row(
-                            children: [
-                              Text(
-                                "Buy cost: ",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              ),
-                              Text(
-                                "${amountToInrFormat(context, tradeData.tradeExecutionPrice * (tradeData.tradeTotalUnits ?? 0.0))}",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              )
-                            ],
-                          ),
-
-                          SizedBox(
-                            height: 5,
-                          ),
-
-                          Row(
-                            children: [
-                              Text(
-                                "Profit from trade: ",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              ),
-                              Text(
-                                "${amountToInrFormat(context, tradeData.tradeRealizedProfit)}",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              )
-                            ],
-                          ),
-
-                          SizedBox(
-                            height: 5,
-                          ),
-
-                          Row(
-                            children: [
-                              Text(
-                                "Extra cash generated: ",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              ),
-                              Text(
-                                "${amountToInrFormat(context, tradeData.tradeExtraCashGenerated)}",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              )
-                            ],
-                          ),
-
-                          SizedBox(
-                            height: 5,
-                          ),
-
-                          Row(
-                            children: [
-                              Text(
-                                "Actual Brokerage: ",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              ),
-                              Text(
-                                "${amountToInrFormat(context, tradeData.actualBrokerageCost)}",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              )
-                            ],
-                          ),
-
-                          SizedBox(
-                            height: 5,
-                          ),
-
-                          Row(
-                            children: [
-                              Text(
-                                "Other Charges: ",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              ),
-                              Text(
-                                "${amountToInrFormat(context, tradeData.otherBrokerageCharges)}",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              )
-                            ],
-                          ),
-
-                          SizedBox(
-                            height: 5,
-                          ),
-
-                          Row(
-                            children: [
-                              Text(
-                                "Ticket#: ",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              ),
-                              Text(
-                                "${tradeData.tradeOrderTicketNumber}",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              )
-                            ],
-                          ),
-                        ],
+                      Text(
+                        "Buy cost:",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
                       ),
-
-                      Column(
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Text(
-                                "${amountToInrFormat(context, (tradeData.currentPrice - tradeData.tradeExecutionPrice) * (tradeData.tradeUnsettledTradeUnits ?? 0))}",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              ),
-
-                              Text(
-                                "Trade return",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 12,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              ),
-                            ],
-                          ),
-
-                          SizedBox(
-                            height: 12,
-                          ),
-
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Text(
-                                "${amountToInrFormat(context, tradeData.currentPrice)}",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              ),
-
-                              Text(
-                                (Provider.of<TradeMainProvider>(context, listen: false).tradingOptions ==
-                                    TradingOptions.simulationTradingWithSimulatedPrices)?"Simulated price":"Current price",
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 12,
-                                    color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                                ),
-                              ),
-                            ],
-                          )
-                        ],
+                      Text(
+                        "${amountToInrFormat(context, tradeData.tradeExecutionPrice * (tradeData.tradeTotalUnits ?? 0.0))}",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
                       )
                     ],
                   ),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        (widget.toggleReturnPrice)?"Price above":"Trade return",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      ),
+                      Text(
+                        (widget.toggleReturnPrice)
+                            ?"${amountToInrFormat(context, tradeData.currentPrice - tradeData.tradeExecutionPrice)}"
+                            :"${amountToInrFormat(context, (tradeData.currentPrice - tradeData.tradeExecutionPrice) * (tradeData.tradeUnsettledTradeUnits ?? 0))}",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      )
+                    ],
+                  ),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        (Provider.of<TradeMainProvider>(context, listen: false).tradingOptions ==
+                            TradingOptions.simulationTradingWithSimulatedPrices)?"Simulated price":"Current price",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      ),
+                      Text(
+                        "${amountToInrFormat(context, tradeData.currentPrice)}",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      )
+                    ],
+                  ),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  (tradeState.isTradeExpanded[tradeData.tradeId.toString()] == false)?Container():Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Profit from trade:",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+                          Text(
+                            "${amountToInrFormat(context, tradeData.tradeRealizedProfit)}",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Extra cash generated:",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+                          Text(
+                            "${amountToInrFormat(context, tradeData.tradeExtraCashGenerated)}",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Actual Brokerage:",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.indigo[800]:Colors.indigo[200],
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+                          Text(
+                            "${amountToInrFormat(context, tradeData.actualBrokerageCost)}",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.indigo[800]:Colors.indigo[200],
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Other Charges:",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.indigo[800]:Colors.indigo[200],
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+                          Text(
+                            "${amountToInrFormat(context, tradeData.otherBrokerageCharges)}",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.indigo[800]:Colors.indigo[200],
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+                    ],
+                  ),
+
+
 
                   Visibility(
                     visible: tradeState.tradeActionVisible[i - 1],

@@ -480,7 +480,7 @@ class _PositionTabNewState extends State<PositionTabNew> {
         )
             : ListView.builder(
           itemBuilder: (context, index) {
-            return buildPositionSection(
+            return buildPositionSectionNew(
               position: state.positions!.data![index],
               index: index,
             );
@@ -845,6 +845,412 @@ class _PositionTabNewState extends State<PositionTabNew> {
                                     fontSize: 14,
                                     color: Colors.red,
                                     // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                                ),
+                              ),
+                            )
+                          ],
+                        )
+                      ],
+                    ),
+                  ),
+                ],
+              )
+          ),
+        ),
+      );
+    } else {
+      return Container();
+    }
+  }
+
+  Widget buildPositionSectionNew({required Data position, required int index}) {
+    int newIndex = index + 1;
+    double currentValue = (position.postnTotalQuantity * position.currentPrice);
+    if (_tradeMainProvider!.selectedTickerForSimulation.ticker == "Select ticker" ||
+        _tradeMainProvider!.selectedTickerForSimulation.ticker == position.postnTicker) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 8.0, bottom: 8, left: 12, right: 12),
+        child: CustomContainer(
+          onTap: () {
+            _positionProvider!.updatePositionBtnVisibilityAtIndex = index;
+          },
+          padding: 0,
+          margin: EdgeInsets.zero,
+          borderRadius: 10,
+          backgroundColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),  //Color(0xff2c2c31),
+          child: Padding(
+              padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12, top: 12.0),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                          "#${newIndex}  ",
+                          style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                              color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                          )
+                      ),
+
+                      Text(
+                          "${position.postnTicker} (${position.postnExchange})",
+                          style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                              color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                          )
+                      ),
+                    ],
+                  ),
+
+                  Divider(
+                    color: Colors.grey,
+                    thickness: 0.3,
+                  ),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Quantity:",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      ),
+
+                      Text(
+                        "${position.postnTotalQuantity} Units",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      )
+                    ],
+                  ),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        (Provider.of<TradeMainProvider>(context, listen: false).tradingOptions ==
+                            TradingOptions.simulationTradingWithSimulatedPrices)?"Simulated price":"Current price",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      ),
+
+                      Text(
+                        "${amountToInrFormat(context, position.currentPrice)}",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      )
+                    ],
+                  ),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Realized profit:",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      ),
+
+                      Text(
+                        "${amountToInrFormat(context, (position.postnCashGain - position.postnUnsoldStockCashGain))}",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      )
+                    ],
+                  ),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Extra cash generated:",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      ),
+
+                      Text(
+                        "${amountToInrFormat(context, position.postnExtraCashGenerated)}",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      )
+                    ],
+                  ),
+
+                  SizedBox(
+                    height: 5,
+                  ),
+
+                  (positionProvider.isPositionsExpanded[position.postnId.toString()] == false)?Container():Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Avg. purch. price:",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+
+                          Text(
+                            "${amountToInrFormat(context, position.postnAveragePurchasePrice)}",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Cash spent on unsold stock:",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+
+                          Text(
+                            "${amountToInrFormat(context, -position.postnUnsoldStockCashGain)}",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Total Cash Spent:",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+
+                          Text(
+                            "${amountToInrFormat(context, -position.postnCashGain)}",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Cash allocated:",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+
+                          Text(
+                            "${amountToInrFormat(context, position.postnCashAllocated)}",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Actual Brokerage:",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.indigo[800]:Colors.indigo[200],
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+
+                          Text(
+                            "${amountToInrFormat(context, position.actualBrokerageCost)}",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.indigo[800]:Colors.indigo[200],
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Other Charges:",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.indigo[800]:Colors.indigo[200],
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+
+                          Text(
+                            "${amountToInrFormat(context, position.otherBrokerageCharges)}",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.indigo[800]:Colors.indigo[200],
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+                    ],
+                  ),
+
+                  Visibility(
+                    visible: _positionProvider!.positionVisible[index],
+                    child: Column(
+                      children: [
+                        Divider(
+                          color: Colors.grey,
+                          thickness: 0.3,
+                        ),
+
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CustomContainer(
+                              backgroundColor: Colors.transparent,
+                              onTap: () {
+                                if (position.noFollowup == false) {
+                                  _positionProvider!
+                                      .updatePositionBtnVisibilityAtIndex = index;
+                                  // Fluttertoast.showToast(
+                                  //     msg: "This feature will unlock soon");
+                                  // ClosePositionRequest closePositionReq =
+                                  // ClosePositionRequest(
+                                  //     postnId: position.postnId.toString(),
+                                  //     productType: position.p,
+                                  //     limitPrice: position.posStockName);
+                                  closePositionDialog(
+                                    position.postnId.toString(),
+                                    position.postnTotalQuantity,
+                                  );
+                                } else {
+                                  position.noFollowup = false;
+                                  setState(() {});
+                                }
+                              },
+                              child: Text(
+                                (position.noFollowup == false)
+                                    ? 'Close position'
+                                    : 'Cancel close position',
+                                style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                  color: Colors.red,
+                                  // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                                 ),
                               ),
                             )

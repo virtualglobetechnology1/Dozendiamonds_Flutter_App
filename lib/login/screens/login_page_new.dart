@@ -674,84 +674,24 @@ class _LoginPageNewState extends State<LoginPageNew> {
             // (kIsWeb)?GoogleSigninWeb(context: context, forgotMpin: widget.forgotMpin,) :
             CustomContainer(
               onTap: () async {
-                await LoginRestApiService().signOutGoogle();
-                await authProvider.loginWithGoogle(false)
-                    .then((res) {
-                  ApiStateProvider().resetApiRetry();
-                  SharedPreferences.getInstance().then((pref) {
-                    if(res!.data!.emailVerified == false || res.data!.phoneVerified == false) {
+                if(authProvider.googleLoginButtonClick == false) {
 
-                      pref.setString("reg_user", res.data?.regUsername ?? "");
-                      pref.setString("reg_user_email", res.data?.regEmail ?? "");
-                      pref.setString(
-                          "reg_account_status", res.data?.regAccountStatus ?? "");
-                      pref.setInt("reg_id", res.data!.regId!);
+                  authProvider.googleLoginButtonClick = true;
+                  await LoginRestApiService().signOutGoogle();
 
-                      if(res.data!.phoneVerified == false) {
+                  await authProvider.loginWithGoogle(false)
+                      .then((res) {
+                    ApiStateProvider().resetApiRetry();
+                    SharedPreferences.getInstance().then((pref) {
+                      if(res!.data!.emailVerified == false || res.data!.phoneVerified == false) {
 
-                        profileProvider.getProfileData();
-                        profileProvider.sendVerifyPhoneNumberOtp(context);
-                      }
+                        pref.setString("reg_user", res.data?.regUsername ?? "");
+                        pref.setString("reg_user_email", res.data?.regEmail ?? "");
+                        pref.setString(
+                            "reg_account_status", res.data?.regAccountStatus ?? "");
+                        pref.setInt("reg_id", res.data!.regId!);
 
-                      if(res.data!.emailVerified == false) {
-
-                        verifyEmailShootOtp();
-
-                      }
-
-
-
-                      navigateAuthenticationProvider.selectedEmail =
-                          textEditingController.text;
-
-                      navigateAuthenticationProvider.previousIndex =
-                          navigateAuthenticationProvider.selectedIndex;
-                      navigateAuthenticationProvider.selectedIndex = 7;
-
-                    } else if (widget.forgotMpin || !res!.data!.regMpinExist!) {
-                      print("in if");
-                      navigateAuthenticationProvider.previousIndex =
-                          navigateAuthenticationProvider.selectedIndex;
-                      navigateAuthenticationProvider.regId = res!.data!.regId!;
-                      navigateAuthenticationProvider.selectedIndex = 6;
-                      // Navigator.pushReplacement(
-                      //   context,
-                      //   MaterialPageRoute(
-                      //     builder: (context) => MpinGenerationPage(
-                      //       regId: res!.data!.regId!,
-                      //     ),
-                      //   ),
-                      // );
-                    } else if (res.data?.regAccountStatus == "BLOCKED") {
-                      showDialog(
-                        context: context,
-                        builder: (BuildContext context) {
-                          return AlertDialog(
-                            title: Text("Account Blocked"),
-                            content: Text(
-                                "Your account is blocked. Please login with another account."),
-                            actions: [
-                              TextButton(
-                                onPressed: () {
-                                  Navigator.of(context).pop(); // Close the dialog
-                                },
-                                child: Text("OK"),
-                              ),
-                            ],
-                          );
-                        },
-                      );
-                    } else {
-                      print("in else");
-                      print(res.data?.regEmail);
-                      pref.setString("reg_user", res.data?.regUsername ?? "");
-                      pref.setString("reg_user_email", res.data?.regEmail ?? "");
-                      pref.setString(
-                          "reg_account_status", res.data?.regAccountStatus ?? "");
-                      pref.setInt("reg_id", res.data!.regId!);
-                      if(res.data!.emailVerified == false || res.data!.phoneVerified == false) {
-
-                        if(res.data!.emailVerified == false) {
+                        if(res.data!.phoneVerified == false) {
 
                           profileProvider.getProfileData();
                           profileProvider.sendVerifyPhoneNumberOtp(context);
@@ -772,33 +712,103 @@ class _LoginPageNewState extends State<LoginPageNew> {
                             navigateAuthenticationProvider.selectedIndex;
                         navigateAuthenticationProvider.selectedIndex = 7;
 
-                      } else {
-
+                      } else if (widget.forgotMpin || !res!.data!.regMpinExist!) {
+                        print("in if");
                         navigateAuthenticationProvider.previousIndex =
                             navigateAuthenticationProvider.selectedIndex;
-                        navigateAuthenticationProvider.selectedIndex = 3;
+                        navigateAuthenticationProvider.regId = res!.data!.regId!;
+                        navigateAuthenticationProvider.selectedIndex = 6;
+                        // Navigator.pushReplacement(
+                        //   context,
+                        //   MaterialPageRoute(
+                        //     builder: (context) => MpinGenerationPage(
+                        //       regId: res!.data!.regId!,
+                        //     ),
+                        //   ),
+                        // );
+                      } else if (res.data?.regAccountStatus == "BLOCKED") {
+                        showDialog(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return AlertDialog(
+                              title: Text("Account Blocked"),
+                              content: Text(
+                                  "Your account is blocked. Please login with another account."),
+                              actions: [
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.of(context).pop(); // Close the dialog
+                                  },
+                                  child: Text("OK"),
+                                ),
+                              ],
+                            );
+                          },
+                        );
+                      } else {
+                        print("in else");
+                        print(res.data?.regEmail);
+                        pref.setString("reg_user", res.data?.regUsername ?? "");
+                        pref.setString("reg_user_email", res.data?.regEmail ?? "");
+                        pref.setString(
+                            "reg_account_status", res.data?.regAccountStatus ?? "");
+                        pref.setInt("reg_id", res.data!.regId!);
+                        if(res.data!.emailVerified == false || res.data!.phoneVerified == false) {
 
+                          if(res.data!.emailVerified == false) {
+
+                            profileProvider.getProfileData();
+                            profileProvider.sendVerifyPhoneNumberOtp(context);
+                          }
+
+                          if(res.data!.emailVerified == false) {
+
+                            verifyEmailShootOtp();
+
+                          }
+
+
+
+                          navigateAuthenticationProvider.selectedEmail =
+                              textEditingController.text;
+
+                          navigateAuthenticationProvider.previousIndex =
+                              navigateAuthenticationProvider.selectedIndex;
+                          navigateAuthenticationProvider.selectedIndex = 7;
+
+                        } else {
+
+                          navigateAuthenticationProvider.previousIndex =
+                              navigateAuthenticationProvider.selectedIndex;
+                          navigateAuthenticationProvider.selectedIndex = 3;
+
+                        }
+                        // navigateAuthenticationProvider.previousIndex =
+                        //     navigateAuthenticationProvider.selectedIndex;
+                        // navigateAuthenticationProvider.selectedIndex = 3;
                       }
-                      // navigateAuthenticationProvider.previousIndex =
-                      //     navigateAuthenticationProvider.selectedIndex;
-                      // navigateAuthenticationProvider.selectedIndex = 3;
+                    });
+                  }).catchError((err) {
+                    authProvider.googleLoginButtonClick = false;
+                    textEditingController1.clear();
+                    if (err.runtimeType == HttpApiException &&
+                        err.errorCode == 400 &&
+                        err.errorTitle == "User's email address is not verified.") {
+                      Fluttertoast.showToast(
+                        msg: 'Email sent to registered email ID containing verification pin!',
+                      );
+                      // verifyEmailShootOtp();
+                    } else {
+                      print("hello from the error dialog");
+                      restApiErrorDialog(context,
+                          error: err, action: _loginUser, apiState: _apiStateProvider!);
                     }
                   });
-                }).catchError((err) {
-                  textEditingController1.clear();
-                  if (err.runtimeType == HttpApiException &&
-                      err.errorCode == 400 &&
-                      err.errorTitle == "User's email address is not verified.") {
-                    Fluttertoast.showToast(
-                      msg: 'Email sent to registered email ID containing verification pin!',
-                    );
-                    // verifyEmailShootOtp();
-                  } else {
-                    print("hello from the error dialog");
-                    restApiErrorDialog(context,
-                        error: err, action: _loginUser, apiState: _apiStateProvider!);
-                  }
-                });
+
+                } else {
+
+                }
+
               },
               height: 50,
               width: 50,
@@ -815,7 +825,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
               ),
             ),
 
-            (Platform.isIOS)?Padding(
+            (kIsWeb)?Container():(Platform.isIOS)?Padding(
               padding: const EdgeInsets.only(left: 16.0),
               child: CustomContainer(
                 onTap: () async {

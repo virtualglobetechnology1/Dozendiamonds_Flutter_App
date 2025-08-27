@@ -19,12 +19,22 @@ class AuthProvider with ChangeNotifier {
 
   final secureStorage = const FlutterSecureStorage();
 
+  bool _googleLoginButtonClick = false;
+
+  bool get googleLoginButtonClick => _googleLoginButtonClick;
+
+  set googleLoginButtonClick(bool value) {
+    _googleLoginButtonClick = value;
+    notifyListeners();
+  }
+
   Future<LoginUserResponse?> loginWithGoogle(bool isSignup) async {
     print("inside login with google");
     final googleAccount = await LoginRestApiService().signInWithGoogle();
     // final googleAccount = await LoginRestApiService().signOutGoogle();
     print("below is googleAccount");
     print(googleAccount);
+    googleLoginButtonClick = false;
     if (googleAccount != null) {
       print("inside googleAccount if condition");
       final auth = await googleAccount.authentication;

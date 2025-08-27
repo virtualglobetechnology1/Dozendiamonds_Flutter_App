@@ -216,7 +216,9 @@ class LoginRestApiService {
   }
 
   Future<void> signOutGoogle() async {
+    print("inside signOutGoogle");
     await _googleSignIn.signOut();
+    print("after signOutGoogle");
   }
 
   Future<Map<String, dynamic>?> signInWithFacebook() async {

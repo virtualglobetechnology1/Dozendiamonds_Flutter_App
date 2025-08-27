@@ -10,6 +10,15 @@ class TradesProvider extends ChangeNotifier {
   bool _isLoading = true;
   List<bool> _tradeActionVisible = [];
 
+  Map<String, dynamic> _isTradeExpanded = {};
+
+  Map<String, dynamic> get isTradeExpanded => _isTradeExpanded;
+
+  set isTradeExpanded(Map<String, dynamic> value) {
+    _isTradeExpanded = value;
+    notifyListeners();
+  }
+
   String _selectedTradeFilter = "ALL";
 
   String get selectedTradeFilter => _selectedTradeFilter;
@@ -54,6 +63,10 @@ class TradesProvider extends ChangeNotifier {
         _isLoading = false;
         _trades = res;
         defaultVisibilitySOfTradesBtns = res!.data!.length;
+        for(int i=0;i<res.data!.length; i++) {
+          isTradeExpanded[res.data![i].tradeId.toString()] = true;
+        }
+
         notifyListeners();
         return true;
       } else {

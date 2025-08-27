@@ -78,16 +78,18 @@ bool httpStatusChecker(Response response) {
             if(response.request!.toString().contains("login") && response.body.toString().contains("User's email address is not verified.")) {
 
             } else {
-              CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                  ErrorMessageBottomSheet(
-                    status: "400",
-                    errorTitle: errTitle,
-                    errorDescription: errSuggestion,
-                    request: response.request?.toString(),
-                  ),
-                  getx.Get.context ?? globalNavigatorKey.currentContext!,
-                  height: 300
-              );
+              Utility().errorDialog(getx.Get.context ?? globalNavigatorKey.currentContext!, "400", errTitle, errSuggestion, response.request!.toString());
+
+              // CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+              //     ErrorMessageBottomSheet(
+              //       status: "400",
+              //       errorTitle: errTitle,
+              //       errorDescription: errSuggestion,
+              //       request: response.request?.toString(),
+              //     ),
+              //     getx.Get.context ?? globalNavigatorKey.currentContext!,
+              //     height: 300
+              // );
             }
 
 
@@ -121,16 +123,19 @@ bool httpStatusChecker(Response response) {
             if(response.request!.toString().contains("switch-trading-mode") && errTitle.toString().contains("Your session has expired. Please login again to continue.")) {
               Utility().showEnterBrokerOtpPopUp(getx.Get.context ?? globalNavigatorKey.currentContext!);
             } else {
-              CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                  ErrorMessageBottomSheet(
-                    status: "500",
-                    errorTitle: errTitle,
-                    errorDescription: errSuggestion,
-                    request: response.request?.toString(),
-                  ),
-                  getx.Get.context ?? globalNavigatorKey.currentContext!,
-                  height: 300
-              );
+
+              Utility().errorDialog(getx.Get.context ?? globalNavigatorKey.currentContext!, "400", errTitle, errSuggestion, response.request!.toString());
+
+              // CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+              //     ErrorMessageBottomSheet(
+              //       status: "500",
+              //       errorTitle: errTitle,
+              //       errorDescription: errSuggestion,
+              //       request: response.request?.toString(),
+              //     ),
+              //     getx.Get.context ?? globalNavigatorKey.currentContext!,
+              //     height: 300
+              // );
             }
 
             throw HttpApiException(
@@ -160,16 +165,18 @@ bool httpStatusChecker(Response response) {
               }
             }
 
-            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                ErrorMessageBottomSheet(
-                  status: "403",
-                  errorTitle: errTitle,
-                  errorDescription: errSuggestion,
-                  request: response.request?.toString(),
-                ),
-                getx.Get.context ?? globalNavigatorKey.currentContext!,
-                height: 300
-            );
+            Utility().errorDialog(getx.Get.context ?? globalNavigatorKey.currentContext!, "400", errTitle, errSuggestion, response.request!.toString());
+
+            // CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+            //     ErrorMessageBottomSheet(
+            //       status: "403",
+            //       errorTitle: errTitle,
+            //       errorDescription: errSuggestion,
+            //       request: response.request?.toString(),
+            //     ),
+            //     getx.Get.context ?? globalNavigatorKey.currentContext!,
+            //     height: 300
+            // );
             throw HttpApiException(
                 errorCode: 403,
                 errorTitle: errTitle,
@@ -201,16 +208,19 @@ bool httpStatusChecker(Response response) {
             if(response.request!.toString().contains("past-data-check") || response.request!.toString().contains("past-data")) {
 
             } else {
-              CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                  ErrorMessageBottomSheet(
-                    status: "404",
-                    errorTitle: errTitle,
-                    errorDescription: errSuggestion,
-                    request: response.request?.toString(),
-                  ),
-                  getx.Get.context ?? globalNavigatorKey.currentContext!,
-                  height: 300
-              );
+
+              Utility().errorDialog(getx.Get.context ?? globalNavigatorKey.currentContext!, "400", errTitle, errSuggestion, response.request!.toString());
+
+              // CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+              //     ErrorMessageBottomSheet(
+              //       status: "404",
+              //       errorTitle: errTitle,
+              //       errorDescription: errSuggestion,
+              //       request: response.request?.toString(),
+              //     ),
+              //     getx.Get.context ?? globalNavigatorKey.currentContext!,
+              //     height: 300
+              // );
             }
 
             throw HttpApiException(
@@ -240,16 +250,18 @@ bool httpStatusChecker(Response response) {
               }
             }
 
-            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                ErrorMessageBottomSheet(
-                  status: "500",
-                  errorTitle: errTitle,
-                  errorDescription: errSuggestion,
-                  request: response.request?.toString(),
-                ),
-                getx.Get.context ?? globalNavigatorKey.currentContext!,
-                height: 300
-            );
+            Utility().errorDialog(getx.Get.context ?? globalNavigatorKey.currentContext!, "400", errTitle, errSuggestion, response.request!.toString());
+
+            // CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+            //     ErrorMessageBottomSheet(
+            //       status: "500",
+            //       errorTitle: errTitle,
+            //       errorDescription: errSuggestion,
+            //       request: response.request?.toString(),
+            //     ),
+            //     getx.Get.context ?? globalNavigatorKey.currentContext!,
+            //     height: 300
+            // );
             throw HttpApiException(
                 errorCode: 408,
                 errorTitle: errTitle,
@@ -262,16 +274,19 @@ bool httpStatusChecker(Response response) {
         }
       case 502:
         {
-          CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-              ErrorMessageBottomSheet(
-                status: "502",
-                errorTitle: fiveNotTwoTitle,
-                errorDescription: fiveNotTwoSuggestion,
-                request: response.request?.toString(),
-              ),
-              getx.Get.context ?? globalNavigatorKey.currentContext!,
-              height: 300
-          );
+
+          Utility().errorDialog(getx.Get.context ?? globalNavigatorKey.currentContext!, "502", fiveNotTwoTitle, fiveNotTwoSuggestion, response.request!.toString());
+
+          // CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+          //     ErrorMessageBottomSheet(
+          //       status: "502",
+          //       errorTitle: fiveNotTwoTitle,
+          //       errorDescription: fiveNotTwoSuggestion,
+          //       request: response.request?.toString(),
+          //     ),
+          //     getx.Get.context ?? globalNavigatorKey.currentContext!,
+          //     height: 300
+          // );
           throw HttpApiException(
               errorCode: 502,
               errorTitle: fiveNotTwoTitle,
@@ -295,16 +310,20 @@ bool httpStatusChecker(Response response) {
               }
             }
 
-            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                ErrorMessageBottomSheet(
-                  status: "500",
-                  errorTitle: errTitle,
-                  errorDescription: errSuggestion,
-                  request: response.request?.toString(),
-                ),
-                getx.Get.context ?? globalNavigatorKey.currentContext!,
-                height: 300
-            );
+
+
+            Utility().errorDialog(getx.Get.context ?? globalNavigatorKey.currentContext!, "500", errTitle, errSuggestion, response.request!.toString());
+
+            // CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+            //     ErrorMessageBottomSheet(
+            //       status: "500",
+            //       errorTitle: errTitle,
+            //       errorDescription: errSuggestion,
+            //       request: response.request?.toString(),
+            //     ),
+            //     getx.Get.context ?? globalNavigatorKey.currentContext!,
+            //     height: 300
+            // );
             throw HttpApiException(
                 errorCode: 500,
                 errorTitle: errTitle,
@@ -333,16 +352,18 @@ bool httpStatusChecker(Response response) {
               }
             }
 
-            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                ErrorMessageBottomSheet(
-                  status: "504",
-                  errorTitle: errTitle,
-                  errorDescription: errSuggestion,
-                  request: response.request?.toString(),
-                ),
-                getx.Get.context ?? globalNavigatorKey.currentContext!,
-                height: 300
-            );
+            Utility().errorDialog(getx.Get.context ?? globalNavigatorKey.currentContext!, "504", errTitle, errSuggestion, response.request!.toString());
+
+            // CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+            //     ErrorMessageBottomSheet(
+            //       status: "504",
+            //       errorTitle: errTitle,
+            //       errorDescription: errSuggestion,
+            //       request: response.request?.toString(),
+            //     ),
+            //     getx.Get.context ?? globalNavigatorKey.currentContext!,
+            //     height: 300
+            // );
             throw HttpApiException(
                 errorCode: 500,
                 errorTitle: errTitle,
@@ -370,16 +391,18 @@ bool httpStatusChecker(Response response) {
               }
             }
 
-            CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                ErrorMessageBottomSheet(
-                  status: "500",
-                  errorTitle: errTitle,
-                  errorDescription: errSuggestion,
-                  request: response.request?.toString(),
-                ),
-                getx.Get.context ?? globalNavigatorKey.currentContext! ?? globalNavigatorKey.currentContext!,
-                height: 300
-            );
+            Utility().errorDialog(getx.Get.context ?? globalNavigatorKey.currentContext!, "500", errTitle, errSuggestion, response.request!.toString());
+
+            // CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+            //     ErrorMessageBottomSheet(
+            //       status: "500",
+            //       errorTitle: errTitle,
+            //       errorDescription: errSuggestion,
+            //       request: response.request?.toString(),
+            //     ),
+            //     getx.Get.context ?? globalNavigatorKey.currentContext! ?? globalNavigatorKey.currentContext!,
+            //     height: 300
+            // );
             throw HttpApiException(
                 errorCode: 500,
                 errorTitle: errTitle,

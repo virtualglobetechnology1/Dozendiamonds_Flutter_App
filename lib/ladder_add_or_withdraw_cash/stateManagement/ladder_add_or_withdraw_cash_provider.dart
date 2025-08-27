@@ -507,14 +507,29 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       double? tempLimitPrice = null;
       int? timeInMin = null;
 
-      tempLimitPrice = double.parse(limitPrice);
-      timeInMin = int.parse(limitPriceTimeInMin);
+      print("below is limit price");
+      print(limitPrice);
+      print(limitPriceTimeInMin);
+
+      tempLimitPrice = double.tryParse(limitPrice);
+      timeInMin = int.tryParse(limitPriceTimeInMin);
+
+      print(timeInMin);
+      print(ladId);
+      print(addOrWithdrawCashTextController.text);
+      print(newStockToBuy);
+      print(newCashNeeded);
+      print(newStepSize);
+      print(newOrderSize);
+      print(newInitialBuyQuantity);
+      print(initialBuyExecuted);
 
       AddCashRequest addCashRequest;
       if (initialBuyExecuted) {
         addCashRequest = AddCashRequest(
             ladId: ladId,
-            newCashAdded: cashAdded,
+            // newCashAdded: cashAdded,
+            newCashAdded: double.tryParse(addOrWithdrawCashTextController.text),
             stocksToBeBought: newStockToBuy,
             newCashNeeded: newCashNeeded,
             newStepSize: newStepSize,
@@ -526,7 +541,8 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       } else {
         addCashRequest = AddCashRequest(
             ladId: ladId,
-            newCashAdded: cashAdded,
+            // newCashAdded: cashAdded,
+          newCashAdded: double.tryParse(addOrWithdrawCashTextController.text),
             newInitialBuyQuantity: newInitialBuyQuantity,
             newCashNeeded: newCashNeeded,
             newStepSize: newStepSize,
@@ -536,6 +552,7 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
           timeInMin: timeInMin,
         );
       }
+
       await LadderAddOrWithdrawCashService()
           .addCashToLadderService(addCashRequest);
     } catch (e) {
@@ -550,8 +567,8 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       double? tempLimitPrice = null;
       int? timeInMin = null;
 
-      tempLimitPrice = double.parse(limitPrice);
-      timeInMin = int.parse(limitPriceTimeInMin);
+      tempLimitPrice = double.tryParse(limitPrice);
+      timeInMin = int.tryParse(limitPriceTimeInMin);
 
       WithdrawCashRequest withdrawCashRequest;
       if (initialBuyExecuted) {

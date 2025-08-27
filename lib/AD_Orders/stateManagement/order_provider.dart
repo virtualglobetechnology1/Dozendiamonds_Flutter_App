@@ -19,6 +19,15 @@ class OrderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  Map<String, dynamic> _isOrdersExpanded = {};
+
+  Map<String, dynamic> get isOrdersExpanded => _isOrdersExpanded;
+
+  set isOrdersExpanded(Map<String, dynamic> value) {
+    _isOrdersExpanded = value;
+    notifyListeners();
+  }
+
   GetAllOpenOrderListResponse? _hiddenOrders;
 
   GetAllOpenOrderListResponse get hiddenOrders => _hiddenOrders!;
@@ -86,6 +95,10 @@ class OrderProvider extends ChangeNotifier {
         _isLoading = false;
         _orders = res;
         defaultVisibilitySOfOrderBtns = res!.data!.length;
+
+        for(int i=0;i<res.data!.length; i++) {
+          isOrdersExpanded[res.data![i].orderId.toString()] = true;
+        }
         notifyListeners();
         return true;
       } else {

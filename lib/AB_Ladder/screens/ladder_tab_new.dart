@@ -1235,11 +1235,11 @@ class _LadderTabNewState extends State<LadderTabNew> {
                   CustomContainer(
                     padding: 0,
                     margin: EdgeInsets.zero,
-                    backgroundColor: Colors.blue,
+                    backgroundColor: Colors.blue[800],
                     // backgroundColor: themeProvider.defaultTheme
                     //     ? Colors.blue
                     //     : Color(0xFF0099CC),
-                    borderRadius: 50,
+                    borderRadius: 8, // 50,
                     width: 60,
                     onTap: () {
                       showDialog(
@@ -1381,11 +1381,11 @@ class _LadderTabNewState extends State<LadderTabNew> {
                   CustomContainer(
                     padding: 0,
                     margin: EdgeInsets.zero,
-                    backgroundColor: Colors.blue,
+                    backgroundColor: Colors.blue[800],
                     // backgroundColor: themeProvider.defaultTheme
                     //     ? Colors.blue
                     //     : Color(0xFF0099CC),
-                    borderRadius: 50,
+                    borderRadius: 8,
                     width: 60,
                     onTap: () {
                       showDialog(
@@ -1513,14 +1513,15 @@ class _LadderTabNewState extends State<LadderTabNew> {
                 thickness: 0.3,
               ),
 
-              (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible)
-                  ?Column(
+              Column(
                 children: [
-                  SizedBox(
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():SizedBox(
                     height: 8,
                   ),
 
-                  Row(
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
@@ -1545,11 +1546,13 @@ class _LadderTabNewState extends State<LadderTabNew> {
                     ],
                   ),
 
-                  SizedBox(
-                    height: 8,
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():SizedBox(
+                    height: 5,
                   ),
 
-                  Row(
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
@@ -1575,7 +1578,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
                   ),
 
                   SizedBox(
-                    height: 8,
+                    height: 5,
                   ),
 
                   Row(
@@ -1604,7 +1607,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
                   ),
 
                   SizedBox(
-                    height: 8,
+                    height: 5,
                   ),
 
                   Row(
@@ -1633,10 +1636,34 @@ class _LadderTabNewState extends State<LadderTabNew> {
                   ),
 
                   SizedBox(
-                    height: 8,
+                    height: 5,
                   ),
 
-                  Row(
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Total Profit/Extra Cash",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w400,
+                          fontSize: 14,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      ),
+
+                      Text(
+                        "${amountToInrFormat(context, (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladCurrentQuantity * ladderProvider.stockLadders[stockIndex].currentPrice) + ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladCashGain)}/${amountToInrFormat(context, ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladExtraCashGenerated)}",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 16,
+                          color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                          // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      )
+                    ],
+                  ):Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
@@ -1644,7 +1671,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       ),
 
@@ -1653,17 +1681,20 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 16,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       )
                     ],
                   ),
 
-                  SizedBox(
-                    height: 8,
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():SizedBox(
+                    height: 5,
                   ),
 
-                  Row(
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
@@ -1671,7 +1702,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       ),
 
@@ -1680,19 +1712,22 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       )
                     ],
                   ),
                 ],
-              ):Container(),
-
-              SizedBox(
-                height: 8,
               ),
 
-              Row(
+              (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                  ? Container():SizedBox(
+                height: 5,
+              ),
+
+              (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                  ? Container():Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
@@ -1700,23 +1735,26 @@ class _LadderTabNewState extends State<LadderTabNew> {
                     style: GoogleFonts.poppins(
                       fontWeight: FontWeight.w400,
                       fontSize: 14,
-                      color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                      color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                      // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                     ),
                   ),
 
                   Text(
-                    "${_currencyConstantsProvider?.currency}${((ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladCurrentQuantity == 0 ? ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladInitialBuyQuantity : ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladCurrentQuantity) / ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladDefaultBuySellQuantity).toStringAsFixed(2)}/${(ladderProvider.stockLadders[stockIndex].currentPrice / ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladStepSize).floor()}",
+                    "${((ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladCurrentQuantity == 0 ? ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladInitialBuyQuantity : ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladCurrentQuantity) / ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladDefaultBuySellQuantity).toStringAsFixed(2)}/${(ladderProvider.stockLadders[stockIndex].currentPrice / ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladStepSize).floor()}.00",
+                    // "${_currencyConstantsProvider?.currency}${((ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladCurrentQuantity == 0 ? ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladInitialBuyQuantity : ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladCurrentQuantity) / ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladDefaultBuySellQuantity).toStringAsFixed(2)}/${(ladderProvider.stockLadders[stockIndex].currentPrice / ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladStepSize).floor()}",
                     style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w500,
                         fontSize: 14,
-                        color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                        // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                     ),
                   )
                 ],
               ),
 
               SizedBox(
-                height: 8,
+                height: 5,
               ),
 
               Row(
@@ -1727,7 +1765,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                     style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w400,
                         fontSize: 14,
-                        color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                        // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                     ),
                   ),
 
@@ -1736,20 +1775,22 @@ class _LadderTabNewState extends State<LadderTabNew> {
                     style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w500,
                         fontSize: 14,
-                        color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                        // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                     ),
                   )
                 ],
               ),
 
-              (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible)
-                  ? Column(
+              Column(
                 children: [
-                  SizedBox(
-                    height: 8,
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():SizedBox(
+                    height: 5,
                   ),
 
-                  Row(
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
@@ -1757,7 +1798,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       ),
 
@@ -1766,17 +1808,20 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       )
                     ],
                   ),
 
-                  SizedBox(
-                    height: 8,
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():SizedBox(
+                    height: 5,
                   ),
 
-                  Row(
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
@@ -1784,7 +1829,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       ),
 
@@ -1793,25 +1839,28 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Color.fromARGB(255, 226, 98, 43):Color.fromARGB(255, 222, 142, 13),
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       )
                     ],
                   ),
 
                   SizedBox(
-                    height: 8,
+                    height: 5,
                   ),
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Qty init/buysell/current",
+                        // "Qty init/buysell/current",
+                        "Qty init/order size/current",
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.indigo[800]:Colors.indigo[200],
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       ),
 
@@ -1820,17 +1869,20 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.indigo[800]:Colors.indigo[200],
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       )
                     ],
                   ),
 
-                  SizedBox(
-                    height: 8,
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():SizedBox(
+                    height: 5,
                   ),
 
-                  Row(
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
@@ -1838,7 +1890,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.indigo[800]:Colors.indigo[200],
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       ),
 
@@ -1847,21 +1900,22 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            color: (themeProvider.defaultTheme)?Colors.indigo[800]:Colors.indigo[200],
+                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
                         ),
                       )
                     ],
                   ),
 
                   SizedBox(
-                    height: 8,
+                    height: 5,
                   ),
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Time To Recover Investment In Years",
+                        "Loss/Capital Recovery",
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
@@ -1870,9 +1924,10 @@ class _LadderTabNewState extends State<LadderTabNew> {
                       ),
 
                       Text(
-                        (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverInvestmentInYears! <= 0)
-                            ?"NA"
-                            :"${ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverInvestmentInYears}",
+                        "${(ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverLossesInDays! <= 0) ?"NA":ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverLossesInDays} D / ${(ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverInvestmentInYears! <= 0)?"NA":ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverInvestmentInYears} Y",
+                        // (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverInvestmentInYears! <= 0)
+                        //     ?"NA"
+                        //     :"${ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverInvestmentInYears}",
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 14,
@@ -1882,40 +1937,94 @@ class _LadderTabNewState extends State<LadderTabNew> {
                     ],
                   ),
 
-                  SizedBox(
-                    height: 8,
+                  // (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                  //     ? Row(
+                  //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //   children: [
+                  //     Text(
+                  //       "Loss/Capital Recovery",
+                  //       style: GoogleFonts.poppins(
+                  //           fontWeight: FontWeight.w400,
+                  //           fontSize: 14,
+                  //           color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                  //       ),
+                  //     ),
+                  //
+                  //     Text(
+                  //       "${(ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverLossesInDays! <= 0) ?"NA":ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverLossesInDays}D/${(ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverInvestmentInYears! <= 0)?"NA":ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverInvestmentInYears}Y",
+                  //       // (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverInvestmentInYears! <= 0)
+                  //       //     ?"NA"
+                  //       //     :"${ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverInvestmentInYears}",
+                  //       style: GoogleFonts.poppins(
+                  //           fontWeight: FontWeight.w500,
+                  //           fontSize: 14,
+                  //           color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                  //       ),
+                  //     )
+                  //   ],
+                  // ):Row(
+                  //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //   children: [
+                  //     Text(
+                  //       "Time To Recover Investment In Years",
+                  //       style: GoogleFonts.poppins(
+                  //           fontWeight: FontWeight.w400,
+                  //           fontSize: 14,
+                  //           color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                  //       ),
+                  //     ),
+                  //
+                  //     Text(
+                  //       (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverInvestmentInYears! <= 0)
+                  //           ?"NA"
+                  //           :"${ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverInvestmentInYears}",
+                  //       style: GoogleFonts.poppins(
+                  //           fontWeight: FontWeight.w500,
+                  //           fontSize: 14,
+                  //           color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                  //       ),
+                  //     )
+                  //   ],
+                  // ),
+
+                  // (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                  //     ? Container():SizedBox(
+                  //   height: 5,
+                  // ),
+                  //
+                  // (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                  //     ? Container():Row(
+                  //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //   children: [
+                  //     Text(
+                  //       "Time To Recover Losses In Days",
+                  //       style: GoogleFonts.poppins(
+                  //           fontWeight: FontWeight.w400,
+                  //           fontSize: 14,
+                  //           color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                  //       ),
+                  //     ),
+                  //
+                  //     Text(
+                  //       (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverLossesInDays! <= 0)
+                  //           ?"NA"
+                  //           :"${ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverLossesInDays}",
+                  //       style: GoogleFonts.poppins(
+                  //           fontWeight: FontWeight.w500,
+                  //           fontSize: 14,
+                  //           color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                  //       ),
+                  //     )
+                  //   ],
+                  // ),
+
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():SizedBox(
+                    height: 5,
                   ),
 
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Time To Recover Losses In Days",
-                        style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w400,
-                            fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                        ),
-                      ),
-
-                      Text(
-                        (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverLossesInDays! <= 0)
-                            ?"NA"
-                            :"${ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].timeToRecoverLossesInDays}",
-                        style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                        ),
-                      )
-                    ],
-                  ),
-
-                  SizedBox(
-                    height: 8,
-                  ),
-
-                  Row(
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
@@ -1939,14 +2048,15 @@ class _LadderTabNewState extends State<LadderTabNew> {
                   ),
 
                   SizedBox(
-                    height: 8,
+                    height: 5,
                   ),
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Amount Already Recovered",
+                        // "Amount Already Recovered",
+                        "Investment Recovered",
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
@@ -1966,14 +2076,14 @@ class _LadderTabNewState extends State<LadderTabNew> {
                   ),
 
                   SizedBox(
-                    height: 8,
+                    height: 5,
                   ),
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Actual Brokerage",
+                        "Brokerage/Other Charges",
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
@@ -1982,7 +2092,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
                       ),
 
                       Text(
-                        "${amountToInrFormat(context, ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].actualBrokerageCost)}",
+                        "${amountToInrFormat(context, ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].actualBrokerageCost)} / ${amountToInrFormat(context, ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].otherBrokerageCharges)}",
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 14,
@@ -1992,35 +2102,62 @@ class _LadderTabNewState extends State<LadderTabNew> {
                     ],
                   ),
 
-                  SizedBox(
-                    height: 8,
-                  ),
-
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Other Charges",
-                        style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w400,
-                            fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                        ),
-                      ),
-
-                      Text(
-                        // "#1,00,000.00/#1,00,000",
-                        "${amountToInrFormat(context, ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].otherBrokerageCharges)}",
-                        style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                        ),
-                      )
-                    ],
-                  ),
+                  // SizedBox(
+                  //   height: 5,
+                  // ),
+                  //
+                  // Row(
+                  //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //   children: [
+                  //     Text(
+                  //       "Actual Brokerage",
+                  //       style: GoogleFonts.poppins(
+                  //           fontWeight: FontWeight.w400,
+                  //           fontSize: 14,
+                  //           color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                  //       ),
+                  //     ),
+                  //
+                  //     Text(
+                  //       "${amountToInrFormat(context, ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].actualBrokerageCost)}",
+                  //       style: GoogleFonts.poppins(
+                  //           fontWeight: FontWeight.w500,
+                  //           fontSize: 14,
+                  //           color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                  //       ),
+                  //     )
+                  //   ],
+                  // ),
+                  //
+                  // SizedBox(
+                  //   height: 5,
+                  // ),
+                  //
+                  // Row(
+                  //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //   children: [
+                  //     Text(
+                  //       "Other Charges",
+                  //       style: GoogleFonts.poppins(
+                  //           fontWeight: FontWeight.w400,
+                  //           fontSize: 14,
+                  //           color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                  //       ),
+                  //     ),
+                  //
+                  //     Text(
+                  //       // "#1,00,000.00/#1,00,000",
+                  //       "${amountToInrFormat(context, ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].otherBrokerageCharges)}",
+                  //       style: GoogleFonts.poppins(
+                  //           fontWeight: FontWeight.w500,
+                  //           fontSize: 14,
+                  //           color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                  //       ),
+                  //     )
+                  //   ],
+                  // ),
                 ],
-              ):Container(),
+              ),
 
               SizedBox(
                 height: 8,

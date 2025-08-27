@@ -235,7 +235,7 @@ class _OrdersTabState extends State<OrdersTab> {
                 children: [
 
 
-                  Text('Enter Minimum Limit Price'),
+                  Text('Enter Limit Price'),
 
                   SizedBox(
                     height: 5,
@@ -375,7 +375,7 @@ class _OrdersTabState extends State<OrdersTab> {
                             // stockName = stock;
 
                             if(_orderProvider!.limitPrice == 'null' || _orderProvider!.limitPrice == "") {
-                              _orderProvider!.limitPriceErrorText = "Please enter min limit price";
+                              _orderProvider!.limitPriceErrorText = "Please enter limit price";
                             } else {
                               double currentPrice = (double.tryParse(_orderProvider!.limitPrice) ?? 0.0);
                                   // orderData?.currentPrice ?? 0.0;

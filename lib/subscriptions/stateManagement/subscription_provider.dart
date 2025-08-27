@@ -170,9 +170,9 @@ class SubscriptionProvider extends ChangeNotifier {
         print("below is subscribeData.id");
         print(subscribeData.id);
         final options = {
-          'key': 'rzp_test_7xgb6XiL2s3DFC',
+          // 'key': 'rzp_test_7xgb6XiL2s3DFC',
           // 'key': 'rzp_test_q7aB5O2oetukBz',
-          // 'key': 'rzp_live_obtwaSdefyy35Y', // Replace with your Razorpay live key
+          'key': 'rzp_live_obtwaSdefyy35Y', // Replace with your Razorpay live key
           'subscription_id': subscribeData.id,
           'name': 'Dozen Diamonds',
           'description': selectedSubscribeData.subscriptionPlanDescription,

@@ -21,6 +21,15 @@ class PositionProvider extends ChangeNotifier {
     "LIMIT",
   ];
 
+  Map<String, dynamic> _isPositionsExpanded = {};
+
+  Map<String, dynamic> get isPositionsExpanded => _isPositionsExpanded;
+
+  set isPositionsExpanded(Map<String, dynamic> value) {
+    _isPositionsExpanded = value;
+    notifyListeners();
+  }
+
   String _selectedProductType = "LIMIT";
 
   String get selectedProductType => _selectedProductType;
@@ -85,6 +94,9 @@ class PositionProvider extends ChangeNotifier {
         _isLoading = false;
         _positions = res!;
         defaultVisibilitySOfPositionBtns = res.data!.length;
+        for(int i=0;i<res.data!.length; i++) {
+          isPositionsExpanded[res.data![i].postnId.toString()] = true;
+        }
         notifyListeners();
         return true;
       } else {

@@ -443,11 +443,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                                   height: 0,
                                 ),
 
-                                tradeTabBarBtnWidget(),
 
-                                SizedBox(
-                                  height: 8,
-                                ),
 
                                 buildCollapseSection(context, screenWidth),
 
@@ -472,14 +468,20 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                                   height: 8,
                                 ):Container(),
 
-                                CustomContainer(
-                                  padding: 0,
-                                  margin: EdgeInsets.zero,
-                                  borderRadius: 0,
-                                  height: 6,
-                                  width: screenWidth,
-                                  backgroundColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                                // CustomContainer(
+                                //   padding: 0,
+                                //   margin: EdgeInsets.zero,
+                                //   borderRadius: 0,
+                                //   height: 6,
+                                //   width: screenWidth,
+                                //   backgroundColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                                // ),
+                                //
+                                SizedBox(
+                                  height: 8,
                                 ),
+
+                                tradeTabBarBtnWidget(),
 
                                 SizedBox(
                                   height: 8,
@@ -519,48 +521,13 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          CustomContainer(
+          (_tabController.index == 0)?CustomContainer(
             padding: 0,
             margin: EdgeInsets.zero,
             onTap: () {
-              _ladderProvider!
-                  .toggleAllVisible(!_ladderProvider!.toggleAllVisibleValue);
-            },
-            backgroundColor: Colors.transparent,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 8, bottom: 8.0),
-              child: Row(
-                children: [
-                  Icon(
-                      Icons.expand,
-                      size: 15,
-                      color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
-                  ),
+              // _ladderProvider!
+              //     .toggleAllVisible(!_ladderProvider!.toggleAllVisibleValue);
 
-                  SizedBox(
-                    width: 5,
-                  ),
-
-                  Text(
-                    ladderProvider.toggleAllVisibleValue
-                        ? "Collapse Ladder"
-                        : "Expand Ladder",
-                    style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w400,
-                        letterSpacing: 0,
-                        fontSize: 13,
-                        color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
-                    ),
-                  )
-                ],
-              ),
-            ),
-          ),
-
-          CustomContainer(
-            padding: 0,
-            margin: EdgeInsets.zero,
-            onTap: () {
               _tradeMainProvider!.toggleExpandWidget();
               _ladderProvider!.toggleExpandLadderExpansionTile =
                   _tradeMainProvider!.expandWidget;
@@ -581,7 +548,159 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                   ),
 
                   Text(
+                    // ladderProvider.toggleAllVisibleValue
+                    //     ? "Collapse Ladder"
+                    //     : "Expand Ladder",
                     _tradeMainProvider!.expandWidget ? "Collapse All" : "Expand All",
+                    style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w400,
+                        letterSpacing: 0,
+                        fontSize: 13,
+                        color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ):Container(),
+
+          (_tabController.index == 3)?CustomContainer(
+            padding: 0,
+            margin: EdgeInsets.zero,
+            onTap: () {
+              _tradeMainProvider!.positionsExpanded = !_tradeMainProvider!.positionsExpanded;
+              _positionProvider?.isPositionsExpanded.updateAll((k, v) => _tradeMainProvider!.positionsExpanded);
+
+            },
+            backgroundColor: Colors.transparent,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 8.0),
+              child: Row(
+                children: [
+                  Icon(
+                      Icons.expand,
+                      size: 15,
+                      color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                  ),
+
+                  SizedBox(
+                    width: 5,
+                  ),
+
+                  Text(
+                    _tradeMainProvider!.positionsExpanded ? "Collapse All Positions" : "Expand All Positions",
+                    style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w400,
+                        letterSpacing: 0,
+                        fontSize: 13,
+                        color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ):(_tabController.index == 2)?CustomContainer(
+            padding: 0,
+            margin: EdgeInsets.zero,
+            onTap: () {
+              _tradeMainProvider!.ordersExpanded = !_tradeMainProvider!.ordersExpanded;
+              _orderProvider?.isOrdersExpanded.updateAll((k, v) => _tradeMainProvider!.ordersExpanded);
+
+            },
+            backgroundColor: Colors.transparent,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 8.0),
+              child: Row(
+                children: [
+                  Icon(
+                      Icons.expand,
+                      size: 15,
+                      color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                  ),
+
+                  SizedBox(
+                    width: 5,
+                  ),
+
+                  Text(
+                    _tradeMainProvider!.ordersExpanded ? "Collapse All Orders" : "Expand All Orders",
+                    style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w400,
+                        letterSpacing: 0,
+                        fontSize: 13,
+                        color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ):(_tabController.index == 1)?CustomContainer(
+            padding: 0,
+            margin: EdgeInsets.zero,
+            onTap: () {
+              _tradeMainProvider!.tradeExpanded = !_tradeMainProvider!.tradeExpanded;
+              _tradesProvider?.isTradeExpanded.updateAll((k, v) => _tradeMainProvider!.tradeExpanded);
+
+            },
+            backgroundColor: Colors.transparent,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 8.0),
+              child: Row(
+                children: [
+                  Icon(
+                      Icons.expand,
+                      size: 15,
+                      color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                  ),
+
+                  SizedBox(
+                    width: 5,
+                  ),
+
+                  Text(
+                    _tradeMainProvider!.tradeExpanded ? "Collapse All Trades" : "Expand All Trades",
+                    style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w400,
+                        letterSpacing: 0,
+                        fontSize: 13,
+                        color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ):CustomContainer(
+            padding: 0,
+            margin: EdgeInsets.zero,
+            onTap: () {
+              // _tradeMainProvider!.toggleExpandWidget();
+              // _ladderProvider!.toggleExpandLadderExpansionTile =
+              //     _tradeMainProvider!.expandWidget;
+
+              _ladderProvider!
+                  .toggleAllVisible(!_ladderProvider!.toggleAllVisibleValue);
+
+            },
+            backgroundColor: Colors.transparent,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 8.0),
+              child: Row(
+                children: [
+                  Icon(
+                      Icons.expand,
+                      size: 15,
+                      color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                  ),
+
+                  SizedBox(
+                    width: 5,
+                  ),
+
+                  Text(
+                    ladderProvider.toggleAllVisibleValue
+                        ? "Collapse Ladder"
+                        : "Expand Ladder",
+                    // _tradeMainProvider!.expandWidget ? "Collapse All" : "Expand All",
                     style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w400,
                         letterSpacing: 0,
@@ -911,6 +1030,39 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
               // SizedBox(
               //   width: screenWidth * 0.05,
               // ),
+
+              if (_tradeMainProvider!.singleLadderExist && !_tradeMainProvider!.simulationVisibility)
+                _tradeMainProvider?.singleActiveLadderStatus ?? false
+                    ? ElevatedButton(
+                    style: ButtonStyle(
+                        backgroundColor:
+                        MaterialStatePropertyAll(
+                            Colors.purple)),
+                    onPressed: () {
+                      activateAllLadderDialog(
+                          context, true);
+                    },
+                    child: Text(
+                        "Deactivate All Ladders",
+                        style: TextStyle(
+                            color: (themeProvider
+                                .defaultTheme)
+                                ? Colors.white
+                                : Colors.white)))
+                    : ElevatedButton(
+                    style: ButtonStyle(
+                        backgroundColor:
+                        MaterialStatePropertyAll(
+                            Colors.green)),
+                    onPressed: () {
+                      activateAllLadderDialog(
+                          context, false);
+                      _tradeMainProvider!
+                          .getTradeMenuButtonsVisibilityStatus();
+                    },
+                    child: Text(
+                        "Activate All Ladders",
+                        style: TextStyle(color: (themeProvider.defaultTheme) ? Colors.white : Colors.white))),
 
               buildStartStopTradingOption(context, screenWidth)
             ],
@@ -1424,6 +1576,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
 
   Widget buildUpAndDownTickerPriceButton(BuildContext context, double screenWidth) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Row(
           children: [

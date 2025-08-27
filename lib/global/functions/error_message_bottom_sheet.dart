@@ -7,13 +7,13 @@ import 'package:provider/provider.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../widgets/custom_container.dart';
 
-class ErrorMessageBottomSheet extends StatelessWidget {
+class ErrorMessageBottomSheetOld extends StatelessWidget {
   final String? status;
   final String? errorTitle;
   final String? errorDescription;
   final String? request;
 
-  ErrorMessageBottomSheet({
+  ErrorMessageBottomSheetOld({
     this.status,
     this.errorTitle,
     this.errorDescription,

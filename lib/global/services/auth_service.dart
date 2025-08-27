@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../functions/error_message_bottom_sheet.dart';
 import '../widgets/custom_bottom_sheets.dart';
+import 'package:dozen_diamond/global/functions/utils.dart';
 
 class AuthService {
   final LocalAuthentication _localAuth = LocalAuthentication();
@@ -57,16 +58,18 @@ class AuthService {
 
   void _showPopup(BuildContext context, String title, String message) {
 
-    CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-        ErrorMessageBottomSheet(
-          status: "400",
-          errorTitle: title,
-          errorDescription: message,
-          request: "",
-        ),
-        context,
-        height: 300
-    );
+    Utility().errorDialog(context, "400", title, message, "");
+
+    // CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+    //     ErrorMessageBottomSheet(
+    //       status: "400",
+    //       errorTitle: title,
+    //       errorDescription: message,
+    //       request: "",
+    //     ),
+    //     context,
+    //     height: 300
+    // );
 
     // showDialog(
     //   context: context,
