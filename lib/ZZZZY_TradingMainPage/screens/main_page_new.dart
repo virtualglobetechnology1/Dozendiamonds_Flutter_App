@@ -440,9 +440,8 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                                 ),
 
                                 SizedBox(
-                                  height: 0,
+                                  height: 20,
                                 ),
-
 
 
                                 buildCollapseSection(context, screenWidth),
@@ -673,6 +672,7 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
             padding: 0,
             margin: EdgeInsets.zero,
             onTap: () {
+              print("on tap");
               // _tradeMainProvider!.toggleExpandWidget();
               // _ladderProvider!.toggleExpandLadderExpansionTile =
               //     _tradeMainProvider!.expandWidget;
@@ -1031,38 +1031,38 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
               //   width: screenWidth * 0.05,
               // ),
 
-              if (_tradeMainProvider!.singleLadderExist && !_tradeMainProvider!.simulationVisibility)
-                _tradeMainProvider?.singleActiveLadderStatus ?? false
-                    ? ElevatedButton(
-                    style: ButtonStyle(
-                        backgroundColor:
-                        MaterialStatePropertyAll(
-                            Colors.purple)),
-                    onPressed: () {
-                      activateAllLadderDialog(
-                          context, true);
-                    },
-                    child: Text(
-                        "Deactivate All Ladders",
-                        style: TextStyle(
-                            color: (themeProvider
-                                .defaultTheme)
-                                ? Colors.white
-                                : Colors.white)))
-                    : ElevatedButton(
-                    style: ButtonStyle(
-                        backgroundColor:
-                        MaterialStatePropertyAll(
-                            Colors.green)),
-                    onPressed: () {
-                      activateAllLadderDialog(
-                          context, false);
-                      _tradeMainProvider!
-                          .getTradeMenuButtonsVisibilityStatus();
-                    },
-                    child: Text(
-                        "Activate All Ladders",
-                        style: TextStyle(color: (themeProvider.defaultTheme) ? Colors.white : Colors.white))),
+              // if (_tradeMainProvider!.singleLadderExist && !_tradeMainProvider!.simulationVisibility)
+              //   _tradeMainProvider?.singleActiveLadderStatus ?? false
+              //       ? ElevatedButton(
+              //       style: ButtonStyle(
+              //           backgroundColor:
+              //           MaterialStatePropertyAll(
+              //               Colors.purple)),
+              //       onPressed: () {
+              //         activateAllLadderDialog(
+              //             context, true);
+              //       },
+              //       child: Text(
+              //           "Deactivate All Ladders",
+              //           style: TextStyle(
+              //               color: (themeProvider
+              //                   .defaultTheme)
+              //                   ? Colors.white
+              //                   : Colors.white)))
+              //       : ElevatedButton(
+              //       style: ButtonStyle(
+              //           backgroundColor:
+              //           MaterialStatePropertyAll(
+              //               Colors.green)),
+              //       onPressed: () {
+              //         activateAllLadderDialog(
+              //             context, false);
+              //         _tradeMainProvider!
+              //             .getTradeMenuButtonsVisibilityStatus();
+              //       },
+              //       child: Text(
+              //           "Activate All Ladders",
+              //           style: TextStyle(color: (themeProvider.defaultTheme) ? Colors.white : Colors.white))),
 
               buildStartStopTradingOption(context, screenWidth)
             ],

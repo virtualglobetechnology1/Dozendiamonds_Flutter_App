@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/models/api_request_response.dart';
 
 class AccountInfoBarDetailsResponse extends ApiRequestResponse {
@@ -36,6 +37,7 @@ class Data extends ApiRequestResponse {
   double accountUnallocatedCash;
   double accountCashLeftInActiveLadders;
   double accountCashNeededForActiveLadders;
+  double accountTransactionCashLeft;
   double accountExtraCashLeft;
   double accountExtraCashGenerated;
   double accountCashForNewLadders;
@@ -69,6 +71,7 @@ class Data extends ApiRequestResponse {
       this.accountUnallocatedCash = 0.0,
       this.accountCashLeftInActiveLadders = 0.0,
       this.accountCashNeededForActiveLadders = 0.0,
+      this.accountTransactionCashLeft = 0.0,
       this.accountCashNeededForInactiveLadders = 0.0,
       this.accountExtraCashLeft = 0.0,
       this.accountExtraCashGenerated = 0.0,
@@ -95,10 +98,16 @@ class Data extends ApiRequestResponse {
     //     "length of the currentPrice ${currentPrices.length} and ${positionValueRequiredParameters.length}");
     for (int i = 0; i < currentPrices.length; i++) {
       for (int j = 0; j < positionValueRequiredParameters.length; j++) {
-        if (currentPrices[i].usTickerId ==
-            positionValueRequiredParameters[j].postnTickerId) {
-          totalCurrentStockValues += currentPrices[i].usSimulatedPrice! *
-              positionValueRequiredParameters[j].postnTotalQuantity;
+        if (currentPrices[i].usTickerId == positionValueRequiredParameters[j].postnTickerId) {
+
+          totalCurrentStockValues += currentPrices[i].usLtpProvidedByBroker! * positionValueRequiredParameters[j].postnTotalQuantity;
+
+          // if(tradeMainProvider.tradingOptions == TradingOptions.simulationTradingWithSimulatedPrices) {
+          //   totalCurrentStockValues += currentPrices[i].usSimulatedPrice! * positionValueRequiredParameters[j].postnTotalQuantity;
+          // } else {
+          //   totalCurrentStockValues += currentPrices[i].usLtpProvidedByBroker! * positionValueRequiredParameters[j].postnTotalQuantity;
+          // }
+
         }
       }
     }
@@ -132,6 +141,9 @@ class Data extends ApiRequestResponse {
             0.0;
     accountCashNeededForActiveLadders = double.tryParse(
             json['account_cash_needed_for_active_ladders'] ?? "0.0") ??
+        0.0;
+    accountTransactionCashLeft = double.tryParse(
+        json['account_transaction_cash_left'].toString()) ??
         0.0;
     accountCashNeededForInactiveLadders = double.tryParse(
             json['account_cash_needed_for_inactive_ladders'] ?? "0.0") ??
@@ -191,6 +203,7 @@ class Data extends ApiRequestResponse {
         this.accountCashLeftInActiveLadders;
     data['account_cash_needed_for_active_ladders'] =
         this.accountCashNeededForActiveLadders;
+    data['account_transaction_cash_left'] = this.accountTransactionCashLeft;
     data['account_extra_cash_left'] = this.accountExtraCashLeft;
     data['account_extra_cash_generated'] = this.accountExtraCashGenerated;
     data['account_cash_for_new_ladders'] = this.accountCashForNewLadders;
