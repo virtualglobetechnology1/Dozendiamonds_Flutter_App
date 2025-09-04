@@ -327,7 +327,9 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                         }
 
                         return SideTitleWidget(
-                            axisSide: meta.axisSide, child: axisTitle);
+                            // axisSide: meta.axisSide,
+                            meta: meta,
+                            child: axisTitle);
                       },
                       reservedSize: 25,
                     ),
@@ -354,7 +356,9 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                           }
                         }
                         return SideTitleWidget(
-                            axisSide: meta.axisSide, child: axisTitle);
+                            meta: meta,
+                            // axisSide: meta.axisSide,
+                            child: axisTitle);
                       },
                     ),
                   ),
@@ -507,7 +511,9 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                       }
 
                       return SideTitleWidget(
-                          axisSide: meta.axisSide, child: axisTitle);
+                          // axisSide: meta.axisSide,
+                          meta: meta,
+                          child: axisTitle);
                     },
                     reservedSize: 25,
                   ),
@@ -530,7 +536,9 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                         }
                       }
                       return SideTitleWidget(
-                          axisSide: meta.axisSide, child: axisTitle);
+                          meta: meta,
+                          // axisSide: meta.axisSide,
+                          child: axisTitle);
                     },
                   ),
                 ),

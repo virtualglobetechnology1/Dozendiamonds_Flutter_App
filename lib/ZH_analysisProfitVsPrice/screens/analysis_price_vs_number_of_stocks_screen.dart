@@ -440,7 +440,9 @@ class _AnalysisPriceVsNumberOfStocksScreenState extends State<AnalysisPriceVsNum
                 }
 
                 return SideTitleWidget(
-                    axisSide: meta.axisSide, child: axisTitle);
+                    // axisSide: meta.axisSide,
+                    meta: meta,
+                    child: axisTitle);
               },
               reservedSize: 25,
             ),
@@ -470,7 +472,9 @@ class _AnalysisPriceVsNumberOfStocksScreenState extends State<AnalysisPriceVsNum
                   }
                 }
                 return SideTitleWidget(
-                    axisSide: meta.axisSide, child: axisTitle);
+                    // axisSide: meta.axisSide,
+                    meta: meta,
+                    child: axisTitle);
               },
             ),
           ),

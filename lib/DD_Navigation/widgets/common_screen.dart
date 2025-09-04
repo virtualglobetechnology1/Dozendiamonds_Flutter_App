@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:dozen_diamond/F_Funds/screens/add_funds_new.dart';
@@ -8,6 +9,7 @@ import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 
 // Import necessary files
@@ -106,6 +108,8 @@ class _CommonScreenState extends State<CommonScreen> {
   late NavigationProvider navigationProvider;
   late WebSocketServiceProvider webSocketServiceProvider;
   final DataStrings dataStrings = DataStrings();
+
+  late AppConfigProvider appConfigProvider;
 
   late NotificationProvider notificationProvider =
       Provider.of<NotificationProvider>(context);
@@ -221,7 +225,7 @@ class _CommonScreenState extends State<CommonScreen> {
       webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(context, listen: false);
       webSocketServiceProvider.startFetching();
 
-      AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+      appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
       orderProvider = Provider.of<OrderProvider>(context, listen: false);
 
       deviceUniqueId = await GenericRestApiService().getPlatformUniqueId();
@@ -234,6 +238,22 @@ class _CommonScreenState extends State<CommonScreen> {
         //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
         //   appConfigProvider.handleAppUpdate(context);
         // }
+        // if(Platform.isIOS) {
+        //
+        //   Utility().showInAppMessage(context, "Message", "ios description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
+        //
+        // } else if (Platform.isAndroid) {
+        //
+        //   Utility().showInAppMessage(context, "Message", "android description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
+        //
+        // } else if(kIsWeb) {
+        //
+        //   Utility().showInAppMessage(context, "Message", "web description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
+        //
+        // }
+
+        handleAppMessage();
+
       });
 
       appConfigProvider.getGradedOrderList(context);
@@ -315,6 +335,54 @@ class _CommonScreenState extends State<CommonScreen> {
     // );
   }
 
+  handleAppMessage() async {
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    int buildNumber = int.parse(packageInfo.buildNumber);
+
+    if(Platform.isIOS) {
+
+      if(appConfigProvider.appConfigData.data != null) {
+        if(appConfigProvider.appConfigData.data!.updateMessageInSide != null) {
+          if(appConfigProvider.appConfigData.data!.updateMessageInSide!.ios != null) {
+            if((appConfigProvider.appConfigData.data!.updateMessageInSide!.ios!.minBuildNumber ?? 100) <= buildNumber) {
+              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageInSide!.ios!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageInSide!.ios!.message ?? "Message");
+            }
+          }
+        }
+      }
+      // Utility().showInAppMessage(context, "Message", "ios description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
+
+    } else if (Platform.isAndroid) {
+
+      if(appConfigProvider.appConfigData.data != null) {
+        if(appConfigProvider.appConfigData.data!.updateMessageInSide != null) {
+          if(appConfigProvider.appConfigData.data!.updateMessageInSide!.android != null) {
+            if((appConfigProvider.appConfigData.data!.updateMessageInSide!.android!.minBuildNumber ?? 100) <= buildNumber) {
+              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageInSide!.android!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageInSide!.android!.message ?? "Message");
+            }
+          }
+        }
+      }
+
+      // Utility().showInAppMessage(context, "Message", "android description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
+
+    } else if(kIsWeb) {
+
+      if(appConfigProvider.appConfigData.data != null) {
+        if(appConfigProvider.appConfigData.data!.updateMessageInSide != null) {
+          if(appConfigProvider.appConfigData.data!.updateMessageInSide!.web != null) {
+            if((appConfigProvider.appConfigData.data!.updateMessageInSide!.web!.minBuildNumber ?? 100) <= buildNumber) {
+              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageInSide!.web!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageInSide!.web!.message ?? "Message");
+            }
+          }
+        }
+      }
+
+      // Utility().showInAppMessage(context, "Message", "web description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
+
+    }
+  }
+
   checkIfSuperUser() async {
     print("inside checkIfSuperUser");
     bool isSuperUser = await SharedPreferenceManager.getIsSuper() ?? false;
@@ -342,6 +410,7 @@ class _CommonScreenState extends State<CommonScreen> {
         Provider.of<ConnectivityProvider>(context, listen: true);
     depositoriesVerificationProvider =
         Provider.of<DepositoriesVerificationProvider>(context, listen: true);
+    appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
 
     // print(
     //     "these is the socketProvider ${webSocketServiceProvider.isBlocked} and ${webSocketServiceProvider.showAnotherLoginButton}");

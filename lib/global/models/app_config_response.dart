@@ -73,6 +73,9 @@ class Data {
 
   List<WelcomeScreenData>? welcomeScreenData;
 
+  UpdateMessage? updateMessageOutSide;
+  UpdateMessage? updateMessageInSide;
+
   Data({
     this.appName,
     this.versionFrontend,
@@ -115,6 +118,8 @@ class Data {
     this.iosBuildNumber,
     this.iosUpdateUrl,
     this.welcomeScreenData,
+    this.updateMessageOutSide,
+    this.updateMessageInSide,
   });
 
   Data.fromJson(Map<String, dynamic> json) {
@@ -186,6 +191,13 @@ class Data {
     // welcomeScreenData = json['welcome_screens_data'] != null
     //     ? new WelcomeScreenData.fromJson(json['welcome_screens_data'])
     //     : null;
+
+    updateMessageOutSide = json['update_message_out_side'] != null
+        ? new UpdateMessage.fromJson(json['update_message_out_side'])
+        : null;
+    updateMessageInSide = json['update_message_in_side'] != null
+        ? new UpdateMessage.fromJson(json['update_message_in_side'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -256,6 +268,12 @@ class Data {
     // if (this.welcomeScreenData != null) {
     //   data['welcome_screens_data'] = this.welcomeScreenData!.toJson();
     // }
+    if (this.updateMessageOutSide != null) {
+      data['update_message_out_side'] = this.updateMessageOutSide!.toJson();
+    }
+    if (this.updateMessageInSide != null) {
+      data['update_message_in_side'] = this.updateMessageInSide!.toJson();
+    }
     return data;
   }
 }
@@ -357,6 +375,57 @@ class BuildInfo {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['build_date'] = this.buildDate;
     data['build_number'] = this.buildNumber;
+    return data;
+  }
+}
+
+class UpdateMessage {
+  Message? android;
+  Message? ios;
+  Message? web;
+
+  UpdateMessage({this.android, this.ios, this.web});
+
+  UpdateMessage.fromJson(Map<String, dynamic> json) {
+    android =
+    json['android'] != null ? new Message.fromJson(json['android']) : null;
+    ios = json['ios'] != null ? new Message.fromJson(json['ios']) : null;
+    web = json['web'] != null ? new Message.fromJson(json['web']) : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    if (this.android != null) {
+      data['android'] = this.android!.toJson();
+    }
+    if (this.ios != null) {
+      data['ios'] = this.ios!.toJson();
+    }
+    if (this.web != null) {
+      data['web'] = this.web!.toJson();
+    }
+    return data;
+  }
+}
+
+class Message {
+  int? minBuildNumber;
+  String? message;
+  String? subMessage;
+
+  Message({this.minBuildNumber, this.message, this.subMessage});
+
+  Message.fromJson(Map<String, dynamic> json) {
+    minBuildNumber = json['min_build_number'];
+    message = json['message'];
+    subMessage = json['sub_message'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['min_build_number'] = this.minBuildNumber;
+    data['message'] = this.message;
+    data['sub_message'] = this.subMessage;
     return data;
   }
 }

@@ -255,7 +255,9 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
                 }
 
                 return SideTitleWidget(
-                    axisSide: meta.axisSide, child: axisTitle);
+                    // axisSide: meta.axisSide,
+                    meta: meta,
+                    child: axisTitle);
               },
               reservedSize: 25,
             ),
@@ -280,7 +282,9 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
                   }
                 }
                 return SideTitleWidget(
-                    axisSide: meta.axisSide, child: axisTitle);
+                    // axisSide: meta.axisSide,
+                    meta: meta,
+                    child: axisTitle);
               },
             ),
           ),

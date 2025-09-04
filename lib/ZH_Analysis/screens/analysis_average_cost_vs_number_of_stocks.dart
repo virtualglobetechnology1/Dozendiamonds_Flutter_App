@@ -350,7 +350,9 @@ class _AnalysisAverageCostVsNumberOfStocksScreenState extends State<AnalysisAver
                 }
 
                 return SideTitleWidget(
-                    axisSide: meta.axisSide, child: axisTitle);
+                    // axisSide: meta.axisSide,
+                    meta: meta,
+                    child: axisTitle);
               },
               reservedSize: 25,
 
@@ -382,7 +384,9 @@ class _AnalysisAverageCostVsNumberOfStocksScreenState extends State<AnalysisAver
                   }
                 }
                 return SideTitleWidget(
-                    axisSide: meta.axisSide, child: axisTitle);
+                    // axisSide: meta.axisSide,
+                    meta: meta,
+                    child: axisTitle);
               },
             ),
           ),

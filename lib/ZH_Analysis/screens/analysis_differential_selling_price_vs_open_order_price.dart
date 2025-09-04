@@ -349,7 +349,9 @@ class _AnalysisDifferentialSellingPriceVsOpenOrderPriceScreenState extends State
                 }
 
                 return SideTitleWidget(
-                    axisSide: meta.axisSide, child: axisTitle);
+                    meta: meta,
+                    // axisSide: meta.axisSide,
+                    child: axisTitle);
               },
               reservedSize: 25,
 
@@ -381,7 +383,9 @@ class _AnalysisDifferentialSellingPriceVsOpenOrderPriceScreenState extends State
                   }
                 }
                 return SideTitleWidget(
-                    axisSide: meta.axisSide, child: axisTitle);
+                    // axisSide: meta.axisSide,
+                    meta: meta,
+                    child: axisTitle);
               },
             ),
           ),

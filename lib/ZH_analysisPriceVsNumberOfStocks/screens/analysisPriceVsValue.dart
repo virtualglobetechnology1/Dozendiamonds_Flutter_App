@@ -232,7 +232,9 @@ class _AnalysisPriceVsNumberOfStocksState extends State<AnalysisPriceVsValue> {
                 }
 
                 return SideTitleWidget(
-                    axisSide: meta.axisSide, child: axisTitle);
+                    meta: meta,
+                    // axisSide: meta.axisSide,
+                    child: axisTitle);
               },
               reservedSize: 25,
             ),
@@ -261,7 +263,9 @@ class _AnalysisPriceVsNumberOfStocksState extends State<AnalysisPriceVsValue> {
                   }
                 }
                 return SideTitleWidget(
-                    axisSide: meta.axisSide, child: axisTitle);
+                    // axisSide: meta.axisSide,
+                    meta: meta,
+                    child: axisTitle);
               },
             ),
           ),

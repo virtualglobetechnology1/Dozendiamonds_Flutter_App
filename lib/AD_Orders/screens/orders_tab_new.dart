@@ -1234,7 +1234,7 @@ class _OrdersTabNewState extends State<OrdersTabNew> {
                     children: [
                       Text(
                         (Provider.of<TradeMainProvider>(context, listen: false).tradingOptions ==
-                            TradingOptions.simulationTradingWithSimulatedPrices)?"Simulated price":"Current price",
+                            TradingOptions.simulationTradingWithSimulatedPrices)?"Simulated price:":"Current price:",
                         style: GoogleFonts.poppins(
                           fontWeight: FontWeight.w600,
                           fontSize: 14,

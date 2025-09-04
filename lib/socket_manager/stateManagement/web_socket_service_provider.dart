@@ -234,19 +234,17 @@ class WebSocketServiceProvider with ChangeNotifier {
 
           ddWatchlistStockList = _ddStockSocketDataResponse.ddStock ?? [];
           for (int i = 0; i < ddStockSocketDataResponse.ddStock!.length; i++) {
-            _updatedAtList[
-                    ddStockSocketDataResponse.ddStock![i].tickerId ?? 0] =
-                TimeConverter().convertToISTTime(
-                    _ddStockSocketDataResponse.ddStock![i].updatedAt ?? "");
-            _lastTradedPriceResponseMap[ddStockSocketDataResponse.ddStock![i]
-                .tickerId] = _ddStockSocketDataResponse.ddStock![i].tickerPrice;
+            print("inside for loop of watchlist");
+            print(ddWatchlistStockList[i].upDownPercentage);
+            print(ddWatchlistStockList[i].previousClose);
 
-            upDownStockPrice[ddStockSocketDataResponse.ddStock![i].tickerId] =
-                _ddStockSocketDataResponse.ddStock![i].upDownPrice;
+            _updatedAtList[ddStockSocketDataResponse.ddStock![i].tickerId ?? 0] = TimeConverter().convertToISTTime(_ddStockSocketDataResponse.ddStock![i].updatedAt ?? "");
 
-            upDownStockPercentage[
-                    ddStockSocketDataResponse.ddStock![i].tickerId] =
-                _ddStockSocketDataResponse.ddStock![i].upDownPercentage;
+            _lastTradedPriceResponseMap[ddStockSocketDataResponse.ddStock![i].tickerId] = _ddStockSocketDataResponse.ddStock![i].tickerPrice;
+
+            upDownStockPrice[ddStockSocketDataResponse.ddStock![i].tickerId] = _ddStockSocketDataResponse.ddStock![i].upDownPrice;
+
+            upDownStockPercentage[ddStockSocketDataResponse.ddStock![i].tickerId] = _ddStockSocketDataResponse.ddStock![i].upDownPercentage;
           }
           notifyListeners();
         } catch (e) {

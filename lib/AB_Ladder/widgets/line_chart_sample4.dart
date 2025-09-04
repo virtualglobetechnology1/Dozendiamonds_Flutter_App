@@ -529,7 +529,8 @@ class _LineChartSample4State extends State<LineChartSample4> {
       return SizedBox();
     }
     return SideTitleWidget(
-      axisSide: meta.axisSide,
+      // axisSide: meta.axisSide,
+      meta: meta,
       child: Column(
         children: [
           Text(

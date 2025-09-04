@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
@@ -26,6 +28,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../ZZZZ_main/stateManagement/notification_provider.dart';
 import '../../global/screens/no_internet_screen.dart';
 import '../../global/screens/server_under_maintenance_screen.dart';
+import '../../global/functions/utils.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
 import '../../profile/stateManagement/profile_provider.dart';
 import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
@@ -147,6 +150,8 @@ class _SplashScreenState extends State<SplashScreen> {
           // }
         });
         await appConfigProvider.getAppConfig();
+
+
         if (kIsWeb == false) {
           if (appConfigProvider.appConfigData.data?.welcomeScreenData != null) {
             print("assigning welcomescreendata");
@@ -163,7 +168,7 @@ class _SplashScreenState extends State<SplashScreen> {
         //   });
         // }
 
-        Future.delayed(Duration(seconds: 3), () {
+        await Future.delayed(Duration(seconds: 3), () {
           if (checkIsFirstTime) {
             SharedPreferenceManager.saveIsFirstTimeInApp(false);
             Navigator.pushReplacement(
@@ -195,6 +200,64 @@ class _SplashScreenState extends State<SplashScreen> {
           builder: (context) => NoInternetScreen(),
         ),
       );
+    }
+
+    handleAppMessage();
+
+
+  }
+
+  handleAppMessage() async {
+
+    print("inside handleAppMessage");
+
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    int buildNumber = int.parse(packageInfo.buildNumber);
+
+    if(Platform.isIOS) {
+
+      if(appConfigProvider.appConfigData.data != null) {
+        if(appConfigProvider.appConfigData.data!.updateMessageOutSide != null) {
+          if(appConfigProvider.appConfigData.data!.updateMessageOutSide!.ios != null) {
+            if((appConfigProvider.appConfigData.data!.updateMessageOutSide!.ios!.minBuildNumber ?? 100) <= buildNumber) {
+              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageOutSide!.ios!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageOutSide!.ios!.message ?? "Message");
+            }
+          }
+        }
+      }
+      // Utility().showInAppMessage(context, "Message", "ios description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
+
+    } else if (Platform.isAndroid) {
+
+      print("below is log");
+      log(jsonEncode(appConfigProvider.appConfigData.data));
+
+      if(appConfigProvider.appConfigData.data != null) {
+        if(appConfigProvider.appConfigData.data!.updateMessageOutSide != null) {
+          if(appConfigProvider.appConfigData.data!.updateMessageOutSide!.android != null) {
+            if((appConfigProvider.appConfigData.data!.updateMessageOutSide!.android!.minBuildNumber ?? 100) <= buildNumber) {
+              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageOutSide!.android!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageOutSide!.android!.message ?? "Message");
+            }
+          }
+        }
+      }
+
+      // Utility().showInAppMessage(context, "Message", "android description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
+
+    } else if(kIsWeb) {
+
+      if(appConfigProvider.appConfigData.data != null) {
+        if(appConfigProvider.appConfigData.data!.updateMessageOutSide != null) {
+          if(appConfigProvider.appConfigData.data!.updateMessageOutSide!.web != null) {
+            if((appConfigProvider.appConfigData.data!.updateMessageOutSide!.web!.minBuildNumber ?? 100) <= buildNumber) {
+              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageOutSide!.web!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageOutSide!.web!.message ?? "Message");
+            }
+          }
+        }
+      }
+
+      // Utility().showInAppMessage(context, "Message", "web description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
+
     }
   }
 

@@ -987,7 +987,7 @@ class Utility {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Container(
-                      width: screenWidth * 0.8,
+                      width: screenWidth * 0.7,
                       margin: const EdgeInsets.symmetric(
                         vertical: 20,
                         horizontal: 10,
@@ -1052,6 +1052,102 @@ class Utility {
           ),
         );
       }
+    );
+  }
+
+  Future<void> showInAppMessage(BuildContext context, String title, String description) {
+    double screenWidth = screenWidthRecognizer(context);
+    ThemeProvider themeProvider = Provider.of<ThemeProvider>(context, listen: false);
+    return showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return Dialog(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            child: Container(
+              width: screenWidth - 40,
+              padding: const EdgeInsets.only(bottom: 5),
+              // width: double.infinity,
+              decoration: BoxDecoration(
+                color: Color(
+                    0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: Colors.white54,
+                ),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        width: screenWidth * 0.7,
+                        margin: const EdgeInsets.symmetric(
+                          vertical: 20,
+                          horizontal: 10,
+                        ),
+                        child: Text(
+                          "${title}",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8, right: 8, bottom: 8.0),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+
+                      Text(
+                        "${description}",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 16,
+                          // fontWeight: FontWeight.bold,
+                        ),
+                      ),
+
+                      SizedBox(
+                        height: 10,
+                      )
+
+                    ]),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 12.0, right: 12, bottom: 10),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                          width: 5,
+                        ),
+                        ElevatedButton(
+                          onPressed: () async {
+                            Navigator.pop(context);
+                          },
+                          child: Text(
+                            'OK',
+                            style: TextStyle(fontSize: 16, color: Colors.white),
+                          ),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.blue,
+                          ),
+                        ),
+                        SizedBox(
+                          width: 5,
+                        ),
+                      ],
+                    ),
+                  )
+                ],
+              ),
+            ),
+          );
+        }
     );
   }
 

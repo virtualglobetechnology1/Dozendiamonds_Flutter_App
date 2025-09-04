@@ -342,7 +342,9 @@ class _AnalysisPriceVsLadderValueScreenState extends State<AnalysisPriceVsLadder
                 }
 
                 return SideTitleWidget(
-                    axisSide: meta.axisSide, child: axisTitle);
+                    // axisSide: meta.axisSide,
+                    meta: meta,
+                    child: axisTitle);
               },
               reservedSize: 25,
 
@@ -374,7 +376,9 @@ class _AnalysisPriceVsLadderValueScreenState extends State<AnalysisPriceVsLadder
                   }
                 }
                 return SideTitleWidget(
-                    axisSide: meta.axisSide, child: axisTitle);
+                    meta: meta,
+                    // axisSide: meta.axisSide,
+                    child: axisTitle);
               },
             ),
           ),

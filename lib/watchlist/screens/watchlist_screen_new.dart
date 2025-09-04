@@ -552,13 +552,8 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                         //         ),
                         //       ),
                         Text(
-                          (webSocketServiceProvider.ddWatchlistStockList[index]
-                                          .tickerPrice ==
-                                      null ||
-                                  webSocketServiceProvider
-                                          .ddWatchlistStockList[index]
-                                          .tickerPrice ==
-                                      "null")
+                          (webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice == null ||
+                                  webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice == "null")
                               ? "-"
                               : "${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice ?? "0.0"))}",
                           style: GoogleFonts.poppins(
@@ -578,69 +573,36 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
 
-                        ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ??
-                            "0.0") ??
-                            0) ==
-                            0)
+                        ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) == 0)
                             ? Icon(Icons.horizontal_rule,
                             color: (themeProvider.defaultTheme)
                                 ? Colors.black
                                 : Colors.white,
                             size: 12)
                             : Icon(
-                            ((double.tryParse(webSocketServiceProvider
-                                .ddWatchlistStockList[index]
-                                .upDownPercentage ??
-                                "0.0") ??
-                                0) <
-                                0)
+                            ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) < 0)
                                 ? Icons.arrow_drop_down
                                 : Icons.arrow_drop_up,
-                            color: ((double.tryParse(webSocketServiceProvider
-                                .ddWatchlistStockList[index]
-                                .upDownPercentage ??
-                                "0.0") ??
-                                0) <
-                                0)
+                            color: ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) < 0)
                                 ? Colors.redAccent //Color(0xffe21e00)
                                 : Color(0xff00ff89)),
 
                         Text(
                           // "+3.09 ",
-                          (webSocketServiceProvider.ddWatchlistStockList[index]
-                                          .upDownPrice ==
-                                      null ||
-                                  webSocketServiceProvider
-                                          .ddWatchlistStockList[index]
-                                          .upDownPrice ==
-                                      "null")
+                          (webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice == null ||
+                                  webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice == "null")
                               ? "-"
-                              : ((double.tryParse(webSocketServiceProvider
-                                                  .ddWatchlistStockList[index]
-                                                  .upDownPrice ??
-                                              "0.0") ??
-                                          0) ==
-                                      0)
+                              : ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice ?? "0.0") ?? 0) == 0)
                                   ? "0.0"
                                   : "${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice ?? "0.0"))}",
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 16,
-                            color: ((double.tryParse(webSocketServiceProvider
-                                                .ddWatchlistStockList[index]
-                                                .upDownPercentage ??
-                                            "0.0") ??
-                                        0) ==
-                                    0)
+                            color: ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) == 0)
                                 ? (themeProvider.defaultTheme)
                                     ? Colors.black
                                     : Colors.white
-                                : ((double.tryParse(webSocketServiceProvider
-                                                    .ddWatchlistStockList[index]
-                                                    .upDownPrice ??
-                                                "0.0") ??
-                                            0) <
-                                        0)
+                                : ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice ?? "0.0") ?? 0) < 0)
                                     ? Colors.redAccent //Color(0xffe21e00)
                                     : Color(0xff00ff89),
                           ),
@@ -650,20 +612,10 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                         ),
                         Text(
                           // "(1.03%)",
-                          (webSocketServiceProvider.ddWatchlistStockList[index]
-                                          .upDownPercentage ==
-                                      null ||
-                                  webSocketServiceProvider
-                                          .ddWatchlistStockList[index]
-                                          .upDownPercentage ==
-                                      "null")
+                          (webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage == null ||
+                                  webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage == "null")
                               ? "-"
-                              : ((double.tryParse(webSocketServiceProvider
-                                                  .ddWatchlistStockList[index]
-                                                  .upDownPercentage ??
-                                              "0.0") ??
-                                          0) ==
-                                      0)
+                              : ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) == 0)
                                   ? "(0.0%) "
                                   : "(${double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "")}%)",
                           style: GoogleFonts.poppins(
