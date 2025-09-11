@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:dozen_diamond/kyc/widgets/custom_bottom_sheets.dart';
+import 'package:dozen_diamond/socket_manager/model/ddstock_socket_data_response.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:flutter/material.dart';
@@ -1154,6 +1155,14 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                           print(watchlistProvider.isButtonClicked);
                           if (!watchlistProvider.isButtonClicked) {
                             watchlistProvider.isButtonClicked = true;
+
+                            webSocketServiceProvider.ddWatchlistStockList.add(DdStock(
+                              tickerName: watchlistProvider.searchedStockList[index].ticker,
+                              tickerExchange: watchlistProvider.searchedStockList[index].tickerExchange,
+                              issuerName: watchlistProvider.searchedStockList[index].tickerIssuerName,
+                              tickerId: watchlistProvider.searchedStockList[index].tickerId,
+                            ));
+
                             // await searchProvider
                             //     .updateSelectedStockListNew(
                             //     index, context);
@@ -1171,6 +1180,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
 
                             watchlistProvider.showSearchPage = false;
                             watchlistProvider.searchedStockNameTextController.clear();
+
                             // List<SelectedTickerModel> selectedStock = [SelectedTickerModel(
                             //     ssTickerId: watchlistProvider
                             //         .searchedStockList[index].tickerId?? 0

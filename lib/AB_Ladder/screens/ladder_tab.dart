@@ -827,6 +827,7 @@ class _LadderTabState extends State<LadderTab> {
                         ladderData.ladCashNeeded;
                     modifyLadderTargetPriceProvider.numberOfStepsAbove =
                         ladderData.ladNumOfStepsAbove;
+                    modifyLadderTargetPriceProvider.selectedLadder = ladderData;
                     navigationProvider.previousSelectedIndex =
                         navigationProvider.selectedIndex;
                     navigationProvider.selectedIndex = 15;

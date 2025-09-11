@@ -62,6 +62,8 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
         navigateAuthenticationProvider.previousIndex =
             navigateAuthenticationProvider.selectedIndex;
         navigateAuthenticationProvider.selectedIndex = 1;
+        Fluttertoast.showToast(
+            msg: 'Password Reset successfully', backgroundColor: Colors.black38, timeInSecForIosWeb: 4);
       } else {
         Fluttertoast.showToast(
             msg: 'Invalid Password', backgroundColor: Colors.black38);

@@ -973,8 +973,7 @@ class Utility {
             padding: const EdgeInsets.only(bottom: 5),
             // width: double.infinity,
             decoration: BoxDecoration(
-              color: Color(
-                  0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+              color: Color(0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: Colors.white54,
@@ -998,6 +997,7 @@ class Utility {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
+                          color: Colors.white
                         ),
                       ),
                     ),
@@ -1012,6 +1012,7 @@ class Utility {
                       style: TextStyle(
                         fontSize: 15,
                         // fontWeight: FontWeight.bold,
+                          color: Colors.white
                       ),
                     ),
 

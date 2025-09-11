@@ -56,7 +56,7 @@ class ModifyLadderTargetPriceService {
             context: context,
             builder: (context) {
               return showModifyLadderDialog(
-                  "Ladder Target Price Modified suc123456cessfully",
+                  "Ladder Target Price Modified successfully",
                   context);
             }).whenComplete(() {
 
