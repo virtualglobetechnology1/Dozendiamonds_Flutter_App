@@ -575,11 +575,12 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                       children: [
 
                         ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) == 0)
-                            ? Icon(Icons.horizontal_rule,
-                            color: (themeProvider.defaultTheme)
-                                ? Colors.black
-                                : Colors.white,
-                            size: 12)
+                            ? Container()
+                            // ? Icon(Icons.horizontal_rule,ws
+                            // color: (themeProvider.defaultTheme)
+                            //     ? Colors.black
+                            //     : Colors.white,
+                            // size: 12)
                             : Icon(
                             ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) < 0)
                                 ? Icons.arrow_drop_down
@@ -660,6 +661,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                     };
 
                     webSocketServiceProvider.sendMessage(messageData);
+                    webSocketServiceProvider.ddWatchlistStockList.removeAt(index);
                     setState(() {
                       // watchlistProvider
                       //     .removeWatchList(

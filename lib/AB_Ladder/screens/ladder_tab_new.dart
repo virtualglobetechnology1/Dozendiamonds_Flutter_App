@@ -565,11 +565,11 @@ class _LadderTabNewState extends State<LadderTabNew> {
                 : Color(0xff5cbbff),
             counterText: "",
             textInputFormatters: [
-              FilteringTextInputFormatter.digitsOnly
+              // FilteringTextInputFormatter.digitsOnly
 
-              // FilteringTextInputFormatter.allow(
-              //   RegExp(r'^[0-9,\.]+$'),
-              // ),
+              FilteringTextInputFormatter.allow(
+                RegExp(r'^[0-9,\.]+$'),
+              ),
             ],
             borderRadius: 8,
 
@@ -650,7 +650,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
               color: (themeProvider.defaultTheme)
                   ?Colors.black:Colors.white,
             ),
-            maxLength: 4,
+            maxLength: 2,
             elevation: 0,
             autovalidateMode: AutovalidateMode.onUserInteraction,
             keyboardType: TextInputType.number,
@@ -2102,6 +2102,35 @@ class _LadderTabNewState extends State<LadderTabNew> {
                     ],
                   ),
 
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():SizedBox(
+                    height: 5,
+                  ),
+
+                  (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible == false)
+                      ? Container():Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Created At",
+                        style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w400,
+                            fontSize: 14,
+                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      ),
+
+                      Text(
+                        "${Utility().formatUtcToLocal(ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].createdAt.toString())}",
+                        style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 14,
+                            color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                        ),
+                      )
+                    ],
+                  ),
+
                   // SizedBox(
                   //   height: 5,
                   // ),
@@ -2783,6 +2812,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         ladderData.ladCashNeeded;
                     modifyLadderTargetPriceProvider.numberOfStepsAbove =
                         ladderData.ladNumOfStepsAbove;
+                    modifyLadderTargetPriceProvider.selectedLadder = ladderData;
                     navigationProvider.previousSelectedIndex =
                         navigationProvider.selectedIndex;
                     navigationProvider.selectedIndex = 16;

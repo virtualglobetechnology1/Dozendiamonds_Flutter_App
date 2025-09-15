@@ -63,6 +63,7 @@ class Ladder {
 
   double? actualBrokerageCost = 0.0;
   double? otherBrokerageCharges = 0.0;
+  DateTime? createdAt = DateTime.now();
 
   Ladder({
     this.isVisible = true, // Default value for visibility
@@ -109,5 +110,6 @@ class Ladder {
     this.ladCashAssigned = "0",
     this.actualBrokerageCost = 0.0,
     this.otherBrokerageCharges = 0.0,
+    this.createdAt,
   });
 }

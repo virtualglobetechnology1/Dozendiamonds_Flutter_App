@@ -1576,8 +1576,46 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
 
   Widget buildUpAndDownTickerPriceButton(BuildContext context, double screenWidth) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        (_tradeMainProvider?.simulationVisibility == true)?Padding(
+          padding: const EdgeInsets.only(bottom: 5.0),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                "Buttons",
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff8f8f9),
+                ),
+              ),
+
+              SizedBox(
+                width: 3,
+              ),
+
+              InkWell(
+                onTap: () {
+
+                  showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return InfoIconDisplay().infoDialog("Button Information", "termsInfoConstant.messageStepSizeMultipler");
+                    },
+                  );
+
+                },
+                child: Icon(
+                    Icons.info_outline,
+                    size: 15,
+                    color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                ),
+              ),
+            ],
+          ),
+        ):Container(),
         Row(
           children: [
             if (_tradeMainProvider?.simulationVisibility == true)
@@ -1720,64 +1758,91 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
               width: 10,
             ),
             if (_tradeMainProvider?.simulationVisibility == true)
-              Container(
-                height: 30,
-                width: 30,
-                child: threeDButton(
-                    height: 20,
-                    onTap: () async {
-                      if (_isWaiting) {
-                        return; // Prevent further actions during delay
-                      }
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    height: 30,
+                    width: 30,
+                    child: threeDButton(
+                        height: 20,
+                        onTap: () async {
+                          if (_isWaiting) {
+                            return; // Prevent further actions during delay
+                          }
 
-                      _isWaiting =
-                      true; // Set the flag to true to indicate waiting state
-                      // await Future.delayed(
-                      //     Duration(seconds: 2)); // Add the delay
-                      try {
-                        if (_tradeMainProvider!
-                            .selectedTickerForSimulation.ticker !=
-                            "Select ticker" &&
-                            _tradeMainProvider?.simulationVisibility ==
-                                true) {
-                          // await Future.delayed(Duration(seconds: 2));
-                          double multiplierValue = 0;
-                          await simulation(
-                              multiplierValue,
-                              _tradeMainProvider!
-                                  .selectedTickerForSimulation.tickerId,
-                              context);
-                          refreshDataAtSimulation();
-                          tradeMainProvider.getActiveLadderTickers(context,
-                              fromSimulationButtonUPAndDown: true);
-                          Fluttertoast.showToast(
-                              msg: "New Price updated",
-                              backgroundColor: Colors.blue);
-                        } else {
-                          Fluttertoast.showToast(
-                              msg:
-                              "Please select ticker from dropdown for simulation");
-                        }
-                      } catch (error) {
-                        print("Here is the error: ${error}");
-                      } finally {
-                        _isWaiting = false;
-                      }
-                    },
-                    backgroundColor: Colors.blue,
-                    child: Container(
-                      height: 30,
-                      width: 30,
-                      child: Center(
-                        child: FaIcon(
-                          // FontAwesomeIcons.circleArrowUp,
-                          FontAwesomeIcons.arrowsLeftRight,
-                          color: Colors
-                              .white, //_tradeMainProvider?.colorOfIncrementButton,
-                          size: 15,
-                        ),
-                      ),
-                    )),
+                          _isWaiting =
+                          true; // Set the flag to true to indicate waiting state
+                          // await Future.delayed(
+                          //     Duration(seconds: 2)); // Add the delay
+                          try {
+                            if (_tradeMainProvider!
+                                .selectedTickerForSimulation.ticker !=
+                                "Select ticker" &&
+                                _tradeMainProvider?.simulationVisibility ==
+                                    true) {
+                              // await Future.delayed(Duration(seconds: 2));
+                              double multiplierValue = 0;
+                              await simulation(
+                                  multiplierValue,
+                                  _tradeMainProvider!
+                                      .selectedTickerForSimulation.tickerId,
+                                  context);
+                              refreshDataAtSimulation();
+                              tradeMainProvider.getActiveLadderTickers(context,
+                                  fromSimulationButtonUPAndDown: true);
+                              Fluttertoast.showToast(
+                                  msg: "New Price updated",
+                                  backgroundColor: Colors.blue);
+                            } else {
+                              Fluttertoast.showToast(
+                                  msg:
+                                  "Please select ticker from dropdown for simulation");
+                            }
+                          } catch (error) {
+                            print("Here is the error: ${error}");
+                          } finally {
+                            _isWaiting = false;
+                          }
+                        },
+                        backgroundColor: Colors.blue,
+                        child: Container(
+                          height: 30,
+                          width: 30,
+                          child: Center(
+                            child: FaIcon(
+                              // FontAwesomeIcons.circleArrowUp,
+                              FontAwesomeIcons.arrowsLeftRight,
+                              color: Colors
+                                  .white, //_tradeMainProvider?.colorOfIncrementButton,
+                              size: 15,
+                            ),
+                          ),
+                        )),
+                  ),
+
+                  // SizedBox(
+                  //   width: 8,
+                  // ),
+                  //
+                  // InkWell(
+                  //   onTap: () {
+                  //
+                  //     showDialog(
+                  //       context: context,
+                  //       builder: (BuildContext context) {
+                  //         return InfoIconDisplay().infoDialog("termsInfoConstant.titleStepSizeMultipler", "termsInfoConstant.messageStepSizeMultipler");
+                  //       },
+                  //     );
+                  //
+                  //   },
+                  //   child: Icon(
+                  //       Icons.info_outline,
+                  //       size: 23, // 15,
+                  //       color: (themeProvider.defaultTheme)?Color(0xff000000):Color(0xffffffff)
+                  //   ),
+                  // ),
+                ],
               ),
           ],
         ),

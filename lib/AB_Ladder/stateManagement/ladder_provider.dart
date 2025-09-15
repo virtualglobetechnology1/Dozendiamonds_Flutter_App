@@ -247,6 +247,7 @@ class LadderProvider extends ChangeNotifier {
                 ladCashAssigned: j.ladCashAssigned ?? '0',
                 actualBrokerageCost: j.actualBrokerageCost ?? 0.0,
                 otherBrokerageCharges: j.otherBrokerageCharges ?? 0.0,
+                createdAt: j.createdAt ?? DateTime.now(),
               ));
               print("test 1");
             }

@@ -201,6 +201,16 @@ class Utility {
     ;
   }
 
+  String? formatUtcToLocal(String? utcTime) {
+    DateTime unFormatedUtcTime =
+    new DateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").tryParse(utcTime!, true) ?? DateTime.now();
+    DateTime formatedUtcTime = DateTime.parse(unFormatedUtcTime.toString());
+    DateFormat outputFormat = DateFormat('dd/MM/yyyy hh:mm:ss a');
+    String localTime =
+    outputFormat.format(formatedUtcTime.toLocal()); // UTC to local time
+    return localTime;
+  }
+
   Future<dynamic> showEnterBrokerOtpPopUp(BuildContext context) {
     UserConfigProvider userConfigProvider =
         Provider.of<UserConfigProvider>(context, listen: false);

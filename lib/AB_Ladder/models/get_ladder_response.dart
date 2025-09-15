@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
+import 'package:intl/intl.dart';
 
 class GetLadderResponse implements ApiRequestResponse {
   bool? status;
@@ -106,6 +107,7 @@ class LadderData implements ApiRequestResponse {
 
   double? actualBrokerageCost = 0.0;
   double? otherBrokerageCharges = 0.0;
+  DateTime? createdAt = DateTime.now();
 
   LadderData({
     this.ladId,
@@ -149,6 +151,7 @@ class LadderData implements ApiRequestResponse {
     this.ladCashAssigned = "0",
     this.actualBrokerageCost = 0.0,
     this.otherBrokerageCharges = 0.0,
+    this.createdAt,
   });
   @override
   LadderData fromJson(Map<String, dynamic> json) {
@@ -222,6 +225,9 @@ class LadderData implements ApiRequestResponse {
     otherBrokerageCharges = (json['total_tax_cost'] == null)
         ? 0.0
         : double.tryParse(json['total_tax_cost'].toString()) ?? 0.0;
+    createdAt = (json['createdAt'] == null)
+        ? DateTime.now()
+        : DateTime.tryParse(json['createdAt'].toString()) ?? DateTime.now();
     return this;
   }
 

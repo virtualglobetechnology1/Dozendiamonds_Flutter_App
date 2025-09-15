@@ -243,11 +243,11 @@ class _PositionTabNewState extends State<PositionTabNew> {
                 : Color(0xff5cbbff),
             counterText: "",
             textInputFormatters: [
-              FilteringTextInputFormatter.digitsOnly
+              // FilteringTextInputFormatter.digitsOnly
 
-              // FilteringTextInputFormatter.allow(
-              //   RegExp(r'^[0-9,\.]+$'),
-              // ),
+              FilteringTextInputFormatter.allow(
+                RegExp(r'^[0-9,\.]+$'),
+              ),
             ],
             borderRadius: 8,
 
@@ -331,7 +331,7 @@ class _PositionTabNewState extends State<PositionTabNew> {
               color: (themeProvider.defaultTheme)
                   ?Colors.black:Colors.white,
             ),
-            maxLength: 4,
+            maxLength: 2,
             elevation: 0,
             autovalidateMode: AutovalidateMode.onUserInteraction,
             keyboardType: TextInputType.number,

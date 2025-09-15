@@ -1,6 +1,7 @@
 class ApiConstant {
   // static const domain = 'http://localhost:3000';
   static const wsDomain = 'wss://uat.dozendiamonds.com';
+  // static const wsDomain = 'wss://dqwh49qv-8000.inc1.devtunnels.ms'; // saif new
   // static const wsDomain = 'wss://dh9hsj16-3000.inc1.devtunnels.ms'; // harshal
   // static const wsDomain = 'wss://a8c70ae41d58.ngrok-free.app'; // harshalngrok
   // static const domain = 'https://api-app-backup-1.dozendiamonds.com'; // backup1
@@ -8,6 +9,7 @@ class ApiConstant {
   // static const wsDomain = 'wss://jhthkkgf-3000.inc1.devtunnels.ms';
   // static const wsDomain = 'wss://jhthkkgf-8000.inc1.devtunnels.ms';
   static const wsDomain_new = 'wss://uat.dozendiamonds.com';
+  // static const wsDomain_new = 'wss://dqwh49qv-8000.inc1.devtunnels.ms'; // saif new
   // static const wsDomain_new = 'wss://dh9hsj16-3000.inc1.devtunnels.ms'; // harshal
   // static const wsDomain_new = 'wss://a8c70ae41d58.ngrok-free.app'; // harshal ngrok
   // // static const wsDomain = 'wss://2fw8x25q-3000.inc1.devtunnels.ms';
@@ -24,7 +26,6 @@ class ApiConstant {
   // 'https://dqwh49qv-3000.inc1.devtunnels.ms'; // saif new
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; //app.dozendiamonds.com
   // 'https://dh9hsj16-3000.inc1.devtunnels.ms'; // harshal
-  // 'https://a8c70ae41d58.ngrok-free.app'; // harshal
   static const api = '/api';
   static const version = '1';
   static const baseUrl_v2 = "$domain/api/v1/user/";

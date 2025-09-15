@@ -336,7 +336,8 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     print(currentPrice);
     print(newStepSize);
     newNumberOfStepsBelow = (currentPrice / newStepSize).floor();
-    newCashNeeded = newNumberOfStepsBelow * newOrderSize * currentPrice / 2;
+    // newCashNeeded = newNumberOfStepsBelow * newOrderSize * currentPrice / 2;
+    newCashNeeded = (currentPrice / newStepSize) * newOrderSize * currentPrice / 2;
     targetPriceCheckBox = true;
     return 1;
   }
@@ -369,9 +370,13 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     newOrderSize = (modifiedStepSize * orderSize / stepSize).ceil();
     // newNumberOfStepsAbove = numberOfStepsAbove * orderSize / newOrderSize;
     newNumberOfStepsAbove = tempNumberOfStepsAbove * orderSize / newOrderSize;
-    calculatedStepSize = (targetPrice - currentPrice) / newNumberOfStepsAbove;
-    newNumberOfStepsBelow = (currentPrice / calculatedStepSize).floor();
-    newCashNeeded = currentPrice / 2 * newOrderSize * newNumberOfStepsBelow;
+    // calculatedStepSize = (targetPrice - currentPrice) / newNumberOfStepsAbove;
+    calculatedStepSize = (targetPrice - p) / newNumberOfStepsAbove;
+    // newNumberOfStepsBelow = (currentPrice / calculatedStepSize).floor();
+    newNumberOfStepsBelow = (p / calculatedStepSize).floor();
+    // newCashNeeded = currentPrice / 2 * newOrderSize * newNumberOfStepsBelow;
+    // newCashNeeded = currentPrice / 2 * newOrderSize * (currentPrice / calculatedStepSize);
+    newCashNeeded = p / 2 * newOrderSize * (p / calculatedStepSize);
     stepSizeCheckBox = true;
     return 0;
   }
@@ -385,16 +390,30 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
       orderSizeCheckBox = false;
       return -1;
     }
+
+    double p = (selectedLadder.ladInitialBuyExecuted == 1) ? selectedLadder.ladLastTradeOrderPrice : selectedLadder.ladInitialBuyPrice;
+    double tempNumberOfStepsAbove = (targetPrice - p)/ stepSize;
+
     print("D $modifiedOrderSize");
-    newNumberOfStepsAbove = numberOfStepsAbove * orderSize / modifiedOrderSize;
-    print("modifiedOrder is $numberOfStepsAbove and $newNumberOfStepsAbove");
-    newStepSize = (targetPrice - currentPrice) / newNumberOfStepsAbove;
-    print("modifiedOrder is $newStepSize  ${(targetPrice - currentPrice)}");
-    newNumberOfStepsBelow = (currentPrice / newStepSize).floor();
+    // newNumberOfStepsAbove = numberOfStepsAbove * orderSize / modifiedOrderSize;
+    newNumberOfStepsAbove = tempNumberOfStepsAbove * orderSize / modifiedOrderSize;
+    print("modifiedOrder is $tempNumberOfStepsAbove and $newNumberOfStepsAbove");
+    // newStepSize = (targetPrice - currentPrice) / newNumberOfStepsAbove;
+    newStepSize = (targetPrice - p) / newNumberOfStepsAbove;
+    print("modifiedOrder is $newStepSize  ${(targetPrice - p)}");
+    // newNumberOfStepsBelow = (currentPrice / newStepSize).floor();
+    newNumberOfStepsBelow = (p / newStepSize).floor();
     print("modifiedOrder is $newNumberOfStepsBelow");
     newCashNeeded =
-        currentPrice / 2 * modifiedOrderSize * newNumberOfStepsBelow;
+        // currentPrice / 2 * modifiedOrderSize * newNumberOfStepsBelow;
+        // currentPrice / 2 * modifiedOrderSize * (currentPrice / newStepSize);
+        p / 2 * modifiedOrderSize * (p / newStepSize);
     print("modifiedOrder $newCashNeeded");
+    print("below is p/newStepSize");
+    print(p / newStepSize);
+    print(p);
+    print(newStepSize);
+    print(modifiedOrderSize);
     orderSizeCheckBox = true;
     return 0;
   }
