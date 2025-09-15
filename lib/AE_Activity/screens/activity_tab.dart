@@ -106,47 +106,47 @@ class _ActivityTabState extends State<ActivityTab> {
             ],
           ),
 
-          Row(
-            children: [
-              CustomContainer(
-                borderColor: Colors.white,
-                borderWidth: 1,
-                backgroundColor: Colors.transparent,
-                height: 40,
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 8, right: 8.0),
-                  child: DropdownButtonHideUnderline(
-                      child: DropdownButton<String?>(
-                        onChanged: (String? value) {
-
-                        },
-                        dropdownColor: Colors.black,
-                        value: activityProvider.selectedLevelType,
-                        items: activityProvider.levelType
-                            .map((sortType) =>
-                            DropdownMenuItem<String>(
-                              child: Text(sortType!),
-                              value: sortType,
-                            ))
-                            .toList(),
-                      )),
-                ),
-              ),
-
-              // SizedBox(
-              //   height: 27,
-              //   width: 27,
-              //   child: InfoIconDisplay().infoIconDisplay(
-              //     context,
-              //     "About Ladder",
-              //     "Info will come here",
-              //     color: (themeProvider.defaultTheme)
-              //         ? Colors.black
-              //         : Colors.white,
-              //   ),
-              // )
-            ],
-          ),
+          // Row(
+          //   children: [
+          //     CustomContainer(
+          //       borderColor: Colors.white,
+          //       borderWidth: 1,
+          //       backgroundColor: Colors.transparent,
+          //       height: 40,
+          //       child: Padding(
+          //         padding: const EdgeInsets.only(left: 8, right: 8.0),
+          //         child: DropdownButtonHideUnderline(
+          //             child: DropdownButton<String?>(
+          //               onChanged: (String? value) {
+          //
+          //               },
+          //               dropdownColor: Colors.black,
+          //               value: activityProvider.selectedLevelType,
+          //               items: activityProvider.levelType
+          //                   .map((sortType) =>
+          //                   DropdownMenuItem<String>(
+          //                     child: Text(sortType!),
+          //                     value: sortType,
+          //                   ))
+          //                   .toList(),
+          //             )),
+          //       ),
+          //     ),
+          //
+          //     // SizedBox(
+          //     //   height: 27,
+          //     //   width: 27,
+          //     //   child: InfoIconDisplay().infoIconDisplay(
+          //     //     context,
+          //     //     "About Ladder",
+          //     //     "Info will come here",
+          //     //     color: (themeProvider.defaultTheme)
+          //     //         ? Colors.black
+          //     //         : Colors.white,
+          //     //   ),
+          //     // )
+          //   ],
+          // ),
 
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
