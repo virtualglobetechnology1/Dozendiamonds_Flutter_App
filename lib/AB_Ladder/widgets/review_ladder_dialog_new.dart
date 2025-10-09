@@ -632,6 +632,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                 Padding(
                   padding: const EdgeInsets.only(left: 16, right: 16.0),
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
                         TranslationKeys.simulationReviewLadder,
@@ -642,6 +643,16 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                           color: Color(0xfff0f0f0),
                         ),
                       ),
+
+                      InkWell(
+                        onTap: () {
+                          Navigator.pop(context);
+                        },
+                        child: Icon(
+                          Icons.close,
+                          color: Colors.white,
+                        ),
+                      )
                     ],
                   ),
                 ),
