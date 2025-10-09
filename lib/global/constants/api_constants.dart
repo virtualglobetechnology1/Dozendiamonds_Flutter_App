@@ -44,4 +44,6 @@ class ApiConstant {
       "5+5`3LaZLjE[>nBq10tLcZ-{?/HlG]:uJZZ[A@LJZ/q+BcG^bBMtA(POv!}l2IohUBB/,%tNMep=B5]6GMLi:uJ}Bpm89`/FRlPG)Q8;K)~`:gI+I?";
   static const authorizationHeaderKeyName = "Authorization";
   static const Duration timeoutDuration = Duration(seconds: 30);
+
+  static const String clientIdWeb = '486769585980-9pdlherrdr1ihv8tbp8v1qgjip1r070n.apps.googleusercontent.com';
 }

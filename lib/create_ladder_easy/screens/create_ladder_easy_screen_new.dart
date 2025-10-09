@@ -277,97 +277,103 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
           // return false;
         }),
         canPop: false,
-        child: SafeArea(
-          bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
-          child: Stack(
-            children: [
-              Center(
-                child: Container(
-                    width: screenWidth,
-                    child: Scaffold(
-                      drawer: const NavigationDrawerWidget(),
-                      key: _key,
-                      backgroundColor: (themeProvider.defaultTheme)
-                          ? Color(0XFFF5F5F5)
-                          : Color(0xFF15181F),
-                      body: Stack(
-                        children: [
-                          SingleChildScrollView(
-                            child: Column(
-                              children: [
-                                SizedBox(
-                                  height: 45,
-                                ),
-
-                                SizedBox(
-                                  height: 20,
-                                ),
-
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 16, right: 16.0),
-                                  child: ProgressBar(),
-                                ),
-
-                                SizedBox(height: 20),
-
-                                buildBackButtonSection(context, screenWidth),
-
-                                SizedBox(
-                                  height: 20,
-                                ),
-
-                                buildTopTickerDetailsSection(context, screenWidth),
-
-                                SizedBox(
-                                  height: 20,
-                                ),
-
-                                (createLadderEasyProvider.tickerPrice <= 0)?Container(
-                                  height: 15,
-                                  width: 15,
-                                  child: CircularProgressIndicator(),
-                                ) :buildConfigurationsSection(context, screenWidth),
-
-                                SizedBox(
-                                  height: 10,
-                                ),
-
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 16, right: 16.0),
-                                  child: Divider(
-                                    color: Color(0xff2c2c31),
+        child: GestureDetector(
+          onTap: () {
+            FocusScope.of(context).unfocus();
+          },
+          behavior: HitTestBehavior.translucent,
+          child: SafeArea(
+            bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
+            child: Stack(
+              children: [
+                Center(
+                  child: Container(
+                      width: screenWidth,
+                      child: Scaffold(
+                        drawer: const NavigationDrawerWidget(),
+                        key: _key,
+                        backgroundColor: (themeProvider.defaultTheme)
+                            ? Color(0XFFF5F5F5)
+                            : Color(0xFF15181F),
+                        body: Stack(
+                          children: [
+                            SingleChildScrollView(
+                              child: Column(
+                                children: [
+                                  SizedBox(
+                                    height: 45,
                                   ),
-                                ),
 
-                                SizedBox(
-                                  height: 10,
-                                ),
+                                  SizedBox(
+                                    height: 20,
+                                  ),
 
-                                buildCheckboxSection(context, screenWidth),
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 16, right: 16.0),
+                                    child: ProgressBar(),
+                                  ),
 
-                                SizedBox(
-                                  height: 20,
-                                ),
+                                  SizedBox(height: 20),
 
-                                buildBreakdownSection(context, screenWidth),
+                                  buildBackButtonSection(context, screenWidth),
 
-                                SizedBox(
-                                  height: 20,
-                                ),
+                                  SizedBox(
+                                    height: 20,
+                                  ),
 
-                              ],
+                                  buildTopTickerDetailsSection(context, screenWidth),
+
+                                  SizedBox(
+                                    height: 20,
+                                  ),
+
+                                  (createLadderEasyProvider.tickerPrice <= 0)?Container(
+                                    height: 15,
+                                    width: 15,
+                                    child: CircularProgressIndicator(),
+                                  ) :buildConfigurationsSection(context, screenWidth),
+
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 16, right: 16.0),
+                                    child: Divider(
+                                      color: Color(0xff2c2c31),
+                                    ),
+                                  ),
+
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+
+                                  buildCheckboxSection(context, screenWidth),
+
+                                  SizedBox(
+                                    height: 20,
+                                  ),
+
+                                  buildBreakdownSection(context, screenWidth),
+
+                                  SizedBox(
+                                    height: 20,
+                                  ),
+
+                                ],
+                              ),
                             ),
-                          ),
 
-                          CustomHomeAppBarWithProviderNew(
-                              backButton: false, leadingAction: _triggerDrawer),
-                        ],
-                      ),
-                        bottomNavigationBar: buildCreateLadderButtonSection(context, screenWidth)
-                    )
-                ),
-              )
-            ],
+                            CustomHomeAppBarWithProviderNew(
+                                backButton: false, leadingAction: _triggerDrawer),
+                          ],
+                        ),
+                          bottomNavigationBar: buildCreateLadderButtonSection(context, screenWidth)
+                      )
+                  ),
+                )
+              ],
+            ),
           ),
         )
     );
@@ -1770,7 +1776,8 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
                                   stateProvider, // Replace with the correct value object
                                 ),
                                 context,
-                                height: 500
+                                // height: 500
+                                height: 580
                             );
                           }
 

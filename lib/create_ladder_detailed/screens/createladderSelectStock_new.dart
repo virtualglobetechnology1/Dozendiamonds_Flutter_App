@@ -10,6 +10,7 @@ import 'package:dozen_diamond/create_ladder_detailed/models/ladder_creation_tick
 import 'package:dozen_diamond/create_ladder_detailed/models/ladder_details_request.dart';
 import 'package:dozen_diamond/create_ladder_detailed/models/ladder_details_response.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/prior_buy_create_ladder/stateManagement/create_ladder_provider.dart' as prior_buy;
 import 'package:dozen_diamond/create_ladder_detailed/services/rest_api_service.dart';
 import 'package:dozen_diamond/create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
@@ -51,6 +52,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
 
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   CreateLadderProvider? stateProvider;
+  prior_buy.CreateLadderProvider? priorBuyStateProvider;
   SearchProvider? searchProvider;
   FundsProvider? _fundsProvider;
   late NavigationProvider _navigationProvider;
@@ -58,6 +60,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
   late ProgressProvider progressProvider;
   late CurrencyConstants currencyConstants;
   late CreateLadderProvider createLadderProvider;
+  late prior_buy.CreateLadderProvider? priorBuyCreateLadderProvider;
   late TradeMainProvider tradeMainProvider;
 
   StockPriceListener? _stockPriceListener;
@@ -96,12 +99,15 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
   void initState() {
     super.initState();
     stateProvider = Provider.of(context, listen: false);
+    priorBuyStateProvider = Provider.of(context, listen: false);
     _fundsProvider = Provider.of(context, listen: false);
     _navigationProvider =
         Provider.of<NavigationProvider>(context, listen: false);
     _stockPriceListener = Provider.of(context, listen: false);
     stateProvider!.index = 0;
+    priorBuyStateProvider!.index = 0;
     callInitialApi();
+    callInitialApiPriorBuy();
     // progressProvider = Provider.of(context, listen: false);
     // progressProvider.updateProgress(0.2);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -133,6 +139,31 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
 
       } else {
         stateProvider!.updateRecommendedParameter();
+        // stateProvider!.updateRecommendedParameterScreen3();
+      }
+    } on HttpApiException catch (err) {
+      print("something gone wrong");
+      print(err.errorTitle);
+    }
+  }
+
+  Future<void> callInitialApiPriorBuy() async {
+    try {
+
+      searchProvider = Provider.of(context, listen: false);
+      await priorBuyStateProvider!.stockRecommendationParameters(searchProvider!.selectedStockList.data!);
+
+      bool stockListEmpty = await priorBuyStateProvider!.getUserStockAndLadder();
+
+      if (stockListEmpty) {
+        print("inside shtiss");
+
+        _navigationProvider.selectedIndex = 3;
+        Fluttertoast.showToast(msg: "Empty selected stock");
+        Navigator.canPop(context);
+
+      } else {
+        priorBuyStateProvider!.updateRecommendedParameter();
         // stateProvider!.updateRecommendedParameterScreen3();
       }
     } on HttpApiException catch (err) {
@@ -207,112 +238,118 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
       //       _navigationProvider.previousSelectedIndex;
       //   return false;
       // },
-      child: SafeArea(
-        bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
-          child: Center(
-              child: Stack(
-                children: [
-                  Center(
-                      child: Container(
-                        width: screenWidth,
-                        child: Scaffold(
-                          drawer: const NavigationDrawerWidget(),
-                          key: _key,
-                          // backgroundColor: Colors.red,
-                          backgroundColor: (themeProvider.defaultTheme)
-                              ? Color(0XFFF0F0F0)
-                              : Color(0xFF15181F),
-                          body: Stack(
-                            children: [
-                              SingleChildScrollView(
-                                child: Column(
-                                  children: [
-                                    SizedBox(
-                                      height: 45,
-                                    ),
-                                
-                                    SizedBox(
-                                      height: 20,
-                                    ),
-                                
-                                    Padding(
-                                      padding: const EdgeInsets.only(left: 16, right: 16.0),
-                                      child: ProgressBar(),
-                                    ),
-                                
-                                    SizedBox(height: 20),
-                                
-                                    buildTopHeadingSection(context, screenWidth),
-                                
-                                    SizedBox(height: 10),
-                                
-                                    Padding(
-                                      padding: const EdgeInsets.only(left: 16, right: 16.0),
-                                      child: Divider(
-                                        color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc), // Color(0xff2c2c31),
+      child: GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        behavior: HitTestBehavior.translucent,
+        child: SafeArea(
+          bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
+            child: Center(
+                child: Stack(
+                  children: [
+                    Center(
+                        child: Container(
+                          width: screenWidth,
+                          child: Scaffold(
+                            drawer: const NavigationDrawerWidget(),
+                            key: _key,
+                            // backgroundColor: Colors.red,
+                            backgroundColor: (themeProvider.defaultTheme)
+                                ? Color(0XFFF0F0F0)
+                                : Color(0xFF15181F),
+                            body: Stack(
+                              children: [
+                                SingleChildScrollView(
+                                  child: Column(
+                                    children: [
+                                      SizedBox(
+                                        height: 45,
                                       ),
-                                    ),
-                                
-                                    SizedBox(height: 10),
-                                
-                                    buildCashValuesSection(context, screenWidth),
-                                
-                                    buildStockListSection(context, screenWidth),
 
-                                    SizedBox(height: 20),
-                                
-                                    InkWell(
-                                      onTap: () {
-                                        _navigationProvider.selectedIndex = 3;
-                                        // _navigationProvider.selectedIndex = _navigationProvider.previousSelectedIndex;
-                                      },
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.center,
-                                        crossAxisAlignment: CrossAxisAlignment.center,
-                                        children: [
-                                
-                                          Icon(
-                                            Icons.add,
-                                            color: Color(0xff1a94f2),
-                                            size: 18,
-                                          ),
-                                          SizedBox(
-                                            width: 3,
-                                          ),
-                                
-                                          Text(
-                                            TranslationKeys.addMoreStocks,
-                                            style: GoogleFonts.poppins(
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 16.5,
-                                              color: Color(0xff1a94f2)
+                                      SizedBox(
+                                        height: 20,
+                                      ),
+
+                                      Padding(
+                                        padding: const EdgeInsets.only(left: 16, right: 16.0),
+                                        child: ProgressBar(),
+                                      ),
+
+                                      SizedBox(height: 20),
+
+                                      buildTopHeadingSection(context, screenWidth),
+
+                                      SizedBox(height: 10),
+
+                                      Padding(
+                                        padding: const EdgeInsets.only(left: 16, right: 16.0),
+                                        child: Divider(
+                                          color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc), // Color(0xff2c2c31),
+                                        ),
+                                      ),
+
+                                      SizedBox(height: 10),
+
+                                      buildCashValuesSection(context, screenWidth),
+
+                                      buildStockListSection(context, screenWidth),
+
+                                      SizedBox(height: 20),
+
+                                      InkWell(
+                                        onTap: () {
+                                          _navigationProvider.selectedIndex = 3;
+                                          // _navigationProvider.selectedIndex = _navigationProvider.previousSelectedIndex;
+                                        },
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+
+                                            Icon(
+                                              Icons.add,
+                                              color: Color(0xff1a94f2),
+                                              size: 18,
                                             ),
-                                          ),
-                                        ],
-                                      ),
-                                    )
-                                
-                                
-                                  ],
+                                            SizedBox(
+                                              width: 3,
+                                            ),
+
+                                            Text(
+                                              TranslationKeys.addMoreStocks,
+                                              style: GoogleFonts.poppins(
+                                                fontWeight: FontWeight.w500,
+                                                fontSize: 16.5,
+                                                color: Color(0xff1a94f2)
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      )
+
+
+                                    ],
+                                  ),
                                 ),
-                              ),
 
-                              CustomHomeAppBarWithProviderNew(
-                                  backButton: false, leadingAction: _triggerDrawer),
-                            ],
-                          ),
-                          bottomNavigationBar: Container(
-                            height: 60,
-                              color: Colors.transparent,
-                              child: buildSelectModeBottomSection(context, screenWidth)
-                          ),
+                                CustomHomeAppBarWithProviderNew(
+                                    backButton: false, leadingAction: _triggerDrawer),
+                              ],
+                            ),
+                            bottomNavigationBar: Container(
+                              height: 60,
+                                color: Colors.transparent,
+                                child: buildSelectModeBottomSection(context, screenWidth)
+                            ),
 
-                        ),
-                      )
-                  ),
-                ],
-              )
-          )
+                          ),
+                        )
+                    ),
+                  ],
+                )
+            )
+        ),
       ),
     );
   }
@@ -626,7 +663,8 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                               value: value, // Replace with the correct value object
                             ),
                             context,
-                            height: 500
+                            // height: 500,
+                            height: 580
                         );
 
                       // above is the code that i commented

@@ -55,6 +55,15 @@ class ActivityProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  String? _selectedLadder = null;
+
+  String? get selectedLadder => _selectedLadder;
+
+  set selectedLadder(String? value) {
+    _selectedLadder = value;
+    notifyListeners();
+  }
+
   Future<bool> fetchActivities() async {
     print("inside fetchActivities");
     try {

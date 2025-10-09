@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
@@ -25,6 +26,7 @@ class _ActivityTabState extends State<ActivityTab> {
   ActivityProvider? _activityProvider;
   late ActivityProvider activityProvider;
   late ThemeProvider themeProvider;
+  late LadderProvider ladderProvider;
   bool isError = false;
 
   // int sequence = 0;
@@ -64,7 +66,7 @@ class _ActivityTabState extends State<ActivityTab> {
           Row(
             children: [
               CustomContainer(
-                borderColor: Colors.white,
+                borderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                 borderWidth: 1,
                 backgroundColor: Colors.transparent,
                 height: 40,
@@ -78,7 +80,7 @@ class _ActivityTabState extends State<ActivityTab> {
                           activityProvider.selectedLevelType = value!;
                           callInitialApi();
                         },
-                        dropdownColor: Colors.black,
+                        dropdownColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
                         value: activityProvider.selectedLevelType,
                         items: activityProvider.levelType
                             .map((sortType) =>
@@ -106,7 +108,7 @@ class _ActivityTabState extends State<ActivityTab> {
             ],
           ),
 
-          // Row(
+          // (ladderProvider.stockLadders.length <= 0)?Container():Row(
           //   children: [
           //     CustomContainer(
           //       borderColor: Colors.white,
@@ -118,15 +120,15 @@ class _ActivityTabState extends State<ActivityTab> {
           //         child: DropdownButtonHideUnderline(
           //             child: DropdownButton<String?>(
           //               onChanged: (String? value) {
-          //
+          //                 activityProvider.selectedLadder = value;
           //               },
           //               dropdownColor: Colors.black,
-          //               value: activityProvider.selectedLevelType,
-          //               items: activityProvider.levelType
-          //                   .map((sortType) =>
+          //               value: activityProvider.selectedLadder ?? ladderProvider.stockLadders[0].stockName,
+          //               items: ladderProvider.stockLadders
+          //                   .map((stocks) =>
           //                   DropdownMenuItem<String>(
-          //                     child: Text(sortType!),
-          //                     value: sortType,
+          //                     child: Text(stocks.stockName ?? "-"),
+          //                     value: stocks.stockName,
           //                   ))
           //                   .toList(),
           //             )),
@@ -173,7 +175,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
 
               CustomContainer(
-                borderColor: Colors.white,
+                borderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                 borderWidth: 1,
                 backgroundColor: Colors.transparent,
                 height: 40,
@@ -187,7 +189,7 @@ class _ActivityTabState extends State<ActivityTab> {
                           activityProvider.selectedSortType = value!;
                           callInitialApi();
                         },
-                        dropdownColor: Colors.black,
+                        dropdownColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
                         value: activityProvider.selectedSortType,
                         items: activityProvider.sortType
                             .map((sortType) =>
@@ -283,10 +285,10 @@ class _ActivityTabState extends State<ActivityTab> {
                         // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
                           "Level ${activity.actLevel?? 1}",
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.normal,
-                              color: Colors.white
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                           ),
                         ),
                       ),
@@ -405,10 +407,10 @@ class _ActivityTabState extends State<ActivityTab> {
                         // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
                           "Level ${activity.actLevel?? 1}",
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.normal,
-                              color: Colors.white
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                           ),
                         ),
                       ),
@@ -518,10 +520,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Level ${activity.actLevel?? 1}",
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
-                            color: Colors.white
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                         ),
                       ),
                     ),
@@ -601,10 +603,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Level ${activity.actLevel?? 1}",
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
-                            color: Colors.white
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                         ),
                       ),
                     ),
@@ -697,10 +699,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Level ${activity.actLevel?? 1}",
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
-                            color: Colors.white
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                         ),
                       ),
                     ),
@@ -793,10 +795,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Level ${activity.actLevel?? 1}",
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
-                            color: Colors.white
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                         ),
                       ),
                     ),
@@ -889,10 +891,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Level ${activity.actLevel?? 1}",
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
-                            color: Colors.white
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                         ),
                       ),
                     ),
@@ -984,10 +986,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Level ${activity.actLevel?? 1}",
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
-                            color: Colors.white
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                         ),
                       ),
                     ),
@@ -1081,10 +1083,10 @@ class _ActivityTabState extends State<ActivityTab> {
                             // width: MediaQuery.of(context).size.width * 0.8,
                             child: Text(
                               "Level ${activity.actLevel?? 1}",
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.normal,
-                                  color: Colors.white
+                                  color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                               ),
                             ),
                           ),
@@ -1270,10 +1272,10 @@ class _ActivityTabState extends State<ActivityTab> {
                         // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
                           "Level ${activity.actLevel?? 1}",
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.normal,
-                              color: Colors.white
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                           ),
                         ),
                       ),
@@ -1368,10 +1370,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Level ${activity.actLevel?? 1}",
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
-                            color: Colors.white
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                         ),
                       ),
                     ),
@@ -1452,10 +1454,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Level ${activity.actLevel?? 1}",
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
-                            color: Colors.white
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                         ),
                       ),
                     ),
@@ -1536,10 +1538,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Level ${activity.actLevel?? 1}",
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
-                            color: Colors.white
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                         ),
                       ),
                     ),
@@ -1620,10 +1622,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Level ${activity.actLevel?? 1}",
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
-                            color: Colors.white
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                         ),
                       ),
                     ),
@@ -1704,10 +1706,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Level ${activity.actLevel?? 1}",
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
-                            color: Colors.white
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                         ),
                       ),
                     ),
@@ -1834,10 +1836,10 @@ class _ActivityTabState extends State<ActivityTab> {
                         // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
                           "Level ${activity.actLevel?? 1}",
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.normal,
-                              color: Colors.white
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                           ),
                         ),
                       ),
@@ -1968,10 +1970,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Level ${activity.actLevel?? 1}",
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
-                            color: Colors.white
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                         ),
                       ),
                     ),
@@ -2060,10 +2062,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Level ${activity.actLevel?? 1}",
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
-                            color: Colors.white
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                         ),
                       ),
                     ),
@@ -2166,10 +2168,10 @@ class _ActivityTabState extends State<ActivityTab> {
                             // width: MediaQuery.of(context).size.width * 0.8,
                             child: Text(
                               "Level ${activity.actLevel?? 1}",
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.normal,
-                                  color: Colors.white
+                                  color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                               ),
                             ),
                           ),
@@ -2318,10 +2320,10 @@ class _ActivityTabState extends State<ActivityTab> {
                             // width: MediaQuery.of(context).size.width * 0.8,
                             child: Text(
                               "Level ${activity.actLevel?? 1}",
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.normal,
-                                  color: Colors.white
+                                  color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                               ),
                             ),
                           ),
@@ -2511,10 +2513,10 @@ class _ActivityTabState extends State<ActivityTab> {
                             // width: MediaQuery.of(context).size.width * 0.8,
                             child: Text(
                               "Level ${activity.actLevel?? 1}",
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.normal,
-                                  // color: Colors.white
+                                  color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                               ),
                             ),
                           ),
@@ -2704,10 +2706,10 @@ class _ActivityTabState extends State<ActivityTab> {
                             // width: MediaQuery.of(context).size.width * 0.8,
                             child: Text(
                               "Level ${activity.actLevel?? 1}",
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.normal,
-                                  color: Colors.white
+                                  color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                               ),
                             ),
                           ),
@@ -2857,10 +2859,10 @@ class _ActivityTabState extends State<ActivityTab> {
                         // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
                           "Level ${activity.actLevel?? 1}",
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.normal,
-                              color: Colors.white
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                           ),
                         ),
                       ),
@@ -2995,10 +2997,10 @@ class _ActivityTabState extends State<ActivityTab> {
                         // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
                           "Level ${activity.actLevel?? 1}",
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.normal,
-                              color: Colors.white
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                           ),
                         ),
                       ),
@@ -3076,6 +3078,7 @@ class _ActivityTabState extends State<ActivityTab> {
   Widget build(BuildContext context) {
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     activityProvider = Provider.of<ActivityProvider>(context, listen: true);
+    ladderProvider = Provider.of<LadderProvider>(context, listen: true);
 
     double screenWidth = screenWidthRecognizer(context);
 

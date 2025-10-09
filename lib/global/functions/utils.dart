@@ -1,9 +1,14 @@
 import 'dart:io';
 
+import 'package:bottom_picker/cupertino/cupertino_date_picker.dart';
+import 'package:bottom_picker/resources/arrays.dart';
+import 'package:dozen_diamond/global/functions/reminder_service.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/widgets/loading_dialog.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:bottom_picker/bottom_picker.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
@@ -202,13 +207,27 @@ class Utility {
   }
 
   String? formatUtcToLocal(String? utcTime) {
-    DateTime unFormatedUtcTime =
-    new DateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").tryParse(utcTime!, true) ?? DateTime.now();
-    DateTime formatedUtcTime = DateTime.parse(unFormatedUtcTime.toString());
-    DateFormat outputFormat = DateFormat('dd/MM/yyyy hh:mm:ss a');
-    String localTime =
-    outputFormat.format(formatedUtcTime.toLocal()); // UTC to local time
-    return localTime;
+    if (utcTime == null || utcTime.isEmpty) return null; // handle null safely
+
+    try {
+      // Parse ISO string (intl not required here, DateTime.parse handles ISO 8601 well)
+      DateTime parsedUtc = DateTime.parse(utcTime);
+
+      // Convert to local
+      DateTime localTime = parsedUtc.toLocal();
+
+      // Format output
+      return DateFormat('dd/MM/yyyy hh:mm:ss a').format(localTime);
+    } catch (e) {
+      return "NA"; // return null if invalid string
+    }
+    // DateTime unFormatedUtcTime =
+    // new DateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").tryParse(utcTime!, true) ?? DateTime.now();
+    // DateTime formatedUtcTime = DateTime.parse(unFormatedUtcTime.toString());
+    // DateFormat outputFormat = DateFormat('dd/MM/yyyy hh:mm:ss a');
+    // String localTime =
+    // outputFormat.format(formatedUtcTime.toLocal()); // UTC to local time
+    // return localTime;
   }
 
   Future<dynamic> showEnterBrokerOtpPopUp(BuildContext context) {
@@ -1157,6 +1176,181 @@ class Utility {
                 ],
               ),
             ),
+          );
+        }
+    );
+  }
+
+  Future<void> showReminderDialog(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
+    ThemeProvider themeProvider = Provider.of<ThemeProvider>(context, listen: false);
+
+    DateTime dateTime = DateTime.now();
+    String message = "";
+    bool showDateTime = false;
+    return showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, StateSetter setState) {
+              return Dialog(
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                child: Container(
+                  width: screenWidth - 40,
+                  padding: const EdgeInsets.only(bottom: 5),
+                  // width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Color(
+                        0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: Colors.white54,
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Container(
+                            margin: EdgeInsets.only(left: 10, right: 10, bottom: 20, top: 10),
+                            // margin: const EdgeInsets.symmetric(
+                            //   vertical: 20,
+                            //   horizontal: 10,
+                            // ),
+                            child: const Text(
+                              "Set Reminder",
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+
+                    TextButton(
+                        onPressed: () {
+                          BottomPicker.dateTime(
+                            headerBuilder: (context) {
+                              return Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    'Select time and date',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 15,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                  InkWell(
+                                    onTap: () {
+                                      print('Picker closed');
+                                      Navigator.pop(context);
+                                    },
+                                    child: Text(
+                                      'close',
+                                      style: TextStyle(
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              );
+                            },
+                            onSubmit: (date) {
+                              print(date);
+                              dateTime = date;
+                              showDateTime = true;
+                              setState((){});
+                            },
+                            calendarDays: CupertinoDatePickerWidget.workDays,
+                          ).show(context);
+                        },
+                        child: Text(
+                            (showDateTime)?"${dateTime}":'show date time picker',
+                          style: TextStyle(color: Colors.blue),
+                        )),
+
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Column(mainAxisSize: MainAxisSize.min, children: [
+
+                          MyTextField(
+                              // controller: settingProvider.messageTextEditingController,
+                              isFilled: true,
+                              fillColor: (themeProvider.defaultTheme)
+                                  ? Color(0xffCACAD3)
+                                  : Color(0xff2c2c31),
+                              borderColor: (themeProvider.defaultTheme)
+                                  ? Color(0xffCACAD3)
+                                  : Color(0xff2c2c31),
+                              elevation: 0,
+                              isLabelEnabled: false,
+                              borderWidth: 1,
+                              // fillColor: Colors.transparent,
+                              contentPadding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
+                              borderRadius: 5,
+                              labelText: "",
+                              maxLine: 5,
+                              // borderColor: Colors.white,
+                              focusedBorderColor: Colors.white,
+                              onChanged: (value) {
+                                message = value;
+                              })
+                        ]),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 12.0, right: 12, bottom: 10),
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: 5,
+                            ),
+                            Expanded(
+                              child: ElevatedButton(
+                                onPressed: () async {
+                                  Navigator.pop(context);
+                                },
+                                child: Text(
+                                  'Cancel',
+                                  style: TextStyle(fontSize: 16, color: Colors.white),
+                                ),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.red,
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              width: 20,
+                            ),
+                            Expanded(
+                              child: ElevatedButton(
+                                onPressed: () async {
+                                  // final formatted =
+                                  //     "${dateTime.hour.toString().padLeft(2, '0')}:${dateTime.minute.toString().padLeft(2, '0')}";
+                                  ReminderService().saveReminderDateTime(dateTime, message);
+                                  Navigator.pop(context);
+                                },
+                                child: Text('Set',
+                                    style: TextStyle(fontSize: 16, color: Colors.white)),
+                                style: ElevatedButton.styleFrom(
+                                  side: BorderSide(color: Colors.blue),
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              width: 5,
+                            ),
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+              );
+            }
           );
         }
     );

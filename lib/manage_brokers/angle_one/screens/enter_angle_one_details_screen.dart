@@ -286,7 +286,8 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
                           children: [
 
                             Text(
-                              "TOTP",
+                              // "TOTP",
+                              "QR Key",
                               style: TextStyle(
                                   fontSize: 18,
                                 color: Color(0xFFffffff),
@@ -301,7 +302,7 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 MyTextField(
-                                  controller: angleOneBrokersProvider.angleOneTotpKeyTextController,
+                                  controller: angleOneBrokersProvider.angleOneQRKeyTextController,
                                   borderRadius: 5,
                                   currencyFormat: false,
                                   isFilled: true,
@@ -315,8 +316,10 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
 
                                   },
                                   borderColor: Colors.white,
-                                  labelText: "Enter TOTP",
-                                  hintText: "Enter TOTP",
+                                  // labelText: "Enter TOTP",
+                                  // hintText: "Enter TOTP",
+                                  labelText: "QR Key",
+                                  hintText: "QR Key",
                                   counterText: "",
 
                                   overrideHintText: true,
@@ -371,14 +374,14 @@ class EnterAngleOneDetailsScreen extends StatelessWidget {
                                 angleOneBrokersProvider.angleOneApiKeyFieldError = "Please enter Api Key";
                               }
 
-                              if(angleOneBrokersProvider.angleOneTotpKeyTextController.text == "") {
+                              if(angleOneBrokersProvider.angleOneQRKeyTextController.text == "") {
                                 angleOneBrokersProvider.angleOneTotpFieldError = "Please enter TOTP";
                               }
 
                               if(angleOneBrokersProvider.angleOneClientCodeTextController.text != "" &&
                                   angleOneBrokersProvider.angleOnePasswordTextController.text != "" &&
                                   angleOneBrokersProvider.angleOneApiKeyTextController.text != "" &&
-                                  angleOneBrokersProvider.angleOneTotpKeyTextController.text != ""
+                                  angleOneBrokersProvider.angleOneQRKeyTextController.text != ""
                               ) {
 
                                 final value = await angleOneBrokersProvider.doAngleOneLogin();

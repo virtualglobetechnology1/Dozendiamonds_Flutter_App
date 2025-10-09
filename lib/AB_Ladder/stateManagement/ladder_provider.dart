@@ -250,6 +250,7 @@ class LadderProvider extends ChangeNotifier {
                 createdAt: j.createdAt ?? DateTime.now(),
               ));
               print("test 1");
+              print(j.createdAt);
             }
             if (iteration == indexOfStockFilterChange) {
               stockLadders.add(LadderListModel(

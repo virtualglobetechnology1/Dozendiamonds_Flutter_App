@@ -167,13 +167,16 @@ class TradesRestApiService {
 
   Future<UserTradeDownloadCsvResponse?> userTradeDownloadCsv() async {
     try {
-      var accessToken = await _generateToken;
+      // var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/activity/trading/downloadCsv");
+      // var url = Uri.parse("$baseUrl$userId/activity/trading/downloadCsv");
+      var url = Uri.parse("$baseUrl_v2$userId/trade/downloadCsv");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
       });
       if (httpStatusChecker(response)) {
         return UserTradeDownloadCsvResponse()

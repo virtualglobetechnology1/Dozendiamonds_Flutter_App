@@ -271,7 +271,8 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
               value: stateProvider, // Replace with the correct value object
             ),
             context,
-            height: 500
+            // height: 500
+            height: 580
         );
 
         navigationProvider.selectedIndex =
@@ -839,7 +840,8 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                               stateProvider, // Replace with the correct value object
                             ),
                             context,
-                            height: 500
+                            // height: 500
+                            height: 580
                         );
                       }
 

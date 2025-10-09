@@ -10,6 +10,8 @@ import 'package:provider/provider.dart';
 import '../../global/functions/helper.dart';
 
 import '../../global/models/http_api_exception.dart';
+import '../../global/stateManagement/app_config_provider.dart';
+import '../../global/widgets/common_image.dart';
 import '../../login/widgets/forgotPasswordDialog.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -30,6 +32,7 @@ class ForgotPasswordScreenNew extends StatefulWidget {
 class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
   late AuthenticationProvider authenticationProvider;
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
+  late AppConfigProvider appConfigProvider;
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
   ApiStateProvider? _apiStateProvider;
   final bool _isObscure1 = false;
@@ -72,6 +75,7 @@ class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
         Provider.of<AuthenticationProvider>(context, listen: true);
     navigateAuthenticationProvider =
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
+    appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
 
     return WillPopScope(
         onWillPop: () async {
@@ -87,6 +91,7 @@ class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
             child: Scaffold(
               appBar: AppBar(
                   backgroundColor: Colors.transparent,
+                  centerTitle: false,
                   title: InkWell(
                     onTap: () {
                       print(navigateAuthenticationProvider.selectedIndex);
@@ -130,10 +135,15 @@ class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Image.asset(
-                        "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                      CommonImage(
+                        imageUrl: appConfigProvider.appConfigData.data?.logo?.koshUrl ?? "", // "https://example.com/photo.png",
+                        fallbackAsset: "lib/global/assets/logos/dozendiamond_logo.jpeg",
                         width: 25,
                       ),
+                      // Image.asset(
+                      //   "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                      //   width: 25,
+                      // ),
                       SizedBox(
                         height: 12,
                       ),

@@ -193,4 +193,35 @@ class GlobalRestApiService {
       throw e;
     }
   }
+
+  Future<bool> sendTestingMail(
+      Map<String, dynamic>? requestBody) async {
+    // String tempbaseUrl_v2 = "https://2fw8x25q-3000.inc1.devtunnels.ms/api/v1/user/";
+    try {
+      var accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
+
+      // final userId = await getUserID();
+      // var url = Uri.parse("$baseUrl_v2$userId/order/updateGradedOrder");
+      var url = Uri.parse("${baseUrl_v2}order/updateGradedOrder");
+      var payload = json.encode(requestBody);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        // ApiConstant.authorizationHeaderKeyName: accessToken,
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
+      });
+
+      print(url);
+      print(payload);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        // return UpdateGradedOrderResponse.fromJson(jsonDecode(response.body));
+        return true;
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
 }

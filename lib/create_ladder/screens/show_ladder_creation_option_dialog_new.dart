@@ -344,9 +344,9 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
           ),
 
           CustomContainer(
-            backgroundColor: (themeProvider.defaultTheme)?Color(0xffBEDAF0):(selectedMode == 'Detailed')
-                ?Color(0xff1d1d1f)
-                :Color(0xff163a57), // Color(0xff163a57),
+            backgroundColor: (themeProvider.defaultTheme)?Color(0xffBEDAF0):(selectedMode == 'Easy')
+                ?Color(0xff163a57)
+                :Color(0xff1d1d1f), // Color(0xff163a57),
             padding: 0,
             paddingEdge: EdgeInsets.zero,
             margin: EdgeInsets.zero,
@@ -403,23 +403,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                         ],
                       ),
 
-                      (selectedMode == "Detailed")?CustomContainer(
-                        borderRadius: 50,
-                        borderColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0), // Color(0xff1a94f2),
-                        padding: 0,
-                        paddingEdge: EdgeInsets.zero,
-                        margin: EdgeInsets.zero,
-                        backgroundColor: Colors.transparent,
-                        borderWidth: 1.5,
-                        child: Padding(
-                          padding: const EdgeInsets.all(5.0),
-                          child: Icon(
-                            Icons.circle,
-                            size: 10,
-                            color: Colors.transparent, // Color(0xff1a94f2),
-                          ),
-                        ),
-                      ):CustomContainer(
+                      (selectedMode == "Easy")?CustomContainer(
                         borderRadius: 50,
                         borderColor: Color(0xff1a94f2),
                         padding: 0,
@@ -435,6 +419,22 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                             color: Color(0xff1a94f2),
                           ),
                         ),
+                      ):CustomContainer(
+                        borderRadius: 50,
+                        borderColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0), // Color(0xff1a94f2),
+                        padding: 0,
+                        paddingEdge: EdgeInsets.zero,
+                        margin: EdgeInsets.zero,
+                        backgroundColor: Colors.transparent,
+                        borderWidth: 1.5,
+                        child: Padding(
+                          padding: const EdgeInsets.all(5.0),
+                          child: Icon(
+                            Icons.circle,
+                            size: 10,
+                            color: Colors.transparent, // Color(0xff1a94f2),
+                          ),
+                        ),
                       )
                     ],
                   ),
@@ -445,6 +445,124 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
 
                   Text(
                     TranslationKeys.noFormulasSimpleAutomation,
+                    style: GoogleFonts.poppins(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w300,
+                        color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc)
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ),
+
+          SizedBox(
+            height: 12,
+          ),
+
+          CustomContainer(
+            backgroundColor: (themeProvider.defaultTheme)?Color(0xffBEDAF0):(selectedMode == 'Prior Buy')
+                ?Color(0xff163a57)
+                :Color(0xff1d1d1f), // Color(0xff163a57),
+            padding: 0,
+            paddingEdge: EdgeInsets.zero,
+            margin: EdgeInsets.zero,
+            borderRadius: 10,
+            onTap: () {
+              setState((){
+                selectedMode = "Prior Buy";
+              });
+            },
+            child: Padding(
+              padding: const EdgeInsets.only(left: 16.0, right: 16, top: 12, bottom: 12),
+              child: Column(
+
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            "Prior Buy",
+                            style: GoogleFonts.poppins(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400,
+                              color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                            ),
+                          ),
+
+                          // SizedBox(
+                          //   width: 5,
+                          // ),
+                          //
+                          // Text(
+                          //   TranslationKeys.recommended,
+                          //   style: GoogleFonts.poppins(
+                          //     fontSize: 12,
+                          //     fontWeight: FontWeight.w400,
+                          //     fontStyle: FontStyle.italic,
+                          //     color: Color(0xfff0f0f0),
+                          //   ),
+                          // ),
+                          //
+                          // SizedBox(
+                          //   width: 5,
+                          // ),
+                          //
+                          // Icon(
+                          //   CupertinoIcons.sparkles,
+                          //   color: Colors.yellow,
+                          //   size: 10,
+                          // )
+
+                        ],
+                      ),
+
+                      (selectedMode == "Prior Buy")?CustomContainer(
+                        borderRadius: 50,
+                        borderColor: Color(0xff1a94f2),
+                        padding: 0,
+                        paddingEdge: EdgeInsets.zero,
+                        margin: EdgeInsets.zero,
+                        backgroundColor: Colors.transparent,
+                        borderWidth: 1.5,
+                        child: Padding(
+                          padding: const EdgeInsets.all(5.0),
+                          child: Icon(
+                            Icons.circle,
+                            size: 10,
+                            color: Color(0xff1a94f2),
+                          ),
+                        ),
+                      ):CustomContainer(
+                        borderRadius: 50,
+                        borderColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0), // Color(0xff1a94f2),
+                        padding: 0,
+                        paddingEdge: EdgeInsets.zero,
+                        margin: EdgeInsets.zero,
+                        backgroundColor: Colors.transparent,
+                        borderWidth: 1.5,
+                        child: Padding(
+                          padding: const EdgeInsets.all(5.0),
+                          child: Icon(
+                            Icons.circle,
+                            size: 10,
+                            color: Colors.transparent, // Color(0xff1a94f2),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+
+                  SizedBox(
+                    height: 8,
+                  ),
+
+                  Text(
+                    "If you bought the stock priorly",
+                    // TranslationKeys.noFormulasSimpleAutomation,
                     style: GoogleFonts.poppins(
                         fontSize: 14,
                         fontWeight: FontWeight.w300,
@@ -539,7 +657,11 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
             backgroundColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
             onTap: () async {
 
+              print(selectedMode);
+
               if(selectedMode == "Easy") {
+
+                print("inside easy");
 
                 widget.createLadderEasyProvider.ladderDetailsList.clear();
                 widget.createLadderEasyProvider.currentPrice = double.parse(
@@ -571,6 +693,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                 widget.navigationProvider.selectedIndex = 4;
                 await Future.delayed(const Duration(seconds: 1));
                 // Navigate to Easy Ladder Creation Option
+                print("before calling navigator .pop");
                 Navigator.pop(context); // Close the current screen
 
                 print("selectedIndex");
@@ -583,10 +706,16 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                     widget.navigationProvider.selectedIndex;
                 widget.navigationProvider.selectedIndex = 8;
 
-              } else {
+              } else if(selectedMode == "Detailed") {
                 widget.navigationProvider.previousSelectedIndex =
                     widget.navigationProvider.selectedIndex;
                 widget.navigationProvider.selectedIndex = 5;
+                Navigator.pop(context); // Close the current screen
+              } else {
+                print("inside prior but option");
+                widget.navigationProvider.previousSelectedIndex =
+                    widget.navigationProvider.selectedIndex;
+                widget.navigationProvider.selectedIndex = 27;
                 Navigator.pop(context); // Close the current screen
               }
             },

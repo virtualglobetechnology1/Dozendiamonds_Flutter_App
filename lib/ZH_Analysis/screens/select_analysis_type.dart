@@ -88,8 +88,8 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
       itemString: 'Ladders Value vs Open Order Price',
       itemDescription: "The Ladder's Value vs. Open Order Price graph shows how the ladder's value changes in relation to the open order price over a set of trades. Here’s how it works: Ladder's Value: This is the total value calculated for a particular stock trade, which includes the cash needed for the trade (based on the stock's price), the cumulative extra cash generated from previous orders, and the value of the stock position. Open Order Price: This is the price at which the stock is bought or sold at the time of each trade.",
     ),
-    AnalysisType(itemId: 6, itemString: 'Average Cost vs Open Order Price', itemDescription: "",),
-    AnalysisType(itemId: 7, itemString: 'Average Cost vs Number of stocks', itemDescription: "",),
+    AnalysisType(itemId: 6, itemString: 'Average Cost vs Open Order Price', itemDescription: "This graph shows your stock’s average cost compared to the order price for each order. \nAverage cost → overall cost per stock considering all previous trades \norder price → price of the stock for each individual order",),
+    AnalysisType(itemId: 7, itemString: 'Average Cost vs Number of stocks', itemDescription: "This graph shows your stock’s average cost as your total number of shares changes over time. \,Average cost → the typical price you paid for each stock, considering all your previous trades \nNumber of stocks → how many shares you own after each buy or sell",),
     AnalysisType(
         // itemId: 8, itemString: 'Differential Cost vs Number of stocks', itemDescription: "",),
         itemId: 8,

@@ -18,8 +18,8 @@ class AngleOneBrokersProvider extends ChangeNotifier {
       TextEditingController(text: "");
   TextEditingController angleOneApiKeyTextController =
       TextEditingController(text: "");
-  TextEditingController angleOneTotpKeyTextController =
-      TextEditingController(text: "");
+  // TextEditingController angleOneTotpKeyTextController = TextEditingController(text: "");
+  TextEditingController angleOneQRKeyTextController = TextEditingController(text: "");
 
   String _angleOneClientCodeFieldError = "";
 
@@ -74,7 +74,8 @@ class AngleOneBrokersProvider extends ChangeNotifier {
         "client_code": angleOneClientCodeTextController.text,
         "password": angleOnePasswordTextController.text,
         "api_key": angleOneApiKeyTextController.text,
-        "totp": angleOneTotpKeyTextController.text,
+        // "totp": angleOneTotpKeyTextController.text,
+        "qr_key": angleOneQRKeyTextController.text,
       };
 
       print("before calling angle one login");

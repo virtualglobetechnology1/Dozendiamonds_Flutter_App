@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZG_signupEmail/widgets/verify_email_screen_new.dart';
+import '../../ZG_signupEmail/widgets/verify_only_email_screen_new.dart';
+import '../../ZG_signupEmail/widgets/verify_only_phone_number_screen_new.dart';
 import '../../ZL_Register/screens/signup_page.dart';
 import '../../ZL_Register/screens/signup_page_new.dart';
 import '../../ZM_mpin/screens/mpin_generation_page.dart';
@@ -61,7 +63,9 @@ class _NavigateAuthenticationScreenState
 
         VerifyEmailScreenNew(), // 7
         ForgotPasswordVerificationScreen(), // 8
-        EnterNewPasswordScreenNew() // 9
+        EnterNewPasswordScreenNew(), // 9
+        VerifyOnlyEmailScreenNew(), // 10
+        VerifyOnlyPhoneNumberScreenNew() // 11
       ];
 
   @override

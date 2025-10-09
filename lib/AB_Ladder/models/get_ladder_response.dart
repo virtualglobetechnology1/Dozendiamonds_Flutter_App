@@ -225,9 +225,17 @@ class LadderData implements ApiRequestResponse {
     otherBrokerageCharges = (json['total_tax_cost'] == null)
         ? 0.0
         : double.tryParse(json['total_tax_cost'].toString()) ?? 0.0;
+    // final createdAtStr = json['createdAt']?.toString();
+    // createdAtStr != null
+    //     ? DateFormat('yyyy-MM-dd').parse(createdAtStr)
+    //     : DateTime.now();
     createdAt = (json['createdAt'] == null)
         ? DateTime.now()
+        // : DateFormat('yyyy-MM-dd').tryParse(json['createdAt'].toString()) ?? DateTime.now();
         : DateTime.tryParse(json['createdAt'].toString()) ?? DateTime.now();
+    // print("below is createdAt");
+    // print(json['createdAt']);
+    // print(createdAt);
     return this;
   }
 

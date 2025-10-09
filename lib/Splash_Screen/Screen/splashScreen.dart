@@ -214,13 +214,45 @@ class _SplashScreenState extends State<SplashScreen> {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     int buildNumber = int.parse(packageInfo.buildNumber);
 
-    if(Platform.isIOS) {
+    print("after getting buildNumber");
+    print(kIsWeb);
+    // print(Platform.isAndroid);
+    // print(Platform.isIOS);
+
+    if(kIsWeb) {
+
+      print("inside web");
+
+      if(appConfigProvider.appConfigData.data != null) {
+        if(appConfigProvider.appConfigData.data!.updateMessageOutSide != null) {
+          if(appConfigProvider.appConfigData.data!.updateMessageOutSide!.web != null) {
+            print("below is web build number");
+            print(appConfigProvider.appConfigData.data!.updateMessageOutSide!.web!.minBuildNumber);
+            print(buildNumber);
+            if((appConfigProvider.appConfigData.data!.updateMessageOutSide!.web!.minBuildNumber ?? 0) >= buildNumber) {
+              print("passing all the condition and showing popup");
+              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageOutSide!.web!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageOutSide!.web!.subMessage ?? "Message");
+            }
+          }
+        }
+      }
+
+      // Utility().showInAppMessage(context, "Message", "web description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
+
+    } else if(Platform.isIOS) {
+
+      print("iside ios");
 
       if(appConfigProvider.appConfigData.data != null) {
         if(appConfigProvider.appConfigData.data!.updateMessageOutSide != null) {
           if(appConfigProvider.appConfigData.data!.updateMessageOutSide!.ios != null) {
-            if((appConfigProvider.appConfigData.data!.updateMessageOutSide!.ios!.minBuildNumber ?? 100) <= buildNumber) {
-              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageOutSide!.ios!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageOutSide!.ios!.message ?? "Message");
+            print("iside ios 2");
+            print(appConfigProvider.appConfigData.data!.updateMessageOutSide!.ios!.minBuildNumber);
+            print(buildNumber);
+            if((appConfigProvider.appConfigData.data!.updateMessageOutSide!.ios!.minBuildNumber ?? 0) >= buildNumber) {
+
+              print(appConfigProvider.appConfigData.data!.updateMessageOutSide!.ios!.minBuildNumber);
+              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageOutSide!.ios!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageOutSide!.ios!.subMessage ?? "Message");
             }
           }
         }
@@ -235,28 +267,14 @@ class _SplashScreenState extends State<SplashScreen> {
       if(appConfigProvider.appConfigData.data != null) {
         if(appConfigProvider.appConfigData.data!.updateMessageOutSide != null) {
           if(appConfigProvider.appConfigData.data!.updateMessageOutSide!.android != null) {
-            if((appConfigProvider.appConfigData.data!.updateMessageOutSide!.android!.minBuildNumber ?? 100) <= buildNumber) {
-              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageOutSide!.android!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageOutSide!.android!.message ?? "Message");
+            if((appConfigProvider.appConfigData.data!.updateMessageOutSide!.android!.minBuildNumber ?? 0) >= buildNumber) {
+              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageOutSide!.android!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageOutSide!.android!.subMessage ?? "Message");
             }
           }
         }
       }
 
       // Utility().showInAppMessage(context, "Message", "android description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
-
-    } else if(kIsWeb) {
-
-      if(appConfigProvider.appConfigData.data != null) {
-        if(appConfigProvider.appConfigData.data!.updateMessageOutSide != null) {
-          if(appConfigProvider.appConfigData.data!.updateMessageOutSide!.web != null) {
-            if((appConfigProvider.appConfigData.data!.updateMessageOutSide!.web!.minBuildNumber ?? 100) <= buildNumber) {
-              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageOutSide!.web!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageOutSide!.web!.message ?? "Message");
-            }
-          }
-        }
-      }
-
-      // Utility().showInAppMessage(context, "Message", "web description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
 
     }
   }
@@ -289,7 +307,7 @@ class _SplashScreenState extends State<SplashScreen> {
         Future.delayed(Duration(seconds: 3), () {});
       }
     } on HttpApiException catch (err) {
-      print(err.errorTitle);
+      // print(err.errorTitle);
     }
   }
 

@@ -13,8 +13,11 @@ import '../../ZG_signupEmail/models/verify_email_request.dart';
 import '../../ZG_signupEmail/widgets/verify_email_dialog.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/models/http_api_exception.dart';
+import '../../global/stateManagement/app_config_provider.dart';
+import '../../global/widgets/common_image.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/error_dialog.dart';
+import '../../global/widgets/google_signin.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../localization/translation_keys.dart';
 import '../../navigateAuthentication/screens/navigate_authentication_screen.dart';
@@ -43,6 +46,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
   late AuthProvider authProvider;
   late ThemeProvider themeProvider;
   late ProfileProvider profileProvider;
+  late AppConfigProvider appConfigProvider;
 
   bool _isObscure = true;
 
@@ -89,9 +93,14 @@ class _LoginPageNewState extends State<LoginPageNew> {
         navigateAuthenticationProvider.selectedEmail =
             textEditingController.text;
 
+        // navigateAuthenticationProvider.previousIndex =
+        //     navigateAuthenticationProvider.selectedIndex;
+        // navigateAuthenticationProvider.selectedIndex = 7;
+
         navigateAuthenticationProvider.previousIndex =
             navigateAuthenticationProvider.selectedIndex;
-        navigateAuthenticationProvider.selectedIndex = 7;
+        navigateAuthenticationProvider.selectedIndex = 10;
+
         // return showDialog(
         //   barrierDismissible: false,
         //   context: context,
@@ -122,26 +131,54 @@ class _LoginPageNewState extends State<LoginPageNew> {
               "reg_account_status", res.data?.regAccountStatus ?? "");
           pref.setInt("reg_id", res.data!.regId!);
 
-          if(res.data!.phoneVerified == false) {
+          // new code start here
 
-            profileProvider.getProfileData();
-            profileProvider.sendVerifyPhoneNumberOtp(context);
-          }
-
-          if(res.data!.emailVerified == false) {
+          if(res!.data!.emailVerified == false) {
 
             verifyEmailShootOtp();
 
+            navigateAuthenticationProvider.selectedEmail = textEditingController.text;
+
+            navigateAuthenticationProvider.previousIndex = navigateAuthenticationProvider.selectedIndex;
+            navigateAuthenticationProvider.selectedIndex = 10;
+
+          } else if(res.data!.phoneVerified == false) {
+
+            profileProvider.getProfileData();
+            profileProvider.sendVerifyPhoneNumberOtp(context);
+
+            navigateAuthenticationProvider.previousIndex =
+                navigateAuthenticationProvider.selectedIndex;
+            navigateAuthenticationProvider.selectedIndex = 11;
+
           }
 
+          // new code end here
 
+          // old code start here if something went wrong uncomment below code
 
-          navigateAuthenticationProvider.selectedEmail =
-              textEditingController.text;
+          // if(res.data!.phoneVerified == false) {
+          //
+          //   profileProvider.getProfileData();
+          //   profileProvider.sendVerifyPhoneNumberOtp(context);
+          // }
+          //
+          // if(res.data!.emailVerified == false) {
+          //
+          //   verifyEmailShootOtp();
+          //
+          // }
+          //
+          //
+          //
+          // navigateAuthenticationProvider.selectedEmail =
+          //     textEditingController.text;
+          //
+          // navigateAuthenticationProvider.previousIndex =
+          //     navigateAuthenticationProvider.selectedIndex;
+          // navigateAuthenticationProvider.selectedIndex = 7;
 
-          navigateAuthenticationProvider.previousIndex =
-              navigateAuthenticationProvider.selectedIndex;
-          navigateAuthenticationProvider.selectedIndex = 7;
+          // old code start here if something went wrong uncomment above code
 
         } else if (widget.forgotMpin || !res!.data!.regMpinExist!) {
           print("in if");
@@ -296,6 +333,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
     authProvider = Provider.of<AuthProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     profileProvider = Provider.of<ProfileProvider>(context, listen: true);
+    appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
 
     return PopScope(
         canPop: false,
@@ -307,129 +345,154 @@ class _LoginPageNewState extends State<LoginPageNew> {
           //     navigateAuthenticationProvider.selectedIndex;
           // return false;
         }),
-        child: Center(
-          child: Container(
-            width: screenWidth,
-            child: Scaffold(
-              appBar: widget.forgotMpin == true
-                  ? AppBar(
-                      backgroundColor: Colors.transparent,
-                      title: InkWell(
-                        onTap: () {
-                          navigateAuthenticationProvider.selectedIndex =
-                              navigateAuthenticationProvider.previousIndex;
-                          navigateAuthenticationProvider.previousIndex =
-                              navigateAuthenticationProvider.selectedIndex;
-                        },
-                        child: Text(
-                          "Go Back",
-                          style: GoogleFonts.poppins(
-                              color: Colors.white,
-                              fontSize: 14.5,
-                              fontWeight: FontWeight.w500),
-                        ),
-                      ),
-                      leadingWidth: 15,
-                      leading: IconButton(
-                        icon: const Icon(
-                          Icons.arrow_back,
-                          color: Colors.white,
-                          size: 15,
-                        ),
-                        onPressed: () {
-                          navigateAuthenticationProvider.selectedIndex =
-                              navigateAuthenticationProvider.previousIndex;
-                          navigateAuthenticationProvider.previousIndex =
-                              navigateAuthenticationProvider.selectedIndex;
-                          // navigateAuthenticationProvider.selectedIndex = 4;
-                        },
-                      ))
-                  : AppBar(
-                      backgroundColor: Colors.transparent,
-                    ),
-              // resizeToAvoidBottomInset: false,
-              backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.transparent, //Colors.transparent,
-              body: SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 16, right: 16.0),
-                  child: Form(
-                    key: _formkey,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Image.asset(
-                          "lib/global/assets/logos/dozendiamond_logo.jpeg",
-                          width: 25,
-                        ),
-                        SizedBox(
-                          height: 12,
-                        ),
-                        Text(
-                          "Login to your account",
-                          style: TextStyle(
-                            fontSize: 32,
-                            fontWeight: FontWeight.w500,
-                            fontFamily: "Britanica",
-                          ),
-                        ),
-                        SizedBox(
-                          height: 15,
-                        ),
-                        if (widget.forgotMpin) ...[
-                          const FittedBox(
-                            child: Text(
-                              "Please verify your credentials before \nresetting your MPin",
-                              // "Please enter your Credential\nfor resetting your Mpin.",
-                              textAlign: TextAlign.start,
-                              style: TextStyle(
-                                  color: Colors.white, //Colors.lightBlueAccent,
-                                  height: 1.3),
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                        ],
-                        buildEmailField(context, screenWidth),
-                        SizedBox(
-                          height: 15,
-                        ),
-                        buildPasswordField(context, screenWidth),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        InkWell(
+        child: GestureDetector(
+          onTap: () {
+            FocusScope.of(context).unfocus();
+          },
+          behavior: HitTestBehavior.translucent,
+          child: Center(
+            child: Container(
+              width: screenWidth,
+              child: Scaffold(
+                resizeToAvoidBottomInset: true,
+                appBar: widget.forgotMpin == true
+                    ? AppBar(
+                        backgroundColor: Colors.transparent,
+                        title: InkWell(
                           onTap: () {
-                            print(navigateAuthenticationProvider.selectedIndex);
+                            navigateAuthenticationProvider.selectedIndex =
+                                navigateAuthenticationProvider.previousIndex;
                             navigateAuthenticationProvider.previousIndex =
                                 navigateAuthenticationProvider.selectedIndex;
-                            navigateAuthenticationProvider.selectedIndex = 4;
-                            print(navigateAuthenticationProvider.selectedIndex);
                           },
                           child: Text(
-                            "Forgot Password?",
+                            "Go Back",
                             style: GoogleFonts.poppins(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 13,
-                              color: Color(0xff5cbbff),
+                                color: Colors.white,
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w500),
+                          ),
+                        ),
+                        leadingWidth: 15,
+                        leading: IconButton(
+                          icon: const Icon(
+                            Icons.arrow_back,
+                            color: Colors.white,
+                            size: 15,
+                          ),
+                          onPressed: () {
+                            navigateAuthenticationProvider.selectedIndex =
+                                navigateAuthenticationProvider.previousIndex;
+                            navigateAuthenticationProvider.previousIndex =
+                                navigateAuthenticationProvider.selectedIndex;
+                            // navigateAuthenticationProvider.selectedIndex = 4;
+                          },
+                        ))
+                    : AppBar(
+                        backgroundColor: Colors.transparent,
+                      ),
+                // resizeToAvoidBottomInset: false,
+                backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.transparent, //Colors.transparent,
+                body: SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: MediaQuery.of(context).size.height - 160, // fill screen
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(left: 16, right: 16.0),
+                          child: Form(
+                            key: _formkey,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                CommonImage(
+                                  imageUrl: appConfigProvider.appConfigData.data?.logo?.koshUrl ?? "", // "https://example.com/photo.png",
+                                  fallbackAsset: "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                                  width: 25,
+                                ),
+                                // Image.asset(
+                                //   "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                                //   width: 25,
+                                // ),
+                                SizedBox(
+                                  height: 12,
+                                ),
+                                Text(
+                                  "Login to your account",
+                                  style: TextStyle(
+                                    fontSize: 32,
+                                    fontWeight: FontWeight.w500,
+                                    fontFamily: "Britanica",
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 15,
+                                ),
+                                if (widget.forgotMpin) ...[
+                                  const FittedBox(
+                                    child: Text(
+                                      "Please verify your credentials before \nresetting your MPin",
+                                      // "Please enter your Credential\nfor resetting your Mpin.",
+                                      textAlign: TextAlign.start,
+                                      style: TextStyle(
+                                          color: Colors.white, //Colors.lightBlueAccent,
+                                          height: 1.3),
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    height: 20,
+                                  ),
+                                ],
+                                buildEmailField(context, screenWidth),
+                                SizedBox(
+                                  height: 15,
+                                ),
+                                buildPasswordField(context, screenWidth),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                InkWell(
+                                  onTap: () {
+                                    print(navigateAuthenticationProvider.selectedIndex);
+                                    navigateAuthenticationProvider.previousIndex =
+                                        navigateAuthenticationProvider.selectedIndex;
+                                    navigateAuthenticationProvider.selectedIndex = 4;
+                                    print(navigateAuthenticationProvider.selectedIndex);
+                                  },
+                                  child: Text(
+                                    "Forgot Password?",
+                                    style: GoogleFonts.poppins(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 13,
+                                      color: Color(0xff5cbbff),
+                                    ),
+                                  ),
+                                ),
+
+                                SizedBox(
+                                  height: 18,
+                                ),
+
+                                buildFacebookAndGoogleAndApple(context),
+                                // (kIsWeb == false)?buildFacebookAndGoogleAndApple(context):Container(),
+                              ],
                             ),
                           ),
                         ),
-                
-                        SizedBox(
-                          height: 18,
-                        ),
 
-                        buildFacebookAndGoogleAndApple(context),
-                        // (kIsWeb == false)?buildFacebookAndGoogleAndApple(context):Container(),
+                        buildBottomNavigationSection(context, screenWidth)
                       ],
                     ),
                   ),
                 ),
-              ),
 
-              bottomNavigationBar:
-                  buildBottomNavigationSection(context, screenWidth),
+                // bottomSheet: buildBottomNavigationSection(context, screenWidth),
+                // bottomNavigationBar: buildBottomNavigationSection(context, screenWidth),
+              ),
             ),
           ),
         ));
@@ -671,7 +734,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
             //   width: 16,
             // ),
 
-            // (kIsWeb)?GoogleSigninWeb(context: context, forgotMpin: widget.forgotMpin,) :
+            (kIsWeb)?GoogleSigninWeb(context: context, forgotMpin: widget.forgotMpin,) :
             CustomContainer(
               onTap: () async {
                 if(authProvider.googleLoginButtonClick == false) {

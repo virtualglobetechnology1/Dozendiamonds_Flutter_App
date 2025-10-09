@@ -104,7 +104,7 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
     try {
       if (kIsWeb) {
         subscriptionProvider.isSubscriptionButtonLoading = false;
-        // openRazorpayCheckoutWeb(options);
+        openRazorpayCheckoutWeb(options);
 
         // js.context.callMethod('openRazorpayCheckout', [jsonEncode(options)]);
       } else {

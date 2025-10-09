@@ -902,7 +902,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
       double? tempLimitPrice;
 
       if (ladderProvider.selectedProductType == "LIMIT") {
-        tempLimitPrice = double.parse(ladderProvider.limitPrice);
+        tempLimitPrice = double.tryParse(ladderProvider.limitPrice);
       } else {
         tempLimitPrice = null;
       }
@@ -2121,6 +2121,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
                       ),
 
                       Text(
+                        // "${ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].createdAt}",
                         "${Utility().formatUtcToLocal(ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].createdAt.toString())}",
                         style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
@@ -2445,6 +2446,9 @@ class _LadderTabNewState extends State<LadderTabNew> {
                   ),
                   onTap: () async {
                     Navigator.pop(context);
+
+                    ladderAddOrWithdrawCashProvider.selectedLadderData = ladderData;
+
                     ladderAddOrWithdrawCashProvider.ladId =
                         ladderData.ladId ?? 0;
                     ladderAddOrWithdrawCashProvider.initialBuyExecuted =
@@ -2687,6 +2691,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
                   ),
                   onTap: () async {
                     Navigator.pop(context);
+                    modifyLadderTargetPriceProvider.selectedLadder = ladderData;
                     modifyLadderTargetPriceProvider.ladId =
                         ladderData.ladId ?? 0;
                     modifyLadderTargetPriceProvider.currentPrice =
@@ -2738,6 +2743,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
                   ),
                   onTap: () async {
                     Navigator.pop(context);
+                    modifyLadderTargetPriceProvider.selectedLadder = ladderData;
                     modifyLadderTargetPriceProvider.ladId =
                         ladderData.ladId ?? 0;
                     modifyLadderTargetPriceProvider.currentPrice =
@@ -2790,6 +2796,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
                   ),
                   onTap: () async {
                     Navigator.pop(context);
+                    modifyLadderTargetPriceProvider.selectedLadder = ladderData;
                     modifyLadderTargetPriceProvider.ladId =
                         ladderData.ladId ?? 0;
                     modifyLadderTargetPriceProvider.currentPrice =
@@ -2842,7 +2849,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
                   ),
                   onTap: () async {
                     Navigator.pop(context);
-
+                    modifyLadderTargetPriceProvider.selectedLadder = ladderData;
                     if (stockLadder.ladders.length >= 2) {
                       List<Ladder> initialBoughtLadderList = stockLadder.ladders
                           .where((ladder) => (ladder.ladCurrentQuantity > 0 &&
@@ -2935,6 +2942,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
                     ),
                   ),
                   onTap: () async {
+                    modifyLadderTargetPriceProvider.selectedLadder = ladderData;
                     emptyLadderProvider.ladStatus = ladderData.ladStatus;
                     ladderData.ladStatus != FilterOption.cashEmpty
                         ? await emptyLadderDialog(context, ladderData)

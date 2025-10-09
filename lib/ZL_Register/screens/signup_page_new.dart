@@ -19,6 +19,8 @@ import '../../ZG_signupEmail/widgets/verify_email_dialog.dart';
 import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/models/http_api_exception.dart';
+import '../../global/stateManagement/app_config_provider.dart';
+import '../../global/widgets/common_image.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/error_dialog.dart';
 import '../../global/widgets/my_text_field.dart';
@@ -62,6 +64,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
 
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
   late ThemeProvider themeProvider;
+  late AppConfigProvider appConfigProvider;
   bool _isObscure = true;
 
   final bool _isObscure1 = false;
@@ -114,9 +117,9 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
-    navigateAuthenticationProvider =
-        Provider.of<NavigateAuthenticationProvider>(context, listen: true);
+    navigateAuthenticationProvider = Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
 
     return PopScope(
         canPop: false,
@@ -165,10 +168,15 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Image.asset(
-                            "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                          CommonImage(
+                            imageUrl: appConfigProvider.appConfigData.data?.logo?.koshUrl ?? "", // "https://example.com/photo.png",
+                            fallbackAsset: "lib/global/assets/logos/dozendiamond_logo.jpeg",
                             width: 25,
                           ),
+                          // Image.asset(
+                          //   "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                          //   width: 25,
+                          // ),
                           SizedBox(
                             height: 12,
                           ),

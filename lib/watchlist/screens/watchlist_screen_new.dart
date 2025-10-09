@@ -961,7 +961,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
     return SizedBox(
       height: 40,
       child: MyTextField(
-        maxLength: 14,
+        maxLength: 40,
         elevation: 0,
         autovalidateMode: AutovalidateMode.onUserInteraction,
         keyboardType: TextInputType.text,

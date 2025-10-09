@@ -384,15 +384,14 @@ class _TradeTabNewState extends State<TradeTabNew> {
 
                         },
                         side: BorderSide(
-                            color: Colors.white
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                         ),
                         checkColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
                         fillColor:
                         WidgetStateColor.resolveWith((states) {
                           return states.contains(WidgetState.selected)
-                              ? Colors.white // Selected color
-                              : Colors
-                              .black; // Transparent when unselected
+                              ? (themeProvider.defaultTheme)?Colors.black:Colors.white // Selected color
+                              : (themeProvider.defaultTheme)?Colors.white:Colors.black; // Transparent when unselected
                         }),
                       ),
                     ),
@@ -401,7 +400,8 @@ class _TradeTabNewState extends State<TradeTabNew> {
                       "Show recent trades only",
                       style: TextStyle(
                           fontSize: 18,
-                          color: Colors.white
+                          color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                          // color: Colors.white
                         // color: Color(0xFF0099CC)
                       ),
                     )
@@ -410,6 +410,7 @@ class _TradeTabNewState extends State<TradeTabNew> {
               ),
 
               ListView.builder(
+                physics: NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
                       itemBuilder: (context, index) {
               return buildTradeSectionNew(

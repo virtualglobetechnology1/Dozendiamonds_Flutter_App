@@ -359,6 +359,10 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
         PinCodeTextField(
           focusNode: pinFocusNode,
           keyboardType: TextInputType.number,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) {
+            FocusScope.of(context).unfocus(); // Close keyboard when "Done" pressed
+          },
           inputFormatters: [
             FilteringTextInputFormatter.digitsOnly
           ],

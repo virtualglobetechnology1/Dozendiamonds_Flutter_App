@@ -13,6 +13,9 @@ class SharedPreferenceManager {
 
   static const String IS_SUPER = "IS_SUPER";
 
+  static const String REMINDER_TIME = "REMINDER_TIME";
+  static const String REMINDER_MESSAGE = "REMINDER_MESSAGE";
+
   static Future<void> saveUserAccessToken(String value) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString(USER_ACCESS_TOKEN, value);
@@ -21,6 +24,26 @@ class SharedPreferenceManager {
   static Future<String?> getUserAccessToken() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     return prefs.getString(USER_ACCESS_TOKEN);
+  }
+
+  static Future<void> saveReminderTime(String value) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setString(REMINDER_TIME, value);
+  }
+
+  static Future<String?> getReminderTime() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.getString(REMINDER_TIME);
+  }
+
+  static Future<void> saveReminderMessage(String value) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setString(REMINDER_MESSAGE, value);
+  }
+
+  static Future<String?> getReminderMessage() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.getString(REMINDER_MESSAGE);
   }
 
   static Future<void> saveLadderCreationType(String value) async {

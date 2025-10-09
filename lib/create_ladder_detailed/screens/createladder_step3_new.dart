@@ -96,69 +96,75 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
         // return false;
       }),
       canPop: false,
-      child: SafeArea(
-        bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
-        child: Stack(
-          children: [
-            Center(
-              child: Container(
-                  width: screenWidth,
-                child: Scaffold(
-                  // drawer: const NavigationDrawerWidget(),
-                    drawer: NavDrawerNew(),
-                  key: _key,
-                  backgroundColor: (themeProvider.defaultTheme)
-                      ? Color(0XFFF0F0F0)
-                      : Color(0xFF15181F),
-                  body: Stack(
-                    children: [
-                      SingleChildScrollView(
-                        child: Column(
-                          children: [
-                            SizedBox(
-                              height: 45,
-                            ),
+      child: GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        behavior: HitTestBehavior.translucent,
+        child: SafeArea(
+          bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
+          child: Stack(
+            children: [
+              Center(
+                child: Container(
+                    width: screenWidth,
+                  child: Scaffold(
+                    // drawer: const NavigationDrawerWidget(),
+                      drawer: NavDrawerNew(),
+                    key: _key,
+                    backgroundColor: (themeProvider.defaultTheme)
+                        ? Color(0XFFF0F0F0)
+                        : Color(0xFF15181F),
+                    body: Stack(
+                      children: [
+                        SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              SizedBox(
+                                height: 45,
+                              ),
 
-                            SizedBox(
-                              height: 15,
-                            ),
+                              SizedBox(
+                                height: 15,
+                              ),
 
-                            Padding(
-                              padding: const EdgeInsets.only(left: 16, right: 16.0),
-                              child: ProgressBar(),
-                            ),
+                              Padding(
+                                padding: const EdgeInsets.only(left: 16, right: 16.0),
+                                child: ProgressBar(),
+                              ),
 
-                            SizedBox(height: 10),
+                              SizedBox(height: 10),
 
-                            buildBackButtonSection(context, screenWidth),
+                              buildBackButtonSection(context, screenWidth),
 
-                            SizedBox(height: 10,),
+                              SizedBox(height: 10,),
 
-                            buildTopInitialBuyPriceCard(context, screenWidth),
+                              buildTopInitialBuyPriceCard(context, screenWidth),
 
-                            SizedBox(height: 10,),
+                              SizedBox(height: 10,),
 
-                            buildConfigurationSection(context, screenWidth),
+                              buildConfigurationSection(context, screenWidth),
 
-                            SizedBox(height: 10,),
+                              SizedBox(height: 10,),
 
-                            initialBuyQtyWarning(context, screenWidth),
+                              initialBuyQtyWarning(context, screenWidth),
 
-                            SizedBox(height: 10,),
+                              SizedBox(height: 10,),
 
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
 
-                      CustomHomeAppBarWithProviderNew(
-                          backButton: false, leadingAction: _triggerDrawer),
-                    ],
-                  ),
-                    bottomNavigationBar: buildCreateLadderStep3ButtonSection(context, screenWidth)
-                )
-              ),
-            )
-          ],
+                        CustomHomeAppBarWithProviderNew(
+                            backButton: false, leadingAction: _triggerDrawer),
+                      ],
+                    ),
+                      bottomNavigationBar: buildCreateLadderStep3ButtonSection(context, screenWidth)
+                  )
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

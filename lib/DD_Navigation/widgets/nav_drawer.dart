@@ -1200,6 +1200,51 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                                       backgroundColor: Colors.transparent,
                                       height: 50,
                                       onTap: () {
+                                        // _showHelpDialog(context);
+                                      },
+                                      child: Row(
+                                        children: [
+                                          Icon(
+                                            Icons.refresh,
+                                            color:
+                                            (themeProvider.defaultTheme)
+                                                ? Color(0xff0f0f0f)
+                                                : Color(0xfff0f0f0),
+                                            size: 16,
+                                          ),
+                                          SizedBox(
+                                            width: 10,
+                                          ),
+                                          Container(
+                                            width: screenWidth * 0.5,
+                                            child: Text(
+                                              "Reminder",
+                                              style: GoogleFonts.poppins(
+                                                fontWeight: FontWeight.w400,
+                                                fontSize: 15,
+                                                color: (themeProvider
+                                                    .defaultTheme)
+                                                    ? Color(0xff141414)
+                                                    : Color(0xfff0f0f0),
+                                              ),
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+
+                                  (false)
+                                      ? Container()
+                                      : Padding(
+                                    padding: const EdgeInsets.only(
+                                        left: 20, right: 20.0),
+                                    child: CustomContainer(
+                                      padding: 0,
+                                      margin: EdgeInsets.zero,
+                                      backgroundColor: Colors.transparent,
+                                      height: 50,
+                                      onTap: () {
                                         _showHelpDialog(context);
                                       },
                                       child: Row(

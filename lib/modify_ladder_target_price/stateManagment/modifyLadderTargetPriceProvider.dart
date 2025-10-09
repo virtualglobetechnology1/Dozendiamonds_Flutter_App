@@ -240,9 +240,9 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Ladder? _selectedLadder;
+  late Ladder _selectedLadder;
 
-  Ladder get selectedLadder => _selectedLadder!;
+  Ladder get selectedLadder => _selectedLadder;
 
   set selectedLadder(Ladder value) {
     _selectedLadder = value;

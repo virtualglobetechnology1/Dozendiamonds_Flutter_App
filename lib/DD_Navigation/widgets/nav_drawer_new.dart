@@ -293,7 +293,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          backgroundColor: Colors.black,
+          backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
           title: Text('Help'),
           content: Text('This will redirect you to our website.'),
           actions: [
@@ -331,8 +331,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
         padding: const EdgeInsets.only(bottom: 5),
         // width: double.infinity,
         decoration: BoxDecoration(
-          color: Color(
-              0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+          color: themeProvider.defaultTheme ? Colors.white : Color(0xFF15181F),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: Colors.white54,
@@ -1361,6 +1360,100 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                               GoogleFonts.poppins(
                                                 fontWeight:
                                                 FontWeight.w400,
+                                                fontSize: 15,
+                                                color: (themeProvider
+                                                    .defaultTheme)
+                                                    ? Color(0xff141414)
+                                                    : Color(0xfff0f0f0),
+                                              ),
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+
+                                  (false)
+                                      ? Container()
+                                      : Padding(
+                                    padding: const EdgeInsets.only(
+                                        left: 20, right: 20.0),
+                                    child: CustomContainer(
+                                      padding: 0,
+                                      margin: EdgeInsets.zero,
+                                      backgroundColor: Colors.transparent,
+                                      height: 50,
+                                      onTap: () {
+                                        Navigator.of(context).pop();
+
+                                        _navigationProvider.previousSelectedIndex =
+                                            _navigationProvider.selectedIndex;
+                                        _navigationProvider.selectedIndex = 26;
+                                      },
+                                      child: Row(
+                                        children: [
+                                          Icon(
+                                            Icons.download,
+                                            color:
+                                            (themeProvider.defaultTheme)
+                                                ? Color(0xff0f0f0f)
+                                                : Color(0xfff0f0f0),
+                                            size: 16,
+                                          ),
+                                          SizedBox(
+                                            width: 10,
+                                          ),
+                                          Container(
+                                            width: screenWidth * 0.5,
+                                            child: Text(
+                                              "Downloads",
+                                              style: GoogleFonts.poppins(
+                                                fontWeight: FontWeight.w400,
+                                                fontSize: 15,
+                                                color: (themeProvider
+                                                    .defaultTheme)
+                                                    ? Color(0xff141414)
+                                                    : Color(0xfff0f0f0),
+                                              ),
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+
+                                  (false)
+                                      ? Container()
+                                      : Padding(
+                                    padding: const EdgeInsets.only(
+                                        left: 20, right: 20.0),
+                                    child: CustomContainer(
+                                      padding: 0,
+                                      margin: EdgeInsets.zero,
+                                      backgroundColor: Colors.transparent,
+                                      height: 50,
+                                      onTap: () {
+                                        Utility().showReminderDialog(context);
+                                      },
+                                      child: Row(
+                                        children: [
+                                          Icon(
+                                            Icons.refresh,
+                                            color:
+                                            (themeProvider.defaultTheme)
+                                                ? Color(0xff0f0f0f)
+                                                : Color(0xfff0f0f0),
+                                            size: 16,
+                                          ),
+                                          SizedBox(
+                                            width: 10,
+                                          ),
+                                          Container(
+                                            width: screenWidth * 0.5,
+                                            child: Text(
+                                              "Reminder",
+                                              style: GoogleFonts.poppins(
+                                                fontWeight: FontWeight.w400,
                                                 fontSize: 15,
                                                 color: (themeProvider
                                                     .defaultTheme)

@@ -3,12 +3,15 @@ import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/merge_ladder/model/merge_ladder_request.dart';
 import 'package:dozen_diamond/merge_ladder/services/mergeLadderService.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
+import '../../AB_Ladder/widgets/review_ladder_dialog_new.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/services/num_formatting.dart';
+import '../../global/widgets/custom_bottom_sheets.dart';
 import '../model/ladder_list_model.dart';
 import '../stateManagement/dart/merge_ladder_provider.dart';
 
@@ -56,12 +59,53 @@ class MergeLadderScreen extends StatelessWidget {
                           // ),
 
                           Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
                                 'Merge Ladders',
                                 style: TextStyle(fontSize: 20),
                               ),
+
+                              // InkWell(
+                              //   onTap: () {
+                              //
+                              //     CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                              //       ReviewLadderDialogNew(
+                              //         inTradePage: true,
+                              //         stockName: (mergeLadderProvider.selectedLadderL1.ladTicker),
+                              //         tickerId: mergeLadderProvider.selectedLadderL1.ladTickerId ?? 0,
+                              //         initialyProvidedTargetPrice: mergeLadderProvider.selectedLadderL1.ladTargetPrice ?? 0.0,
+                              //         initialPurchasePrice: mergeLadderProvider.selectedLadderL1.ladInitialBuyPrice.toString(),
+                              //         currentStockPrice: mergeLadderProvider.currentPrice.toString(),
+                              //         allocatedCash: double.parse(mergeLadderProvider.selectedLadderL1.ladCashAllocated.toString()),
+                              //         cashNeeded: mergeLadderProvider.selectedLadderL1.ladCashNeeded,
+                              //         isMarketOrder: true,
+                              //         minimumPriceForUpdateLadder: mergeLadderProvider.selectedLadderL1.ladMinimumPrice,
+                              //         setDefaultBuySellQty: mergeLadderProvider.selectedLadderL1.ladDefaultBuySellQuantity,
+                              //         newLadder: true,
+                              //         symSecurityCode: mergeLadderProvider.selectedLadderL1.ladTickerId,
+                              //         stepSize: mergeLadderProvider.selectedLadderL1.ladStepSize,
+                              //         numberOfStepsAbove: mergeLadderProvider.selectedLadderL1.ladNumOfStepsAbove,
+                              //         numberOfStepsBelow: mergeLadderProvider.selectedLadderL1.ladNumOfStepsBelow,
+                              //         initialBuyQty: (mergeLadderProvider.selectedLadderL1.ladInitialBuyQuantity) ?? 0,
+                              //         actualCashAllocated: mergeLadderProvider.selectedLadderL1.ladCashAllocated,
+                              //         actualInitialBuyCash: mergeLadderProvider.selectedLadderL1.ladInitialBuyPrice * mergeLadderProvider.selectedLadderL1.ladInitialBuyQuantity,
+                              //         ladTargetPriceMultiplier: mergeLadderProvider.selectedLadderL1.ladTargetPrice,
+                              //       ), context,
+                              //       height: 850,
+                              //     );
+                              //
+                              //   },
+                              //   child: Text(
+                              //       "Show Ladder",
+                              //       style: GoogleFonts.poppins(
+                              //         fontWeight: FontWeight.w500,
+                              //         fontSize: 18,
+                              //         color: Color(0xff61baff),
+                              //       )
+                              //
+                              //   ),
+                              // )
                             ],
                           ),
                           const SizedBox(

@@ -171,83 +171,90 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
             value: _stateProvider, // Replace with the correct value object
           ),
           context,
-          height: 500
+          // height: 500
+          height: 580
         );
 
         _navigationProvider.selectedIndex = 4;
         // return false;
       }),
       canPop: false,
-      child: SafeArea(
-        bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
-        child: Stack(
-          children: [
-            Center(
-              child: Container(
-                width: screenWidth,
-                child: Scaffold(
-                  // drawer: const NavigationDrawerWidget(),
-                  drawer: NavDrawerNew(),
-                  key: _key,
-                  backgroundColor: (themeProvider.defaultTheme)
-                      ? Color(0XFFF0F0F0)
-                      : Color(0xFF15181F),
-                  body: Stack(
-                    children: [
+      child: GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        behavior: HitTestBehavior.translucent,
+        child: SafeArea(
+          bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
+          child: Stack(
+            children: [
+              Center(
+                child: Container(
+                  width: screenWidth,
+                  child: Scaffold(
+                    // drawer: const NavigationDrawerWidget(),
+                    drawer: NavDrawerNew(),
+                    key: _key,
+                    backgroundColor: (themeProvider.defaultTheme)
+                        ? Color(0XFFF0F0F0)
+                        : Color(0xFF15181F),
+                    body: Stack(
+                      children: [
 
-                      SingleChildScrollView(
-                        child: Column(
-                          children: [
+                        SingleChildScrollView(
+                          child: Column(
+                            children: [
 
-                            SizedBox(
-                              height: 45,
-                            ),
+                              SizedBox(
+                                height: 45,
+                              ),
 
-                            SizedBox(
-                              height: 15,
-                            ),
+                              SizedBox(
+                                height: 15,
+                              ),
 
-                            Padding(
-                              padding: const EdgeInsets.only(left: 16, right: 16.0),
-                              child: ProgressBar(),
-                            ),
+                              Padding(
+                                padding: const EdgeInsets.only(left: 16, right: 16.0),
+                                child: ProgressBar(),
+                              ),
 
-                            SizedBox(height: 10),
+                              SizedBox(height: 10),
 
-                            buildBackButtonSection(context, screenWidth),
+                              buildBackButtonSection(context, screenWidth),
 
-                            SizedBox(
-                              height: 10,
-                            ),
+                              SizedBox(
+                                height: 10,
+                              ),
 
-                            buildTopInitialBuyPriceAndMinimumPriceCard(context, screenWidth),
+                              buildTopInitialBuyPriceAndMinimumPriceCard(context, screenWidth),
 
-                            SizedBox(
-                              height: 10,
-                            ),
+                              SizedBox(
+                                height: 10,
+                              ),
 
-                            buildConfigurationSection(context, screenWidth),
+                              buildConfigurationSection(context, screenWidth),
 
-                            SizedBox(
-                              height: 10,
-                            ),
+                              SizedBox(
+                                height: 10,
+                              ),
 
-                            targetPriceWarningUi(screenWidth),
+                              targetPriceWarningUi(screenWidth),
 
 
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
 
-                      CustomHomeAppBarWithProviderNew(
-                          backButton: false, leadingAction: _triggerDrawer),
-                    ],
+                        CustomHomeAppBarWithProviderNew(
+                            backButton: false, leadingAction: _triggerDrawer),
+                      ],
+                    ),
+                      bottomNavigationBar: buildCreateLadderStep2ButtonSection(context, screenWidth)
                   ),
-                    bottomNavigationBar: buildCreateLadderStep2ButtonSection(context, screenWidth)
                 ),
-              ),
-            )
-          ],
+              )
+            ],
+          ),
         ),
       ),
     );
@@ -275,7 +282,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                         value: _stateProvider, // Replace with the correct value object
                       ),
                       context,
-                      height: 500
+                      // height: 500
+                      height: 580
                   );
 
                   _navigationProvider.selectedIndex = 4;
@@ -792,7 +800,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                       RegExp(r'^[0-9,\.]+$'),
                     ),
                   ],
-                  keyboardType: TextInputType.number,
+                  keyboardType: TextInputType.numberWithOptions(decimal: true),
                   textStyle: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
@@ -824,25 +832,31 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                   borderRadius: 8,
                   hintText: '',
                   onChanged: (onChangeValue) {
-                    // _stateProvider!.targetPriceMultiplierController = onChangeValue;
-                    _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.value =
-                        TextEditingValue(
-                          text: onChangeValue,
-                          selection: TextSelection.fromPosition(TextPosition(
-                              offset: _stateProvider!
-                                  .targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!
-                                  .selection
-                                  .baseOffset)),
-                        );
-                    _stateProvider!.updateTargetPriceMultiplier(
-                      onChangeValue,
-                      _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!
-                          .selection.baseOffset,
-                    );
-                    _stateProvider!.isRecommendedParametersEnabledScreen1[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
-                    setState((){
 
-                    });
+                    print("sindie on change");
+
+                    if(onChangeValue.endsWith(".") == false) {
+                      // _stateProvider!.targetPriceMultiplierController = onChangeValue;
+                      _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.value =
+                          TextEditingValue(
+                            text: onChangeValue,
+                            selection: TextSelection.fromPosition(TextPosition(
+                                offset: _stateProvider!
+                                    .targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!
+                                    .selection
+                                    .baseOffset)),
+                          );
+                      _stateProvider!.updateTargetPriceMultiplier(
+                        onChangeValue,
+                        _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!
+                            .selection.baseOffset,
+                      );
+                      _stateProvider!.isRecommendedParametersEnabledScreen1[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+                      setState((){
+
+                      });
+                    }
+
                   },
                   onFieldSubmitted: (value) {
 
@@ -930,16 +944,15 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
         activeColor: Color(0xff47b2ff),
         value: (_stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text == "" || _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text == ".")
             ? 2
-            : (double.parse(
-            _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) >
+            : ((double.tryParse(_stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) ?? 0) >
             50)
             ? 50
-            : (double.parse(_stateProvider!
-            .targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) <
+            : ((double.tryParse(_stateProvider!
+            .targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) ?? 0) <
             2)
             ? 2
-            : double.parse(
-            _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text),
+            : double.tryParse(
+            _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) ?? 2,
         max: 50,
         divisions: 50 - 2,
         min: 2,

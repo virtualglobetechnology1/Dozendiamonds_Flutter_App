@@ -3,12 +3,14 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
+import '../../AB_Ladder/widgets/review_ladder_dialog_new.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/services/num_formatting.dart';
+import '../../global/widgets/custom_bottom_sheets.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../localization/translation_keys.dart';
@@ -143,14 +145,45 @@ class LadderAddOrWithdrawCashScreenNew extends StatelessWidget {
             )
           ),
 
-          Text(
-            "",
-              style: GoogleFonts.poppins(
-                fontWeight: FontWeight.w500,
-                fontSize: 18,
-                color: Color(0xff61baff),
-              )
+          InkWell(
+            onTap: () {
 
+              CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                ReviewLadderDialogNew(
+                  inTradePage: true,
+                  stockName: (ladderAddOrWithdrawCashProvider.selectedLadderData.ladTicker),
+                  tickerId: ladderAddOrWithdrawCashProvider.selectedLadderData.ladTickerId ?? 0,
+                  initialyProvidedTargetPrice: ladderAddOrWithdrawCashProvider.selectedLadderData.ladTargetPrice ?? 0.0,
+                  initialPurchasePrice: ladderAddOrWithdrawCashProvider.selectedLadderData.ladInitialBuyPrice.toString(),
+                  currentStockPrice: ladderAddOrWithdrawCashProvider.currentPrice.toString(),
+                  allocatedCash: double.parse(ladderAddOrWithdrawCashProvider.selectedLadderData.ladCashAllocated.toString()),
+                  cashNeeded: ladderAddOrWithdrawCashProvider.selectedLadderData.ladCashNeeded,
+                  isMarketOrder: true,
+                  minimumPriceForUpdateLadder: ladderAddOrWithdrawCashProvider.selectedLadderData.ladMinimumPrice,
+                  setDefaultBuySellQty: ladderAddOrWithdrawCashProvider.selectedLadderData.ladDefaultBuySellQuantity,
+                  newLadder: true,
+                  symSecurityCode: ladderAddOrWithdrawCashProvider.selectedLadderData.ladTickerId,
+                  stepSize: ladderAddOrWithdrawCashProvider.selectedLadderData.ladStepSize,
+                  numberOfStepsAbove: ladderAddOrWithdrawCashProvider.selectedLadderData.ladNumOfStepsAbove,
+                  numberOfStepsBelow: ladderAddOrWithdrawCashProvider.selectedLadderData.ladNumOfStepsBelow,
+                  initialBuyQty: (ladderAddOrWithdrawCashProvider.selectedLadderData.ladInitialBuyQuantity) ?? 0,
+                  actualCashAllocated: ladderAddOrWithdrawCashProvider.selectedLadderData.ladCashAllocated,
+                  actualInitialBuyCash: ladderAddOrWithdrawCashProvider.selectedLadderData.ladInitialBuyPrice * ladderAddOrWithdrawCashProvider.selectedLadderData.ladInitialBuyQuantity,
+                  ladTargetPriceMultiplier: ladderAddOrWithdrawCashProvider.selectedLadderData.ladTargetPrice,
+                ), context,
+                height: 850,
+              );
+
+            },
+            child: Text(
+              "Show Ladder",
+                style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 18,
+                  color: Color(0xff61baff),
+                )
+
+            ),
           )
         ],
       ),

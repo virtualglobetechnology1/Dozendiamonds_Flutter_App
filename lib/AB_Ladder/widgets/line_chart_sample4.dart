@@ -280,6 +280,28 @@ class _LineChartSample4State extends State<LineChartSample4> {
       // final firstLadderValue = _ladderLinesValue.first;
       // final lastLadderValue = _ladderLinesValue.last;
       _ladderLinesValue = ladderStepsForPlot.ladderSteps;
+
+      if (_ladderLinesValue.length > 7) {
+        List<double> reduced = [];
+
+        int total = _ladderLinesValue.length;
+        int step = (total - 1) ~/ 6; // 6 gaps → 7 lines
+
+        // Always add the first
+        reduced.add(_ladderLinesValue.first);
+
+        // Pick evenly spaced middle values
+        for (int i = 1; i < 6; i++) {
+          int index = (i * (total - 1) / 6).round();
+          reduced.add(_ladderLinesValue[index]);
+        }
+
+        // Always add the last
+        reduced.add(_ladderLinesValue.last);
+
+        _ladderLinesValue = reduced.toSet().toList()..sort();
+      }
+
       _maxYValue = ladderStepsForPlot.maxYValueForPlot;
       _minYValue = ladderStepsForPlot.minYValueForPlot;
       calculateMaxAndMinYAxis(_ladderLinesValue);
@@ -393,6 +415,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
     }
 
     flSpotsCurrentStockPrice = tempFlSpot;
+
     List<LineChartBarData>? lineChartData = [
       LineChartBarData(
         isCurved: false,

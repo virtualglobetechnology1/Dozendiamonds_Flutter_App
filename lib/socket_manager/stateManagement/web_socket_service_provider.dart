@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:web_socket_channel/io.dart';
 
+import '../../global/functions/testing.dart';
 import '../../global/functions/utils.dart';
 import '../../global/models/http_api_exception.dart';
 import '../model/latest_price_response.dart';
@@ -191,7 +192,7 @@ class WebSocketServiceProvider with ChangeNotifier {
       String url = "$domain/wl/watchlist?userId=${userId}";
       url = url + "&token=$token";
 
-      print("before callingss");
+      // print("before callingss");
       // _channel = IOWebSocketChannel.connect(
       // _channel = WebSocketChannel.connect(
       //     Uri.parse(url),
@@ -205,7 +206,7 @@ class WebSocketServiceProvider with ChangeNotifier {
         Uri.parse(url),
       );
 
-      print("after cllingss ${_channel}");
+      // print("after cllingss ${_channel}");
       _status = "Connected";
 
       _timer1?.cancel(); // clear previous timer if reconnecting
@@ -213,14 +214,14 @@ class WebSocketServiceProvider with ChangeNotifier {
         if (_channel != null) {
           try {
             _channel!.sink.add(jsonEncode({"type": "ping"}));
-            print("Sent ping to keep connection alive");
+            // print("Sent ping to keep connection alive");
           } catch (e) {
             print("Error sending ping: $e");
           }
         }
       });
 
-      print("connected to the url ${url}");
+      // print("connected to the url ${url}");
       _channel!.stream.listen((event) {
         print("inside connect socket event $event");
 
@@ -245,6 +246,8 @@ class WebSocketServiceProvider with ChangeNotifier {
             upDownStockPrice[ddStockSocketDataResponse.ddStock![i].tickerId] = _ddStockSocketDataResponse.ddStock![i].upDownPrice;
 
             upDownStockPercentage[ddStockSocketDataResponse.ddStock![i].tickerId] = _ddStockSocketDataResponse.ddStock![i].upDownPercentage;
+
+            Testing().testWatchListData(ddStockSocketDataResponse.ddStock![i]);
           }
           notifyListeners();
         } catch (e) {
@@ -253,20 +256,20 @@ class WebSocketServiceProvider with ChangeNotifier {
 
         notifyListeners();
       }, onDone: () {
-        print("on done call socket");
+        // print("on done call socket");
         _status = "Disconnected";
 
         print("below is closeReason");
         print(_channel!.closeReason);
         print(_channel!.closeCode);
-        if(_channel!.closeCode != 1005) {
+        if(_channel!.closeCode != 1005 && _channel!.closeCode != null) {
           connect();
         }
         // connect();
         notifyListeners();
       }, onError: (error) {
-        print("on error socket");
-        print(error.toString());
+        // print("on error socket");
+        // print(error.toString());
         _status = "Error: $error";
         // connect();
         notifyListeners();
@@ -318,7 +321,7 @@ class WebSocketServiceProvider with ChangeNotifier {
       if (_channel2 != null) {
         try {
           _channel2!.sink.add(jsonEncode({"type": "ping"}));
-          print("Sent ping to keep connection alive");
+          // print("Sent ping to keep connection alive");
         } catch (e) {
           print("Error sending ping: $e");
         }

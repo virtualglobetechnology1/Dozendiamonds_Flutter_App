@@ -129,83 +129,89 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
           // return false;
         }),
       canPop: false,
-      child: SafeArea(
-        bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
-        child: Stack(
-          children: [
-            Center(
-              child: Container(
-                width: screenWidth,
-                child: Scaffold(
-                  // drawer: const NavigationDrawerWidget(),
-                  drawer: NavDrawerNew(),
-                  key: _key,
-                  backgroundColor: (themeProvider.defaultTheme)
-                      ? Color(0XFFF0F0F0)
-                      : Color(0xFF15181F),
-                  body: Stack(
-                    children: [
-        
-                      SingleChildScrollView(
-                        child: Column(
-                          children: [
-                            SizedBox(
-                              height: 45,
-                            ),
-        
-                            SizedBox(
-                              height: 15,
-                            ),
-        
-                            Padding(
-                              padding: const EdgeInsets.only(left: 16, right: 16.0),
-                              child: ProgressBar(),
-                            ),
-        
-                            SizedBox(height: 10),
+      child: GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        behavior: HitTestBehavior.translucent,
+        child: SafeArea(
+          bottom: (kIsWeb)?true:(Platform.isIOS)?false:true,
+          child: Stack(
+            children: [
+              Center(
+                child: Container(
+                  width: screenWidth,
+                  child: Scaffold(
+                    // drawer: const NavigationDrawerWidget(),
+                    drawer: NavDrawerNew(),
+                    key: _key,
+                    backgroundColor: (themeProvider.defaultTheme)
+                        ? Color(0XFFF0F0F0)
+                        : Color(0xFF15181F),
+                    body: Stack(
+                      children: [
 
-                            buildBackButtonSection(context, screenWidth),
+                        SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              SizedBox(
+                                height: 45,
+                              ),
 
-                            SizedBox(height: 10),
+                              SizedBox(
+                                height: 15,
+                              ),
 
-                            buildTopValuesSection(context, screenWidth),
+                              Padding(
+                                padding: const EdgeInsets.only(left: 16, right: 16.0),
+                                child: ProgressBar(),
+                              ),
 
-                            SizedBox(
-                              height: 10,
-                            ),
+                              SizedBox(height: 10),
 
-                            buildTopBoxValuesSection(context, screenWidth),
+                              buildBackButtonSection(context, screenWidth),
 
-                            SizedBox(
-                              height: 10,
-                            ),
+                              SizedBox(height: 10),
 
-                            buildConfigurationsSection(context, screenWidth),
+                              buildTopValuesSection(context, screenWidth),
 
-                            SizedBox(
-                              height: 10
-                            ),
+                              SizedBox(
+                                height: 10,
+                              ),
 
-                            // stepSizeWarning(context, screenWidth),
-                            //
-                            // SizedBox(
-                            //   height: 15,
-                            // ),
+                              buildTopBoxValuesSection(context, screenWidth),
 
-                          ],
+                              SizedBox(
+                                height: 10,
+                              ),
+
+                              buildConfigurationsSection(context, screenWidth),
+
+                              SizedBox(
+                                height: 10
+                              ),
+
+                              // stepSizeWarning(context, screenWidth),
+                              //
+                              // SizedBox(
+                              //   height: 15,
+                              // ),
+
+                            ],
+                          ),
                         ),
-                      ),
-        
-                      CustomHomeAppBarWithProviderNew(
-                          backButton: false, leadingAction: _triggerDrawer),
-        
-                    ],
+
+                        CustomHomeAppBarWithProviderNew(
+                            backButton: false, leadingAction: _triggerDrawer),
+
+                      ],
+                    ),
+                    bottomNavigationBar: buildCreateLadderStep4ButtonSection(context, screenWidth),
                   ),
-                  bottomNavigationBar: buildCreateLadderStep4ButtonSection(context, screenWidth),
                 ),
-              ),
-            )
-          ],
+              )
+            ],
+          ),
         ),
       ),
     );
@@ -1743,7 +1749,8 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                                     _stateProvider, // Replace with the correct value object
                                   ),
                                   context,
-                                  height: 500
+                                  // height: 500
+                                  height: 580
                               );
 
                               _navigationProvider.selectedIndex = 5;

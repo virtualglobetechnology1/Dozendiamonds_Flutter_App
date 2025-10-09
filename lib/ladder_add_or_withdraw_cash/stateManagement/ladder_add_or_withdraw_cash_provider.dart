@@ -5,6 +5,8 @@ import 'package:dozen_diamond/ladder_add_or_withdraw_cash/models/withdrawCashReq
 import 'package:dozen_diamond/ladder_add_or_withdraw_cash/services/ladder_add_or_withdraw_cash_service.dart';
 import 'package:flutter/material.dart';
 
+import '../../AB_Ladder/models/ladder_list_model.dart';
+
 class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
   LadderAddOrWithdrawCashProvider(this.navigatorKey);
 
@@ -198,6 +200,15 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
 
   set limitPriceTimeInMinErrorText(String value) {
     _limitPriceTimeInMinErrorText = value;
+    notifyListeners();
+  }
+
+  late Ladder _selectedLadderData;
+
+  Ladder get selectedLadderData => _selectedLadderData;
+
+  set selectedLadderData(Ladder value) {
+    _selectedLadderData = value;
     notifyListeners();
   }
 

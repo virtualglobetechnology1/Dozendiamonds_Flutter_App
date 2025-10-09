@@ -1244,8 +1244,8 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
         alignment: Alignment.centerLeft,
         child: AdvancedSwitch(
           controller: _toggleController,
-          activeColor: const Color(0xFF15181F),
-          inactiveColor: const Color(0xFF15181F),
+          activeColor: (themeProvider.defaultTheme)?Colors.white:const Color(0xFF15181F),
+          inactiveColor: (themeProvider.defaultTheme)?Colors.white:const Color(0xFF15181F),
           activeChild: FittedBox(
             child: Text(
               "Price above",
@@ -1674,12 +1674,15 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                         height: 30,
                         width: 30,
                         child: Center(
-                          child: FaIcon(
-                            // FontAwesomeIcons.circleArrowUp,
-                            FontAwesomeIcons.arrowUp,
-                            color: Colors
-                                .white, //_tradeMainProvider?.colorOfIncrementButton,
-                            size: 15,
+                          child: Padding(
+                            padding: EdgeInsets.only(bottom: 3),
+                            child: FaIcon(
+                              // FontAwesomeIcons.circleArrowUp,
+                              FontAwesomeIcons.arrowUp,
+                              color: Colors
+                                  .white, //_tradeMainProvider?.colorOfIncrementButton,
+                              size: 15,
+                            ),
                           ),
                         ),
                       ))
@@ -1744,12 +1747,15 @@ class _MainPageNewState extends State<MainPageNew> with SingleTickerProviderStat
                         height: 30,
                         width: 30,
                         child: Center(
-                          child: FaIcon(
-                            // FontAwesomeIcons.circleArrowUp,
-                            FontAwesomeIcons.arrowDown,
-                            color: Colors
-                                .white, //_tradeMainProvider?.colorOfIncrementButton,
-                            size: 15,
+                          child: Padding(
+                            padding: const EdgeInsets.only(bottom: 3.0),
+                            child: FaIcon(
+                              // FontAwesomeIcons.circleArrowUp,
+                              FontAwesomeIcons.arrowDown,
+                              color: Colors
+                                  .white, //_tradeMainProvider?.colorOfIncrementButton,
+                              size: 15,
+                            ),
                           ),
                         ),
                       ))

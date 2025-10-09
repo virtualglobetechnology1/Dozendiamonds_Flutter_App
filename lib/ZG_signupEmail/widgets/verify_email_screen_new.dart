@@ -12,6 +12,8 @@ import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZL_Register/models/mobile_number_codes_model.dart';
 import '../../global/functions/helper.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
+import '../../global/stateManagement/app_config_provider.dart';
+import '../../global/widgets/common_image.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 import '../../profile/model/update_profile_data_response.dart';
@@ -33,6 +35,7 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNew> with CodeAu
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
   late ThemeProvider themeProvider;
   late ProfileProvider profileProvider;
+  late AppConfigProvider appConfigProvider;
 
   bool isEditPhoneNumber = false;
 
@@ -134,6 +137,7 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNew> with CodeAu
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     profileProvider = Provider.of<ProfileProvider>(context, listen: true);
+    appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
 
     return Center(
         child: Container(
@@ -141,6 +145,7 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNew> with CodeAu
             child: Scaffold(
               backgroundColor: Colors.transparent,
               appBar: AppBar(
+                centerTitle: false,
                   backgroundColor: Colors.transparent,
                   title: InkWell(
                     onTap: () {
@@ -179,10 +184,15 @@ class _VerifyEmailScreenNewState extends State<VerifyEmailScreenNew> with CodeAu
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Image.asset(
-                        "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                      CommonImage(
+                        imageUrl: appConfigProvider.appConfigData.data?.logo?.koshUrl ?? "", // "https://example.com/photo.png",
+                        fallbackAsset: "lib/global/assets/logos/dozendiamond_logo.jpeg",
                         width: 25,
                       ),
+                      // Image.asset(
+                      //   "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                      //   width: 25,
+                      // ),
                 
                       SizedBox(
                         height: 12,

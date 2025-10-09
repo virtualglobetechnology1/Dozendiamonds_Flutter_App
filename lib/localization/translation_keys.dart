@@ -152,4 +152,6 @@ class TranslationKeys {
   static const joined = "Joined";
 
   static const clientCode = "Client Code";
+
+  static const download = "Download";
 }

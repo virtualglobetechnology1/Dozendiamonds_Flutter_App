@@ -4,11 +4,13 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
+import '../../AB_Ladder/widgets/review_ladder_dialog_new.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
+import '../../global/widgets/custom_bottom_sheets.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../stateManagment/modifyLadderTargetPriceProvider.dart';
 
@@ -135,14 +137,45 @@ class AdjustStepSizeScreenNew extends StatelessWidget {
               )
           ),
 
-          Text(
-              "",
-              style: GoogleFonts.poppins(
-                fontWeight: FontWeight.w500,
-                fontSize: 18,
-                color: Color(0xff61baff),
-              )
+          InkWell(
+            onTap: () {
 
+              CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                ReviewLadderDialogNew(
+                  inTradePage: true,
+                  stockName: (modifyLadderTargetPriceProvider.selectedLadder.ladTicker),
+                  tickerId: modifyLadderTargetPriceProvider.selectedLadder.ladTickerId ?? 0,
+                  initialyProvidedTargetPrice: modifyLadderTargetPriceProvider.selectedLadder.ladTargetPrice ?? 0.0,
+                  initialPurchasePrice: modifyLadderTargetPriceProvider.selectedLadder.ladInitialBuyPrice.toString(),
+                  currentStockPrice: modifyLadderTargetPriceProvider.currentPrice.toString(),
+                  allocatedCash: double.parse(modifyLadderTargetPriceProvider.selectedLadder.ladCashAllocated.toString()),
+                  cashNeeded: modifyLadderTargetPriceProvider.selectedLadder.ladCashNeeded,
+                  isMarketOrder: true,
+                  minimumPriceForUpdateLadder: modifyLadderTargetPriceProvider.selectedLadder.ladMinimumPrice,
+                  setDefaultBuySellQty: modifyLadderTargetPriceProvider.selectedLadder.ladDefaultBuySellQuantity,
+                  newLadder: true,
+                  symSecurityCode: modifyLadderTargetPriceProvider.selectedLadder.ladTickerId,
+                  stepSize: modifyLadderTargetPriceProvider.selectedLadder.ladStepSize,
+                  numberOfStepsAbove: modifyLadderTargetPriceProvider.selectedLadder.ladNumOfStepsAbove,
+                  numberOfStepsBelow: modifyLadderTargetPriceProvider.selectedLadder.ladNumOfStepsBelow,
+                  initialBuyQty: (modifyLadderTargetPriceProvider.selectedLadder.ladInitialBuyQuantity) ?? 0,
+                  actualCashAllocated: modifyLadderTargetPriceProvider.selectedLadder.ladCashAllocated,
+                  actualInitialBuyCash: modifyLadderTargetPriceProvider.selectedLadder.ladInitialBuyPrice * modifyLadderTargetPriceProvider.selectedLadder.ladInitialBuyQuantity,
+                  ladTargetPriceMultiplier: modifyLadderTargetPriceProvider.selectedLadder.ladTargetPrice,
+                ), context,
+                height: 850,
+              );
+
+            },
+            child: Text(
+                "Show Ladder",
+                style: GoogleFonts.poppins(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 18,
+                  color: Color(0xff61baff),
+                )
+
+            ),
           )
         ],
       ),

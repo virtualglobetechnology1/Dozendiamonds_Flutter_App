@@ -19,6 +19,7 @@ import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_p
 import 'package:dozen_diamond/ZZZZ_main/services/push_notification.dart';
 import 'package:dozen_diamond/authentication/stateManagement/authenticationProvider.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/prior_buy_create_ladder/stateManagement/create_ladder_provider.dart' as prior_buy;
 import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/constants/theme_manager.dart';
@@ -41,6 +42,7 @@ import '../../authentication/stateManagement/authenticationProvider.dart';
 import '../../broker_info/stateManagement/broker_info_provider.dart';
 import '../../create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import '../../depositories_verification/stateManagement/depositories_verification_provider.dart';
+import '../../global/functions/reminder_service.dart';
 import '../../global/services/stock_price_listener.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'dart:io';
@@ -134,6 +136,8 @@ void main() async {
   // Handle Flutter framework errors
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
 
+  ReminderService().start();
+
   // Handle errors from Dart Zones
   runZonedGuarded(() {
     runApp(MyApp());
@@ -165,6 +169,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: BuySellProvider()),
         ChangeNotifierProvider.value(value: CustomHomeAppBarProvider()),
         ChangeNotifierProvider.value(value: CreateLadderProvider()),
+        ChangeNotifierProvider.value(value: prior_buy.CreateLadderProvider()),
         ChangeNotifierProvider.value(value: StockPriceListener()),
         ChangeNotifierProvider.value(value: PositionProvider()),
         ChangeNotifierProvider.value(value: LadderProvider()),
