@@ -238,7 +238,8 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  int modifyTargetPrice() {
+
+int modifyTargetPrice() {
     if (targetPriceCheckBox) {
       targetPriceCheckBox = false;
       stocksToBuy = 0;
@@ -250,12 +251,19 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
       newCashNeeded = 0.0;
       return -1;
     }
+
+    double r = orderSize/stepSize;
+    print(orderSize);
+    print(stepSize);
+    print("below is r");
+    print(r);
     if (modifiedTargetPrice > targetPrice) {
-      stocksToBuy = ((quantitiesOwned * currentPrice) *
-              (modifiedTargetPrice - targetPrice) /
-              ((targetPrice - currentPrice) *
-                  (2 * modifiedTargetPrice - currentPrice)))
-          .floor();
+      // stocksToBuy = ((quantitiesOwned * currentPrice) *
+      //         (modifiedTargetPrice - targetPrice) /
+      //         ((targetPrice - currentPrice) *
+      //             (2 * modifiedTargetPrice - currentPrice)))
+      //     .floor();
+      stocksToBuy = (r * (((modifiedTargetPrice - currentPrice) * (targetPrice - currentPrice / 2) / (modifiedTargetPrice - currentPrice / 2)) - (targetPrice - currentPrice))).floor();
       newOrderSize = ((quantitiesOwned + stocksToBuy) /
               (modifiedTargetPrice - currentPrice) *
               stepSize)
@@ -265,7 +273,8 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
       print(stocksToBuy);
       print(newOrderSize);
       print("-------------------------");
-      newNumberOfStepsAbove = (quantitiesOwned + stocksToBuy) / newOrderSize;
+      // newNumberOfStepsAbove = (quantitiesOwned + stocksToBuy) / newOrderSize;
+      newNumberOfStepsAbove = (modifiedTargetPrice - currentPrice) / stepSize;
     } else if (modifiedTargetPrice < targetPrice) {
       print("before stocksToSell");
       print(quantitiesOwned);
@@ -274,21 +283,29 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
       print(stepSize);
       print(currentPrice);
       print("-------------------------");
-      stocksToSell = ((quantitiesOwned * currentPrice) *
-              (modifiedTargetPrice - targetPrice) /
-              ((targetPrice - currentPrice) *
-                  (2 * modifiedTargetPrice - currentPrice)))
-          .ceil();
+      // stocksToSell = ((quantitiesOwned * currentPrice) *
+      //         (modifiedTargetPrice - targetPrice) /
+      //         ((targetPrice - currentPrice) *
+      //             (2 * modifiedTargetPrice - currentPrice)))
+      //     .ceil();
+      stocksToSell = (r * (((modifiedTargetPrice - currentPrice) * (targetPrice - currentPrice / 2) / (modifiedTargetPrice - currentPrice / 2)) - (targetPrice - currentPrice))).ceil();
       print("before newOrderSize");
+      // print((r * (((modifiedTargetPrice - currentPrice) * (targetPrice - currentPrice / 2) / (modifiedTargetPrice - currentPrice / 2)) - (targetPrice - currentPrice))));
+      print(stocksToSell);
       print(quantitiesOwned);
       print(stocksToBuy);
       print(modifiedTargetPrice);
       print(stepSize);
       print(currentPrice);
+      print(targetPrice);
       print("-------------------------");
-      newOrderSize = ((quantitiesOwned + stocksToBuy) /
-              (modifiedTargetPrice - currentPrice) *
-              stepSize)
+      // newOrderSize = ((quantitiesOwned + stocksToBuy) /
+      //         (modifiedTargetPrice - currentPrice) *
+      //         stepSize)
+      //     .floor();
+      newOrderSize = ((quantitiesOwned + stocksToSell) /
+          (modifiedTargetPrice - currentPrice) *
+          stepSize)
           .floor();
 
       print("in if 2");
@@ -296,14 +313,16 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
       print(stocksToSell);
       print(newOrderSize);
       print("-------------------------");
-      newNumberOfStepsAbove = (quantitiesOwned + stocksToSell) / newOrderSize;
+      // newNumberOfStepsAbove = (quantitiesOwned + stocksToSell) / newOrderSize;
+      newNumberOfStepsAbove = (modifiedTargetPrice - currentPrice) / stepSize;
     }
     print(modifiedTargetPrice);
     print(currentPrice);
     print(newNumberOfStepsAbove);
     print("-------------------------");
 
-    newStepSize = (modifiedTargetPrice - currentPrice) / newNumberOfStepsAbove;
+    // newStepSize = (modifiedTargetPrice - currentPrice) / newNumberOfStepsAbove;
+    newStepSize = stepSize;
     print(currentPrice);
     print(newStepSize);
     newNumberOfStepsBelow = (currentPrice / newStepSize).floor();
@@ -311,7 +330,6 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     targetPriceCheckBox = true;
     return 1;
   }
-
   int modifyStepSize() {
     if (stepSizeCheckBox) {
       newOrderSize = 0;
@@ -359,8 +377,9 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     double? tempLimitPrice = null;
     int? timeInMin = null;
 
-    tempLimitPrice = double.parse(limitPrice);
-    timeInMin = int.parse(limitPriceTimeInMin);
+tempLimitPrice = double.tryParse(limitPrice);
+
+    timeInMin = int.tryParse(limitPriceTimeInMin);
 
     ModifyTargetPriceRequest _modifyTargetPriceRequest =
         ModifyTargetPriceRequest(

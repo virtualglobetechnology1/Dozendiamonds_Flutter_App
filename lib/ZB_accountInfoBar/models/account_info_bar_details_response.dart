@@ -37,6 +37,7 @@ class Data extends ApiRequestResponse {
   double accountCashLeftInActiveLadders;
   double accountCashNeededForActiveLadders;
   double accountExtraCashLeft;
+  double accountTransactionCashLeft;
   double accountExtraCashGenerated;
   double accountCashForNewLadders;
   double accountUnsoldStocksCashGain;
@@ -71,6 +72,7 @@ class Data extends ApiRequestResponse {
       this.accountCashNeededForActiveLadders = 0.0,
       this.accountCashNeededForInactiveLadders = 0.0,
       this.accountExtraCashLeft = 0.0,
+      this.accountTransactionCashLeft = 0.0,
       this.accountExtraCashGenerated = 0.0,
       this.accountCashForNewLadders = 0.0,
       this.accountUnsoldStocksCashGain = 0.0,
@@ -143,6 +145,9 @@ class Data extends ApiRequestResponse {
         double.tryParse(json['account_extra_cash_generated'] ?? "0.0") ?? 0.0;
     accountCashForNewLadders =
         double.tryParse(json['account_cash_for_new_ladders'] ?? "0.0") ?? 0.0;
+        accountTransactionCashLeft = double.tryParse(
+        json['account_transaction_cash_left'].toString()) ??
+        0.0;
     accountUnsoldStocksCashGain =
         double.tryParse(json['account_unsold_stocks_cash_gain'] ?? "0.0") ??
             0.0;
@@ -201,6 +206,7 @@ class Data extends ApiRequestResponse {
     data['account_inactive_ladders_count'] = this.accountInactiveLaddersCount;
     data['account_unsettled_trades_count'] = this.accountUnsettledTradesCount;
     data['account_open_orders_count'] = this.accountOpenOrdersCount;
+    data['account_transaction_cash_left'] = this.accountTransactionCashLeft;
     data['withdrawable_cash'] = this.withdrawableCash;
     data['account_brokerage'] = this.accountBrokerage;
     data['account_other_charges'] = this.accountOtherCharges;

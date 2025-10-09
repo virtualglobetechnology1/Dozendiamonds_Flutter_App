@@ -420,7 +420,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
                           height: 18,
                         ),
 
-                        buildFacebookAndGoogleAndApple(context),
+                        // buildFacebookAndGoogleAndApple(context),
                         // (kIsWeb == false)?buildFacebookAndGoogleAndApple(context):Container(),
                       ],
                     ),

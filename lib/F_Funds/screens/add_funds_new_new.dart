@@ -1253,7 +1253,9 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
         0.0);
     double netAssetValue =
         positionValues + cashForNewLadder + cashNeededForActiveLadder;
-
+    if(tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash) {
+          netAssetValue = positionValues + (customHomeAppBarProvider.getUserAccountDetails?.data?.accountTransactionCashLeft ?? 0.0);
+    }
     double accountUnrealizedProfit = positionValues - unsoldStockCost;
 
     return Padding(

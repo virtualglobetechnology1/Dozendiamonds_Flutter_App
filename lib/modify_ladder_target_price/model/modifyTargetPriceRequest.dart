@@ -11,6 +11,7 @@ class ModifyTargetPriceRequest implements ApiRequestResponse {
   int? ladNumOfStepsBelow;
   double? minLimitPrice;
   int? timeInMin;
+  double? currentPrice;
 
   ModifyTargetPriceRequest(
       {this.ladId,
@@ -22,7 +23,8 @@ class ModifyTargetPriceRequest implements ApiRequestResponse {
       this.ladNumOfStepsAbove,
       this.ladNumOfStepsBelow,
       this.minLimitPrice,
-        this.timeInMin});
+        this.timeInMin,
+      this.currentPrice});
 
   ModifyTargetPriceRequest fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];
@@ -35,6 +37,7 @@ class ModifyTargetPriceRequest implements ApiRequestResponse {
     ladNumOfStepsBelow = json['lad_num_of_steps_below'];
     minLimitPrice = json['minimumLimitPrice'];
     timeInMin = json['timeInMinutes'];
+    currentPrice = json['currentPrice'];
     return this;
   }
 
@@ -50,6 +53,7 @@ class ModifyTargetPriceRequest implements ApiRequestResponse {
     data['lad_num_of_steps_below'] = this.ladNumOfStepsBelow;
     data['minimumLimitPrice'] = this.minLimitPrice;
     data['timeInMinutes'] = this.timeInMin;
+    data['currentPrice'] = this.currentPrice;
     return data;
   }
 }
