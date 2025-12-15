@@ -65,9 +65,9 @@
 
   <script>
     function openRazorpayCheckout(optionsJson) {
-  
+
       var options = JSON.parse(optionsJson);
-  
+
       // Define success handler
       options.handler = function (response) {
         // Call Flutter's success callback
@@ -75,7 +75,7 @@
           window.paymentSuccessHandler(response);
         }
       };
-  
+
       // Define failure handler
       options.modal = {
         ondismiss: function () {
@@ -84,7 +84,7 @@
           }
         }
       };
-  
+
       var rzp1 = new Razorpay(options);
       rzp1.open();
     }

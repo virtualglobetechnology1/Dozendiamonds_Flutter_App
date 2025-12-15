@@ -55,6 +55,9 @@ class Data extends ApiRequestResponse {
   List<PositionValueRequiredParameters> positionValueRequiredParameters;
   // List<UnrealizedProfitRequiredParameters>? unrealizedProfitRequiredParameters;
   List<CurrentPrices> currentPrices;
+  double totalAccountValue;
+  double cumulativeCharges;
+  double accountCashWithdrawn;
 
   Data(
       {this.accountId,
@@ -84,7 +87,11 @@ class Data extends ApiRequestResponse {
       this.accountUnsettledTradesCount = 0,
       this.positionValueRequiredParameters = const [],
       // this.unrealizedProfitRequiredParameters,
-      this.currentPrices = const []});
+      this.currentPrices = const [],
+        this.totalAccountValue = 0,
+        this.cumulativeCharges = 0,
+        this.accountCashWithdrawn = 0,
+      });
 
   double? get accountUnsoldStocksCost => accountUnsoldStocksCashGain < 0
       ? -accountUnsoldStocksCashGain
@@ -186,6 +193,10 @@ class Data extends ApiRequestResponse {
         currentPrices.add(new CurrentPrices().fromJson(v));
       });
     }
+    totalAccountValue = json['total_account_value'] ?? 0;
+    cumulativeCharges = json['cumulative_charges'] ?? 0;
+    accountCashWithdrawn = double.tryParse(json['account_cash_withdrawn']) ?? 0;
+
     return this;
   }
 

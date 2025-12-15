@@ -7,6 +7,7 @@ import 'package:dozen_diamond/Settings/models/toggle_country_request.dart';
 import 'package:dozen_diamond/Settings/models/toggle_country_response.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../global/constants/app_modules.dart';
@@ -150,11 +151,14 @@ class SettingRestApiService {
     }
   }
 
-  Future<String> SendContactSupport(Map<String, dynamic> contactSupportRequest, dynamic imageFile,) async {
+  Future<String> SendContactSupport(
+      Map<String, dynamic> contactSupportRequest,
+      dynamic imageFile,
+      ) async {
     try {
-
       print("1");
-      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
+      String userAccessToken =
+          (await SharedPreferenceManager.getUserAccessToken()) ?? "";
       var userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/contact-support");
 
@@ -173,42 +177,39 @@ class SettingRestApiService {
 
       // Add image
       if (imageFile != null) {
-
         String fileName;
         String ext;
         MediaType contentType;
 
         if (kIsWeb) {
-          // final html.File webFile = imageFile;
-          // fileName = webFile.name;
-          // ext = p.extension(fileName).toLowerCase();
-          //
-          // switch (ext) {
-          //   case '.png':
-          //     contentType = MediaType('image', 'png');
-          //     break;
-          //   case '.jpg':
-          //   case '.jpeg':
-          //     contentType = MediaType('image', 'jpeg');
-          //     break;
-          //   case '.gif':
-          //     contentType = MediaType('image', 'gif');
-          //     break;
-          //   default:
-          //     contentType = MediaType('application', 'octet-stream');
-          // }
-          //
-          // final reader = html.FileReader();
-          // reader.readAsArrayBuffer(webFile);
-          // await reader.onLoad.first;
-          // final Uint8List fileBytes = reader.result as Uint8List;
-          //
-          // request.files.add(http.MultipartFile.fromBytes(
-          //   'bug_image',
-          //   fileBytes,
-          //   filename: fileName,
-          //   contentType: contentType,
-          // ));
+          var finalImage = imageFile as PlatformFile;
+
+          final fileBytes = finalImage.bytes!;
+          fileName = finalImage.name;
+          ext = ".${finalImage.extension}".toLowerCase();
+          switch (ext) {
+            case '.png':
+              contentType = MediaType('image', 'png');
+              break;
+            case '.jpg':
+            case '.jpeg':
+              contentType = MediaType('image', 'jpeg');
+              break;
+            case '.gif':
+              contentType = MediaType('image', 'gif');
+              break;
+            default:
+              contentType = MediaType('application', 'octet-stream');
+          }
+
+          request.files.add(
+            http.MultipartFile.fromBytes(
+              'bug_image',
+              fileBytes,
+              filename: fileName,
+              contentType: contentType,
+            ),
+          );
         } else {
           final io.File mobileFile = imageFile;
           if (mobileFile.path != "") {
@@ -230,11 +231,13 @@ class SettingRestApiService {
                 contentType = MediaType('application', 'octet-stream');
             }
 
-            request.files.add(await http.MultipartFile.fromPath(
-              'bug_image',
-              mobileFile.path,
-              contentType: contentType,
-            ));
+            request.files.add(
+              await http.MultipartFile.fromPath(
+                'bug_image',
+                mobileFile.path,
+                contentType: contentType,
+              ),
+            );
           }
         }
 
@@ -264,7 +267,6 @@ class SettingRestApiService {
         //     contentType: contentType,
         //   ));
         // }
-
       }
 
       print("5");
@@ -289,9 +291,6 @@ class SettingRestApiService {
       } else {
         return "Something went wrong";
       }
-
-
-
 
       // // var accessToken = await _generateToken;
       // String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";

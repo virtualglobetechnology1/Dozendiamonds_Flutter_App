@@ -13,6 +13,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../Settings/stateManagement/theme_provider.dart';
@@ -428,20 +429,20 @@ class Utility {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // Padding(
-                      //   padding: const EdgeInsets.only(left: 8.0),
-                      //   child: InkWell(
-                      //     onTap: () {
-                      //       Navigator.of(context).pop();
-                      //     },
-                      //     child: Icon(
-                      //         Icons.clear,
-                      //         color: Colors.white
-                      //     ),
-                      //   ),
-                      // ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 8.0),
+                        child: InkWell(
+                          onTap: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: Icon(
+                              Icons.clear,
+                              color: Colors.white
+                          ),
+                        ),
+                      ),
 
                       Container(
                         margin: const EdgeInsets.symmetric(
@@ -1085,9 +1086,19 @@ class Utility {
     );
   }
 
-  Future<void> showInAppMessage(BuildContext context, String title, String description) {
+  Future<String> fillVariableInMessage(String message) async {
+    String userName = "";
+    await SharedPreferences.getInstance().then((value) {
+      userName = value.getString("reg_user") ?? "";
+    });
+    return message.replaceAll("#user_name#", userName);
+  }
+
+  Future<void> showInAppMessage(BuildContext context, String title, String description) async {
     double screenWidth = screenWidthRecognizer(context);
     ThemeProvider themeProvider = Provider.of<ThemeProvider>(context, listen: false);
+    title = await fillVariableInMessage(title);
+    description = await fillVariableInMessage(description);
     return showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -1098,8 +1109,7 @@ class Utility {
               padding: const EdgeInsets.only(bottom: 5),
               // width: double.infinity,
               decoration: BoxDecoration(
-                color: Color(
-                    0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                color: themeProvider.defaultTheme ? Colors.white : Color(0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
                   color: Colors.white54,
@@ -1118,7 +1128,7 @@ class Utility {
                           horizontal: 10,
                         ),
                         child: Text(
-                          "${title}",
+                          "${title.replaceAll("#user_name#", "")}",
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 18,
@@ -1133,7 +1143,7 @@ class Utility {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
 
                       Text(
-                        "${description}",
+                        "${description.replaceAll("#user_name#", "")}",
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 16,
@@ -1199,8 +1209,7 @@ class Utility {
                   padding: const EdgeInsets.only(bottom: 5),
                   // width: double.infinity,
                   decoration: BoxDecoration(
-                    color: Color(
-                        0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                    color: themeProvider.defaultTheme ? Colors.white : Color(0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
                       color: Colors.white54,
@@ -1230,46 +1239,85 @@ class Utility {
                       ),
 
                     TextButton(
-                        onPressed: () {
-                          BottomPicker.dateTime(
-                            headerBuilder: (context) {
-                              return Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    'Select time and date',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 15,
-                                      color: Colors.black,
-                                    ),
-                                  ),
-                                  InkWell(
-                                    onTap: () {
-                                      print('Picker closed');
-                                      Navigator.pop(context);
-                                    },
-                                    child: Text(
-                                      'close',
-                                      style: TextStyle(
-                                        decoration: TextDecoration.underline,
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                        onPressed: () async {
+                          // BottomPicker.dateTime(
+                          //   headerBuilder: (context) {
+                          //     return SizedBox(
+                          //       child: Row(
+                          //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          //         children: [
+                          //           Text(
+                          //             'Select time and date',
+                          //             style: TextStyle(
+                          //               fontWeight: FontWeight.bold,
+                          //               fontSize: 15,
+                          //               color: Colors.black,
+                          //             ),
+                          //           ),
+                          //           InkWell(
+                          //             onTap: () {
+                          //               print('Picker closed');
+                          //               Navigator.pop(context);
+                          //             },
+                          //             child: Text(
+                          //               'close',
+                          //               style: TextStyle(
+                          //                 color: Colors.blue
+                          //                 // decoration: TextDecoration.underline,
+                          //               ),
+                          //             ),
+                          //           ),
+                          //         ],
+                          //       ),
+                          //     );
+                          //   },
+                          //   onSubmit: (date) {
+                          //     print(date);
+                          //     dateTime = date;
+                          //     showDateTime = true;
+                          //     setState((){});
+                          //   },
+                          //   calendarDays: CupertinoDatePickerWidget.workDays,
+                          // ).show(context);
+
+                          final DateTime? pickedDate = await showDatePicker(
+                            context: context,
+                            initialDate: DateTime.now(), // Default date to today
+                            firstDate:
+                            DateTime.now(), // You can set a minimum date if needed
+                            lastDate: DateTime.now().add(
+                              Duration(days: 365),
+                            ), // Maximum date (365 days from now)
+                          ); // Use current date if nothing is selected
+
+                          if (pickedDate != null && pickedDate != dateTime) {
+                            final TimeOfDay? pickedTime = await showTimePicker(
+                              context: context,
+                              initialTime: TimeOfDay.fromDateTime(
+                                pickedDate,
+                              ), // Default time set to the selected date's time
+                            ); // Default to current time if the user cancels
+
+                            if (pickedTime != null) {
+                              // Combine both the date and time into a single DateTime object
+                              final DateTime selectedDateTime = DateTime(
+                                pickedDate.year,
+                                pickedDate.month,
+                                pickedDate.day,
+                                pickedTime.hour,
+                                pickedTime.minute,
                               );
-                            },
-                            onSubmit: (date) {
-                              print(date);
-                              dateTime = date;
-                              showDateTime = true;
-                              setState((){});
-                            },
-                            calendarDays: CupertinoDatePickerWidget.workDays,
-                          ).show(context);
+
+                              // Update the UI with the selected DateTime
+                              setState(() {
+                                dateTime = selectedDateTime;
+                                showDateTime = true;
+                              });
+                            }
+                          }
                         },
                         child: Text(
-                            (showDateTime)?"${dateTime}":'show date time picker',
+                          (showDateTime)?"${DateFormat("dd-MM-yyyy hh:mm a").format(dateTime)}":'show date time picker',
                           style: TextStyle(color: Colors.blue),
                         )),
 

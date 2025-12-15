@@ -1,11 +1,17 @@
 import 'dart:async';
 
 import 'package:dozen_diamond/global/constants/shared_preferences_manager.dart';
+import 'package:dozen_diamond/global/functions/reminder_api_service.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
+import 'package:timezone/data/latest.dart' as tz;
+import 'package:timezone/timezone.dart' as tz;
 
 import '../../ZZZZ_main/mainFile/main.dart';
+import '../models/http_api_exception.dart';
+import '../models/reminder_response_model.dart';
 
 class ReminderService {
   static final ReminderService _instance = ReminderService._internal();
@@ -48,6 +54,85 @@ class ReminderService {
     SharedPreferenceManager.saveReminderMessage(message);
     _reminderTime = dateTime;
     _reminderMessage = message;
+
+    scheduleReminder(_reminderMessage ?? "", _reminderTime!);
+  }
+
+  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+
+  Future<bool> scheduleReminder(
+      String reminderMessage,
+      DateTime scheduledNotificationDateTime,
+      //  FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin ,
+      ) async {
+    try {
+      // final androidPlugin = flutterLocalNotificationsPlugin
+      //     .resolvePlatformSpecificImplementation<
+      //       AndroidFlutterLocalNotificationsPlugin
+      //     >();
+
+      // // Request exact alarms (Android 12+ only, safe on Android 8)
+      // await androidPlugin?.requestExactAlarmsPermission();
+
+      // print("Scheduling at: $scheduledNotificationDateTime");
+
+      // await flutterLocalNotificationsPlugin.zonedSchedule(
+      //   0,
+      //   'Reminder',
+      //   reminderMessage,
+      //   tz.TZDateTime.from(scheduledNotificationDateTime, tz.local),
+      //   const NotificationDetails(
+      //     android: AndroidNotificationDetails(
+      //       'channel_id',
+      //       'channel_name',
+      //       importance: Importance.high,
+      //       priority: Priority.high,
+      //       icon: '@drawable/ic_launcher', // FIXED
+      //       sound: RawResourceAndroidNotificationSound('notification_sound'),
+      //       category: AndroidNotificationCategory.reminder,
+      //     ),
+      //   ),
+      //   androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      //   // uiLocalNotificationDateInterpretation:
+      //   //     UILocalNotificationDateInterpretation.absoluteTime,
+      // );
+      // await NativeAlarm.scheduleAlarm(
+      //   dateTime: scheduledNotificationDateTime,
+      //   title: "Reminder!",
+      //   message: reminderMessage,
+      // );
+      // Format WITHOUT milliseconds
+      final ist = scheduledNotificationDateTime.toUtc().add(const Duration(hours: 5, minutes: 30)); final formatted =
+          "${ist.year.toString().padLeft(4, '0')}-"
+          "${ist.month.toString().padLeft(2, '0')}-"
+          "${ist.day.toString().padLeft(2, '0')}T"
+          "${ist.hour.toString().padLeft(2, '0')}:"
+          "${ist.minute.toString().padLeft(2, '0')}:"
+          "${ist.second.toString().padLeft(2, '0')}";
+      final formattedDateTime = formatted + "+05:30";
+
+
+      ReminderResponseModel? res = await ReminderRestApiService()
+          .setReminderApiService(
+        reminderTime: formattedDateTime,
+        reminderMessage: reminderMessage,
+      );
+
+      if (res.message!.toLowerCase() == "success") {
+        // otpResponse = res;
+        // Fluttertoast.showToast(msg: res.message ?? "");
+        return true;
+      } else {
+        return false;
+      }
+
+      return false;
+    } on HttpApiException catch (err) {
+      print(err.errorSuggestion);
+      print(err.errorTitle);
+      print(err.errorCode);
+      return false;
+    }
   }
 
   void _startReminderChecker() {

@@ -90,13 +90,20 @@ class SettingProvider extends ChangeNotifier {
   }
 
   Future<String> sendContactSupportMain(String subject, String message) async {
-
     Map<String, dynamic> request = {
       "subject": subject,
       "message": message,
       "category": selectedContactSupportCategory,
     };
-    return await SettingRestApiService().SendContactSupport(request, bugImage);
+    var response = await SettingRestApiService().SendContactSupport(
+      request,
+      bugImage,
+    );
 
+    _selectedContactSupportCategory = "Select Category";
+    _bugImage = null;
+    print("reset data");
+    return response;
   }
+
 }

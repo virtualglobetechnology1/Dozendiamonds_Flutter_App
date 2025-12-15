@@ -5,6 +5,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../global/models/http_api_exception.dart';
 import '../models/broker_data.dart';
+import '../models/broker_dynamic_field_data.dart';
 import '../models/brokers_data_response.dart';
 import '../services/manage_brokers_rest_api_service.dart';
 
@@ -113,6 +114,49 @@ class ManageBrokersProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  BrokerData _selectedBroker = BrokerData();
+
+  BrokerData get selectedBroker => _selectedBroker;
+
+  set selectedBroker(BrokerData value) {
+    _selectedBroker = value;
+    notifyListeners();
+  }
+
+  List<BrokerDynamicFieldData> _selectedBrokerFields = [
+    BrokerDynamicFieldData(
+      title: "Client Code",
+      hint: "Client Code",
+      fieldType: "text"
+    ),
+    BrokerDynamicFieldData(
+        title: "Key",
+        hint: "Key",
+    ),
+    BrokerDynamicFieldData(
+        title: "Api",
+        hint: "Api",
+        fieldType: "text"
+    )
+  ];
+
+  List<BrokerDynamicFieldData> get selectedBrokerFields =>
+      _selectedBrokerFields;
+
+  set selectedBrokerFields(List<BrokerDynamicFieldData> value) {
+    _selectedBrokerFields = value;
+    notifyListeners();
+  }
+
+  bool _buttonLoading = false;
+
+  bool get buttonLoading => _buttonLoading;
+
+  set buttonLoading(bool value) {
+    _buttonLoading = value;
+    notifyListeners();
+  }
+
   void searchBrokers(String query) {
     final filtered = brokerList.where((broker) {
       final brokerName = broker.brokerName?.toLowerCase() ?? '';
@@ -125,8 +169,8 @@ class ManageBrokersProvider extends ChangeNotifier {
 
   Future<bool> fetchBrokers() async {
     try {
-      BrokersDataResponse? res = await ManageBrokersRestApiService()
-          .getBrokers();
+      BrokersDataResponse? res = await ManageBrokersRestApiService().getBrokers();
+
       if (res.status == true && res.data != null) {
 
         brokerList = res.data ?? brokerList;
@@ -139,6 +183,36 @@ class ManageBrokersProvider extends ChangeNotifier {
     } catch (e) {
       throw e;
     }
+  }
+
+  Future<bool> doBrokerLogin(String apiEndPoint, Map<String, dynamic> request) async {
+    try {
+
+      buttonLoading = true;
+
+      bool res = await ManageBrokersRestApiService().doBrokerLogin(apiEndPoint, request);
+
+      print("after calling angle one login");
+
+      if (res == true) {
+        buttonLoading = false;
+        // Fluttertoast.showToast(msg: res.message ?? "");
+        return true;
+      } else {
+        buttonLoading = false;
+        return false;
+      }
+
+      return false;
+    } on HttpApiException catch (err) {
+      buttonLoading = false;
+      print(err.errorSuggestion);
+      print(err.errorTitle);
+      print(err.errorCode);
+      Fluttertoast.showToast(msg: err.errorTitle);
+      return false;
+    }
+    // return false;
   }
 
 }

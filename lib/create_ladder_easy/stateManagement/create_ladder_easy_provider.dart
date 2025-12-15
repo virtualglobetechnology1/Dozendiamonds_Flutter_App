@@ -362,6 +362,15 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  String? _tickerExchange = "";
+
+  String get tickerExchange => _tickerExchange!;
+
+  set tickerExchange(String value) {
+    _tickerExchange = value;
+    notifyListeners();
+  }
+
   void resetValue() {
     initialBuyQuantityValue = 0;
     numberOfStepAboveForSlider = 0;

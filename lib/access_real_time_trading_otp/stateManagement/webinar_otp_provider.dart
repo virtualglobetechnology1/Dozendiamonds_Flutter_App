@@ -11,6 +11,15 @@ class WebinarOtpProvider extends ChangeNotifier {
 
   TextEditingController webinarOtpTextEditingController = TextEditingController();
 
+  bool _apiCalled = false;
+
+  bool get apiCalled => _apiCalled;
+
+  set apiCalled(bool value) {
+    _apiCalled = value;
+    notifyListeners();
+  }
+
   Future<bool> verifyWebinarOtp() async {
 
     print("inside verifyWebinarOtp");
@@ -29,13 +38,14 @@ class WebinarOtpProvider extends ChangeNotifier {
       await WebinarOtpRestApiService().verifyWebinarOtp(request);
 
       if(res.status!) {
+        apiCalled = false;
         return true;
       } else {
-
+        apiCalled = false;
         return false;
       }
     } catch (e) {
-
+      apiCalled = false;
       return false;
       throw e;
     }

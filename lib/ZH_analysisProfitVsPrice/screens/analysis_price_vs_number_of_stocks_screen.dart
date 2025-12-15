@@ -182,7 +182,9 @@ class _AnalysisPriceVsNumberOfStocksScreenState extends State<AnalysisPriceVsNum
                   startDate: DateFormat('yyyy-MM-dd')
                       .format(_dateTimeState!.startFullDate),
                   endDate:
-                  DateFormat('yyyy-MM-dd').format(_dateTimeState!.endFullDate),);
+                  DateFormat('yyyy-MM-dd').format(_dateTimeState!.endFullDate),
+                  graphType: widget.userSelectedAnalysis.itemString!
+                );
               });
         },
         child: Text(

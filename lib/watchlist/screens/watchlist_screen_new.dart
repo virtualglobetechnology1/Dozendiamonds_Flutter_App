@@ -1,4 +1,8 @@
 import 'dart:async';
+import 'dart:developer';
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/ZI_Search/stateManagement/search_provider.dart';
+import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/kyc/widgets/custom_bottom_sheets.dart';
 import 'package:dozen_diamond/socket_manager/model/ddstock_socket_data_response.dart';
 import 'package:flutter/cupertino.dart';
@@ -14,6 +18,7 @@ import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.da
 import '../../ZI_Search/models/selected_stock_model.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
+import '../../global/functions/timeConverter.dart';
 import '../../global/services/num_formatting.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/my_text_field.dart';
@@ -25,24 +30,28 @@ import '../stateManagement/watchlist_provider.dart';
 class WatchlistScreenNew extends StatefulWidget {
   final Function updateIndex;
   final bool isAuthenticationPresent;
-  const WatchlistScreenNew(
-      {super.key,
-      this.isAuthenticationPresent = false,
-      required this.updateIndex});
+  const WatchlistScreenNew({
+    super.key,
+    this.isAuthenticationPresent = false,
+    required this.updateIndex,
+  });
 
   @override
   State<WatchlistScreenNew> createState() => _WatchlistScreenNewState();
 }
 
-class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
+class _WatchlistScreenNewState extends State<WatchlistScreenNew>
+    with WidgetsBindingObserver {
   late CustomHomeAppBarProvider customHomeAppBarProvider;
   late WatchlistProvider watchlistProvider;
   late WebSocketServiceProvider webSocketServiceProvider;
   late ThemeProvider themeProvider;
   late CurrencyConstants currencyConstants;
-
+  late SearchProvider searchProvider;
+  CurrencyConstants? _currencyConstantsProvider;
+  late NavigationProvider _navigationProvider;
   final GlobalKey<ScaffoldState> _key = GlobalKey();
-
+  late CreateLadderProvider createLadderProvider;
   late Stream<String> _timeStream;
   // late FocusNode searchStockFocusNode;
 
@@ -55,22 +64,43 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     Provider.of<WatchlistProvider>(context, listen: false).fetchWatchList();
-    Provider.of<WatchlistProvider>(context, listen: false)
-        .searchedStockNameTextController
-        .addListener(_onSearchChanged);
+    Provider.of<WatchlistProvider>(
+      context,
+      listen: false,
+    ).searchedStockNameTextController.addListener(_onSearchChanged);
+    searchProvider = Provider.of<SearchProvider>(context, listen: false);
 
     _timeStream = Stream.periodic(Duration(seconds: 1), (_) {
       return _formattedCurrentTime();
     });
+
     // searchStockFocusNode = FocusNode();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(context, listen: false);
-      if(webSocketServiceProvider.status != "Connected") {
+      _currencyConstantsProvider = Provider.of<CurrencyConstants>(
+        context,
+        listen: false,
+      );
+      webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(
+        context,
+        listen: false,
+      );
+      log("fetching watchlist");
+      if (webSocketServiceProvider.status == "Connected") {
         webSocketServiceProvider.startFetching();
       }
-
     });
+
+    getSelectedStockList();
+  }
+
+  getSelectedStockList() async {
+    _currencyConstantsProvider = Provider.of<CurrencyConstants>(
+      context,
+      listen: false,
+    );
+    await searchProvider.getSelectedStockList(_currencyConstantsProvider!);
   }
 
   String _formattedCurrentTime() {
@@ -80,13 +110,30 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      final webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(
+        context,
+        listen: false,
+      );
+      log("fetching watchlist from AppLifecycleState.resumed");
+      if (webSocketServiceProvider.status == "Connected") {
+        webSocketServiceProvider.startFetching();
+      }
+    }
+  }
+
+  @override
   void dispose() {
-    Provider.of<WatchlistProvider>(context, listen: false)
-        .searchedStockNameTextController
-        .removeListener(_onSearchChanged);
-    Provider.of<WatchlistProvider>(context, listen: false)
-        .searchedStockNameTextController
-        .dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    Provider.of<WatchlistProvider>(
+      context,
+      listen: false,
+    ).searchedStockNameTextController.removeListener(_onSearchChanged);
+    Provider.of<WatchlistProvider>(
+      context,
+      listen: false,
+    ).searchedStockNameTextController.dispose();
     _debounce?.cancel();
     // searchStockFocusNode.dispose();
     super.dispose();
@@ -99,23 +146,28 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
     _debounce = Timer(const Duration(milliseconds: 500), () {
       // Call your API here
       print(
-          'Search query: ${Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.text}');
-      if (Provider.of<WatchlistProvider>(context, listen: false)
-              .searchedStockNameTextController
-              .text
-              .length >
+        'Search query: ${Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.text}',
+      );
+      if (Provider.of<WatchlistProvider>(
+        context,
+        listen: false,
+      ).searchedStockNameTextController.text.length >
           1) {
         if (oldStockName !=
-            Provider.of<WatchlistProvider>(context, listen: false)
-                .searchedStockNameTextController
-                .text) {
-          oldStockName = Provider.of<WatchlistProvider>(context, listen: false)
-              .searchedStockNameTextController
-              .text;
+            Provider.of<WatchlistProvider>(
+              context,
+              listen: false,
+            ).searchedStockNameTextController.text) {
+          oldStockName = Provider.of<WatchlistProvider>(
+            context,
+            listen: false,
+          ).searchedStockNameTextController.text;
           watchlistProvider.searchStock(
-              Provider.of<WatchlistProvider>(context, listen: false)
-                  .searchedStockNameTextController
-                  .text);
+            Provider.of<WatchlistProvider>(
+              context,
+              listen: false,
+            ).searchedStockNameTextController.text,
+          );
         }
       } else {
         watchlistProvider.searchedStockList.clear();
@@ -124,122 +176,144 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
     });
   }
 
+  final ScrollController _scrollController = ScrollController();
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
-
-    customHomeAppBarProvider =
-        Provider.of<CustomHomeAppBarProvider>(context, listen: true);
+    _navigationProvider = Provider.of<NavigationProvider>(
+      context,
+      listen: false,
+    );
+    createLadderProvider = Provider.of<CreateLadderProvider>(
+      context,
+      listen: true,
+    );
+    customHomeAppBarProvider = Provider.of<CustomHomeAppBarProvider>(
+      context,
+      listen: true,
+    );
     customHomeAppBarProvider.getFieldVisibilityOfAccountInfoBar();
     watchlistProvider = Provider.of<WatchlistProvider>(context, listen: true);
-    webSocketServiceProvider =
-        Provider.of<WebSocketServiceProvider>(context, listen: true);
+    webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(
+      context,
+      listen: true,
+    );
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
 
     return SafeArea(
-        child: Center(
-            child: Stack(children: [
-      Center(
-          child: Container(
-              color: (themeProvider.defaultTheme)
-                  ? Color(0XFFF5F5F5)
-                  : Colors.transparent,
-              width: screenWidth,
-              child: Scaffold(
-                // drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-                drawer: NavDrawerNew(updateIndex: widget.updateIndex),
-                key: _key,
-                // backgroundColor: Colors.red,
-                backgroundColor: (themeProvider.defaultTheme)
+      child: Center(
+        child: Stack(
+          children: [
+            Center(
+              child: Container(
+                color: (themeProvider.defaultTheme)
                     ? Color(0XFFF5F5F5)
-                    : Color(0xFF15181F),
-                // appBar: PreferredSize(
-                //   preferredSize: Size.fromHeight((false) ? 280 + 45 : 45),
-                //   child: CustomHomeAppBarWithProviderNew(
-                //       backButton: false, leadingAction: _triggerDrawer),
-                // ),
-                // appBar: PreferredSize(
-                //   preferredSize: Size.fromHeight(42),
-                //   child: AppBar(
-                //     backgroundColor: Color(0xff2C2C31),
-                //     leading: InkWell(
-                //       onTap: () {
-                //         _key.currentState!.openDrawer();
-                //       },
-                //       child: Icon(
-                //         Icons.menu,
-                //         color: Colors.white,
-                //       ),
-                //     ),
-                //     actions: [
-                //       // Icon(
-                //       //   Icons.lightbulb_outline,
-                //       //   color: Colors.white,
-                //       // ),
-                //
-                //       SizedBox(
-                //         width: 10,
-                //       ),
-                //     ],
-                //   ),
-                // ),
-                body: Stack(
-                  children: [
-                    Column(
-                      children: [
-                        SizedBox(
-                          height: 45,
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        buildTimeSection(context),
-                        Expanded(
-                          child: (watchlistProvider.showSearchPage)
-                              ? buildSearchPageSection(context, screenWidth)
-                              : Column(
-                                  children: [
-                                    buildTopNameSection(context, screenWidth),
+                    : Colors.transparent,
+                width: screenWidth,
+                child: Scaffold(
+                  // drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                  drawer: NavDrawerNew(updateIndex: widget.updateIndex),
+                  key: _key,
+                  // backgroundColor: Colors.red,
+                  backgroundColor: (themeProvider.defaultTheme)
+                      ? Color(0XFFF5F5F5)
+                      : Color(0xFF15181F),
+                  // appBar: PreferredSize(
+                  //   preferredSize: Size.fromHeight((false) ? 280 + 45 : 45),
+                  //   child: CustomHomeAppBarWithProviderNew(
+                  //       backButton: false, leadingAction: _triggerDrawer),
+                  // ),
+                  // appBar: PreferredSize(
+                  //   preferredSize: Size.fromHeight(42),
+                  //   child: AppBar(
+                  //     backgroundColor: Color(0xff2C2C31),
+                  //     leading: InkWell(
+                  //       onTap: () {
+                  //         _key.currentState!.openDrawer();
+                  //       },
+                  //       child: Icon(
+                  //         Icons.menu,
+                  //         color: Colors.white,
+                  //       ),
+                  //     ),
+                  //     actions: [
+                  //       // Icon(
+                  //       //   Icons.lightbulb_outline,
+                  //       //   color: Colors.white,
+                  //       // ),
+                  //
+                  //       SizedBox(
+                  //         width: 10,
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
+                  body: Stack(
+                    children: [
+                      Column(
+                        children: [
+                          SizedBox(height: 45),
+                          SizedBox(height: 10),
+                          buildTimeSection(context),
+                          Expanded(
+                            child: (watchlistProvider.showSearchPage)
+                                ? buildSearchPageSection(context, screenWidth)
+                                : Column(
+                              children: [
+                                buildTopNameSection(context, screenWidth),
 
-                                    Expanded(
-                                      child:
-                                          // (watchlistProvider.watchList.isEmpty)
-                                          (webSocketServiceProvider
-                                                  .ddWatchlistStockList.isEmpty)
-                                              ? buildEmptyWatchlistSection(
-                                                  context, screenWidth)
-                                              : buildWatchlistListSection(
-                                                  context, screenWidth),
-                                    )
-
-                                    // buildStockCard(context, screenWidth)
-                                  ],
+                                Expanded(
+                                  child:
+                                  // (watchlistProvider.watchList.isEmpty)
+                                  (webSocketServiceProvider
+                                      .ddWatchlistStockList
+                                      .isEmpty)
+                                      ? buildEmptyWatchlistSection(
+                                    context,
+                                    screenWidth,
+                                  )
+                                      : buildWatchlistListSection(
+                                    context,
+                                    screenWidth,
+                                  ),
                                 ),
-                        ),
-                      ],
-                    ),
-                    CustomHomeAppBarWithProviderNew(
-                        backButton: false, leadingAction: _triggerDrawer),
-                  ],
+
+                                // buildStockCard(context, screenWidth)
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      CustomHomeAppBarWithProviderNew(
+                        backButton: false,
+                        leadingAction: _triggerDrawer,
+                      ),
+                    ],
+                  ),
                 ),
-              )))
-    ])));
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget buildTimeSection(BuildContext context) {
     return Padding(
-        padding: const EdgeInsets.only(left: 16.0, right: 16),
-        child: StreamBuilder<String>(
-          stream: _timeStream,
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return Text(
-                '',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-              );
-            }
-            return Row(children: [
+      padding: const EdgeInsets.only(left: 16.0, right: 16),
+      child: StreamBuilder<String>(
+        stream: _timeStream,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Text(
+              '',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            );
+          }
+          return Row(
+            children: [
               Text(
                 "Time : ",
                 style: TextStyle(
@@ -259,11 +333,73 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                       ? Colors.black
                       : Colors.white,
                 ),
-              )
-            ]);
-          },
-        ));
+              ),
+              Spacer(),
+              if (!watchlistProvider.showSearchPage)
+                InkWell(
+                  onTap: () {
+                    setState(() {
+                      watchlistProvider.isEditingStockList =
+                      !watchlistProvider.isEditingStockList;
+                    });
+                  },
+                  child: Text(
+                    watchlistProvider.isEditingStockList ? "Done" : "Edit",
+                    style: TextStyle(
+                      fontSize: 16,
+                      // fontWeight: FontWeight.bold
+                      color: (themeProvider.defaultTheme)
+                          ? Colors.black
+                          : Colors.blue,
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
   }
+
+  // old code below
+
+  // Widget buildTimeSection(BuildContext context) {
+  //   return Padding(
+  //       padding: const EdgeInsets.only(left: 16.0, right: 16),
+  //       child: StreamBuilder<String>(
+  //         stream: _timeStream,
+  //         builder: (context, snapshot) {
+  //           if (snapshot.connectionState == ConnectionState.waiting) {
+  //             return Text(
+  //               '',
+  //               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+  //             );
+  //           }
+  //           return Row(children: [
+  //             Text(
+  //               "Time : ",
+  //               style: TextStyle(
+  //                 fontSize: 16,
+  //                 // fontWeight: FontWeight.bold
+  //                 color: (themeProvider.defaultTheme)
+  //                     ? Colors.black
+  //                     : Colors.white,
+  //               ),
+  //             ),
+  //             Text(
+  //               snapshot.data ?? '',
+  //               style: TextStyle(
+  //                 fontSize: 16,
+  //                 // fontWeight: FontWeight.bold,
+  //                 color: (themeProvider.defaultTheme)
+  //                     ? Colors.black
+  //                     : Colors.white,
+  //               ),
+  //             )
+  //           ]);
+  //         },
+  //       ));
+  // }
 
   Widget buildTopNameSection(BuildContext context, double screenWidth) {
     return Padding(
@@ -310,7 +446,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
               //   color: Color(0xfff0f0f0),
               // ),
             ],
-          )
+          ),
         ],
       ),
     );
@@ -327,9 +463,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
             height: 180,
             width: 180,
           ),
-          SizedBox(
-            height: 20,
-          ),
+          SizedBox(height: 20),
           Text(
             "Your watchlist is empty :(",
             textAlign: TextAlign.center,
@@ -339,9 +473,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
               color: Color(0xfff0f0f0),
             ),
           ),
-          SizedBox(
-            height: 6,
-          ),
+          SizedBox(height: 6),
           SizedBox(
             width: screenWidth - 100,
             child: Text(
@@ -353,7 +485,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                 color: Color(0xfff0f0f0),
               ),
             ),
-          )
+          ),
         ],
       ),
     );
@@ -367,30 +499,173 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
         // SizedBox(
         //   height: 10,
         // ),
-
-        Expanded(child: buildWatchlistList(context, screenWidth))
+        Expanded(child: buildWatchlistList(context, screenWidth)),
       ],
     );
   }
 
+  void reorderData(int oldindex, int newindex) async {
+    setState(() {
+      if (newindex > oldindex) {
+        newindex -= 1;
+      }
+      final items = webSocketServiceProvider.ddWatchlistStockList.removeAt(
+        oldindex,
+      );
+      webSocketServiceProvider.ddWatchlistStockList.insert(newindex, items);
+    });
+
+    await webSocketServiceProvider.saveStocksOrder();
+  }
+
+  int getIndexFromTickerList(DdStock stockData) {
+    print(searchProvider.tickerList);
+    for (int i = 0; i < searchProvider.tickerList.length; i++) {
+      if (searchProvider.tickerList[i].tickerId == stockData.tickerId) {
+        return i;
+      }
+    }
+    return 0;
+  }
+
   Widget buildWatchlistList(BuildContext context, double screenWidth) {
-    return ListView.separated(
-      // physics: BouncingScrollPhysics(),
-      // shrinkWrap: true,
-      // itemCount: watchlistProvider.watchList.length,
-      itemCount: webSocketServiceProvider.ddWatchlistStockList.length,
-      itemBuilder: (context, index) {
-        // WatchlistData stock =
-        // watchlistProvider.watchList[index];
-        return buildStockCardFromWebSocket(context, screenWidth, index);
-      },
-      separatorBuilder: (context, index) {
-        return SizedBox(
-          height: 10,
-        );
-      },
+    return Scrollbar(
+      controller: _scrollController,
+      thumbVisibility: true,
+      trackVisibility: true,
+      child: watchlistProvider.isEditingStockList
+          ? ReorderableListView(
+        buildDefaultDragHandles: false,
+        onReorder: reorderData,
+        children: [
+          for (
+          int index = 0;
+          index < webSocketServiceProvider.ddWatchlistStockList.length;
+          index++
+          )
+            Padding(
+              key: ValueKey(
+                webSocketServiceProvider
+                    .ddWatchlistStockList[index]
+                    .tickerId,
+              ),
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              child: buildStockCardFromWebSocket(
+                context,
+                screenWidth,
+                index,
+              ),
+            ),
+        ],
+      )
+          : ListView.separated(
+        controller: _scrollController,
+        // physics: BouncingScrollPhysics(),
+        // shrinkWrap: true,
+        // itemCount: watchlistProvider.watchList.length,
+        itemCount: webSocketServiceProvider.ddWatchlistStockList.length,
+        itemBuilder: (contextdata, index) {
+          // WatchlistData stock =
+          // watchlistProvider.watchList[index];
+          return buildStockCardFromWebSocket(
+            contextdata,
+            screenWidth,
+            index,
+          );
+        },
+        separatorBuilder: (context, index) {
+          return SizedBox(height: 10);
+        },
+      ),
     );
   }
+
+  // old widget below
+  // Widget buildWatchlistList(BuildContext context, double screenWidth) {
+  //   return Scrollbar(
+  //     thumbVisibility: true,
+  //     trackVisibility: true,
+  //
+  //     child: ListView.separated(
+  //
+  //       // physics: BouncingScrollPhysics(),
+  //       // shrinkWrap: true,
+  //       // itemCount: watchlistProvider.watchList.length,
+  //       itemCount: webSocketServiceProvider.ddWatchlistStockList.length,
+  //       itemBuilder: (context, index) {
+  //         // WatchlistData stock =
+  //         // watchlistProvider.watchList[index];
+  //         return buildStockCardFromWebSocket(context, screenWidth, index);
+  //       },
+  //       separatorBuilder: (context, index) {
+  //         return SizedBox(
+  //           height: 10,
+  //         );
+  //       },
+  //     ),
+  //   );
+  // }
+
+  // second build time section
+  // Widget buildTimeSection(BuildContext context) {
+  //   return Padding(
+  //     padding: const EdgeInsets.only(left: 16.0, right: 16),
+  //     child: StreamBuilder<String>(
+  //       stream: _timeStream,
+  //       builder: (context, snapshot) {
+  //         if (snapshot.connectionState == ConnectionState.waiting) {
+  //           return Text(
+  //             '',
+  //             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+  //           );
+  //         }
+  //         return Row(
+  //           children: [
+  //             Text(
+  //               "Time : ",
+  //               style: TextStyle(
+  //                 fontSize: 16,
+  //                 // fontWeight: FontWeight.bold
+  //                 color: (themeProvider.defaultTheme)
+  //                     ? Colors.black
+  //                     : Colors.white,
+  //               ),
+  //             ),
+  //             Text(
+  //               snapshot.data ?? '',
+  //               style: TextStyle(
+  //                 fontSize: 16,
+  //                 // fontWeight: FontWeight.bold,
+  //                 color: (themeProvider.defaultTheme)
+  //                     ? Colors.black
+  //                     : Colors.white,
+  //               ),
+  //             ),
+  //             Spacer(),
+  //             InkWell(
+  //               onTap: () {
+  //                 setState(() {
+  //                   watchlistProvider.isEditingStockList =
+  //                   !watchlistProvider.isEditingStockList;
+  //                 });
+  //               },
+  //               child: Text(
+  //                 watchlistProvider.isEditingStockList ? "Done" : "Edit",
+  //                 style: TextStyle(
+  //                   fontSize: 16,
+  //                   // fontWeight: FontWeight.bold
+  //                   color: (themeProvider.defaultTheme)
+  //                       ? Colors.black
+  //                       : Colors.blue,
+  //                 ),
+  //               ),
+  //             ),
+  //           ],
+  //         );
+  //       },
+  //     ),
+  //   );
+  // }
 
   Widget buildSortAndFilterSection(BuildContext context, double screenWidth) {
     return Padding(
@@ -400,53 +675,54 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
         children: [
           InkWell(
             onTap: () {},
-            child: Row(children: [
-              Icon(
-                Icons.sort,
-                color: Color(0xff808083),
-              ),
-              SizedBox(
-                width: 5,
-              ),
-              Text(
-                "Filters",
-                style: GoogleFonts.poppins(
+            child: Row(
+              children: [
+                Icon(Icons.sort, color: Color(0xff808083)),
+                SizedBox(width: 5),
+                Text(
+                  "Filters",
+                  style: GoogleFonts.poppins(
                     fontSize: 14,
                     fontWeight: FontWeight.w300,
-                    color: Color(0xff808083)),
-              )
-            ]),
+                    color: Color(0xff808083),
+                  ),
+                ),
+              ],
+            ),
           ),
           InkWell(
             onTap: () {
               CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                  buildSortBySection(context, screenWidth), context,
-                  height: 300);
+                buildSortBySection(context, screenWidth),
+                context,
+                height: 300,
+              );
             },
-            child: Row(children: [
-              Icon(
-                Icons.filter_list,
-                color: Color(0xff808083),
-              ),
-              SizedBox(
-                width: 5,
-              ),
-              Text(
-                "Sort by",
-                style: GoogleFonts.poppins(
+            child: Row(
+              children: [
+                Icon(Icons.filter_list, color: Color(0xff808083)),
+                SizedBox(width: 5),
+                Text(
+                  "Sort by",
+                  style: GoogleFonts.poppins(
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
-                    color: Color(0xff808083)),
-              )
-            ]),
-          )
+                    color: Color(0xff808083),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
   }
 
   Widget buildStockCardFromWebSocket(
-      BuildContext context, double screenWidth, int index) {
+      BuildContext context,
+      double screenWidth,
+      int index,
+      ) {
     return CustomContainer(
       backgroundColor: (themeProvider.defaultTheme)
           ? Colors.white
@@ -456,76 +732,103 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
       margin: EdgeInsets.zero,
       paddingEdge: EdgeInsets.zero,
       child: Padding(
-        padding:
-            const EdgeInsets.only(left: 16, right: 16, top: 9, bottom: 9.0),
+        padding: const EdgeInsets.only(
+          left: 16,
+          right: 16,
+          top: 9,
+          bottom: 9.0,
+        ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      // "NTPC",
-                      webSocketServiceProvider
-                              .ddWatchlistStockList[index].tickerName ??
-                          "",
-                      style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16,
-                        color: (themeProvider.defaultTheme)
-                            ? Colors.black
-                            : Color(0xfff0f0f0),
+            if (watchlistProvider.isEditingStockList)
+              ReorderableDragStartListener(
+                index: index,
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 8.0),
+                  child: Icon(
+                    // Icons.add_circle_outline,
+                    Icons.drag_handle,
+                    size: 18,
+                    color: Color(
+                      0xff808083,
+                    ), //Colors.grey, //Color(0xff1a94f2),
+                  ),
+                ),
+              ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        // "NTPC",
+                        webSocketServiceProvider
+                            .ddWatchlistStockList[index]
+                            .tickerName ??
+                            "",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                          color: (themeProvider.defaultTheme)
+                              ? Colors.black
+                              : Color(0xfff0f0f0),
+                        ),
                       ),
-                    ),
-                    CustomContainer(
-                      backgroundColor: Color(0xff3a2d7f),
-                      borderRadius: 20,
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                            left: 8, right: 8.0, top: 3, bottom: 3),
-                        child: Text(
+                      CustomContainer(
+                        backgroundColor: Color(0xff3a2d7f),
+                        borderRadius: 20,
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                            left: 8,
+                            right: 8.0,
+                            top: 3,
+                            bottom: 3,
+                          ),
+                          child: Text(
                             // "BSE",
-                            webSocketServiceProvider.ddWatchlistStockList[index]
-                                    .tickerExchange ??
+                            webSocketServiceProvider
+                                .ddWatchlistStockList[index]
+                                .tickerExchange ??
                                 "",
                             style: GoogleFonts.poppins(
                               fontWeight: FontWeight.w400,
                               fontSize: 12,
                               color: Color(0xfff0f0f0),
-                            )),
+                            ),
+                          ),
+                        ),
                       ),
-                    )
-                  ],
-                ),
-                SizedBox(
-                  height: 3,
-                ),
-                (webSocketServiceProvider.ddWatchlistStockList[index]
-                    .updatedAt ==
-                    null ||
-                    webSocketServiceProvider
-                        .ddWatchlistStockList[index]
-                        .updatedAt ==
-                        "null")
-                    ? Container()
-                    : Container(
-                  width: screenWidth * 0.3,
-                  child: Text(
-                    // "NTPC Limited",
-                    // '${webSocketServiceProvider.ddWatchlistStockList[index].issuerName ?? ""}',
-                    "${DateFormat('hh:mm:ss a').format(DateTime.parse(webSocketServiceProvider.ddWatchlistStockList[index].updatedAt ?? DateTime.now().toString()))} ",
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 14,
-                      color: (themeProvider.defaultTheme)
-                          ? Colors.black
-                          : Color(0xfff0f0f0),
+                    ],
+                  ),
+                  SizedBox(height: 3),
+                  (webSocketServiceProvider
+                      .ddWatchlistStockList[index]
+                      .updatedAt ==
+                      null ||
+                      webSocketServiceProvider
+                          .ddWatchlistStockList[index]
+                          .updatedAt ==
+                          "null")
+                      ? Container()
+                      : Container(
+                    width: screenWidth * 0.3,
+                    child: Text(
+                      // "NTPC Limited",
+                      // '${webSocketServiceProvider.ddWatchlistStockList[index].issuerName ?? ""}',
+                      "${TimeConverter().convertToISTTimeFormat(webSocketServiceProvider.ddWatchlistStockList[index].updatedAt ?? DateTime.now().toString())} ",
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 14,
+                        color: (themeProvider.defaultTheme)
+                            ? Colors.black
+                            : Color(0xfff0f0f0),
+                      ),
                     ),
                   ),
-                )
-              ],
+                ],
+              ),
             ),
             Row(
               children: [
@@ -553,151 +856,281 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                         //         ),
                         //       ),
                         Text(
-                          (webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice == null ||
-                                  webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice == "null")
+                          (webSocketServiceProvider
+                              .ddWatchlistStockList[index]
+                              .tickerPrice ==
+                              null ||
+                              webSocketServiceProvider
+                                  .ddWatchlistStockList[index]
+                                  .tickerPrice ==
+                                  "null")
                               ? "-"
                               : "${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice ?? "0.0"))}",
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w600,
                             fontSize: 16,
-                            color: (themeProvider.defaultTheme)
-                                ? Colors.black
-                                : Color(0xfff0f0f0),
+                            // color: (webSocketServiceProvider.ddWatchlistStockList[index].isPriceUp!)
+                            color:
+                            (webSocketServiceProvider
+                                .isCurrentPriceUp[webSocketServiceProvider
+                                .ddWatchlistStockList[index]
+                                .tickerId
+                                .toString()] ??
+                                true)
+                                ? Color(0xff00ff89) //Color(0xffe21e00)
+                                : Colors.redAccent,
+                            // color: (themeProvider.defaultTheme)
+                            //     ? Colors.black
+                            //     : Color(0xfff0f0f0),
                           ),
                         ),
                       ],
                     ),
-                    SizedBox(
-                      height: 3,
-                    ),
+                    SizedBox(height: 3),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-
-                        ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) == 0)
+                        ((double.tryParse(
+                          webSocketServiceProvider
+                              .ddWatchlistStockList[index]
+                              .upDownPercentage ??
+                              "0.0",
+                        ) ??
+                            0) ==
+                            0)
                             ? Container()
-                            // ? Icon(Icons.horizontal_rule,ws
-                            // color: (themeProvider.defaultTheme)
-                            //     ? Colors.black
-                            //     : Colors.white,
-                            // size: 12)
+                        // ? Icon(Icons.horizontal_rule,ws
+                        // color: (themeProvider.defaultTheme)
+                        //     ? Colors.black
+                        //     : Colors.white,
+                        // size: 12)
                             : Icon(
-                            ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) < 0)
-                                ? Icons.arrow_drop_down
-                                : Icons.arrow_drop_up,
-                            color: ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) < 0)
-                                ? Colors.redAccent //Color(0xffe21e00)
-                                : Color(0xff00ff89)),
+                          ((double.tryParse(
+                            webSocketServiceProvider
+                                .ddWatchlistStockList[index]
+                                .upDownPercentage ??
+                                "0.0",
+                          ) ??
+                              0) <
+                              0)
+                              ? Icons.arrow_drop_down
+                              : Icons.arrow_drop_up,
+                          color:
+                          ((double.tryParse(
+                            webSocketServiceProvider
+                                .ddWatchlistStockList[index]
+                                .upDownPercentage ??
+                                "0.0",
+                          ) ??
+                              0) <
+                              0)
+                              ? Colors
+                              .redAccent //Color(0xffe21e00)
+                              : Color(0xff00ff89),
+                        ),
 
                         Text(
                           // "+3.09 ",
-                          (webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice == null ||
-                                  webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice == "null")
+                          (webSocketServiceProvider
+                              .ddWatchlistStockList[index]
+                              .upDownPrice ==
+                              null ||
+                              webSocketServiceProvider
+                                  .ddWatchlistStockList[index]
+                                  .upDownPrice ==
+                                  "null" ||
+                              webSocketServiceProvider
+                                  .ddWatchlistStockList[index]
+                                  .previousClose ==
+                                  "null")
                               ? "-"
-                              : ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice ?? "0.0") ?? 0) == 0)
-                                  ? "0.0"
-                                  : "${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice ?? "0.0"))}",
+                              : ((double.tryParse(
+                            webSocketServiceProvider
+                                .ddWatchlistStockList[index]
+                                .upDownPrice ??
+                                "0.0",
+                          ) ??
+                              0) ==
+                              0)
+                              ? "0.0"
+                              : "${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice ?? "0.0"))}",
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 16,
-                            color: ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) == 0)
+                            color:
+                            ((double.tryParse(
+                              webSocketServiceProvider
+                                  .ddWatchlistStockList[index]
+                                  .upDownPercentage ??
+                                  "0.0",
+                            ) ??
+                                0) ==
+                                0)
                                 ? (themeProvider.defaultTheme)
-                                    ? Colors.black
-                                    : Colors.white
-                                : ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPrice ?? "0.0") ?? 0) < 0)
-                                    ? Colors.redAccent //Color(0xffe21e00)
-                                    : Color(0xff00ff89),
+                                ? Colors.black
+                                : Colors.white
+                                : ((double.tryParse(
+                              webSocketServiceProvider
+                                  .ddWatchlistStockList[index]
+                                  .upDownPrice ??
+                                  "0.0",
+                            ) ??
+                                0) <
+                                0)
+                                ? Colors
+                                .redAccent //Color(0xffe21e00)
+                                : Color(0xff00ff89),
                           ),
                         ),
-                        SizedBox(
-                          width: 5,
-                        ),
+                        SizedBox(width: 5),
                         Text(
                           // "(1.03%)",
-                          (webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage == null ||
-                                  webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage == "null")
+                          (webSocketServiceProvider
+                              .ddWatchlistStockList[index]
+                              .upDownPercentage ==
+                              null ||
+                              webSocketServiceProvider
+                                  .ddWatchlistStockList[index]
+                                  .upDownPercentage ==
+                                  "null" ||
+                              webSocketServiceProvider
+                                  .ddWatchlistStockList[index]
+                                  .previousClose ==
+                                  "null")
                               ? "-"
-                              : ((double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "0.0") ?? 0) == 0)
-                                  ? "(0.0%) "
-                                  : "(${double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "")}%)",
+                              : ((double.tryParse(
+                            webSocketServiceProvider
+                                .ddWatchlistStockList[index]
+                                .upDownPercentage ??
+                                "0.0",
+                          ) ??
+                              0) ==
+                              0)
+                              ? "(0.0%) "
+                              : "(${double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].upDownPercentage ?? "")}%)",
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w300,
                             fontSize: 16,
-                            color: ((double.tryParse(webSocketServiceProvider
-                                                .ddWatchlistStockList[index]
-                                                .upDownPercentage ??
-                                            "0.0") ??
-                                        0) ==
-                                    0)
+                            color:
+                            ((double.tryParse(
+                              webSocketServiceProvider
+                                  .ddWatchlistStockList[index]
+                                  .upDownPercentage ??
+                                  "0.0",
+                            ) ??
+                                0) ==
+                                0)
                                 ? (themeProvider.defaultTheme)
-                                    ? Colors.black
-                                    : Colors.white
-                                : ((double.tryParse(webSocketServiceProvider
-                                                    .ddWatchlistStockList[index]
-                                                    .upDownPercentage ??
-                                                "0.0") ??
-                                            0) <
-                                        0)
-                                    ? Colors.redAccent //Color(0xffe21e00)
-                                    : Color(0xff00ff89),
+                                ? Colors.black
+                                : Colors.white
+                                : ((double.tryParse(
+                              webSocketServiceProvider
+                                  .ddWatchlistStockList[index]
+                                  .upDownPercentage ??
+                                  "0.0",
+                            ) ??
+                                0) <
+                                0)
+                                ? Colors
+                                .redAccent //Color(0xffe21e00)
+                                : Color(0xff00ff89),
                           ),
                         ),
-
                       ],
-                    )
+                    ),
                   ],
                 ),
-                SizedBox(
-                  width: 16,
-                ),
-                InkWell(
-                  onTap: () {
-                    Map<String, dynamic> messageData = {
-                      "add": false,
-                      "tickerIds": [
-                        webSocketServiceProvider
-                            .ddWatchlistStockList[index].tickerId
-                      ]
-                    };
+                Padding(
+                  padding: const EdgeInsets.only(left: 12.0),
+                  child: InkWell(
+                    onTap: () async {
+                      // await searchProvider.updateSelectedStockListNew(i, context);
+                      await searchProvider.updateSelectedStockListFromWatchList(
+                        webSocketServiceProvider.ddWatchlistStockList[index],
+                        context,
+                      );
+                      _navigationProvider.previousSelectedIndex =
+                          _navigationProvider.selectedIndex;
 
-                    webSocketServiceProvider.sendMessage(messageData);
-                    webSocketServiceProvider.ddWatchlistStockList.removeAt(index);
-                    setState(() {
-                      // watchlistProvider
-                      //     .removeWatchList(
-                      //     stock
-                      //         .wlId!
-                      //         .toString(),
-                      //     stock
-                      //         .wlTickerId!
-                      //         .toString())
-                      //     .then(
-                      //         (onValue) {
-                      //       watchlistProvider
-                      //           .watchList
-                      //           .removeAt(
-                      //           index);
-                      //     });
-                    });
-                  },
-                  child: Icon(
-                    // Icons.add_circle_outline,
-                    Icons.remove_circle_outline,
-                    size: 18,
-                    color:
-                        Color(0xff808083), //Colors.grey, //Color(0xff1a94f2),
+                      _navigationProvider.selectedIndex = 4;
+                      createLadderProvider.stockRecommendationParameters(
+                        searchProvider.selectedStockList.data!,
+                      );
+                    },
+                    child: Image.asset(
+                      "lib/DD_Navigation/assets/ladder_icon_image.png",
+                      height: 24,
+                      width: 24,
+                      color: Colors.white,
+                    ),
                   ),
-                )
+                ),
+                if (watchlistProvider.isEditingStockList) SizedBox(width: 16),
+                if (watchlistProvider.isEditingStockList)
+                  InkWell(
+                    onTap: () {
+                      Map<String, dynamic> messageData = {
+                        "add": false,
+                        "remove": true,
+                        "tickerIds": [
+                          webSocketServiceProvider
+                              .ddWatchlistStockList[index]
+                              .tickerId,
+                        ],
+                      };
+
+                      webSocketServiceProvider.sendMessage(messageData);
+
+                      // setState(() {
+                      //   watchlistProvider
+                      //       .removeWatchList(
+                      //       webSocketServiceProvider.ddWatchlistStockList[index]
+                      //           .tickerId!
+                      //           .toString(),
+                      //       webSocketServiceProvider.ddWatchlistStockList[index]
+                      //           .tickerId!
+                      //           .toString())
+                      //       .then(
+                      //           (onValue) {
+                      //         watchlistProvider
+                      //             .watchList
+                      //             .removeAt(
+                      //             index);
+                      //       });
+                      // });
+                      webSocketServiceProvider.addToRemovedList(
+                        webSocketServiceProvider
+                            .ddWatchlistStockList[index]
+                            .tickerId ??
+                            0,
+                      );
+                      webSocketServiceProvider.ddWatchlistStockList.removeAt(
+                        index,
+                      );
+                    },
+                    child: Icon(
+                      // Icons.add_circle_outline,
+                      Icons.remove_circle_outline,
+                      size: 18,
+                      color: Color(
+                        0xff808083,
+                      ), //Colors.grey, //Color(0xff1a94f2),
+                    ),
+                  ),
               ],
-            )
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget buildStockCard(BuildContext context, double screenWidth,
-      WatchlistData stock, int index) {
+  Widget buildStockCard(
+      BuildContext context,
+      double screenWidth,
+      WatchlistData stock,
+      int index,
+      ) {
     return CustomContainer(
       backgroundColor: Color(0xff2c2c31).withOpacity(0.39),
       borderRadius: 0,
@@ -705,8 +1138,12 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
       margin: EdgeInsets.zero,
       paddingEdge: EdgeInsets.zero,
       child: Padding(
-        padding:
-            const EdgeInsets.only(left: 16, right: 16, top: 9, bottom: 9.0),
+        padding: const EdgeInsets.only(
+          left: 16,
+          right: 16,
+          top: 9,
+          bottom: 9.0,
+        ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -729,22 +1166,25 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                       borderRadius: 20,
                       child: Padding(
                         padding: const EdgeInsets.only(
-                            left: 8, right: 8.0, top: 3, bottom: 3),
+                          left: 8,
+                          right: 8.0,
+                          top: 3,
+                          bottom: 3,
+                        ),
                         child: Text(
-                            // "BSE",
-                            stock.wlExchange ?? "",
-                            style: GoogleFonts.poppins(
-                              fontWeight: FontWeight.w400,
-                              fontSize: 12,
-                              color: Color(0xfff0f0f0),
-                            )),
+                          // "BSE",
+                          stock.wlExchange ?? "",
+                          style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w400,
+                            fontSize: 12,
+                            color: Color(0xfff0f0f0),
+                          ),
+                        ),
                       ),
-                    )
+                    ),
                   ],
                 ),
-                SizedBox(
-                  height: 3,
-                ),
+                SizedBox(height: 3),
                 Container(
                   width: screenWidth * 0.35,
                   child: Text(
@@ -756,7 +1196,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                       color: Color(0xfff0f0f0),
                     ),
                   ),
-                )
+                ),
               ],
             ),
             Row(
@@ -766,29 +1206,30 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                   children: [
                     Row(
                       children: [
-                        (webSocketServiceProvider
-                                        .updatedAtList[(stock.wlTickerId)] ==
-                                    null ||
-                                webSocketServiceProvider
-                                        .updatedAtList[(stock.wlTickerId)] ==
-                                    "null")
+                        (webSocketServiceProvider.updatedAtList[(stock
+                            .wlTickerId)] ==
+                            null ||
+                            webSocketServiceProvider.updatedAtList[(stock
+                                .wlTickerId)] ==
+                                "null")
                             ? Container()
                             : Text(
-                                "${webSocketServiceProvider.updatedAtList[stock.wlTickerId]} ",
-                                style: GoogleFonts.poppins(
-                                  fontWeight: FontWeight.w300,
-                                  fontSize: 12,
-                                  color: Color(0xfff0f0f0),
-                                ),
-                              ),
+                          "${webSocketServiceProvider.updatedAtList[stock.wlTickerId]} ",
+                          style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w300,
+                            fontSize: 12,
+                            color: Color(0xfff0f0f0),
+                          ),
+                        ),
                         Text(
-                          (webSocketServiceProvider.lastTradedPriceResponseMap[
-                                          (stock.wlTickerId)] ==
-                                      null ||
-                                  webSocketServiceProvider
-                                              .lastTradedPriceResponseMap[
-                                          (stock.wlTickerId)] ==
-                                      "null")
+                          (webSocketServiceProvider
+                              .lastTradedPriceResponseMap[(stock
+                              .wlTickerId)] ==
+                              null ||
+                              webSocketServiceProvider
+                                  .lastTradedPriceResponseMap[(stock
+                                  .wlTickerId)] ==
+                                  "null")
                               ? "-"
                               : "| ${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] ?? "0.0"))}",
                           style: GoogleFonts.poppins(
@@ -799,108 +1240,124 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                         ),
                       ],
                     ),
-                    SizedBox(
-                      height: 3,
-                    ),
+                    SizedBox(height: 3),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         Text(
                           // "+3.09 ",
-                          (webSocketServiceProvider.upDownStockPrice[
-                                          (stock.wlTickerId)] ==
-                                      null ||
-                                  webSocketServiceProvider.upDownStockPrice[
-                                          (stock.wlTickerId)] ==
-                                      "null")
+                          (webSocketServiceProvider.upDownStockPrice[(stock
+                              .wlTickerId)] ==
+                              null ||
+                              webSocketServiceProvider
+                                  .upDownStockPrice[(stock
+                                  .wlTickerId)] ==
+                                  "null")
                               ? "-"
-                              : ((double.tryParse(webSocketServiceProvider
-                                                      .upDownStockPrice[
-                                                  (stock.wlTickerId)] ??
-                                              "0.0") ??
-                                          0) ==
-                                      0)
-                                  ? "-"
-                                  : "${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0"))}",
+                              : ((double.tryParse(
+                            webSocketServiceProvider
+                                .upDownStockPrice[(stock
+                                .wlTickerId)] ??
+                                "0.0",
+                          ) ??
+                              0) ==
+                              0)
+                              ? "-"
+                              : "${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0"))}",
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 16,
-                            color: ((double.tryParse(webSocketServiceProvider
-                                                    .upDownStockPrice[
-                                                (stock.wlTickerId)] ??
-                                            "0.0") ??
-                                        0) <
-                                    0)
-                                ? Colors.redAccent //Color(0xffe21e00)
+                            color:
+                            ((double.tryParse(
+                              webSocketServiceProvider
+                                  .upDownStockPrice[(stock
+                                  .wlTickerId)] ??
+                                  "0.0",
+                            ) ??
+                                0) <
+                                0)
+                                ? Colors
+                                .redAccent //Color(0xffe21e00)
                                 : Color(0xff00ff89),
                           ),
                         ),
-                        SizedBox(
-                          width: 5,
-                        ),
+                        SizedBox(width: 5),
                         Text(
                           // "(1.03%)",
-                          (webSocketServiceProvider.upDownStockPercentage[
-                                          (stock.wlTickerId)] ==
-                                      null ||
-                                  webSocketServiceProvider
-                                              .upDownStockPercentage[
-                                          (stock.wlTickerId)] ==
-                                      "null")
+                          (webSocketServiceProvider.upDownStockPercentage[(stock
+                              .wlTickerId)] ==
+                              null ||
+                              webSocketServiceProvider
+                                  .upDownStockPercentage[(stock
+                                  .wlTickerId)] ==
+                                  "null")
                               ? "-"
-                              : ((double.tryParse(webSocketServiceProvider
-                                                      .upDownStockPrice[
-                                                  (stock.wlTickerId)] ??
-                                              "0.0") ??
-                                          0) ==
-                                      0)
-                                  ? "-"
-                                  : "(${double.tryParse(webSocketServiceProvider.upDownStockPercentage[(stock.wlTickerId)] ?? "")}%)",
+                              : ((double.tryParse(
+                            webSocketServiceProvider
+                                .upDownStockPrice[(stock
+                                .wlTickerId)] ??
+                                "0.0",
+                          ) ??
+                              0) ==
+                              0)
+                              ? "-"
+                              : "(${double.tryParse(webSocketServiceProvider.upDownStockPercentage[(stock.wlTickerId)] ?? "")}%)",
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w300,
                             fontSize: 16,
-                            color: ((double.tryParse(webSocketServiceProvider
-                                                    .upDownStockPrice[
-                                                (stock.wlTickerId)] ??
-                                            "0.0") ??
-                                        0) <
-                                    0)
-                                ? Colors.redAccent //Color(0xffe21e00)
+                            color:
+                            ((double.tryParse(
+                              webSocketServiceProvider
+                                  .upDownStockPrice[(stock
+                                  .wlTickerId)] ??
+                                  "0.0",
+                            ) ??
+                                0) <
+                                0)
+                                ? Colors
+                                .redAccent //Color(0xffe21e00)
                                 : Color(0xff00ff89),
                           ),
                         ),
                         Icon(
-                            // stock
-                            //     .isPositive!
-                            ((double.tryParse(webSocketServiceProvider
-                                                    .upDownStockPrice[
-                                                (stock.wlTickerId)] ??
-                                            "0.0") ??
-                                        0) <
-                                    0)
-                                ? Icons.arrow_drop_down
-                                : Icons.arrow_drop_up,
-                            color: ((double.tryParse(webSocketServiceProvider
-                                                    .upDownStockPrice[
-                                                (stock.wlTickerId)] ??
-                                            "0.0") ??
-                                        0) <
-                                    0)
-                                ? Colors.redAccent //Color(0xffe21e00)
-                                : Color(0xff00ff89))
+                          // stock
+                          //     .isPositive!
+                          ((double.tryParse(
+                            webSocketServiceProvider
+                                .upDownStockPrice[(stock
+                                .wlTickerId)] ??
+                                "0.0",
+                          ) ??
+                              0) <
+                              0)
+                              ? Icons.arrow_drop_down
+                              : Icons.arrow_drop_up,
+                          color:
+                          ((double.tryParse(
+                            webSocketServiceProvider
+                                .upDownStockPrice[(stock
+                                .wlTickerId)] ??
+                                "0.0",
+                          ) ??
+                              0) <
+                              0)
+                              ? Colors
+                              .redAccent //Color(0xffe21e00)
+                              : Color(0xff00ff89),
+                        ),
                       ],
-                    )
+                    ),
                   ],
                 ),
-                SizedBox(
-                  width: 16,
-                ),
+                SizedBox(width: 16),
                 InkWell(
                   onTap: () {
                     setState(() {
                       watchlistProvider
-                          .removeWatchList(stock.wlId!.toString(),
-                              stock.wlTickerId!.toString())
+                          .removeWatchList(
+                        stock.wlId!.toString(),
+                        stock.wlTickerId!.toString(),
+                      )
                           .then((onValue) {
                         watchlistProvider.watchList.removeAt(index);
                       });
@@ -912,9 +1369,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                     size: 18,
                     color: Colors.grey, //Color(0xff1a94f2),
                   ),
-                )
+                ),
               ],
-            )
+            ),
           ],
         ),
       ),
@@ -922,39 +1379,35 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
   }
 
   Widget buildSearchPageSection(BuildContext context, double screenWidth) {
-    return Column(children: [
-      SizedBox(
-        height: 12,
-      ),
-      Padding(
-        padding: const EdgeInsets.only(left: 16, right: 16.0),
-        child: buildSearchField(context, screenWidth),
-      ),
-      SizedBox(
-        height: 12,
-      ),
-      (watchlistProvider.searchedStockNameTextController.text == "")
-          ? Container()
-          : Padding(
-              padding: const EdgeInsets.only(left: 16.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Text(
-                    "${watchlistProvider.searchedStockList.length} results for ${watchlistProvider.searchedStockNameTextController.text}",
-                    style: GoogleFonts.poppins(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
+    return Column(
+      children: [
+        SizedBox(height: 12),
+        Padding(
+          padding: const EdgeInsets.only(left: 16, right: 16.0),
+          child: buildSearchField(context, screenWidth),
+        ),
+        SizedBox(height: 12),
+        (watchlistProvider.searchedStockNameTextController.text == "")
+            ? Container()
+            : Padding(
+          padding: const EdgeInsets.only(left: 16.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Text(
+                "${watchlistProvider.searchedStockList.length} results for ${watchlistProvider.searchedStockNameTextController.text}",
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-            ),
-      SizedBox(
-        height: 12,
-      ),
-      Expanded(child: buildSearchList(context, screenWidth))
-    ]);
+            ],
+          ),
+        ),
+        SizedBox(height: 12),
+        Expanded(child: buildSearchList(context, screenWidth)),
+      ],
+    );
   }
 
   Widget buildSearchField(BuildContext context, double screenWidth) {
@@ -966,22 +1419,26 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
         autovalidateMode: AutovalidateMode.onUserInteraction,
         keyboardType: TextInputType.text,
         textStyle: TextStyle(
-            color: (themeProvider.defaultTheme) // value.defaultTheme
-                ? Colors.black54
-                : Colors.white),
+          color:
+          (themeProvider.defaultTheme) // value.defaultTheme
+              ? Colors.black54
+              : Colors.white,
+        ),
         borderColor: Color(0xff2c2c31),
         margin: EdgeInsets.zero,
         focusedBorderColor: Color(0xff5cbbff),
         showLeadingWidget: true,
         leading: Icon(
           Icons.search,
-          color: (themeProvider.defaultTheme) // value.defaultTheme
+          color:
+          (themeProvider.defaultTheme) // value.defaultTheme
               ? Colors.black
               : Colors.white,
         ),
         trailing: Icon(
           Icons.close,
-          color: (themeProvider.defaultTheme) // value.defaultTheme
+          color:
+          (themeProvider.defaultTheme) // value.defaultTheme
               ? Colors.black
               : Colors.white,
         ),
@@ -1006,33 +1463,35 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
   Widget buildSearchList(BuildContext context, double screenWidth) {
     return watchlistProvider.searchedStockList.isEmpty
         ? Container(
-            margin:
-                EdgeInsets.only(top: MediaQuery.of(context).size.height * 0.25),
-            child: Center(
-              child: Text(
-                "No Stocks",
-              ),
-            ),
-          )
+      margin: EdgeInsets.only(
+        top: MediaQuery.of(context).size.height * 0.25,
+      ),
+      child: Center(child: Text("No Stocks")),
+    )
         : ListView.separated(
-            // physics: BouncingScrollPhysics(),
-            // shrinkWrap: true,
-            itemCount: watchlistProvider.searchedStockList.length,
-            itemBuilder: (context, index) {
-              SearchedStockData stock =
-                  watchlistProvider.searchedStockList[index];
-              return buildSearchStockCard(context, screenWidth, stock, index);
-            },
-            separatorBuilder: (context, index) {
-              return SizedBox(
-                height: 10,
-              );
-            },
-          );
+      // physics: BouncingScrollPhysics(),
+      // shrinkWrap: true,
+      itemCount: watchlistProvider.searchedStockList.length,
+      itemBuilder: (context, index) {
+        SearchedStockData stock =
+        watchlistProvider.searchedStockList[index];
+        return InkWell(
+          onTap: () {},
+          child: buildSearchStockCard(context, screenWidth, stock, index),
+        );
+      },
+      separatorBuilder: (context, index) {
+        return SizedBox(height: 10);
+      },
+    );
   }
 
-  Widget buildSearchStockCard(BuildContext context, double screenWidth,
-      SearchedStockData stock, int index) {
+  Widget buildSearchStockCard(
+      BuildContext context,
+      double screenWidth,
+      SearchedStockData stock,
+      int index,
+      ) {
     return CustomContainer(
       backgroundColor: (themeProvider.defaultTheme)
           ? Colors.white
@@ -1042,8 +1501,12 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
       margin: EdgeInsets.zero,
       paddingEdge: EdgeInsets.zero,
       child: Padding(
-        padding:
-            const EdgeInsets.only(left: 16, right: 16, top: 9, bottom: 9.0),
+        padding: const EdgeInsets.only(
+          left: 16,
+          right: 16,
+          top: 9,
+          bottom: 9.0,
+        ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -1068,22 +1531,25 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                       borderRadius: 20,
                       child: Padding(
                         padding: const EdgeInsets.only(
-                            left: 8, right: 8.0, top: 3, bottom: 3),
+                          left: 8,
+                          right: 8.0,
+                          top: 3,
+                          bottom: 3,
+                        ),
                         child: Text(
-                            // "BSE",
-                            stock.tickerExchange ?? "",
-                            style: GoogleFonts.poppins(
-                              fontWeight: FontWeight.w400,
-                              fontSize: 12,
-                              color: Color(0xfff0f0f0),
-                            )),
+                          // "BSE",
+                          stock.tickerExchange ?? "",
+                          style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w400,
+                            fontSize: 12,
+                            color: Color(0xfff0f0f0),
+                          ),
+                        ),
                       ),
-                    )
+                    ),
                   ],
                 ),
-                SizedBox(
-                  height: 3,
-                ),
+                SizedBox(height: 3),
                 Text(
                   // "NTPC Limited",
                   '${stock.tickerIssuerName ?? ""}',
@@ -1094,117 +1560,348 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                         ? Colors.black
                         : Color(0xfff0f0f0),
                   ),
-                )
+                ),
               ],
             ),
+
+            // new code below
             Row(
               children: [
-                (webSocketServiceProvider.ddWatchlistStockList.any((item) =>
-                            item.tickerId ==
-                            watchlistProvider
-                                .searchedStockList[index].tickerId) ||
-                        watchlistProvider.searchedStockList[index].isSelected!)
-                    // (watchlistProvider.watchList.any((item) =>
-                    //             item.wlTickerId ==
-                    //             watchlistProvider
-                    //                 .searchedStockList[index].tickerId) ||
-                    //         watchlistProvider.searchedStockList[index].isSelected!)
-                    ? InkWell(
-                        onTap: () async {
-                          print("tap");
-                          print(watchlistProvider.isButtonClicked);
-                          if (!watchlistProvider.isButtonClicked) {
-                            watchlistProvider.isButtonClicked = true;
-                            // await searchProvider
-                            //     .updateSelectedStockListNew(
-                            //     index, context);
-                            Map<String, dynamic> messageData = {
-                              "add": false,
-                              "tickerIds": [
-                                watchlistProvider
-                                        .searchedStockList[index].tickerId ??
-                                    0
-                              ]
-                            };
+                Builder(
+                  builder: (_) {
+                    final tickerId =
+                        watchlistProvider.searchedStockList[index].tickerId ??
+                            0;
 
-                            webSocketServiceProvider.sendMessage(messageData);
-                            watchlistProvider.isButtonClicked = false;
-                            watchlistProvider.showSearchPage = false;
-                            watchlistProvider.searchedStockNameTextController.clear();
-                            // List<SelectedTickerModel> selectedStock = [SelectedTickerModel(
-                            //     ssTickerId: watchlistProvider
-                            //         .searchedStockList[index].tickerId?? 0
-                            // )];
-                            // await watchlistProvider
-                            //     .addToWatchlist(selectedStock);
-                            // watchlistProvider.searchedStockList[index].isSelected = true;
-                            // await watchlistProvider.fetchWatchList();
-                            // await webSocketServiceProvider.disconnect();
-                            // await webSocketServiceProvider.connect();
-                          }
-                        },
-                        child: Icon(
-                          // Icons.add_circle_outline,
-                          // Icons.check_circle_outline,
-                          Icons.bookmark,
-                          size: 22,
-                          color: Color(0xff1a94f2),
-                        ),
-                      )
-                    : InkWell(
-                        onTap: () async {
-                          print("tap");
-                          print(watchlistProvider.isButtonClicked);
-                          if (!watchlistProvider.isButtonClicked) {
-                            watchlistProvider.isButtonClicked = true;
+                    bool isInWatchlist = webSocketServiceProvider
+                        .ddWatchlistStockList
+                        .any((item) => item.tickerId == tickerId);
 
-                            webSocketServiceProvider.ddWatchlistStockList.add(DdStock(
-                              tickerName: watchlistProvider.searchedStockList[index].ticker,
-                              tickerExchange: watchlistProvider.searchedStockList[index].tickerExchange,
-                              issuerName: watchlistProvider.searchedStockList[index].tickerIssuerName,
-                              tickerId: watchlistProvider.searchedStockList[index].tickerId,
-                            ));
+                    return InkWell(
+                      onTap: () async {
+                        if (watchlistProvider.isButtonClicked) return;
 
-                            // await searchProvider
-                            //     .updateSelectedStockListNew(
-                            //     index, context);
-                            Map<String, dynamic> messageData = {
-                              "add": true,
-                              "tickerIds": [
-                                watchlistProvider
-                                        .searchedStockList[index].tickerId ??
-                                    0
-                              ]
-                            };
+                        watchlistProvider.isButtonClicked = true;
 
-                            webSocketServiceProvider.sendMessage(messageData);
-                            watchlistProvider.isButtonClicked = false;
+                        if (isInWatchlist) {
+                          // REMOVE
+                          webSocketServiceProvider.ddWatchlistStockList
+                              .removeWhere((item) => item.tickerId == tickerId);
 
-                            watchlistProvider.showSearchPage = false;
-                            watchlistProvider.searchedStockNameTextController.clear();
+                          webSocketServiceProvider.sendMessage({
+                            "add": false,
+                            "remove": true,
+                            "tickerIds": [tickerId],
+                          });
 
-                            // List<SelectedTickerModel> selectedStock = [SelectedTickerModel(
-                            //     ssTickerId: watchlistProvider
-                            //         .searchedStockList[index].tickerId?? 0
-                            // )];
-                            // await watchlistProvider
-                            //     .addToWatchlist(selectedStock);
-                            // watchlistProvider.searchedStockList[index].isSelected = true;
-                            // await watchlistProvider.fetchWatchList();
-                            // await webSocketServiceProvider.disconnect();
-                            // await webSocketServiceProvider.connect();
-                          }
-                        },
-                        child: Icon(
-                          // Icons.add_circle_outline,
-                          // Icons.add_circle_outline,
-                          Icons.bookmark_border,
-                          size: 22,
-                          color: Color(0xff808083), //Color(0xff1a94f2),
-                        ),
-                      )
+                          webSocketServiceProvider.addToRemovedList(tickerId);
+                        } else {
+                          // ADD
+                          webSocketServiceProvider.ddWatchlistStockList.add(
+                            DdStock(
+                              tickerName: watchlistProvider
+                                  .searchedStockList[index]
+                                  .ticker,
+                              tickerExchange: watchlistProvider
+                                  .searchedStockList[index]
+                                  .tickerExchange,
+                              issuerName: watchlistProvider
+                                  .searchedStockList[index]
+                                  .tickerIssuerName,
+                              tickerId: tickerId,
+                            ),
+                          );
+
+                          webSocketServiceProvider.sendMessage({
+                            "add": true,
+                            "tickerIds": [tickerId],
+                          });
+
+                          webSocketServiceProvider.removeFromRemovedList(
+                            tickerId,
+                          );
+                        }
+
+                        watchlistProvider.isButtonClicked = false;
+                      },
+                      child: Icon(
+                        isInWatchlist ? Icons.bookmark : Icons.bookmark_border,
+                        size: 22,
+                        color: isInWatchlist
+                            ? Color(0xff1a94f2)
+                            : Color(0xff808083),
+                      ),
+                    );
+                  },
+                ),
               ],
-            )
+            ),
+
+            //  Row(
+            //     children: [
+            //       (webSocketServiceProvider.ddWatchlistStockList.any(
+            //                 (item) =>
+            //                     item.tickerId ==
+            //                     watchlistProvider
+            //                         .searchedStockList[index]
+            //                         .tickerId,
+            //               ) ||
+            //               watchlistProvider.searchedStockList[index].isSelected!)
+            //           // (watchlistProvider.watchList.any((item) =>
+            //           //             item.wlTickerId ==
+            //           //             watchlistProvider
+            //           //                 .searchedStockList[index].tickerId) ||
+            //           //         watchlistProvider.searchedStockList[index].isSelected!)
+            //           ? InkWell(
+            //               onTap: () async {
+            //                 print("tap");
+            //                 print(watchlistProvider.isButtonClicked);
+            //                 if (!watchlistProvider.isButtonClicked) {
+            //                   watchlistProvider.isButtonClicked = true;
+            //                   // await searchProvider
+            //                   //     .updateSelectedStockListNew(
+            //                   //     index, context);
+
+            //                   webSocketServiceProvider.ddWatchlistStockList
+            //                       .removeWhere(
+            //                         (ddst) =>
+            //                             ddst.tickerId ==
+            //                             watchlistProvider
+            //                                 .searchedStockList[index]
+            //                                 .tickerId,
+            //                       );
+            //                   Map<String, dynamic> messageData = {
+            //                     "add": false,
+            //                     "tickerIds": [
+            //                       watchlistProvider
+            //                               .searchedStockList[index]
+            //                               .tickerId ??
+            //                           0,
+            //                     ],
+            //                   };
+
+            //                   webSocketServiceProvider.sendMessage(messageData);
+            //                   webSocketServiceProvider.addToRemovedList(
+            //                     webSocketServiceProvider
+            //                             .ddWatchlistStockList[index]
+            //                             .tickerId ??
+            //                         0,
+            //                   );
+            //                   watchlistProvider.isButtonClicked = false;
+            //                   // watchlistProvider.showSearchPage = false;
+            //                   // watchlistProvider.searchedStockNameTextController
+            //                   //     .clear();
+            //                   // List<SelectedTickerModel> selectedStock = [SelectedTickerModel(
+            //                   //     ssTickerId: watchlistProvider
+            //                   //         .searchedStockList[index].tickerId?? 0
+            //                   // )];
+            //                   // await watchlistProvider
+            //                   //     .addToWatchlist(selectedStock);
+            //                   // watchlistProvider.searchedStockList[index].isSelected = true;
+            //                   // await watchlistProvider.fetchWatchList();
+            //                   // await webSocketServiceProvider.disconnect();
+            //                   // await webSocketServiceProvider.connect();
+            //                 }
+            //               },
+            //               child: Icon(
+            //                 // Icons.add_circle_outline,
+            //                 // Icons.check_circle_outline,
+            //                 Icons.bookmark,
+            //                 size: 22,
+            //                 color: Color(0xff1a94f2),
+            //               ),
+            //             )
+            //           : InkWell(
+            //               onTap: () async {
+            //                 print("tap");
+            //                 print(watchlistProvider.isButtonClicked);
+            //                 if (!watchlistProvider.isButtonClicked) {
+            //                   watchlistProvider.isButtonClicked = true;
+
+            //                   webSocketServiceProvider.ddWatchlistStockList.add(
+            //                     DdStock(
+            //                       tickerName: watchlistProvider
+            //                           .searchedStockList[index]
+            //                           .ticker,
+            //                       tickerExchange: watchlistProvider
+            //                           .searchedStockList[index]
+            //                           .tickerExchange,
+            //                       issuerName: watchlistProvider
+            //                           .searchedStockList[index]
+            //                           .tickerIssuerName,
+            //                       tickerId:
+            //                           watchlistProvider
+            //                               .searchedStockList[index]
+            //                               .tickerId ??
+            //                           0,
+            //                     ),
+            //                   );
+
+            //                   // await searchProvider
+            //                   //     .updateSelectedStockListNew(
+            //                   //     index, context);
+            //                   Map<String, dynamic> messageData = {
+            //                     "add": true,
+            //                     "tickerIds": [
+            //                       watchlistProvider
+            //                               .searchedStockList[index]
+            //                               .tickerId ??
+            //                           0,
+            //                     ],
+            //                   };
+
+            //                   webSocketServiceProvider.sendMessage(messageData);
+            //                   webSocketServiceProvider.removeFromRemovedList(
+            //                     webSocketServiceProvider
+            //                             .ddWatchlistStockList[index]
+            //                             .tickerId ??
+            //                         0,
+            //                   );
+            //                   watchlistProvider.isButtonClicked = false;
+
+            //                   // watchlistProvider.showSearchPage = false;
+            //                   // watchlistProvider.searchedStockNameTextController
+            //                   //     .clear();
+
+            //                   List<SelectedTickerModel> selectedStock = [
+            //                     SelectedTickerModel(
+            //                       ssTickerId:
+            //                           watchlistProvider
+            //                               .searchedStockList[index]
+            //                               .tickerId ??
+            //                           0,
+            //                     ),
+            //                   ];
+            //                   // await watchlistProvider
+            //                   //     .addToWatchlist(selectedStock, context);
+
+            //                   // watchlistProvider.searchedStockList[index].isSelected = true;
+            //                   // await watchlistProvider.fetchWatchList();
+            //                   // await webSocketServiceProvider.disconnect();
+            //                   // await webSocketServiceProvider.connect();
+            //                 }
+            //               },
+            //               child: Icon(
+            //                 // Icons.add_circle_outline,
+            //                 // Icons.add_circle_outline,
+            //                 Icons.bookmark_border,
+            //                 size: 22,
+            //                 color: Color(0xff808083), //Color(0xff1a94f2),
+            //               ),
+            //             ),
+            //     ],
+            //   ),
+
+            // old code below
+            // Row(
+            //   children: [
+            //     (webSocketServiceProvider.ddWatchlistStockList.any((item) =>
+            //                 item.tickerId ==
+            //                 watchlistProvider
+            //                     .searchedStockList[index].tickerId) ||
+            //             watchlistProvider.searchedStockList[index].isSelected!)
+            //         // (watchlistProvider.watchList.any((item) =>
+            //         //             item.wlTickerId ==
+            //         //             watchlistProvider
+            //         //                 .searchedStockList[index].tickerId) ||
+            //         //         watchlistProvider.searchedStockList[index].isSelected!)
+            //         ? InkWell(
+            //             onTap: () async {
+            //               print("tap");
+            //               print(watchlistProvider.isButtonClicked);
+            //               if (!watchlistProvider.isButtonClicked) {
+            //                 watchlistProvider.isButtonClicked = true;
+            //                 // await searchProvider
+            //                 //     .updateSelectedStockListNew(
+            //                 //     index, context);
+            //                 Map<String, dynamic> messageData = {
+            //                   "add": false,
+            //                   "tickerIds": [
+            //                     watchlistProvider
+            //                             .searchedStockList[index].tickerId ??
+            //                         0
+            //                   ]
+            //                 };
+            //
+            //                 webSocketServiceProvider.sendMessage(messageData);
+            //                 watchlistProvider.isButtonClicked = false;
+            //                 watchlistProvider.showSearchPage = false;
+            //                 watchlistProvider.searchedStockNameTextController.clear();
+            //                 // List<SelectedTickerModel> selectedStock = [SelectedTickerModel(
+            //                 //     ssTickerId: watchlistProvider
+            //                 //         .searchedStockList[index].tickerId?? 0
+            //                 // )];
+            //                 // await watchlistProvider
+            //                 //     .addToWatchlist(selectedStock);
+            //                 // watchlistProvider.searchedStockList[index].isSelected = true;
+            //                 // await watchlistProvider.fetchWatchList();
+            //                 // await webSocketServiceProvider.disconnect();
+            //                 // await webSocketServiceProvider.connect();
+            //               }
+            //             },
+            //             child: Icon(
+            //               // Icons.add_circle_outline,
+            //               // Icons.check_circle_outline,
+            //               Icons.bookmark,
+            //               size: 22,
+            //               color: Color(0xff1a94f2),
+            //             ),
+            //           )
+            //         : InkWell(
+            //             onTap: () async {
+            //               print("tap");
+            //               print(watchlistProvider.isButtonClicked);
+            //               if (!watchlistProvider.isButtonClicked) {
+            //                 watchlistProvider.isButtonClicked = true;
+            //
+            //                 webSocketServiceProvider.ddWatchlistStockList.add(DdStock(
+            //                   tickerName: watchlistProvider.searchedStockList[index].ticker,
+            //                   tickerExchange: watchlistProvider.searchedStockList[index].tickerExchange,
+            //                   issuerName: watchlistProvider.searchedStockList[index].tickerIssuerName,
+            //                   tickerId: watchlistProvider.searchedStockList[index].tickerId,
+            //                 ));
+            //
+            //                 // await searchProvider
+            //                 //     .updateSelectedStockListNew(
+            //                 //     index, context);
+            //                 Map<String, dynamic> messageData = {
+            //                   "add": true,
+            //                   "tickerIds": [
+            //                     watchlistProvider
+            //                             .searchedStockList[index].tickerId ??
+            //                         0
+            //                   ]
+            //                 };
+            //
+            //                 webSocketServiceProvider.sendMessage(messageData);
+            //                 watchlistProvider.isButtonClicked = false;
+            //
+            //                 watchlistProvider.showSearchPage = false;
+            //                 watchlistProvider.searchedStockNameTextController.clear();
+            //
+            //                 List<SelectedTickerModel> selectedStock = [SelectedTickerModel(
+            //                     ssTickerId: watchlistProvider
+            //                         .searchedStockList[index].tickerId?? 0
+            //                 )];
+            //                 // await watchlistProvider
+            //                 //     .addToWatchlist(selectedStock, context);
+            //
+            //                 // watchlistProvider.searchedStockList[index].isSelected = true;
+            //                 // await watchlistProvider.fetchWatchList();
+            //                 // await webSocketServiceProvider.disconnect();
+            //                 // await webSocketServiceProvider.connect();
+            //               }
+            //             },
+            //             child: Icon(
+            //               // Icons.add_circle_outline,
+            //               // Icons.add_circle_outline,
+            //               Icons.bookmark_border,
+            //               size: 22,
+            //               color: Color(0xff808083), //Color(0xff1a94f2),
+            //             ),
+            //           )
+            //   ],
+            // )
           ],
         ),
       ),
@@ -1222,121 +1919,105 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
       ),
       child: Padding(
         padding: const EdgeInsets.only(left: 16, right: 16.0),
-        child: Column(children: [
-          SizedBox(
-            height: 15,
-          ),
-          Row(children: [
-            Icon(
-              Icons.filter_list,
-            ),
-            SizedBox(
-              width: 10,
-            ),
-            Text(
-              "Sort By",
-              style: TextStyle(
-                  fontWeight: FontWeight.w400,
-                  fontSize: 18,
-                  fontFamily: "Britanica",
-                  color: Color(0xfff0f0f0)),
-            )
-          ]),
-          SizedBox(
-            height: 12,
-          ),
-          Divider(
-            thickness: 1,
-            color: Color(0xfff0f0f0),
-          ),
-          SizedBox(
-            height: 18,
-          ),
-          Column(
-            children: [
-              Row(
-                children: [
-                  Icon(
-                    Icons.circle_outlined,
+        child: Column(
+          children: [
+            SizedBox(height: 15),
+            Row(
+              children: [
+                Icon(Icons.filter_list),
+                SizedBox(width: 10),
+                Text(
+                  "Sort By",
+                  style: TextStyle(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 18,
+                    fontFamily: "Britanica",
                     color: Color(0xfff0f0f0),
                   ),
-                  SizedBox(
-                    width: 6,
-                  ),
-                  Text(
-                    "Alphabetically",
-                    style: GoogleFonts.poppins(
+                ),
+              ],
+            ),
+            SizedBox(height: 12),
+            Divider(thickness: 1, color: Color(0xfff0f0f0)),
+            SizedBox(height: 18),
+            Column(
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.circle_outlined, color: Color(0xfff0f0f0)),
+                    SizedBox(width: 6),
+                    Text(
+                      "Alphabetically",
+                      style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w400,
                         fontSize: 16,
-                        color: Color(0xfff0f0f0)),
-                  )
-                ],
-              ),
-              SizedBox(
-                height: 15,
-              ),
-              Row(
-                children: [
-                  Icon(
-                    Icons.radio_button_checked,
-                    color: Color(0xff1a94f2),
-                  ),
-                  SizedBox(
-                    width: 6,
-                  ),
-                  Text(
-                    "Last added",
-                    style: GoogleFonts.poppins(
+                        color: Color(0xfff0f0f0),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 15),
+                Row(
+                  children: [
+                    Icon(Icons.radio_button_checked, color: Color(0xff1a94f2)),
+                    SizedBox(width: 6),
+                    Text(
+                      "Last added",
+                      style: GoogleFonts.poppins(
                         fontWeight: FontWeight.w400,
                         fontSize: 16,
-                        color: Color(0xfff0f0f0)),
-                  )
-                ],
-              )
-            ],
-          ),
-          SizedBox(
-            height: 22,
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              InkWell(
-                onTap: () {
-                  Navigator.pop(context);
-                },
-                child: Text(
-                  "Cancel",
-                  style: GoogleFonts.poppins(
+                        color: Color(0xfff0f0f0),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            SizedBox(height: 22),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                InkWell(
+                  onTap: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "Cancel",
+                    style: GoogleFonts.poppins(
                       fontWeight: FontWeight.w500,
                       fontSize: 16.5,
-                      color: Color(0xfff0f0f0)),
-                ),
-              ),
-              SizedBox(
-                width: 18,
-              ),
-              CustomContainer(
-                backgroundColor: Color(0xfff0f0f0),
-                borderRadius: 12,
-                paddingEdge: EdgeInsets.zero,
-                margin: EdgeInsets.zero,
-                padding: 0,
-                child: Padding(
-                  padding: const EdgeInsets.only(
-                      left: 32, right: 32, top: 8, bottom: 8.0),
-                  child: Text(
-                    "Apply",
-                    style: GoogleFonts.poppins(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 16.5,
-                        color: Color(0xff1a1a25)),
+                      color: Color(0xfff0f0f0),
+                    ),
                   ),
                 ),
-              )
-            ],
-          )
-        ]),
+                SizedBox(width: 18),
+                CustomContainer(
+                  backgroundColor: Color(0xfff0f0f0),
+                  borderRadius: 12,
+                  paddingEdge: EdgeInsets.zero,
+                  margin: EdgeInsets.zero,
+                  padding: 0,
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                      left: 32,
+                      right: 32,
+                      top: 8,
+                      bottom: 8.0,
+                    ),
+                    child: Text(
+                      "Apply",
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 16.5,
+                        color: Color(0xff1a1a25),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

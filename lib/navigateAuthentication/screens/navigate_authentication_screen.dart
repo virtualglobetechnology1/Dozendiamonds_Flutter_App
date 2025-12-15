@@ -11,6 +11,7 @@ import 'package:provider/provider.dart';
 import '../../ZG_signupEmail/widgets/verify_email_screen_new.dart';
 import '../../ZG_signupEmail/widgets/verify_only_email_screen_new.dart';
 import '../../ZG_signupEmail/widgets/verify_only_phone_number_screen_new.dart';
+import '../../ZL_Register/models/country_state_model.dart';
 import '../../ZL_Register/screens/signup_page.dart';
 import '../../ZL_Register/screens/signup_page_new.dart';
 import '../../ZM_mpin/screens/mpin_generation_page.dart';
@@ -39,9 +40,11 @@ class _NavigateAuthenticationScreenState
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
   late ConnectivityProvider connectivityProvider;
 
+  CountryStateCityData countryStateCityData = CountryStateCityData();
+
   List get pages => [
         // SignUpPage(), // 0
-        SignUpPageNew(), // 0
+        SignUpPageNew(countryStateCityData: countryStateCityData), // 0
         // LoginPage(), // 1
         LoginPageNew(), // 1
         // MpinValidatorPage(), // 2
@@ -73,6 +76,11 @@ class _NavigateAuthenticationScreenState
     super.initState();
 
     handlePopUp();
+    loadCountryData();
+  }
+
+  loadCountryData() {
+    countryStateCityData.load();
   }
 
   handlePopUp() async {

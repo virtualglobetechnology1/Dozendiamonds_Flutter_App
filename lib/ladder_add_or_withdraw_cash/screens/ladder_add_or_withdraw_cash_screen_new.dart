@@ -7,6 +7,7 @@ import '../../AB_Ladder/widgets/review_ladder_dialog_new.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
+import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/services/num_formatting.dart';
@@ -23,6 +24,7 @@ class LadderAddOrWithdrawCashScreenNew extends StatelessWidget {
   late CurrencyConstants currencyConstantsProvider;
   late NavigationProvider navigationProvider;
   late ThemeProvider themeProvider;
+  late TradeMainProvider tradeMainProvider;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +35,7 @@ class LadderAddOrWithdrawCashScreenNew extends StatelessWidget {
         Provider.of<CurrencyConstants>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: true);
     return PopScope(
       onPopInvokedWithResult: (value, result) {
         navigationProvider.selectedIndex = navigationProvider.previousSelectedIndex;
@@ -88,11 +91,13 @@ class LadderAddOrWithdrawCashScreenNew extends StatelessWidget {
                             height: 20,
                           ),
 
-                          buildDurationDropDownSection(context, screenWidth),
+                          if(tradeMainProvider.tradingOptions != TradingOptions.simulationTradingWithSimulatedPrices)
+                            buildDurationDropDownSection(context, screenWidth),
 
-                          SizedBox(
-                            height: 20,
-                          ),
+                          if(tradeMainProvider.tradingOptions != TradingOptions.simulationTradingWithSimulatedPrices)
+                            SizedBox(
+                              height: 20,
+                            ),
 
                           buildCheckBoxAndSaveLadderButton(context),
 

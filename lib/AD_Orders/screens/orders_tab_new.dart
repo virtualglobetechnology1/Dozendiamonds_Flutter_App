@@ -1105,8 +1105,8 @@ class _OrdersTabNewState extends State<OrdersTabNew> {
     required int i,
     required OrderProvider orderState,}) {
     if (_tradeMainProvider!.selectedTickerForSimulation.ticker == "Select ticker" ||
-        (orderData.orderType == 'BUY' && _tradeMainProvider!.selectedTickerForSimulation.ticker == orderData.orderStockName) ||
-        (orderData.orderType == 'SELL' && _tradeMainProvider!.selectedTickerForSimulation.ticker == orderData.orderStockName)) {
+        (orderData.orderType == 'BUY' && _tradeMainProvider!.selectedTickerForSimulation.ticker == orderData.orderStockName && _tradeMainProvider!.selectedTickerForSimulation.tickerExchange == orderData.orderExchange) ||
+        (orderData.orderType == 'SELL' && _tradeMainProvider!.selectedTickerForSimulation.ticker == orderData.orderStockName && _tradeMainProvider!.selectedTickerForSimulation.tickerExchange == orderData.orderExchange)) {
       return Padding(
         padding: const EdgeInsets.only(top: 8.0, bottom: 8, left: 12, right: 12),
         child: CustomContainer(

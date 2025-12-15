@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/services/num_formatting.dart';
@@ -16,6 +17,7 @@ class MoveFundsToLadderScreen extends StatelessWidget {
   late NavigationProvider navigationProvider;
   late CurrencyConstants currencyConstantsProvider;
   late MoveFundsToLadderProvider moveFundsToLadderProvider;
+  late ThemeProvider themeProvider;
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +26,7 @@ class MoveFundsToLadderScreen extends StatelessWidget {
         Provider.of<CurrencyConstants>(context, listen: true);
     moveFundsToLadderProvider =
         Provider.of<MoveFundsToLadderProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
     return WillPopScope(
       onWillPop: () async {
@@ -39,6 +42,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
               children: [
                 Center(
                   child: Container(
+                    color: (themeProvider.defaultTheme)
+                        ? Color(0XFFF5F5F5)
+                        : Colors.transparent,
                     width: screenWidth == 0 ? null : screenWidth,
                     child: Padding(
                       padding: const EdgeInsets.only(left: 8.0, right: 8),
@@ -57,7 +63,7 @@ class MoveFundsToLadderScreen extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                'Move To Ladder',
+                                'Move Assets to Ladder',
                                 style: TextStyle(fontSize: 20),
                               ),
                             ],
@@ -248,7 +254,8 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             //   ),
             // );
           },
-          child: const Text('Move Funds to Ladders',
+          // child: const Text('Move Funds to Ladders',
+          child: const Text('Move assets to Ladders',
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white)),
         ),
@@ -306,7 +313,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(color: (themeProvider.defaultTheme)
+                  ? Colors.black
+                  : Colors.white, width: 0.5),
             ),
             child: Text(
               heading1,
@@ -322,7 +331,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(color: (themeProvider.defaultTheme)
+                  ? Colors.black
+                  : Colors.white, width: 0.5),
             ),
             child: Text(
               heading2,
@@ -338,7 +349,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(color: (themeProvider.defaultTheme)
+                  ? Colors.black
+                  : Colors.white, width: 0.5),
             ),
             child: Text(
               heading3,
@@ -354,7 +367,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(color: (themeProvider.defaultTheme)
+                  ? Colors.black
+                  : Colors.white, width: 0.5),
             ),
             child: Text(
               heading4,
@@ -370,7 +385,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(color: (themeProvider.defaultTheme)
+                  ? Colors.black
+                  : Colors.white, width: 0.5),
             ),
             child: Text(
               heading5,
@@ -386,7 +403,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(color: (themeProvider.defaultTheme)
+                  ? Colors.black
+                  : Colors.white, width: 0.5),
             ),
             child: Text(
               heading6,
@@ -412,7 +431,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(color: (themeProvider.defaultTheme)
+                  ? Colors.black
+                  : Colors.white, width: 0.5),
             ),
             child: Text(
               ladderData.ladTargetPrice,
@@ -427,7 +448,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(color: (themeProvider.defaultTheme)
+                  ? Colors.black
+                  : Colors.white, width: 0.5),
             ),
             child: Text(
               amountToInrFormat(
@@ -444,7 +467,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(color: (themeProvider.defaultTheme)
+                  ? Colors.black
+                  : Colors.white, width: 0.5),
             ),
             child: Text(
               ladderData.ladCurrentQuantity.toString(),
@@ -459,7 +484,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(color: (themeProvider.defaultTheme)
+                  ? Colors.black
+                  : Colors.white, width: 0.5),
             ),
             child: Text(
               amountToInrFormat(
@@ -476,7 +503,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(color: (themeProvider.defaultTheme)
+                  ? Colors.black
+                  : Colors.white, width: 0.5),
             ),
             child: Text(
               ladderData.ladStatus.name,
@@ -491,7 +520,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(color: (themeProvider.defaultTheme)
+                  ? Colors.black
+                  : Colors.white, width: 0.5),
             ),
             child: SizedBox(
               width: 30,

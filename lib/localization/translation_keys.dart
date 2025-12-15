@@ -90,41 +90,41 @@ class TranslationKeys {
   static const selectPrice = "Select price";
   static const viewFormulas = "View formulas";
   static const initialBuyPrice = "Initial Buy Price";
-  static const thePriceAtWhichTheStocksAreBoughtTheyAreSetToBeAsTheCurrentMarketPriceByDefault = "The price at which the stocks are bought. (they are set to be as the current market price by default)";
-  static const itIsTheLowestPriceAtWhichAStockCanBeBoughtInTheLadder = "It is the lowest price at which a stock can be bought in the ladder.";
+  static const thePriceAtWhichTheStocksAreBoughtTheyAreSetToBeAsTheCurrentMarketPriceByDefault = "The price at which the initial stocks in the ladder will be purchased. By default, this is the current market price, but it can be modified by the user during the initial stage of ladder creation.";
+  static const itIsTheLowestPriceAtWhichAStockCanBeBoughtInTheLadder = "The lowest price level at which a stock can be bought within the ladder.";
   static const targetPriceMultiplier = "Target Price Multiplier";
-  static const theMultiplierOfTheInitialPriceThatWillLeadToTargetPrice = "The multiplier of the Initial Price that will lead to Target Price.";
-  static const targetPriceDescription = "STM Strategy will gradually sell portions of your holdings at each rising step of the ladder. For eg. if you own 1000 shares of a stock at price 50Rs, with step size of 1Rs and trade size of 10 shares each at prices 50, 51, 52... with the final sale at 150Rs. \n\nThus eventually all the stock will be sold out at target price of 150Rs.";
+  static const theMultiplierOfTheInitialPriceThatWillLeadToTargetPrice = "The multiplier applied to the initial price to calculate the target (final) price.";
+  static const targetPriceDescription = "The final price in the ladder at which all the stocks in the holdings will be sold according to the STM strategy.";
   static const formula = "Formula";
-  static const stockCurrentPrice = "Stock current price";
+  static const stockCurrentPrice = "The stock’s current market trading price.";
 
   static const selectInitialBuy = "Select Initial Buy";
   static const cashAssigned = "Cash assigned";
-  static const cashAssignedDescription = "The amount of cash allocated for executed the ladder process at the beginning of the trade.";
+  static const cashAssignedDescription = "The amount of cash allocated to this ladder.";
   static const estInitialBuyCash = "Est. initial buy cash";
-  static const estInitialBuyCashDescription = "It is the estimated price at which a stock can be bought in the ladder.";
+  static const estInitialBuyCashDescription = "The estimated amount of cash that will be required to initiate the first buy order in the ladder.";
   static const actualInitialBuyCash = "Actual initial buy cash";
-  static const actualInitialBuyCashDescription = "It is the estimated price at which a stock can be bought in the ladder.";
+  static const actualInitialBuyCashDescription = "The actual amount of cash that will be used for the first executed buy order in the ladder.";
   static const buyQuantity = "Buy Quantity";
-  static const buyQuantityDescription = "It is the quantity of units that are bought at the beginning of the trade";
+  static const buyQuantityDescription = "The number of stock units to be purchased in the ladder initial trade.";
 
   static const selectLadderStepSize = "Select Step Size";
   static const calculatedInitialBuyQuantity = "Calculated Initial Buy Quantity";
-  static const cashNeededDescription = "The price at which the stocks are bought. (they are set to be as the current market price by default)";
+  static const cashNeededDescription = "Estimated cash required to buy stocks at their ladder-defined prices."; // "The price at which the initial stocks in the ladder will be purchased. By default, this is the current market price, but it can be modified by the user during the initial stage of ladder creation.";
   static const actualCashAllocated = "Actual Cash Allocated";
-  static const actualCashAllocatedDescription = "It is the lowest price at which a stock can be bought in the ladder.";
+  static const actualCashAllocatedDescription = "The total cash that has been allocated to the ladder for buying stocks."; // "The lowest price level at which a stock can be bought within the ladder.";
   static const calculatedStepsAbove = "Calculated Steps Above";
-  static const calculatedStepsAboveDescription = "The multiplier of the Initial Price that will lead to Target Price.";
+  static const calculatedStepsAboveDescription = "The number of steps above the initial price needed to reach the target price."; // "The multiplier applied to the initial price to calculate the target (final) price.";
   static const stepsBelow = "Steps Below (SB)";
-  static const stepsBelowDescription = "The number of steps between initial price and minimum price. Here 'step' refers to the step size";
+  static const stepsBelowDescription = "The number of  steps between the initial price and the minimum price, where each step represents a fixed price difference (step size).";
   static const calculatedStepSize = "Calculated Step Size";
-  static const calculatedStepSizeDescription = "It is the step size calculated by the system where step size is difference of points to buy or sell units";
-  static const orderSizeDescription = "The number of units of a stock bought or sold at every step.";
+  static const calculatedStepSizeDescription = "The system-calculated step size, representing the price difference between consecutive buy or sell points.";
+  static const orderSizeDescription = "Number of units of stock bought or sold at each ladder step.";
   static const stepsAbove = "Steps Above";
   // static const suggestedByUser = "Suggested by user";
   static const suggestedByUser = "Sugg. by user";
-  static const stepsAboveDescription = "The number of steps between initial price and maximum price. Here 'step' refers to the step size.";
-  static const stepSizeDescription = "It is the size at which if the stock price increases or decreases, buy or sell activity is executed";
+  static const stepsAboveDescription = "User-suggested number of steps between initial price and maximum price, where each step is defined by the step size.";
+  static const stepSizeDescription = "User-suggested step size at which buy or sell orders are triggered.";
   static const stepSizeWarning = "Suggested values by user are used to guide the calculated values and may not be accepted exactly by the app";
 
 
@@ -154,4 +154,8 @@ class TranslationKeys {
   static const clientCode = "Client Code";
 
   static const download = "Download";
+
+  static const country = "Country";
+  static const state = "State";
+  static const city = "City";
 }

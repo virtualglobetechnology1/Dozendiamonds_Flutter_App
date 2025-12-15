@@ -25,13 +25,17 @@ import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/error_dialog.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
+import '../models/country_state_model.dart';
 import '../services/signup_rest_api_service.dart';
+import '../widgets/country_state_selector.dart';
 
 class SignUpPageNew extends StatefulWidget {
   final bool forgotMpin;
+  final CountryStateCityData countryStateCityData;
   const SignUpPageNew({
     Key? key,
     this.forgotMpin = false,
+    required this.countryStateCityData,
   }) : super(key: key);
 
   @override
@@ -61,6 +65,18 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
   bool showRePasswordFieldError = false;
   String phoneNumberFieldError = "";
   bool showPhoneNumberFieldError = false;
+
+  String countryFieldError = "";
+  bool showCountryFieldError = false;
+
+  String stateFieldError = "";
+  bool showStateFieldError = false;
+
+  String? _country = "India";
+  String? _state;
+  City? _city;
+
+  bool? termsAndConditionAccepted = false;
 
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
   late ThemeProvider themeProvider;
@@ -100,6 +116,9 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
       password: passwordController.text,
       confirmPassword: confirmpasswordController.text,
       fcmToken: fcmToken,
+      country: _country,
+      state: _state,
+      city: _city?.name,
     ))
         .then((res) {
       showCustomAlertDialogFromHelper(context, res!.message.toString(), () {
@@ -215,6 +234,10 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                             height: 15,
                           ),
                           buildEmailField(context, screenWidth),
+                          SizedBox(
+                            height: 15,
+                          ),
+                          buildCountryStateField(context, screenWidth),
                           SizedBox(
                             height: 15,
                           ),
@@ -373,15 +396,16 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                         setState(() {});
                       });
                       return null;
-                    } else if (value1.contains(" ")) {
-                      lastNameFieldError = "Space is not allowed in last name";
-                      showLastNameFieldError = true;
-                      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-                        setState(() {});
-                      });
-                      return null;
-                    } else if (RegExp('[0-9]').hasMatch(value1) ||
-                        !isAlpha(value1)) {
+                    }
+                    // else if (value1.contains(" ")) {
+                    //   lastNameFieldError = "Space is not allowed in last name";
+                    //   showLastNameFieldError = true;
+                    //   WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                    //     setState(() {});
+                    //   });
+                    //   return null;
+                    // }
+                    else if (RegExp('[0-9]').hasMatch(value1)) { //  || !isAlpha(value1)) {
                       lastNameFieldError =
                           "No number or Special character allowed";
                       showLastNameFieldError = true;
@@ -417,6 +441,239 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
         ),
       ],
     );
+  }
+
+  Widget buildCountryStateField(BuildContext context, double screenWidth) {
+    final countries = widget.countryStateCityData.countries;
+    final states = _country != null
+        ? widget.countryStateCityData.statesOf(_country!)
+        : <String>[];
+    final cities = (_country != null && _state != null)
+        ? widget.countryStateCityData.citiesOf(_country!, _state!)
+        : <City>[];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Country of legal residence",
+              style: GoogleFonts.poppins(
+                fontSize: 13,
+                fontWeight: FontWeight.w300,
+              ),
+            ),
+            const SizedBox(height: 3),
+          ],
+        ),
+        // Country selector
+        IgnorePointer(
+          child: SizedBox(
+            height: 40,
+            child: CustomContainer(
+              padding: 0,
+              borderRadius: 8,
+              margin: EdgeInsets.zero,
+              backgroundColor: (themeProvider.defaultTheme)
+                  ?Color(0xffCACAD3):Color(0xff2c2c31),
+              borderColor: (themeProvider.defaultTheme)
+                  ?Color(0xffCACAD3):Color(0xff2c2c31),
+              child: Padding(
+                padding: const EdgeInsets.only(left: 8, right: 8.0),
+                child: DropdownButtonHideUnderline(
+                  child: DropdownButton<String>(
+                    isExpanded: true,
+                    dropdownColor: (themeProvider.defaultTheme)
+                        ?Color(0xffCACAD3):Color(0xff2c2c31),
+                    hint: Text(
+                      'Select country',
+                      style: TextStyle(
+                        color: (themeProvider.defaultTheme)
+                            ?Colors.black:Colors.white,
+                      ),
+                    ),
+                    value: _country,
+                    menuMaxHeight: 200,
+                    items: countries
+                        .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                        .toList(),
+                    onChanged: (c) {
+                      if (c == null) return;
+                      setState(() {
+                        _country = c;
+                        _state = null;
+                      });
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+
+        showCountryFieldError
+            ? Text(countryFieldError, style: strings.warningText)
+            : Container(),
+
+        // State selector
+        if (states.isNotEmpty)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+
+              SizedBox(
+                height: 15,
+              ),
+
+
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "State of legal residence",
+                    style: GoogleFonts.poppins(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w300,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                ],
+              ),
+
+              SizedBox(
+                height: 40,
+                child: CustomContainer(
+                  borderRadius: 8,
+                  padding: 0,
+                  margin: EdgeInsets.zero,
+                  backgroundColor: (themeProvider.defaultTheme)
+                      ?Color(0xffCACAD3):Color(0xff2c2c31),
+                  borderColor: (themeProvider.defaultTheme)
+                      ?Color(0xffCACAD3):Color(0xff2c2c31),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8, right: 8.0),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        dropdownColor: (themeProvider.defaultTheme)
+                            ?Color(0xffCACAD3):Color(0xff2c2c31),
+                        isExpanded: true,
+                        hint: Text(
+                          'Select State',
+                          style: TextStyle(
+                            color: (themeProvider.defaultTheme)
+                                ?Colors.black:Colors.white,
+                          ),
+                        ),
+                        value: _state,
+                        menuMaxHeight: 200,
+                        items: states
+                            .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                            .toList(),
+                        onChanged: (s) {
+                          if (s == null) return;
+                          setState(() {
+                            _state = s;
+                            _city = null;
+                          });
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
+              showStateFieldError
+                  ? Text(stateFieldError, style: strings.warningText)
+                  : Container(),
+            ],
+          ),
+
+        if(cities.isNotEmpty)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+
+              SizedBox(
+                height: 15,
+              ),
+
+
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "City of legal residence",
+                    style: GoogleFonts.poppins(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w300,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                ],
+              ),
+
+              SizedBox(
+                height: 40,
+                child: CustomContainer(
+                  borderRadius: 8,
+                  padding: 0,
+                  margin: EdgeInsets.zero,
+                  backgroundColor: (themeProvider.defaultTheme)
+                      ?Color(0xffCACAD3):Color(0xff2c2c31),
+                  borderColor: (themeProvider.defaultTheme)
+                      ?Color(0xffCACAD3):Color(0xff2c2c31),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8, right: 8.0),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<City>(
+                        dropdownColor: (themeProvider.defaultTheme)
+                            ?Color(0xffCACAD3):Color(0xff2c2c31),
+                        isExpanded: true,
+                        hint: Text(
+                          'Select City',
+                          style: TextStyle(
+                            color: (themeProvider.defaultTheme)
+                                ?Colors.black:Colors.white,
+                          ),
+                        ),
+                        value: _city,
+                        menuMaxHeight: 200,
+                        items: cities
+                            .map((c) => DropdownMenuItem(value: c, child: Text(c.name)))
+                            .toList(),
+                        onChanged: (s) {
+                          if (s == null) return;
+                          setState(() {
+                            _city = s;
+                          });
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
+              showStateFieldError
+                  ? Text(stateFieldError, style: strings.warningText)
+                  : Container(),
+            ],
+          ),
+      ],
+    );
+
+    // return CountryStateCityPicker(
+    //   data: widget.countryStateCityData,
+    //   onSelection: (country, state, city) {
+    //     ScaffoldMessenger.of(context).showSnackBar(
+    //       SnackBar(
+    //         content: Text('Chose ${city.name}, $state in $country'),
+    //       ),
+    //     );
+    //   },
+    // );
   }
 
   Widget buildEmailField(BuildContext context, double screenWidth) {
@@ -823,70 +1080,104 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
         children: [
           Padding(
             padding: const EdgeInsets.only(left: 16, right: 16.0),
-            child: RichText(
-              text: TextSpan(
-                children: [
-                  TextSpan(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
 
-                    text: strings.termsAndConditions,
-                    style: strings.aboveFieldText,
+                SizedBox(
+                  width: 30,
+                  height: 30,
+                  child: Checkbox(
+                    tristate: true, // Example with tristate
+                    value: termsAndConditionAccepted, //ladderAddOrWithdrawCashProvider.updateCheckbox,
+                    activeColor: Colors.blue,
+                    side: BorderSide(
+                        color: (themeProvider.defaultTheme)
+                            ? Colors.black
+                            : Colors.white),
+                    onChanged: (bool? newValue) {
+                      setState(() {
+                        termsAndConditionAccepted = !termsAndConditionAccepted!;
+                      });
+
+                    },
                   ),
-                  TextSpan(
-                    recognizer: TapGestureRecognizer()
-                      ..onTap = () async {
-                        // Handle the tap event
-                        final Uri url = Uri.parse("https://dozendiamonds.com/terms-of-use/");
-                        await launchUrl(url, mode: LaunchMode.externalApplication);
-                      },
-                    text: strings.termsOfUse,
-                    style: strings.linkTextWithUnderline,
-                  ),
-                  // WidgetSpan(
-                  //   alignment: PlaceholderAlignment.bottom,
-                  //   child: InkWell(
-                  //     onTap: () async {
-                  //       // Handle terms of use click
-                  //       final Uri url = Uri.parse("https://dozendiamonds.com/terms-of-use/");
-                  //       await launchUrl(url, mode: LaunchMode.externalApplication);
-                  //     },
-                  //     child: Text(
-                  //       strings.termsOfUse,
-                  //       style: strings.linkTextWithUnderline,
-                  //     ),
-                  //   ),
-                  // ),
-                  TextSpan(
-                    text: ' ${strings.and} ',
-                    style: strings.aboveFieldText.copyWith(
-                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                ),
+
+                SizedBox(
+                  width: 8
+                ),
+
+                Expanded(
+                  child: RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                  
+                          text: strings.termsAndConditions,
+                          style: strings.aboveFieldText.copyWith(
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                          ),
+                        ),
+                        TextSpan(
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () async {
+                              // Handle the tap event
+                              final Uri url = Uri.parse("https://dozendiamonds.com/terms-of-use/");
+                              await launchUrl(url, mode: LaunchMode.externalApplication);
+                            },
+                          text: strings.termsOfUse,
+                          style: strings.linkTextWithUnderline,
+                        ),
+                        // WidgetSpan(
+                        //   alignment: PlaceholderAlignment.bottom,
+                        //   child: InkWell(
+                        //     onTap: () async {
+                        //       // Handle terms of use click
+                        //       final Uri url = Uri.parse("https://dozendiamonds.com/terms-of-use/");
+                        //       await launchUrl(url, mode: LaunchMode.externalApplication);
+                        //     },
+                        //     child: Text(
+                        //       strings.termsOfUse,
+                        //       style: strings.linkTextWithUnderline,
+                        //     ),
+                        //   ),
+                        // ),
+                        TextSpan(
+                          text: ' ${strings.and} ',
+                          style: strings.aboveFieldText.copyWith(
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                          ),
+                        ),
+                        TextSpan(
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () async {
+                              // Handle the tap event
+                              final Uri url = Uri.parse("https://dozendiamonds.com/privacy-policy/");
+                              await launchUrl(url, mode: LaunchMode.externalApplication);
+                            },
+                          text: strings.privacyPolicy,
+                          style: strings.linkTextWithUnderline,
+                        ),
+                        // WidgetSpan(
+                        //   alignment: PlaceholderAlignment.bottom,
+                        //   child: InkWell(
+                        //     onTap: () async {
+                        //       // Handle privacy policy click
+                        //       final Uri url = Uri.parse("https://dozendiamonds.com/privacy-policy/");
+                        //       await launchUrl(url, mode: LaunchMode.externalApplication);
+                        //     },
+                        //     child: Text(
+                        //       strings.privacyPolicy,
+                        //       style: strings.linkTextWithUnderline,
+                        //     ),
+                        //   ),
+                        // ),
+                      ],
                     ),
                   ),
-                  TextSpan(
-                    recognizer: TapGestureRecognizer()
-                      ..onTap = () async {
-                        // Handle the tap event
-                        final Uri url = Uri.parse("https://dozendiamonds.com/privacy-policy/");
-                        await launchUrl(url, mode: LaunchMode.externalApplication);
-                      },
-                    text: strings.privacyPolicy,
-                    style: strings.linkTextWithUnderline,
-                  ),
-                  // WidgetSpan(
-                  //   alignment: PlaceholderAlignment.bottom,
-                  //   child: InkWell(
-                  //     onTap: () async {
-                  //       // Handle privacy policy click
-                  //       final Uri url = Uri.parse("https://dozendiamonds.com/privacy-policy/");
-                  //       await launchUrl(url, mode: LaunchMode.externalApplication);
-                  //     },
-                  //     child: Text(
-                  //       strings.privacyPolicy,
-                  //       style: strings.linkTextWithUnderline,
-                  //     ),
-                  //   ),
-                  // ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
           Row(
@@ -904,7 +1195,49 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                         //               showCustomAlertDialogFromHelper(
                         //                   context, "Please select country code");
                         //             } else {
-                        _registerUser();
+
+                        if(_country == null) {
+                          setState(() {
+                            showCountryFieldError = true;
+                            countryFieldError = "Please select Country";
+                          });
+
+                        } else if(_state == null) {
+                          setState(() {
+                            showStateFieldError = true;
+                            stateFieldError = "Please select State";
+                          });
+
+                        }  else if(_city == null) {
+                          setState(() {
+                            showStateFieldError = true;
+                            stateFieldError = "Please select City";
+                          });
+
+                        } else {
+                          setState(() {
+                            showCountryFieldError = false;
+                            countryFieldError = "";
+
+                            showStateFieldError = false;
+                            stateFieldError = "";
+                          });
+
+                          if(termsAndConditionAccepted == true) {
+                            _registerUser();
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text("Please select checkbox and accept our terms and condition."),
+                              ),
+                            );
+                          }
+
+
+                        }
+
+                        // _registerUser();
+
                         //   }
                         // }
                       },

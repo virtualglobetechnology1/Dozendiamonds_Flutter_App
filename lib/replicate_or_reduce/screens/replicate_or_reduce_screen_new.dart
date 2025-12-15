@@ -592,7 +592,7 @@ class ReplicateOrReduceScreenNew extends StatelessWidget {
                     width: 23,
                     height: 23,
                     child: InfoIconDisplay().infoIconDisplay(context,
-                        "Sell Price", "Price you want to sell these units"),
+                        "Sell Price", "Price at which you want to sell these units."),
                   )
                 ],
               ),
@@ -679,7 +679,7 @@ class ReplicateOrReduceScreenNew extends StatelessWidget {
                     width: 23,
                     height: 23,
                     child: InfoIconDisplay().infoIconDisplay(context,
-                        "Reduce Units", "Unit that you want to Reduce"),
+                        "Reduce Units", "Number of units you want to reduce."),
                   )
                 ],
               ),
@@ -757,7 +757,7 @@ class ReplicateOrReduceScreenNew extends StatelessWidget {
                     width: 23,
                     height: 23,
                     child: InfoIconDisplay().infoIconDisplay(context,
-                        "Sell Price", "Price you want to sell these units"),
+                        "Sell Price", "Price at which you want to sell these units."),
                   )
                 ],
               ),

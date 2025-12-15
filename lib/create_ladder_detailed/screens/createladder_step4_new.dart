@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AB_Ladder/widgets/review_ladder_dialog.dart';
@@ -245,7 +246,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
               SizedBox(
                 width: screenWidth * 0.5,
                 child: Text(
-                  "${TranslationKeys.selectLadderStepSize} (${_stateProvider!.ladderCreationParametersScreen1.clpTicker})",
+                  "${TranslationKeys.selectLadderStepSize} (${_stateProvider!.ladderCreationParametersScreen1.clpTicker} (${_stateProvider!.ladderCreationParametersScreen1.clpExchange}))",
                   style: TextStyle(
                     fontFamily: "Britannica",
                     fontWeight: FontWeight.w400,
@@ -1396,7 +1397,8 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "${(((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0)) / (double.tryParse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text.replaceAll(",", "")) ?? 0.0)).toStringAsFixed(2)}",
+                  // "${(((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0)) / (double.tryParse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text.replaceAll(",", "")) ?? 0.0)).toStringAsFixed(2)}",
+                  "${(sqrt((200 * ((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0))) / (double.tryParse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text.replaceAll(",", "")) ?? 0.0))).toStringAsFixed(2)}",
                   style: GoogleFonts.poppins(
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
@@ -1421,20 +1423,23 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
   }
 
   Widget buildStepSizeSlider(BuildContext context, double screenWidth) {
-    double min = double.parse(
-        (((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ??
-            0.0) -
-            (double.tryParse(_stateProvider!
-                .ladderCreationParametersScreen1
-                .clpInitialPurchasePrice!
-                .text
-                .replaceAll(",", "")) ??
-                0.0)) /
-            (double.tryParse(_stateProvider!.ladderCreationParametersScreen3
-                .clpInitialBuyQuantity.text
-                .replaceAll(",", "")) ??
-                0.0))
-            .toStringAsFixed(2));
+
+    double min = double.parse(sqrt((((200 * ((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0))) / (double.tryParse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text.replaceAll(",", "")) ?? 0.0)) * (1/2))).toStringAsFixed(2));
+
+    // double min = double.parse(
+    //     (((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ??
+    //         0.0) -
+    //         (double.tryParse(_stateProvider!
+    //             .ladderCreationParametersScreen1
+    //             .clpInitialPurchasePrice!
+    //             .text
+    //             .replaceAll(",", "")) ??
+    //             0.0)) /
+    //         (double.tryParse(_stateProvider!.ladderCreationParametersScreen3
+    //             .clpInitialBuyQuantity.text
+    //             .replaceAll(",", "")) ??
+    //             0.0))
+    //         .toStringAsFixed(2));
     double max = double.parse(((double.tryParse(_stateProvider!
         .ladderCreationParametersScreen1.clpTargetPrice!.text
         .replaceAll(",", "")) ??
@@ -1667,6 +1672,9 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                           ReviewLadderDialogNew(
                             stockName: _stateProvider!
                                 .ladderCreationParametersScreen1.clpTicker!,
+                            stockExchange: _stateProvider!
+                                .ladderCreationParametersScreen1
+                                .clpExchange!,
                             tickerId: _stateProvider!
                                 .ladderCreationParametersScreen1.clpTickerId!,
                             initialyProvidedTargetPrice:

@@ -160,22 +160,32 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
     return PopScope(
       onPopInvokedWithResult: ((value, result) async {
 
-        await _stateProvider!.changeCashAllocated();
+        if(_stateProvider!.selectedMode == "Prior Buy") {
 
-        CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-          LadderCreationOptionScreenNew(
-            indexOfLadder: _stateProvider!.index,
-            message: "Choose your ladder creation option",
-            navigationProvider: _navigationProvider,
-            createLadderEasyProvider: createLadderEasyProvider,
-            value: _stateProvider, // Replace with the correct value object
-          ),
-          context,
-          // height: 500
-          height: 580
-        );
+          _navigationProvider.selectedIndex = 27;
 
-        _navigationProvider.selectedIndex = 4;
+        } else {
+
+          await _stateProvider!.changeCashAllocated();
+
+          CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+              LadderCreationOptionScreenNew(
+                indexOfLadder: _stateProvider!.index,
+                message: "Choose your ladder creation option",
+                navigationProvider: _navigationProvider,
+                createLadderEasyProvider: createLadderEasyProvider,
+                value: _stateProvider, // Replace with the correct value object
+              ),
+              context,
+              // height: 500
+              height: 580
+          );
+
+          _navigationProvider.selectedIndex = 4;
+
+        }
+
+
         // return false;
       }),
       canPop: false,
@@ -271,22 +281,32 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
               InkWell(
                 onTap: () async {
 
-                  await _stateProvider!.changeCashAllocated();
+                  if(_stateProvider!.selectedMode == "Prior Buy") {
 
-                  CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                      LadderCreationOptionScreenNew(
-                        indexOfLadder: _stateProvider!.index,
-                        message: "Choose your ladder creation option",
-                        navigationProvider: _navigationProvider,
-                        createLadderEasyProvider: createLadderEasyProvider,
-                        value: _stateProvider, // Replace with the correct value object
-                      ),
-                      context,
-                      // height: 500
-                      height: 580
-                  );
+                    _navigationProvider.selectedIndex = 27;
 
-                  _navigationProvider.selectedIndex = 4;
+                  } else {
+
+                    await _stateProvider!.changeCashAllocated();
+
+                    CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                        LadderCreationOptionScreenNew(
+                          indexOfLadder: _stateProvider!.index,
+                          message: "Choose your ladder creation option",
+                          navigationProvider: _navigationProvider,
+                          createLadderEasyProvider: createLadderEasyProvider,
+                          value: _stateProvider, // Replace with the correct value object
+                        ),
+                        context,
+                        // height: 500
+                        height: 580
+                    );
+
+                    _navigationProvider.selectedIndex = 4;
+
+                  }
+
+
 
                 },
                 child: Icon(
@@ -303,7 +323,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
               SizedBox(
                 width: screenWidth * 0.5,
                 child: Text(
-                  "${TranslationKeys.selectPrice} (${_stateProvider!.ladderCreationParametersScreen1.clpTicker})",
+                  "${TranslationKeys.selectPrice} (${_stateProvider!.ladderCreationParametersScreen1.clpTicker} (${_stateProvider!.ladderCreationParametersScreen1.clpExchange}))",
                   style: TextStyle(
                     fontFamily: "Britannica",
                     fontWeight: FontWeight.w400,
@@ -477,7 +497,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                               margin: EdgeInsets.zero,
                               contentPadding: EdgeInsets.only(left: 12, bottom: 5),
                               focusedBorderColor: Color(0xff5cbbff),
-                              showLeadingWidget: false  ,
+                              showLeadingWidget: false,
                               showTrailingWidget: false,
                               // prefixText: currencyConstantsProvider.currency,
 

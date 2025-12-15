@@ -83,8 +83,7 @@ class LoginRestApiService {
     }
   }
 
-  Future<LoginUserResponse?> getLoginUser(
-      LoginUserRequest getLoginUserRequest) async {
+  Future<LoginUserResponse?> getLoginUser(LoginUserRequest getLoginUserRequest) async {
     try {
       var accessToken = await _generateToken;
       print("here is the accesstoken ${accessToken}");
@@ -218,6 +217,7 @@ class LoginRestApiService {
   Future<void> signOutGoogle() async {
     print("inside signOutGoogle");
     await _googleSignIn.signOut();
+    await _googleSignIn.disconnect();
     print("after signOutGoogle");
   }
 

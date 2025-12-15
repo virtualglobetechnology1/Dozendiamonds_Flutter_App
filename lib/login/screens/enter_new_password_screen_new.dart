@@ -165,7 +165,7 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
                       Container(
                         width: screenWidth - 34,
                         child: Text(
-                            "Make sure your new password is unique an contains atleast 8 characters (including a combination of upper-case letters, numbers and special characters.",
+                            "Make sure your new password is unique an contains atleast 8 characters (including a combination of upper-case letters, lower-case letters, numbers and special characters.",
                             style: StringConstants().subtitleStyle),
                       ),
                       SizedBox(
@@ -216,6 +216,70 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
             controller: passwordTextEditingController,
             isPasswordField: true,
             labelText: '',
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            validator: (value3) {
+              if (value3!.isEmpty) {
+                passwordFieldError = "* Required";
+                showPasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (value3.contains(" ")) {
+                passwordFieldError = "Space is not allowed in password";
+                showPasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (value3.length < 8) {
+                passwordFieldError = "Password should be atleast 8 characters";
+                showPasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (!RegExp(r'[A-Z]').hasMatch(value3)) {
+                passwordFieldError =
+                "Password should contain at least one upper case letter.";
+                showPasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (!RegExp(r'[a-z]').hasMatch(value3)) {
+                passwordFieldError =
+                "Password should contain at least one lower case letter.";
+                showPasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (!RegExp(r'\d').hasMatch(value3)) {
+                passwordFieldError =
+                "Password should contain at least one number.";
+                showPasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value3)) {
+                passwordFieldError =
+                "Password should contain at least one special character.";
+                showPasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else {
+                passwordFieldError = "";
+                showPasswordFieldError = false;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              }
+            },
             onChanged: (String) {},
           ),
         ),

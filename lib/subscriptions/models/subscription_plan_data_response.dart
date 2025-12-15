@@ -8,7 +8,7 @@ class SubscriptionPlanDataResponse {
   SubscriptionPlanDataResponse({this.message, this.status, this.data});
 
   SubscriptionPlanDataResponse.fromJson(Map<String, dynamic> json) {
-    message = json['message'];
+    message = json['message'].toString();
     status = json['status'];
     if (json['data'] != null) {
       data = <SubscriptionPlanData>[];

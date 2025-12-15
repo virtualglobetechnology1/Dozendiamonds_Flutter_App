@@ -82,6 +82,7 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
     // };
 
     var options = {
+      // 'key': "rzp_test_RQAT7cczK4LfO5", // suraj test id
       // 'key': 'rzp_test_7xgb6XiL2s3DFC',
       'key': 'rzp_live_obtwaSdefyy35Y', // Replace with your Razorpay live key
       'amount':
@@ -204,19 +205,22 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                         //   height: 10,
                         // ),
 
-                        ...(subscriptionProvider.subscriptionList.isNotEmpty)
-                            ? subscriptionProvider.subscriptionList
-                                .map((subscription) =>
-                                    // subscriptionCard(subscription, context))
-                                    subscriptionCardNew(subscription, context))
-                                .toList()
-                            : [
-                              Center(
-                                child: Text(
-                                  "No Subscription found",
+                        if (subscriptionProvider.isGettingSubscriptionPlans)
+                          Center(child: CircularProgressIndicator(color: Colors.white)),
+                        if (!subscriptionProvider.isGettingSubscriptionPlans)
+                          ...(subscriptionProvider.subscriptionList.isNotEmpty)
+                              ? subscriptionProvider.subscriptionList
+                                  .map((subscription) =>
+                                      // subscriptionCard(subscription, context))
+                                      subscriptionCardNew(subscription, context))
+                                  .toList()
+                              : [
+                                Center(
+                                  child: Text(
+                                    "No Subscription found",
+                                  ),
                                 ),
-                              ),
-                        ],
+                          ],
                       ],
                     ),
                   ),
@@ -235,8 +239,7 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
     );
   }
 
-  Widget subscriptionCard(
-      SubscriptionPlanData subscription, BuildContext context) {
+  Widget subscriptionCard(SubscriptionPlanData subscription, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 12, right: 12.0, bottom: 0),
       child: CustomContainer(
@@ -254,14 +257,16 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${subscription.subscriptionPlanName ?? "-"}',
+                        // '${subscription.subscriptionPlanName ?? "-"}',
+                        '${subscription.name ?? "-"}',
                         // "Basic Plan",
                         style: TextStyle(color: Colors.white, fontSize: 18),
                       ),
                       Container(
                         width: screenWidthRecognizer(context) * 0.6,
                         child: Text(
-                          '${subscription.subscriptionPlanDescription ?? "-"}',
+                          // '${subscription.subscriptionPlanDescription ?? "-"}',
+                          '${subscription.description ?? "-"}',
                           // "You will get full app access with paper trading in this plan.",
 
                           style: TextStyle(
@@ -289,9 +294,11 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                   Text.rich(TextSpan(text: '', children: <InlineSpan>[
                     TextSpan(
                       text:
-                        (subscription.subscriptionPlanAmount == null)
+                        // (subscription.subscriptionPlanAmount == null)
+                        (subscription.amountPaise == null)
                             ?"-"
-                            :"${currencyConstantsProvider.currency}${(subscription.subscriptionPlanAmount!.toDouble() / 100)} ",
+                            // :"${currencyConstantsProvider.currency}${(subscription.subscriptionPlanAmount!.toDouble() / 100)} ",
+                            :"${currencyConstantsProvider.currency}${(subscription.amountPaise!.toDouble() / 100)} ",
                       style: TextStyle(fontSize: 25, color: Colors.white),
                     ),
                     TextSpan(
@@ -308,13 +315,15 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                     padding: 0,
                     borderRadius: 8,
                     height: 40,
-                    backgroundColor: Color(0xff3b3b3d),
+                    backgroundColor: (subscriptionProvider.isPaymentLoading[subscription.id.toString()] == true)?Colors.grey:Color(0xff3b3b3d),
                     onTap: () async {
-                      subscriptionProvider.isPaymentLoading[subscription.planId.toString()] = true;
+                      // subscriptionProvider.isPaymentLoading[subscription.planId.toString()] = true;
+                      subscriptionProvider.isPaymentLoading[subscription.id.toString()] = true;
                       setState(() {
 
                       });
-                      final value = await subscriptionProvider.subscribe(subscription.planId.toString());
+                      // final value = await subscriptionProvider.subscribe(subscription.planId.toString());
+                      final value = await subscriptionProvider.subscribe(subscription.id.toString());
                       // final value = await subscriptionProvider.createOrder(
                       //     subscription.subscriptionPlanId.toString());
                       //
@@ -340,9 +349,11 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        (subscriptionProvider.isPaymentLoading[subscription.planId.toString()] == true)
-                            ?CircularProgressIndicator()
-                            :Text(
+                        // (subscriptionProvider.isPaymentLoading[subscription.planId.toString()] == true)
+                        // (subscriptionProvider.isPaymentLoading[subscription.id.toString()] == true)
+                        //     ?CircularProgressIndicator()
+                        //     :
+                        Text(
                               "Subscribe & Pay",
                               style: TextStyle(fontSize: 15, color: Colors.white),
                             ),
@@ -377,7 +388,8 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${subscription.subscriptionPlanName ?? "-"}',
+                        // '${subscription.subscriptionPlanName ?? "-"}',
+                        '${subscription.name ?? "-"}',
                         // "Basic Plan",
                         style: GoogleFonts.poppins(
                             color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
@@ -388,7 +400,8 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                       Container(
                         width: screenWidthRecognizer(context) * 0.7,
                         child: Text(
-                          '${subscription.subscriptionPlanDescription ?? "-"}',
+                          // '${subscription.subscriptionPlanDescription ?? "-"}',
+                          '${subscription.description ?? "-"}',
                           // "You will get full app access with paper trading in this plan.",
 
                           style: TextStyle(
@@ -420,9 +433,11 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                       Text.rich(TextSpan(text: '', children: <InlineSpan>[
                         TextSpan(
                           text:
-                          (subscription.subscriptionPlanAmount == null)
+                          // (subscription.subscriptionPlanAmount == null)
+                          (subscription.amountPaise == null)
                               ?"-"
-                              :"${currencyConstantsProvider.currency}${(subscription.subscriptionPlanAmount!.toDouble() / 100).toStringAsFixed(2)} ",
+                              // :"${currencyConstantsProvider.currency}${(subscription.subscriptionPlanAmount!.toDouble() / 100).toStringAsFixed(2)} ",
+                              :"${currencyConstantsProvider.currency}${(subscription.amountPaise!.toDouble() / 100).toStringAsFixed(2)} ",
                           style: TextStyle(
                               fontSize: 16,
                               color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
@@ -452,7 +467,8 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
 
                             // final value = await subscriptionProvider.subscribe(subscription.planId.toString());
                             final value = await subscriptionProvider.createOrder(
-                                subscription.subscriptionPlanId.toString());
+                                // subscription.subscriptionPlanId.toString());
+                                subscription.id.toString());
 
                             print("below is vlaue");
                             print(value);

@@ -165,14 +165,43 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                "${createLadderProvider.ladderCreationScreen1[widget.indexOfLadder].clpTicker}",
-                // "WIPRO",
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w400,
-                  fontSize: 14,
-                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                ),
+              Row(
+                children: [
+                  Text(
+                    "${createLadderProvider.ladderCreationScreen1[widget.indexOfLadder].clpTicker}",
+                    // "WIPRO",
+                    style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w400,
+                      fontSize: 14,
+                      color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                    ),
+                  ),
+
+                  CustomContainer(
+                    backgroundColor: Color(0xff3a2d7f),
+                    borderRadius: 20,
+                    child: Padding(
+                      padding: const EdgeInsets.only(
+                        left: 8,
+                        right: 8.0,
+                        top: 3,
+                        bottom: 3,
+                      ),
+                      child: Text(
+                        // "BSE",
+                        createLadderProvider
+                            .ladderCreationScreen1[widget.indexOfLadder]
+                            .clpExchange ??
+                            "",
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w400,
+                          fontSize: 12,
+                          color: Color(0xfff0f0f0),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
 
               Text(
@@ -659,6 +688,8 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
 
               print(selectedMode);
 
+              createLadderProvider.selectedMode = selectedMode;
+
               if(selectedMode == "Easy") {
 
                 print("inside easy");
@@ -673,6 +704,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                 i++) {
                   widget.createLadderEasyProvider.ladderDetailsList.add(
                     LadderDetails(
+                      ladExchange: createLadderProvider.ladderCreationScreen1[i].clpExchange,
                       ladTickerId:
                       // widget.value.ladderCreationScreen1[i].clpTickerId,
                       createLadderProvider.ladderCreationScreen1[i].clpTickerId,

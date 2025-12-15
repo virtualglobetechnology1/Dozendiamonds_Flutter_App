@@ -73,6 +73,15 @@ class WatchlistProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool _isEditingStockList = false;
+
+  bool get isEditingStockList => _isEditingStockList;
+
+  set isEditingStockList(bool value) {
+    _isEditingStockList = value;
+    notifyListeners();
+  }
+
   // List<Map<String, dynamic>> watchlist = [
   //   {
   //     "name": "ZOMATO",

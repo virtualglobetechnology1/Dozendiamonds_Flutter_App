@@ -198,7 +198,7 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
               SizedBox(
                 width: screenWidth * 0.5,
                 child: Text(
-                  "${TranslationKeys.selectInitialBuy} (${_stateProvider!.ladderCreationParametersScreen1.clpTicker})",
+                  "${TranslationKeys.selectInitialBuy} (${_stateProvider!.ladderCreationParametersScreen1.clpTicker} (${_stateProvider!.ladderCreationParametersScreen1.clpExchange}))",
                   style: TextStyle(
                     fontFamily: "Britannica",
                     fontWeight: FontWeight.w400,
@@ -1052,60 +1052,62 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
               ),
 
 
-              SizedBox(
-                height: 30,
-                width: screenWidth * 0.3,
-                child: MyTextField(
-                  controller: _stateProvider!.initialBuyQtyController,
-                  labelText: "",
-                  isEnabled: true,
-                  maxLength: 8,
-                  elevation: 0,
-                  textInputFormatters: <TextInputFormatter>[
-                    FilteringTextInputFormatter.allow(
-                      RegExp(r'^[0-9,\.]+$'),
+              IgnorePointer(
+                child: SizedBox(
+                  height: 30,
+                  width: screenWidth * 0.3,
+                  child: MyTextField(
+                    controller: _stateProvider!.initialBuyQtyController,
+                    labelText: "",
+                    isEnabled: true,
+                    maxLength: 8,
+                    elevation: 0,
+                    textInputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.allow(
+                        RegExp(r'^[0-9,\.]+$'),
+                      ),
+                      NumberToCurrencyFormatter()
+                    ],
+                    keyboardType: TextInputType.number,
+                    textStyle: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w400,
+                      fontSize: 14,
+                      color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                     ),
-                    NumberToCurrencyFormatter()
-                  ],
-                  keyboardType: TextInputType.number,
-                  textStyle: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 14,
-                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                    isFilled: true,
+                    fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                    borderColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                    margin: EdgeInsets.zero,
+                    contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                    focusedBorderColor: Color(0xff5cbbff),
+                    showLeadingWidget: false  ,
+                    showTrailingWidget: false,
+                    focusNode: _initialBuyQtyFocus,
+                    prefixText: '',
+                
+                    onTap: () {
+                
+                      setState((){
+                
+                      });
+                    },
+                    counterText: "",
+                    borderRadius: 8,
+                    hintText: '',
+                    onChanged: (inputInitialBuyQty) {
+                      _stateProvider!.updateInitialBuyQuantity(
+                        inputInitialBuyQty.replaceAll(',', ''),
+                        _stateProvider!
+                            .initialBuyQtyController.selection.baseOffset,
+                      );
+                      setState((){
+                
+                      });
+                    },
+                    onFieldSubmitted: (value) {
+                
+                    },
                   ),
-                  isFilled: true,
-                  fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
-                  borderColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
-                  margin: EdgeInsets.zero,
-                  contentPadding: EdgeInsets.only(left: 12, bottom: 5),
-                  focusedBorderColor: Color(0xff5cbbff),
-                  showLeadingWidget: false  ,
-                  showTrailingWidget: false,
-                  focusNode: _initialBuyQtyFocus,
-                  prefixText: '',
-
-                  onTap: () {
-
-                    setState((){
-
-                    });
-                  },
-                  counterText: "",
-                  borderRadius: 8,
-                  hintText: '',
-                  onChanged: (inputInitialBuyQty) {
-                    _stateProvider!.updateInitialBuyQuantity(
-                      inputInitialBuyQty.replaceAll(',', ''),
-                      _stateProvider!
-                          .initialBuyQtyController.selection.baseOffset,
-                    );
-                    setState((){
-
-                    });
-                  },
-                  onFieldSubmitted: (value) {
-
-                  },
                 ),
               )
 
@@ -1117,57 +1119,57 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
           height: 10,
         ),
 
-        Padding(
-          padding: const EdgeInsets.only(left: 22, right: 22.0),
-          child: Row(
-            children: [
-              Text(
-                "Selected Value: ${_stateProvider!.initialBuyQtyController.text}",
-                style: GoogleFonts.poppins(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                ),
-              ),
-            ],
-          ),
-        ),
+        // Padding(
+        //   padding: const EdgeInsets.only(left: 22, right: 22.0),
+        //   child: Row(
+        //     children: [
+        //       Text(
+        //         "Selected Value: ${_stateProvider!.initialBuyQtyController.text}",
+        //         style: GoogleFonts.poppins(
+        //           fontSize: 14,
+        //           fontWeight: FontWeight.w400,
+        //           color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+        //         ),
+        //       ),
+        //     ],
+        //   ),
+        // ),
+        //
+        // SizedBox(
+        //     height: 5
+        // ),
+        //
+        // buildBuyQuantitySlider(context, screenWidth),
 
-        SizedBox(
-            height: 5
-        ),
-
-        buildBuyQuantitySlider(context, screenWidth),
-
-        SizedBox(
-          height: 5,
-        ),
-
-        Padding(
-          padding: const EdgeInsets.only(left: 22, right: 22.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                "1",
-                style: GoogleFonts.poppins(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                ),
-              ),
-
-              Text(
-                "${(result).floor()}",
-                style: GoogleFonts.poppins(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                ),
-              )
-            ],
-          ),
-        )
+        // SizedBox(
+        //   height: 5,
+        // ),
+        //
+        // Padding(
+        //   padding: const EdgeInsets.only(left: 22, right: 22.0),
+        //   child: Row(
+        //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //     children: [
+        //       Text(
+        //         "1",
+        //         style: GoogleFonts.poppins(
+        //           fontSize: 14,
+        //           fontWeight: FontWeight.w400,
+        //           color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+        //         ),
+        //       ),
+        //
+        //       Text(
+        //         "${(result).floor()}",
+        //         style: GoogleFonts.poppins(
+        //           fontSize: 14,
+        //           fontWeight: FontWeight.w400,
+        //           color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+        //         ),
+        //       )
+        //     ],
+        //   ),
+        // )
 
       ]
     );

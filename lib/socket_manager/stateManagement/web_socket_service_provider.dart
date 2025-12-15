@@ -9,6 +9,7 @@ import 'package:dozen_diamond/socket_manager/model/last_traded_price_response.da
 import 'package:dozen_diamond/socket_manager/model/selected_stock_web_socket_response.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 // import 'package:shared_preferences/shared_preferences.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:web_socket_channel/io.dart';
@@ -180,12 +181,74 @@ class WebSocketServiceProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  Map<String, double> _previousCurrentPrice = {};
+
+  Map<String, double> get previousCurrentPrice => _previousCurrentPrice;
+
+  set previousCurrentPrice(Map<String, double> value) {
+    _previousCurrentPrice = value;
+    notifyListeners();
+  }
+
+  Map<String, bool> _isCurrentPriceUp = {};
+
+  Map<String, bool> get isCurrentPriceUp => _isCurrentPriceUp;
+
+  set isCurrentPriceUp(Map<String, bool> value) {
+    _isCurrentPriceUp = value;
+    notifyListeners();
+  }
+
+  Set<int> _removedTickerIds = {};
+  Set<int> get removedTickerIds => _removedTickerIds;
+  void addToRemovedList(int tickerId) {
+    _removedTickerIds.add(tickerId);
+    notifyListeners();
+  }
+
+  void removeFromRemovedList(int tickerId) {
+    _removedTickerIds.remove(tickerId);
+    notifyListeners();
+  }
+
+  // new connect funciton
+  bool _isFirstMessage = true;
+
+  Future<void> saveStocksOrder() async {
+    final prefs = await SharedPreferences.getInstance();
+    final ids = ddWatchlistStockList.map((e) => e.tickerId.toString()).toList();
+
+    await prefs.setStringList("watchlist_order", ids);
+
+    Map<String, dynamic> messageData = {
+      "type": "reorder_watchlist",
+      "ordered_ticker_ids": ids,
+    };
+    sendMessage(messageData);
+    notifyListeners();
+  }
+
+  Future<void> restoreLocalOrder() async {
+    final prefs = await SharedPreferences.getInstance();
+    final savedOrder = prefs.getStringList("watchlist_order");
+    if (savedOrder == null) return; // nothing saved yet
+
+    final list = ddWatchlistStockList;
+
+    list.sort((a, b) {
+      return savedOrder
+          .indexOf(a.tickerId.toString())
+          .compareTo(savedOrder.indexOf(b.tickerId.toString()));
+    });
+  }
+  bool _localOrderAppliedOnce = false;
+
   Future<void> connect() async {
     try {
       String domain = ApiConstant.wsDomain_new;
       final userId = await _getUserID;
       AuthenticationRestApiService authentication =
-          AuthenticationRestApiService();
+      AuthenticationRestApiService();
       String token = await authentication.generateToken();
       // String url = "$domain/ddStockTable?userId=$userId";
       // String url = "$domain/wl/watchlist?userId=$userId";
@@ -201,10 +264,9 @@ class WebSocketServiceProvider with ChangeNotifier {
       //       "Authorization": "$token"
       //   },
       // );
-
-      _channel = WebSocketChannel.connect(
-        Uri.parse(url),
-      );
+      // Reset first message flag on new connection
+      _isFirstMessage = true;
+      _channel = WebSocketChannel.connect(Uri.parse(url));
 
       // print("after cllingss ${_channel}");
       _status = "Connected";
@@ -216,69 +278,311 @@ class WebSocketServiceProvider with ChangeNotifier {
             _channel!.sink.add(jsonEncode({"type": "ping"}));
             // print("Sent ping to keep connection alive");
           } catch (e) {
-            print("Error sending ping: $e");
+            // print("Error sending ping: $e");
           }
         }
       });
 
       // print("connected to the url ${url}");
-      _channel!.stream.listen((event) {
-        print("inside connect socket event $event");
+      _channel!.stream.listen(
+            (event) {
+          // print("inside connect socket event $event");
 
-        try {
-          final decodedJson = jsonDecode(event) as Map<String, dynamic>;
-          DdStockSocketDataResponse value =
-              DdStockSocketDataResponse().fromJson(decodedJson);
-          // print("here is the decodedJson ${decodedJson}");
-          // print("here is the value ${value}");
-          _ddStockSocketDataResponse = value;
+          try {
+            final decodedJson = jsonDecode(event) as Map<String, dynamic>;
+            // print("till hereeee12");
 
-          ddWatchlistStockList = _ddStockSocketDataResponse.ddStock ?? [];
-          for (int i = 0; i < ddStockSocketDataResponse.ddStock!.length; i++) {
-            print("inside for loop of watchlist");
-            print(ddWatchlistStockList[i].upDownPercentage);
-            print(ddWatchlistStockList[i].previousClose);
+            DdStockSocketDataResponse value = DdStockSocketDataResponse()
+                .fromJson(decodedJson);
+            // print("here is the decodedJson ${decodedJson}");
+            // print("here is the value ${value}");
 
-            _updatedAtList[ddStockSocketDataResponse.ddStock![i].tickerId ?? 0] = TimeConverter().convertToISTTime(_ddStockSocketDataResponse.ddStock![i].updatedAt ?? "");
+            //if data is changed from backend then update the list with latest value else use the old data response and just update the prices from the value
 
-            _lastTradedPriceResponseMap[ddStockSocketDataResponse.ddStock![i].tickerId] = _ddStockSocketDataResponse.ddStock![i].tickerPrice;
+            bool isListChanged =
+                _isFirstMessage || decodedJson['is_changed'] == true;
 
-            upDownStockPrice[ddStockSocketDataResponse.ddStock![i].tickerId] = _ddStockSocketDataResponse.ddStock![i].upDownPrice;
+            if (isListChanged) {
+              // FULL REFRESH - Replace entire list
+              // print("List changed - full refresh");
 
-            upDownStockPercentage[ddStockSocketDataResponse.ddStock![i].tickerId] = _ddStockSocketDataResponse.ddStock![i].upDownPercentage;
+              _ddStockSocketDataResponse = value;
+              _removedTickerIds.clear(); // Sync with backend
 
-            Testing().testWatchListData(ddStockSocketDataResponse.ddStock![i]);
+              // COMPLETE REPLACEMENT
+              ddWatchlistStockList.clear();
+              ddWatchlistStockList.addAll(
+                _ddStockSocketDataResponse.ddStock ?? [],
+              );
+
+              if (!_localOrderAppliedOnce) {
+                restoreLocalOrder();
+                _localOrderAppliedOnce = true;
+              }
+
+              // Reset all tracking maps
+              previousCurrentPrice.clear();
+              isCurrentPriceUp.clear();
+              _updatedAtList.clear();
+              _lastTradedPriceResponseMap.clear();
+              upDownStockPrice.clear();
+              upDownStockPercentage.clear();
+
+              // Initialize tracking data for all stocks
+              for (var stock in ddWatchlistStockList) {
+                int tickerId = stock.tickerId!;
+
+                previousCurrentPrice[tickerId.toString()] =
+                    double.tryParse(stock.tickerPrice ?? '0') ?? 0;
+                isCurrentPriceUp[tickerId.toString()] = stock.isPriceUp ?? true;
+                _updatedAtList[tickerId] = TimeConverter().convertToISTTime(
+                  stock.updatedAt ?? "",
+                );
+                _lastTradedPriceResponseMap[tickerId] = stock.tickerPrice;
+                upDownStockPrice[tickerId] = stock.upDownPrice;
+                upDownStockPercentage[tickerId] = stock.upDownPercentage;
+
+                Testing().testWatchListData(stock);
+              } // Mark that we've processed first message
+              _isFirstMessage = false;
+            } else {
+              // PRICE UPDATE ONLY - Update existing stocks
+              // print("Price update only");
+
+              _ddStockSocketDataResponse.updatePrices(value);
+
+              for (var updatedStock in value.ddStock!) {
+                int tickerId = updatedStock.tickerId!;
+
+                // Skip removed stocks (for local-only removals)
+                if (_removedTickerIds.contains(tickerId)) {
+                  continue;
+                }
+
+                int existingIndex = ddWatchlistStockList.indexWhere(
+                      (e) => e.tickerId == tickerId,
+                );
+
+                if (existingIndex != -1) {
+                  // Update prices only
+                  ddWatchlistStockList[existingIndex].tickerPrice =
+                      updatedStock.tickerPrice;
+                  ddWatchlistStockList[existingIndex].upDownPrice =
+                      updatedStock.upDownPrice;
+                  ddWatchlistStockList[existingIndex].upDownPercentage =
+                      updatedStock.upDownPercentage;
+                  ddWatchlistStockList[existingIndex].updatedAt =
+                      updatedStock.updatedAt;
+
+                  // Track price movement
+                  double previousPrice =
+                      previousCurrentPrice[tickerId.toString()] ?? 0;
+                  double currentPrice =
+                      double.tryParse(updatedStock.tickerPrice ?? '0') ?? 0;
+
+                  if (previousPrice != 0) {
+                    // Only track if we have previous data
+                    if (previousPrice < currentPrice) {
+                      ddWatchlistStockList[existingIndex].isPriceUp = true;
+                      isCurrentPriceUp[tickerId.toString()] = true;
+                    } else if (previousPrice > currentPrice) {
+                      ddWatchlistStockList[existingIndex].isPriceUp = false;
+                      isCurrentPriceUp[tickerId.toString()] = false;
+                    }
+                  }
+
+                  // Update tracking maps
+                  previousCurrentPrice[tickerId.toString()] = currentPrice;
+                  _updatedAtList[tickerId] = TimeConverter().convertToISTTime(
+                    updatedStock.updatedAt ?? "",
+                  );
+                  _lastTradedPriceResponseMap[tickerId] =
+                      updatedStock.tickerPrice;
+                  upDownStockPrice[tickerId] = updatedStock.upDownPrice;
+                  upDownStockPercentage[tickerId] =
+                      updatedStock.upDownPercentage;
+
+                  Testing().testWatchListData(updatedStock);
+                }
+                // DON'T add new stocks during price updates
+              }
+            }
+            notifyListeners();
+
+            // print("below is previousCurrentPrice");
+            // print(previousCurrentPrice);
+          } catch (e) {
+            // debugPrint("Error parsing WebSocket data: $e");
           }
+
           notifyListeners();
-        } catch (e) {
-          debugPrint("Error parsing WebSocket data: $e");
-        }
-
-        notifyListeners();
-      }, onDone: () {
-        // print("on done call socket");
-        _status = "Disconnected";
-
-        print("below is closeReason");
-        print(_channel!.closeReason);
-        print(_channel!.closeCode);
-        if(_channel!.closeCode != 1005 && _channel!.closeCode != null) {
-          connect();
-        }
-        // connect();
-        notifyListeners();
-      }, onError: (error) {
-        // print("on error socket");
-        // print(error.toString());
-        _status = "Error: $error";
-        // connect();
-        notifyListeners();
-      });
+        },
+        onDone: () {
+          // print("on done call socket");
+          _status = "Disconnected";
+          _isFirstMessage = true;
+          // print("below is closeReason");
+          // print(_channel!.closeReason);
+          // print(_channel!.closeCode);
+          if (_channel!.closeCode != 1005 && _channel!.closeCode != null) {
+            connect();
+          }
+          // connect();
+          notifyListeners();
+        },
+        onError: (error) {
+          // print("on error socket");
+          // print(error.toString());
+          _status = "Error: $error";
+          // connect();
+          notifyListeners();
+        },
+      );
     } catch (err) {
-      print("here is the error in the connection function");
-      print(err);
+      // print("here is the error in the connection function");
+      // print(err);
     }
   }
+
+  // old connect function
+  // Future<void> connect() async {
+  //   try {
+  //     String domain = ApiConstant.wsDomain_new;
+  //     final userId = await _getUserID;
+  //     AuthenticationRestApiService authentication =
+  //         AuthenticationRestApiService();
+  //     String token = await authentication.generateToken();
+  //     // String url = "$domain/ddStockTable?userId=$userId";
+  //     // String url = "$domain/wl/watchlist?userId=$userId";
+  //     String url = "$domain/wl/watchlist?userId=${userId}";
+  //     url = url + "&token=$token";
+  //
+  //     // print("before callingss");
+  //     // _channel = IOWebSocketChannel.connect(
+  //     // _channel = WebSocketChannel.connect(
+  //     //     Uri.parse(url),
+  //     //     // url,
+  //     //   headers: {
+  //     //       "Authorization": "$token"
+  //     //   },
+  //     // );
+  //
+  //     _channel = WebSocketChannel.connect(
+  //       Uri.parse(url),
+  //     );
+  //
+  //     // print("after cllingss ${_channel}");
+  //     _status = "Connected";
+  //
+  //     _timer1?.cancel(); // clear previous timer if reconnecting
+  //     _timer1 = Timer.periodic(Duration(seconds: 25), (timer) {
+  //       if (_channel != null) {
+  //         try {
+  //           _channel!.sink.add(jsonEncode({"type": "ping"}));
+  //           // print("Sent ping to keep connection alive");
+  //         } catch (e) {
+  //           print("Error sending ping: $e");
+  //         }
+  //       }
+  //     });
+  //
+  //     // print("connected to the url ${url}");
+  //     _channel!.stream.listen((event) {
+  //       print("inside connect socket event $event");
+  //
+  //       try {
+  //         final decodedJson = jsonDecode(event) as Map<String, dynamic>;
+  //         print("till hereeee12");
+  //         DdStockSocketDataResponse value =
+  //             DdStockSocketDataResponse().fromJson(decodedJson);
+  //         // print("here is the decodedJson ${decodedJson}");
+  //         // print("here is the value ${value}");
+  //
+  //
+  //
+  //         _ddStockSocketDataResponse = value;
+  //
+  //         for(int i = 0; i < _ddStockSocketDataResponse.ddStock!.length; i++) {
+  //
+  //           if(ddWatchlistStockList.any((e) => e.tickerId == _ddStockSocketDataResponse.ddStock![i].tickerId)) {
+  //             ddWatchlistStockList[ddWatchlistStockList.indexWhere((e) => e.tickerId == _ddStockSocketDataResponse.ddStock![i].tickerId)] = _ddStockSocketDataResponse.ddStock![i];
+  //           } else {
+  //             ddWatchlistStockList.add(_ddStockSocketDataResponse.ddStock![i]);
+  //           }
+  //
+  //           if((previousCurrentPrice[ddWatchlistStockList[i].tickerId!.toString()] ?? 0) < (double.tryParse(ddWatchlistStockList[i].tickerPrice ?? '0') ?? 0)) {
+  //             // print("inside if");
+  //             // print(previousCurrentPrice[ddWatchlistStockList[i].tickerId!.toString()]);
+  //             // print(ddWatchlistStockList[i].tickerPrice);
+  //             ddWatchlistStockList[i].isPriceUp = true;
+  //             isCurrentPriceUp[ddWatchlistStockList[i].tickerId.toString()] = true;
+  //             // print("below is isCurrentPriceUp");
+  //             // print(isCurrentPriceUp[ddWatchlistStockList[i].tickerId.toString()]);
+  //           } else if ((previousCurrentPrice[ddWatchlistStockList[i].tickerId!.toString()] ?? 0) > (double.tryParse(ddWatchlistStockList[i].tickerPrice ?? '0') ?? 0)) {
+  //             // print("inside else");
+  //             // print(previousCurrentPrice[ddWatchlistStockList[i].tickerId!.toString()]);
+  //             // print(ddWatchlistStockList[i].tickerPrice);
+  //             ddWatchlistStockList[i].isPriceUp = false;
+  //             isCurrentPriceUp[ddWatchlistStockList[i].tickerId.toString()] = false;
+  //             // print("below is isCurrentPriceUp");
+  //             // print(isCurrentPriceUp[ddWatchlistStockList[i].tickerId.toString()]);
+  //           }
+  //
+  //         }
+  //
+  //
+  //         // ddWatchlistStockList = _ddStockSocketDataResponse.ddStock ?? [];
+  //         for (int i = 0; i < ddStockSocketDataResponse.ddStock!.length; i++) {
+  //           // print("inside for loop of watchlist");
+  //           // print(ddWatchlistStockList[i].upDownPercentage);
+  //           // print(ddWatchlistStockList[i].previousClose);
+  //
+  //
+  //           _updatedAtList[ddStockSocketDataResponse.ddStock![i].tickerId ?? 0] = TimeConverter().convertToISTTime(_ddStockSocketDataResponse.ddStock![i].updatedAt ?? "");
+  //
+  //           _lastTradedPriceResponseMap[ddStockSocketDataResponse.ddStock![i].tickerId] = _ddStockSocketDataResponse.ddStock![i].tickerPrice;
+  //
+  //           upDownStockPrice[ddStockSocketDataResponse.ddStock![i].tickerId] = _ddStockSocketDataResponse.ddStock![i].upDownPrice;
+  //
+  //           upDownStockPercentage[ddStockSocketDataResponse.ddStock![i].tickerId] = _ddStockSocketDataResponse.ddStock![i].upDownPercentage;
+  //
+  //           Testing().testWatchListData(ddStockSocketDataResponse.ddStock![i]);
+  //
+  //           previousCurrentPrice[ddStockSocketDataResponse.ddStock![i].tickerId!.toString()] = double.tryParse(ddWatchlistStockList[i].tickerPrice ?? '0') ?? 0;
+  //         }
+  //         notifyListeners();
+  //
+  //         // print("below is previousCurrentPrice");
+  //         // print(previousCurrentPrice);
+  //       } catch (e) {
+  //         debugPrint("Error parsing WebSocket data: $e");
+  //       }
+  //
+  //       notifyListeners();
+  //     }, onDone: () {
+  //       // print("on done call socket");
+  //       _status = "Disconnected";
+  //
+  //       print("below is closeReason");
+  //       print(_channel!.closeReason);
+  //       print(_channel!.closeCode);
+  //       if(_channel!.closeCode != 1005 && _channel!.closeCode != null) {
+  //         connect();
+  //       }
+  //       // connect();
+  //       notifyListeners();
+  //     }, onError: (error) {
+  //       // print("on error socket");
+  //       // print(error.toString());
+  //       _status = "Error: $error";
+  //       // connect();
+  //       notifyListeners();
+  //     });
+  //   } catch (err) {
+  //     print("here is the error in the connection function");
+  //     print(err);
+  //   }
+  // }
 
   void sendMessage(Map<String, dynamic> data) {
     if (_channel != null) {
@@ -287,11 +591,11 @@ class WebSocketServiceProvider with ChangeNotifier {
         connect();
       }
 
-      print("inside sendMessagge");
+      // print("inside sendMessagge");
       // _channel!.sink.add(jsonEncode({'message': message}));
       String jsonData = jsonEncode(data); // Convert Map to JSON String
       _channel!.sink.add(jsonData);
-      print("Sent: $jsonData");
+      // print("Sent: $jsonData");
     } else {
       connect();
     }
@@ -304,13 +608,13 @@ class WebSocketServiceProvider with ChangeNotifier {
   }
 
   void accountBlockage(BuildContext context, String deviceId) async {
-    print("inside accountBlockage");
+    // print("inside accountBlockage");
     bool isPopupOpen = false;
     // try {
       var userId = await _getUserID;
       String domainWs = ApiConstant.wsDomain;
       var url = Uri.parse("$domainWs/generic?userId=$userId&deviceId=$deviceId");
-      print("here is the url at the url $url");
+      // print("here is the url at the url $url");
       // _channel = IOWebSocketChannel.connect(url);
       _channel2 = WebSocketChannel.connect(
         url,
@@ -323,14 +627,14 @@ class WebSocketServiceProvider with ChangeNotifier {
           _channel2!.sink.add(jsonEncode({"type": "ping"}));
           // print("Sent ping to keep connection alive");
         } catch (e) {
-          print("Error sending ping: $e");
+          // print("Error sending ping: $e");
         }
       }
     });
       // _channel = WebSocketChannel.connect(url);
       _channel2!.stream.listen((event) {
         final decodedJson = jsonDecode(event) as Map<String, dynamic>;
-        print("here is the event $event");
+        // print("here is the event $event");
         GenericSocketResponse genericSocketResponse =
             GenericSocketResponse().fromJson(decodedJson);
         isBlocked = genericSocketResponse.isBlocked ?? false;
@@ -339,8 +643,8 @@ class WebSocketServiceProvider with ChangeNotifier {
             genericSocketResponse.showAnotherLoginButton ?? true;
         iconBase64 = genericSocketResponse.iconBase64 ?? "";
 
-        print("genericSocketResponse.type");
-        print(genericSocketResponse.type);
+        // print("genericSocketResponse.type");
+        // print(genericSocketResponse.type);
 
         if(genericSocketResponse.type == "CLOSE_POSITION"
             || genericSocketResponse.type == "DELETE_LADDER"
@@ -362,11 +666,11 @@ class WebSocketServiceProvider with ChangeNotifier {
         }
       },
         onError: (error) {
-          print("generic WebSocket error: $error");
+          // print("generic WebSocket error: $error");
           // accountBlockage();
         },
         onDone: () {
-          print("generic WebSocket connection closed. ");
+          // print("generic WebSocket connection closed. ");
           accountBlockage(context, deviceId);
         },
       );
@@ -390,7 +694,7 @@ class WebSocketServiceProvider with ChangeNotifier {
   }
 
   Future<bool> getLatestPrice() async {
-    print("inside getLatestPrice");
+    // print("inside getLatestPrice");
     try {
       LatestPriceResponse? res =
           await SocketManagerRestApiService().getLatestPrice();
@@ -408,9 +712,9 @@ class WebSocketServiceProvider with ChangeNotifier {
         return false;
       }
     } on HttpApiException catch (err) {
-      print(err.errorSuggestion);
-      print(err.errorTitle);
-      print(err.errorCode);
+      // print(err.errorSuggestion);
+      // print(err.errorTitle);
+      // print(err.errorCode);
 
       return false;
     }

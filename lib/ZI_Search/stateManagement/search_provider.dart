@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/functions/debouncer.dart';
 import '../../global/models/http_api_exception.dart';
+import '../../socket_manager/model/ddstock_socket_data_response.dart';
 import '../../watchlist/models/watch_list_data_response.dart';
 import '../../watchlist/services/watch_list_api_service.dart';
 import '../models/add_sector_wise_stock_list.dart';
@@ -23,6 +24,7 @@ import '../models/ticker_model.dart';
 import '../services/search_rest_api_service.dart';
 import '../utility/utils.dart';
 import '../widgets/stock_add_query_dialog.dart';
+import '../../global/functions/utils.dart' as global;
 
 class SearchProvider extends ChangeNotifier {
   SearchProvider(this.navigatorKey);
@@ -882,4 +884,124 @@ class SearchProvider extends ChangeNotifier {
   //
   //   return [];
   // }
+
+  void updateTickerFromWatchlist(DdStock stock, bool isStockSelected) {
+    tickerList
+        .firstWhere((tick) => tick.tickerId == stock.tickerId)
+        .isSelected =
+        isStockSelected;
+
+    notifyListeners();
+  }
+
+  void updateSectorTickerFromWatchlist(DdStock stock, bool isStockSelected) {
+    sectorTickerList
+        .firstWhere((tick) => tick.tickerId == stock.tickerId)
+        .isSelected =
+        isStockSelected;
+    notifyListeners();
+  }
+
+  Future<bool> updateSelectedStockListFromWatchList(
+      DdStock stock,
+      BuildContext context, {
+        bool isSectorPage = false,
+      }) async {
+    print("inside updateSelectedStockListNew");
+
+    if (selectedStockList.data!.any(
+          (ticker) => ticker.ssTickerId == stock.tickerId,
+    )) {
+      isBtnClicked = false;
+
+      global.Utility().errorDialog(
+          context, "", "Already added", "Stock is already added", "");
+
+      return false;
+      // Utility().showSnack(
+      //   "Stock already added",
+      //   context
+      //   // navigatorKey.currentState!.overlay!.context,
+      // );
+    } else if (selectedStockList.data!.length < 12) {
+      try {
+        if (await getHistoricalData(stock.ticker.toString(), context)) {
+          await SearchRestApiService().addStockToSelectedStockList(
+            AddStocksToSelectedStockListRequest(
+              tickerId: stock.tickerId?.toInt() ?? 0,
+            ),
+          );
+          // if (isSectorPage == true) {
+          //   print("insideeeee if");
+
+          //   updateSectorTickerFromWatchlist(stock, true);
+          // } else {
+          //   updateTickerFromWatchlist(stock, true);
+
+          //   // updateSelectedStock(index, true);
+          // }
+          selectedStockList.data!.add(
+            SelectedTickerModel(
+              ssTicker: stock.ticker.toString(),
+              ssExchange: stock.tickerExchange.toString(),
+              ssTickerId: stock.tickerId?.toInt() ?? 0,
+            ),
+          );
+          isBtnClicked = false;
+          print("all the await functions executed");
+        }
+      } on HttpApiException catch (err) {
+        isBtnClicked = false;
+
+        print(err);
+      } finally {
+        isBtnClicked = false;
+
+        if ((kDebugMode || kIsWeb) && isHistoricalDataLoaded) {
+          // if (isSectorPage == true) {
+          //   updateSectorTickerFromWatchlist(stock, true);
+          // } else {
+          //   updateTickerFromWatchlist(stock, true);
+          // }
+          // updateSelectedStock(index, true);
+          final value = await checkIfContainerSelectedStock(
+            selectedStockList.data!,
+            SelectedTickerModel(
+              ssTicker: stock.ticker.toString(),
+              ssExchange: stock.tickerExchange.toString(),
+              ssTickerId: stock.tickerId?.toInt() ?? 0,
+            ),
+          );
+          if (value == false) {
+            selectedStockList.data!.add(
+              SelectedTickerModel(
+                ssTicker: stock.ticker.toString(),
+                ssExchange: stock.tickerExchange.toString(),
+                ssTickerId: stock.tickerId?.toInt() ?? 0,
+              ),
+            );
+          }
+
+          isBtnClicked = false;
+        }
+
+        print("In the finally statement");
+      }
+      isBtnClicked = false;
+
+      return true;
+    } else {
+      isBtnClicked = false;
+      print("in 12 stock already added condition");
+      global.Utility().errorDialog(
+          context, "", "12 stock already added", "12 stock already added", "");
+      // Utility().showSnack(
+      //   "12 stock already added",
+      //   context
+      //   // navigatorKey.currentState!.overlay!.context,
+      // );
+
+      return false;
+    }
+  }
 }

@@ -111,8 +111,8 @@ class _SplashScreenState extends State<SplashScreen> {
 
     // print('App Name: $appName');
     // print('Package Name: $packageName');
-    print('Version: $version');
-    print('Build Number: $buildNumber');
+    // print('Version: $version');
+    // print('Build Number: $buildNumber');
   }
 
   checkNavigation() async {
@@ -123,7 +123,7 @@ class _SplashScreenState extends State<SplashScreen> {
     //     connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
     //     connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn)){
     if (true) {
-      print("inside wifi");
+      // print("inside wifi");
 
       if (value == false) {
         Navigator.pushReplacement(

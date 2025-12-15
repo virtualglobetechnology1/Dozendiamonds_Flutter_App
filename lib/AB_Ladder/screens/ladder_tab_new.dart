@@ -169,6 +169,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -197,6 +198,16 @@ class _LadderTabNewState extends State<LadderTabNew> {
                             ),
                           )
                         ],
+                      ),
+
+                      Text(
+                        "This feature is currently inactive.",
+                        style: TextStyle(
+                          color: (themeProvider.defaultTheme)
+                              ? Colors.yellow
+                              : Colors.yellow,
+                          fontSize: 12
+                        ),
                       ),
                       const SizedBox(
                         height: 10,
@@ -2206,6 +2217,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
                     onTap: () {
                       CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
                         ReviewLadderDialogNew(
+                          stockExchange: ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladExchange,
                           inTradePage: true,
                           stockName: (ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladTicker),
                           tickerId: ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladTickerId ?? 0,
@@ -2839,7 +2851,8 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         : Colors.white,
                   ),
                   title: Text(
-                    "Move Funds to Ladder",
+                    // "Move Funds to Ladder",
+                    "Move assets to Ladder",
                     style: TextStyle(
                       fontSize: 16,
                       color: (themeProvider.defaultTheme) // value.defaultTheme
@@ -2886,14 +2899,16 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         showDialog(
                           context: context,
                           builder: (context) => mergeLadderAlertDialog(context,
-                              "You can't move funds to ladder who's initial buy does not take place or Ladder reached his target price"),
+                              // "You can't move funds to ladder who's initial buy does not take place or Ladder reached his target price"),
+                              "You can't move assets to ladder who's initial buy does not take place or Ladder reached his target price"),
                         );
                       }
                     } else {
                       showDialog(
                         context: context,
                         builder: (context) => mergeLadderAlertDialog(context,
-                            "You should have more than 1 ladders of same stock to move funds to ladders with initial buy done"),
+                            // "You should have more than 1 ladders of same stock to move funds to ladders with initial buy done"),
+                            "You should have more than 1 ladders of same stock to move assets to ladders with initial buy done"),
                       );
                     }
 

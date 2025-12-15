@@ -38,13 +38,15 @@ class Data implements ApiRequestResponse {
   double? ladInitialBuyPrice;
   double? ladCurrentPrice;
   double? ladStepSize;
+  String? ladExchange;
 
   Data(
       {this.ladTickerId,
       this.ladTicker,
       this.ladInitialBuyPrice,
       this.ladCurrentPrice,
-      this.ladStepSize});
+      this.ladStepSize,
+      this.ladExchange});
 
   @override
   Data fromJson(Map<String, dynamic> json) {
@@ -53,6 +55,7 @@ class Data implements ApiRequestResponse {
     ladInitialBuyPrice = (json['lad_initial_buy_price'] == null)?0:json['lad_initial_buy_price'].toDouble();
     ladCurrentPrice = (json['lad_current_price'] == null)?0:json['lad_current_price'].toDouble();
     ladStepSize = (json['lad_step_size'] == null)?0:json['lad_step_size'].toDouble();
+    ladExchange = (json['lad_exchange'] == null)?"":json['lad_exchange'];
     return this;
   }
 

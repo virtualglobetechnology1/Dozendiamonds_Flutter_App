@@ -102,6 +102,7 @@ class _LadderCreationOptionScreenState
                     i++) {
                   widget.createLadderEasyProvider.ladderDetailsList.add(
                     LadderDetails(
+                      ladExchange: createLadderProvider.ladderCreationScreen1[i].clpExchange ?? "",
                       ladTickerId:
                           // widget.value.ladderCreationScreen1[i].clpTickerId,
                       createLadderProvider.ladderCreationScreen1[i].clpTickerId,
@@ -163,6 +164,7 @@ class _LadderCreationOptionScreenState
                 i++) {
               widget.createLadderEasyProvider.ladderDetailsList.add(
                 LadderDetails(
+                  ladExchange: createLadderProvider.ladderCreationScreen1[i].clpExchange ?? "",
                   ladTickerId:
                       // widget.value.ladderCreationScreen1[i].clpTickerId,
                   createLadderProvider.ladderCreationScreen1[i].clpTickerId,

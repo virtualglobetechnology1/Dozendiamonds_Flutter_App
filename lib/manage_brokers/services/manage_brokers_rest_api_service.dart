@@ -55,4 +55,31 @@ class ManageBrokersRestApiService {
     }
   }
 
+  Future<bool> doBrokerLogin(String apiEndPoint, Map<String, dynamic>? requestBody) async {
+    // String tempbaseUrl_v2 = "https://2fw8x25q-3000.inc1.devtunnels.ms/api/v1/user/";
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await getUserID();
+      var url = Uri.parse("$baseUrl_v2$userId${apiEndPoint}");
+      // var url = Uri.parse("$tempbaseUrl_v2$userId/smcTradeCustomerAccessToken");
+      var payload = json.encode(requestBody);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      print(url);
+      print(payload);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return true;
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
 }

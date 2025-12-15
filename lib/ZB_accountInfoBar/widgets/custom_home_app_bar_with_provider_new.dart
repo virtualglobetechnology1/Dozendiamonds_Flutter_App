@@ -91,7 +91,8 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
         positionValues + cashForNewLadder + cashNeededForActiveLadder;
 
     if(tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash) {
-      netAssetValue = positionValues + (customHomeAppBarProvider.getUserAccountDetails?.data?.accountTransactionCashLeft ?? 0.0);
+      // netAssetValue = positionValues + (customHomeAppBarProvider.getUserAccountDetails?.data?.accountTransactionCashLeft ?? 0.0);
+      netAssetValue = customHomeAppBarProvider.getUserAccountDetails?.data?.totalAccountValue ?? 0;
     }
 // Print each value along with a description
 //     print('NAV is here Position Values: $positionValues');
@@ -272,6 +273,10 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
     double netAssetValue =
         positionValues + cashForNewLadder + cashNeededForActiveLadder;
 
+    if(tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash) {
+      // netAssetValue = positionValues + (customHomeAppBarProvider.getUserAccountDetails?.data?.accountTransactionCashLeft ?? 0.0);
+      netAssetValue = customHomeAppBarProvider.getUserAccountDetails?.data?.totalAccountValue ?? 0;
+    }
 // Print each value along with a description
 //     print('NAV is here Position Values: $positionValues');
 //     print('NAV is here Cash for New Ladder: $cashForNewLadder');

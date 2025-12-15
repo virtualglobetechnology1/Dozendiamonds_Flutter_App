@@ -18,6 +18,17 @@ class ThemeManager {
         ),
       ),
     ),
+    scrollbarTheme: ScrollbarThemeData(
+      thumbColor: MaterialStateProperty.resolveWith<Color?>(
+            (states) {
+          if (states.contains(MaterialState.dragged)) return Colors.blueAccent.withOpacity(0.5);
+          return Colors.black45.withOpacity(0.5);
+        },
+      ),
+      thickness: MaterialStateProperty.all(8),
+      radius: Radius.circular(8),
+      thumbVisibility: MaterialStateProperty.all(false), // default behavior
+    ),
     textTheme: TextTheme(
       displayLarge: appTextStyleLight,
       displayMedium: appTextStyleLight,
@@ -52,6 +63,17 @@ class ThemeManager {
   );
   ThemeData darkThemeData = ThemeData(
     scaffoldBackgroundColor: darkbackGroundColor,
+    scrollbarTheme: ScrollbarThemeData(
+      thumbColor: MaterialStateProperty.resolveWith<Color?>(
+            (states) {
+          if (states.contains(MaterialState.dragged)) return Color(0xFF424242);
+          return Color(0xFF424242); // Colors.white70.withOpacity(0.5); // visible on dark backgrounds
+        },
+      ),
+      thickness: MaterialStateProperty.all(8),
+      radius: Radius.circular(8),
+      thumbVisibility: MaterialStateProperty.all(true), // if you want always visible
+    ),
     inputDecorationTheme: InputDecorationTheme(
       border: OutlineInputBorder(
         borderSide: BorderSide(

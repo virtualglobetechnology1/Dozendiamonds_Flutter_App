@@ -74,6 +74,9 @@ import '../../welcome_screens/screens/welcome_screen.dart';
 import '../../welcome_screens/stateManagement/welcome_screens_provider.dart';
 import 'ZZZZ_main/stateManagement/notification_provider.dart';
 import 'global/functions/reminder_service.dart';
+import 'manage_brokers/profitmart/stateManagement/profitmart_provider.dart';
+import 'manage_brokers/shoonya/stateManagement/shoonya_broker_provider.dart';
+import 'manage_brokers/zerodha/stateManagement/zerodha_provider.dart';
 
 
 ThemeManager themeManager = new ThemeManager();
@@ -92,12 +95,12 @@ class MyHttpOverrides extends HttpOverrides {
 
 Future _firebaseBackgroundMessage(RemoteMessage message) async {
   if (message.notification != null) {
-    print("Some notification received");
+    // print("Some notification received");
   }
 }
 
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  print("Handling background message: ${message.notification?.title}");
+  // print("Handling background message: ${message.notification?.title}");
 }
 
 void main() async {
@@ -118,9 +121,9 @@ void main() async {
           ),
         );
 
-        print('Firebase initialized successfully!');
+        // print('Firebase initialized successfully!');
       } catch (e) {
-        print('Error initializing Firebase: $e');
+        // print('Error initializing Firebase: $e');
       }
 
     } else {
@@ -267,6 +270,9 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => ProfileProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => UserConfigProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => WebinarOtpProvider(navigatorKey)),
+        ChangeNotifierProvider(create: (_) => ProfitmartProvider(navigatorKey)),
+        ChangeNotifierProvider(create: (_) => ShoonyaBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider(create: (_) => ZerodhaProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return GetMaterialApp(

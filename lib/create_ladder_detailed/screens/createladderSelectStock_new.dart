@@ -10,7 +10,7 @@ import 'package:dozen_diamond/create_ladder_detailed/models/ladder_creation_tick
 import 'package:dozen_diamond/create_ladder_detailed/models/ladder_details_request.dart';
 import 'package:dozen_diamond/create_ladder_detailed/models/ladder_details_response.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
-import 'package:dozen_diamond/prior_buy_create_ladder/stateManagement/create_ladder_provider.dart' as prior_buy;
+// import 'package:dozen_diamond/prior_buy_create_ladder/stateManagement/create_ladder_provider.dart' as prior_buy;
 import 'package:dozen_diamond/create_ladder_detailed/services/rest_api_service.dart';
 import 'package:dozen_diamond/create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
@@ -52,7 +52,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
 
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   CreateLadderProvider? stateProvider;
-  prior_buy.CreateLadderProvider? priorBuyStateProvider;
+  // prior_buy.CreateLadderProvider? priorBuyStateProvider;
   SearchProvider? searchProvider;
   FundsProvider? _fundsProvider;
   late NavigationProvider _navigationProvider;
@@ -60,7 +60,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
   late ProgressProvider progressProvider;
   late CurrencyConstants currencyConstants;
   late CreateLadderProvider createLadderProvider;
-  late prior_buy.CreateLadderProvider? priorBuyCreateLadderProvider;
+  // late prior_buy.CreateLadderProvider? priorBuyCreateLadderProvider;
   late TradeMainProvider tradeMainProvider;
 
   StockPriceListener? _stockPriceListener;
@@ -99,15 +99,15 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
   void initState() {
     super.initState();
     stateProvider = Provider.of(context, listen: false);
-    priorBuyStateProvider = Provider.of(context, listen: false);
+    // priorBuyStateProvider = Provider.of(context, listen: false);
     _fundsProvider = Provider.of(context, listen: false);
     _navigationProvider =
         Provider.of<NavigationProvider>(context, listen: false);
     _stockPriceListener = Provider.of(context, listen: false);
     stateProvider!.index = 0;
-    priorBuyStateProvider!.index = 0;
+    // priorBuyStateProvider!.index = 0;
     callInitialApi();
-    callInitialApiPriorBuy();
+    // callInitialApiPriorBuy();
     // progressProvider = Provider.of(context, listen: false);
     // progressProvider.updateProgress(0.2);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -147,30 +147,30 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
     }
   }
 
-  Future<void> callInitialApiPriorBuy() async {
-    try {
-
-      searchProvider = Provider.of(context, listen: false);
-      await priorBuyStateProvider!.stockRecommendationParameters(searchProvider!.selectedStockList.data!);
-
-      bool stockListEmpty = await priorBuyStateProvider!.getUserStockAndLadder();
-
-      if (stockListEmpty) {
-        print("inside shtiss");
-
-        _navigationProvider.selectedIndex = 3;
-        Fluttertoast.showToast(msg: "Empty selected stock");
-        Navigator.canPop(context);
-
-      } else {
-        priorBuyStateProvider!.updateRecommendedParameter();
-        // stateProvider!.updateRecommendedParameterScreen3();
-      }
-    } on HttpApiException catch (err) {
-      print("something gone wrong");
-      print(err.errorTitle);
-    }
-  }
+  // Future<void> callInitialApiPriorBuy() async {
+  //   try {
+  //
+  //     searchProvider = Provider.of(context, listen: false);
+  //     await priorBuyStateProvider!.stockRecommendationParameters(searchProvider!.selectedStockList.data!);
+  //
+  //     bool stockListEmpty = await priorBuyStateProvider!.getUserStockAndLadder();
+  //
+  //     if (stockListEmpty) {
+  //       print("inside shtiss");
+  //
+  //       _navigationProvider.selectedIndex = 3;
+  //       Fluttertoast.showToast(msg: "Empty selected stock");
+  //       Navigator.canPop(context);
+  //
+  //     } else {
+  //       priorBuyStateProvider!.updateRecommendedParameter();
+  //       // stateProvider!.updateRecommendedParameterScreen3();
+  //     }
+  //   } on HttpApiException catch (err) {
+  //     print("something gone wrong");
+  //     print(err.errorTitle);
+  //   }
+  // }
 
   void updateState() {
     if (mounted) {
@@ -805,13 +805,39 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              stockLadderProvData.clpTicker ?? "Stock name NA",
-                              style: GoogleFonts.poppins(
-                                fontWeight: FontWeight.w400,
-                                fontSize: 14,
-                                color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                              ),
+                            Row(
+                              children: [
+                                Text(
+                                  "${stockLadderProvData.clpTicker ?? "Stock name NA"}",
+                                  style: GoogleFonts.poppins(
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 14,
+                                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                                  ),
+                                ),
+
+                                CustomContainer(
+                                  backgroundColor: Color(0xff3a2d7f),
+                                  borderRadius: 20,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(
+                                      left: 8,
+                                      right: 8.0,
+                                      top: 3,
+                                      bottom: 3,
+                                    ),
+                                    child: Text(
+                                      // "BSE",
+                                      stockLadderProvData.clpExchange ?? "",
+                                      style: GoogleFonts.poppins(
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 12,
+                                        color: Color(0xfff0f0f0),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
 
                             (showEditPriceField[stockListIndex])
@@ -1081,12 +1107,19 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
   }
 
   Widget buildReviewLadderTextSection(BuildContext context, double screenWidth, LadderCreationScreen1 stockLadderProvData,) {
-    for(int i=0; i<stockLadderProvData.ladderDetails!.length; i++) {
-      ladderDetails!.clear();
-      _getLadderDetails(LadderDetailsRequest(
-          ladId: stockLadderProvData
-              .ladderDetails?[i].ladId));
+    if(ladderDetails!.isEmpty) {
+
+      for(int i=0; i<stockLadderProvData.ladderDetails!.length; i++) {
+        ladderDetails!.clear();
+        print("before calling _getLadderDetails");
+        _getLadderDetails(LadderDetailsRequest(
+            ladId: stockLadderProvData
+                .ladderDetails?[i].ladId));
+      }
+
     }
+
+
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../global/models/http_api_exception.dart';
 import '../../global/stateManagement/user_config_provider.dart';
@@ -175,7 +176,8 @@ class SubscriptionProvider extends ChangeNotifier {
           'key': 'rzp_live_obtwaSdefyy35Y', // Replace with your Razorpay live key
           'subscription_id': subscribeData.id,
           'name': 'Dozen Diamonds',
-          'description': selectedSubscribeData.subscriptionPlanDescription,
+          // 'description': selectedSubscribeData.subscriptionPlanDescription,
+          'description': selectedSubscribeData.description,
           // 'prefill': {
           //   'contact': 'user_phone',
           //   'email': 'user_email',
@@ -197,15 +199,17 @@ class SubscriptionProvider extends ChangeNotifier {
     }
   }
 
+  bool isGettingSubscriptionPlans = false;
   Future<bool> getSubscriptionPlans() async {
+    isGettingSubscriptionPlans = true;
+    notifyListeners();
     try {
+      SubscriptionPlanDataResponse? res = await SubscriptionRestApiService()
+          .getSubscriptionPlans();
 
-      SubscriptionPlanDataResponse? res =
-      await SubscriptionRestApiService().getSubscriptionPlans();
-
-      if(res.status!) {
-
+      if (res.status!) {
         subscriptionList = res.data ?? [];
+        isGettingSubscriptionPlans = false;
         return true;
       } else {
         // subscriptionList = [SubscriptionPlanData(
@@ -216,9 +220,10 @@ class SubscriptionProvider extends ChangeNotifier {
         //
         //
         // )];
+        isGettingSubscriptionPlans = false;
+        notifyListeners();
         return false;
       }
-
     } on HttpApiException catch (err) {
       print(err.errorSuggestion);
       print(err.errorTitle);
@@ -232,6 +237,8 @@ class SubscriptionProvider extends ChangeNotifier {
       //
       // )];
       Fluttertoast.showToast(msg: err.errorTitle);
+      isGettingSubscriptionPlans = false;
+      notifyListeners();
       return false;
     }
   }
@@ -239,9 +246,16 @@ class SubscriptionProvider extends ChangeNotifier {
   Future<bool> createOrder(String planId) async {
     try {
 
+      var uuid = Uuid();
+
       Map<String, dynamic> request = {
-        "plan_id": planId,
+        "planId": planId,
+        "idempotencyKey": uuid.v4(),
       };
+
+      // Map<String, dynamic> request = {
+      //   "plan_id": planId,
+      // };
 
       GenerateOrderDataResponse? res =
       await SubscriptionRestApiService().createOrder(request);

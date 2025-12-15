@@ -290,7 +290,7 @@ class _ForgotPasswordVerificationScreenState
             ),
             InkWell(
               child: Icon(
-                _isObscure ? Icons.visibility : Icons.visibility_off,
+                _isObscure ? Icons.visibility_off : Icons.visibility,
                 color: Colors.white,
               ),
               onTap: () {

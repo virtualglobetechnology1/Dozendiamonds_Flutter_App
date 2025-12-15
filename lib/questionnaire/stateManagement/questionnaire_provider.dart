@@ -253,8 +253,8 @@ class QuestionnaireProvider extends ChangeNotifier {
 
           if(submitAnswerData.status?.toLowerCase() == "passed") {
 
-            await SettingRestApiService().switchingTradeMode(
-                SwitchingTradingModeRequest(tradingMode: "REAL"));
+            // await SettingRestApiService().switchingTradeMode(
+            //     SwitchingTradingModeRequest(tradingMode: "REAL"));
 
             // TradeMainProvider tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
             // tradeMainProvider.getTradeMenuButtonsVisibilityStatus();

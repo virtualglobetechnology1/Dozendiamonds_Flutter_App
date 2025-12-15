@@ -3,13 +3,13 @@ import 'package:dozen_diamond/global/constants/currency_constants.dart';
 class TermsInfoConstant {
   final titleTarget = "About Target price";
   final messageTarget =
-      "STM strategy will gradually sell portions of your holdings at each rising step of ladder.\nFor example if you own 1000 shares of a stock at price ${CurrencyConstants().currency}50, with step size of ${CurrencyConstants().currency}1 and trade size of 10 shares then you will sell 10 shares each at prices 50, 51, 52, 53.... with the final sale at ${CurrencyConstants().currency}150 \nThus,eventually all the stock will be sold out at target price of ${CurrencyConstants().currency}150";
+      "The final price in the ladder at which all the stocks in the holdings will be sold according to the STM strategy.";
   final titleMultiplier = "About Target Price Multiplier";
   final messageMultiplier =
       "Target Price Multiplier is the Multipler of Initial Price that will lead to Target Price";
   final titleInitial = "About Initial Buy Price";
   final messageInitial =
-      "Initial Buy Price is the price at which the stocks are bought. (they are set to be as the current market price by default)";
+      "Initial Buy Price is the price at which the initial stocks in the ladder will be purchased. By default, this is the current market price, but it can be modified by the user during the initial stage of ladder creation.";
   final titleMinimum = "About Minimum Price";
   final messageMinimum =
       "Minimum Price in the ladder is the lowest price at which the stocks can be bought";
@@ -30,5 +30,5 @@ class TermsInfoConstant {
       "Number of steps below is refered to the count of steps taken while buying the shares when the stock price drop";
   final titleStepSizeMultipler = "About the simulated price multiplier";
   final messageStepSizeMultipler =
-      "Increases the simulated price by the multiple of the step size";
+      "Multiplier applied to the step size to simulate stock price changes in the ladder strategy.";
 }

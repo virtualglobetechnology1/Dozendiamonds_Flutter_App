@@ -22,6 +22,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
@@ -58,19 +59,19 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
     AnalysisType(
       itemId: 1,
       itemString: 'Profit vs Open Order Price (Chart)',
-        itemDescription: "The Profit vs. Open Order Price graph shows how much profit is made based on the price at which buy or sell orders are placed. As the open order price increases, the potential profit from selling also increases. If shares are bought at a lower price and later sold at a higher price, the graph clearly displays the profit difference. Green dots indicate buy points, meaning stocks were purchased. Red dots indicate sell points, meaning stocks were sold.",
+        itemDescription: "This graph shows the profit variation with respect to the open order price (the price at which buy or sell orders are placed). As the open order price increases, the potential profit from selling generally increases. If shares are bought at lower prices and sold at higher prices, the profit difference is clearly visible on the graph. Green dots indicate buy points (stocks purchased), while red dots indicate sell points (stocks sold).",
     ),
     // AnalysisType(itemId: 2, itemString: 'Price vs Number of stocks'),
     AnalysisType(
         itemId: 2,
         itemString: 'Number of stocks vs Open Order Price',
-      itemDescription: "The graph represents the relationship between the stock price and the number of stocks held. As the stock price decreases, the number of stocks increases, and as the price rises, the number of stocks decreases. This suggests an inverse relationship between stock price and stock quantity. Green dots indicate buy points, meaning stocks were purchased. Red dots indicate sell points, meaning stocks were sold. This graph represents the relationship between stock value and open order price over a selected time period.",
+      itemDescription: "This graph represents the relationship between the stock price and the number of stocks held. As the stock price decreases, the number of stocks typically increases, and as the price rises, the number of stocks decreases—showing an inverse relationship between price and quantity. Green dots indicate buy points, and red dots indicate sell points. The chart visualizes how stock holdings change with the open order price over a selected time period",
     ),
     // AnalysisType(itemId: 3, itemString: 'Price vs Value'),
     AnalysisType(
       itemId: 3,
         itemString: 'Stock Value vs Open Order Price',
-      itemDescription: "The open order price is the price at which a stock trade is placed. The stock value is calculated by multiplying the number of stocks held by the open order price. As trades occur, the graph updates to show how the stock's value changes with different open order prices. When more stocks are bought at lower prices, the total value increases, and when stocks are sold at higher prices, the total value decreases accordingly. This graph shows the relationship between the total stock value and the number of stocks held.",
+      itemDescription: "The open order price is the price at which a stock trade is placed. The stock value is calculated as: Stock Value = Number of Stocks × Open Order Price. As trades occur, the graph updates dynamically to show how the total stock value changes with varying open order prices. Buying more shares at lower prices increases the total value, while selling shares at higher prices reduces it.",
     ),
     // AnalysisType(itemId: 4, itemString: 'Value vs Number of stocks'),
     AnalysisType(
@@ -696,7 +697,8 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Scaffold(
       key: _key,
-      drawer: NavigationDrawerWidget(),
+      drawer: NavDrawerNew(),
+      // drawer: NavigationDrawerWidget(),
       resizeToAvoidBottomInset: false,
       body: SafeArea(
         child: Stack(
@@ -743,15 +745,14 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
 
                                 },
                                 side: BorderSide(
-                                  color: Colors.white
+                                  color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                                 ),
                                 checkColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
                                 fillColor:
                                 WidgetStateColor.resolveWith((states) {
                                   return states.contains(WidgetState.selected)
                                       ? Colors.white // Selected color
-                                      : Colors
-                                      .black; // Transparent when unselected
+                                      : Colors.black; // Transparent when unselected
                                 }),
                               ),
                             ),
@@ -760,7 +761,8 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                               "Show active stock only",
                               style: TextStyle(
                                   fontSize: 18,
-                                  color: Colors.white
+                                  color: (themeProvider.defaultTheme)?Colors.black:Colors.white
+                                  // color: Colors.white
                                   // color: Color(0xFF0099CC)
                               ),
                             )

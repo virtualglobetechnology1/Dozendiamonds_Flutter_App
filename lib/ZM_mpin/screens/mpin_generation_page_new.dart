@@ -223,8 +223,8 @@ class _MpinGenerationPageNewState extends State<MpinGenerationPageNew> {
             InkWell(
               child: Icon(
                 _isObscure
-                    ? Icons.visibility
-                    : Icons.visibility_off,
+                    ? Icons.visibility_off
+                    : Icons.visibility,
                 color: Colors.white,
               ),
               onTap: () {
@@ -315,8 +315,8 @@ class _MpinGenerationPageNewState extends State<MpinGenerationPageNew> {
             InkWell(
               child: Icon(
                 _isObscure2
-                    ? Icons.visibility
-                    : Icons.visibility_off,
+                    ? Icons.visibility_off
+                    : Icons.visibility,
                 color: Colors.white,
               ),
               onTap: () {

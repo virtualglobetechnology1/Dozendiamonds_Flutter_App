@@ -22,7 +22,7 @@ Widget showConfirmationDialog(
       ),
     ),
     content: Text(
-        "Are You sure, you want to switch to $message",
+        "Are You sure you want to switch to $message",
       style: TextStyle(
         color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
       ),
@@ -280,16 +280,17 @@ void handleRealTrading(context) {
   print("inside handleRealTrading");
   print(userConfigProvider.userConfigData.webinarOtpVerified == false);
 
-  if(userConfigProvider.userConfigData.brokerId == null) {
-
-    showDialog(
-      context: context,
-      builder: (context) {
-        return integrateBrokerDialog(context);
-      },
-    );
-
-  } else if(userConfigProvider.userConfigData.webinarOtpVerified == null || userConfigProvider.userConfigData.webinarOtpVerified == false) {
+  // if(userConfigProvider.userConfigData.brokerId == null) {
+  //
+  //   showDialog(
+  //     context: context,
+  //     builder: (context) {
+  //       return integrateBrokerDialog(context);
+  //     },
+  //   );
+  //
+  // } else
+    if(userConfigProvider.userConfigData.webinarOtpVerified == null || userConfigProvider.userConfigData.webinarOtpVerified == false) {
 
     showDialog(
       context: context,
@@ -304,6 +305,15 @@ void handleRealTrading(context) {
       context: context,
       builder: (context) {
         return solveQuestionnaireDialog(context);
+      },
+    );
+
+  } else if(userConfigProvider.userConfigData.brokerId == null) {
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return integrateBrokerDialog(context);
       },
     );
 
@@ -383,7 +393,8 @@ Widget webinarVerifyOtpDialog(BuildContext context) {
       ),
     ),
     content: Text(
-      "Enter otp you get from webinar and verify you webinar and then proceed",
+      "You will need an OTP from a webinar after you click Proceed.",
+      // "Enter otp you get from webinar and verify you webinar and then proceed",
       style: TextStyle(
         color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
       ),

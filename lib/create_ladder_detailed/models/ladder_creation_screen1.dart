@@ -17,6 +17,7 @@ class LadderCreationScreen1 {
     required this.clpTickerId,
     required this.ladderDetails,
     required this.clpStockId,
+    required this.clpExchange,
     required this.clpInitialPurchasePrice,
     required this.targetPriceMultiplier,
     required this.clpTargetPrice,

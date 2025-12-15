@@ -10,12 +10,14 @@ class ProfitVsPriceCsvDialog extends StatefulWidget {
   final int? duration;
   final String? startDate;
   final String? endDate;
+  final String? graphType;
   const ProfitVsPriceCsvDialog(
       {super.key,
         required this.stockName,
         required this.duration,
         required this.startDate,
         required this.endDate,
+        required this.graphType,
       });
 
   @override
@@ -32,7 +34,8 @@ class _ProfitVsPriceCsvDialogState extends State<ProfitVsPriceCsvDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(
-        "Are you sure you want to download Profit vs Price records in CSV for ${widget.stockName} ?",
+        // "Are you sure you want to download Profit vs Price records in CSV for ${widget.stockName} ?",
+        "Are you sure you want to download ${widget.graphType} records in CSV for ${widget.stockName} ?",
         textAlign: TextAlign.center,
         style: TextStyle(
           color: Colors.white,
@@ -67,7 +70,7 @@ class _ProfitVsPriceCsvDialogState extends State<ProfitVsPriceCsvDialog> {
                     'endDate' : widget.endDate,
                   };
                   AnalysisProfitVsPriceRestApiService()
-                      .profitVsPriceAnalyticsCsv(
+                      .profitVsPriceAnalyticsCsv(widget.graphType ?? "",
                       data
                           // ProfitVsPriceAnalyticsCsvRequest(
                           //     stockName: widget.stockName,

@@ -84,6 +84,7 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
       createLadderEasyProvider.tickerPrice = double.parse(
           createLadderEasyProvider.ladderDetailsList[0].ladInitialBuyPrice!
               .replaceAll(",", ""));
+      createLadderEasyProvider.tickerExchange = createLadderEasyProvider.ladderDetailsList[0].ladExchange ?? "-";
       createLadderEasyProvider.initialBuyPrice = double.parse(
           createLadderEasyProvider.ladderDetailsList[0].ladInitialBuyPrice!
               .replaceAll(",", ""));
@@ -432,14 +433,40 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    // "WIPRO",
-                    "${createLadderEasyProvider.ticker}",
-                    style: GoogleFonts.poppins(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                      color: Color(0xfff0f0f0)
-                    ),
+                  Row(
+                    children: [
+                      Text(
+                        // "WIPRO",
+                        "${createLadderEasyProvider.ticker}",
+                        style: GoogleFonts.poppins(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                          color: Color(0xfff0f0f0)
+                        ),
+                      ),
+
+                      CustomContainer(
+                        backgroundColor: Color(0xff3a2d7f),
+                        borderRadius: 20,
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                            left: 8,
+                            right: 8.0,
+                            top: 3,
+                            bottom: 3,
+                          ),
+                          child: Text(
+                            // "BSE",
+                            createLadderEasyProvider.tickerExchange,
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 12,
+                              color: Color(0xfff0f0f0),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
 
                   Text(
@@ -1689,6 +1716,7 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
                     } else {
                       CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
                         ReviewLadderDialogNew(
+                          stockExchange: createLadderEasyProvider.tickerExchange,
                           stockName: createLadderEasyProvider.ticker,
                           tickerId:
                           int.tryParse(createLadderEasyProvider!.tickerId) ??
@@ -2501,7 +2529,6 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
         ? min
         : double.parse(
         createLadderEasyProvider.stepSizeTextEditingController.text.replaceAll(",", ""));
-
     return SizedBox(
       height: 15,
       child: Slider(
@@ -2515,8 +2542,7 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
             ? min
             : stepsAbove,
         max: max <= 1 ? 2 : max,
-        divisions:
-        ((max - min) <= 0) ? 1 : int.parse((max - min).toStringAsFixed(0)),
+        divisions: ((max - min) <= 0) ? 1 : int.tryParse((max - min).toStringAsFixed(0)),
         min: min,
         label: createLadderEasyProvider.stepSizeTextEditingController.text,
         onChanged: (double value) {

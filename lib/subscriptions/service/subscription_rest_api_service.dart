@@ -71,7 +71,8 @@ class SubscriptionRestApiService {
 
       final userId = await getUserID();
       // var url = Uri.parse("$baseUrl_v2$userId/subscription-plans");
-      var url = Uri.parse("${baseUrl_v2}subscription-plans");
+      // var url = Uri.parse("${baseUrl_v2}subscription-plans");
+      var url = Uri.parse("${baseUrl_v2}subscription/plans");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         // ApiConstant.authorizationHeaderKeyName: accessToken,
@@ -98,7 +99,8 @@ class SubscriptionRestApiService {
 
       final userId = await getUserID();
       // var url = Uri.parse("$baseUrl_v2$userId/create-order");
-      var url = Uri.parse("${baseUrl_v2}create-order");
+      // var url = Uri.parse("${baseUrl_v2}create-order");
+      var url = Uri.parse("${baseUrl_v2}subscription/create-order");
       var payload = json.encode(requestBody);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
@@ -127,7 +129,8 @@ class SubscriptionRestApiService {
 
       final userId = await getUserID();
       // var url = Uri.parse("$baseUrl_v2$userId/verify-payment");
-      var url = Uri.parse("${baseUrl_v2}verify-payment");
+      // var url = Uri.parse("${baseUrl_v2}verify-payment");
+      var url = Uri.parse("${baseUrl_v2}subscription/verify-payment");
       var payload = json.encode(requestBody);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",

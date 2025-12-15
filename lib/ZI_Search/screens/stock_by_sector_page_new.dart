@@ -1188,13 +1188,13 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
           shape:
           RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           backgroundColor: (themeProvider.defaultTheme)
-              ? const Color(0xff1c1c1c)
+              ? Colors.white
               : const Color(0xff1c1c1c),
           child: Container(
             width: screenWidth,
             decoration: BoxDecoration(
               color: (themeProvider.defaultTheme)
-                  ? const Color(0xff1c1c1c)
+                  ? Colors.white
                   : const Color(0xff1c1c1c),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
@@ -1209,14 +1209,14 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                       onPressed: () {
                         Navigator.of(context).pop();
                       },
-                      icon: Icon(Icons.arrow_back, color: Colors.white),
+                      icon: Icon(Icons.arrow_back, color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
                     ),
                     Container(
                       margin: const EdgeInsets.symmetric(
                         vertical: 20,
                         horizontal: 10,
                       ),
-                      child: const InkWell(
+                      child: InkWell(
                         focusColor: Colors.amber,
                         hoverColor: Colors.green,
                         highlightColor: Colors.blue,
@@ -1225,7 +1225,7 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                           style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: Colors.white),
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
                         ),
                       ),
                     ),
@@ -1259,7 +1259,7 @@ class _StockBySectorPageNewState extends State<StockBySectorPageNew> {
                                     e.stockName,
                                     style: TextStyle(
                                         color: (themeProvider.defaultTheme)
-                                            ? Colors.white
+                                            ? Colors.black
                                             : Colors.white,
                                         fontSize: 16),
                                   ),

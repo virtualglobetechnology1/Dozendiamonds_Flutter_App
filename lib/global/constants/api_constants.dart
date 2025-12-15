@@ -24,8 +24,10 @@ class ApiConstant {
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; // chaitanya
   // 'https://jhthkkgf-3000.inc1.devtunnels.ms'; // saif
   // 'https://dqwh49qv-3000.inc1.devtunnels.ms'; // saif new
+  // 'https://xtmwvk5p-3000.inc1.devtunnels.ms'; // suraj
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; //app.dozendiamonds.com
   // 'https://dh9hsj16-3000.inc1.devtunnels.ms'; // harshal
+  // 'https://3mnkf809-3000.inc1.devtunnels.ms'; // sohel
   static const api = '/api';
   static const version = '1';
   static const baseUrl_v2 = "$domain/api/v1/user/";

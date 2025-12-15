@@ -72,9 +72,9 @@ class TradeMainProvider extends ChangeNotifier {
   List<SimulateTicker> _activeLadderTickers = [];
   List<SimulateTicker> _activeLadderTickersTemp = [];
   SimulateTicker _selectedTickerForSimulation =
-      SimulateTicker("Select ticker", -1);
+      SimulateTicker("Select ticker", -1, "");
   SimulateTicker _selectedTickerForSimulationTemp =
-      SimulateTicker("Select ticker", -1);
+      SimulateTicker("Select ticker", -1, "");
   bool simulationVisibility = false;
   bool startTradingVisibility = false;
   bool? tradingStatus;
@@ -255,18 +255,20 @@ class TradeMainProvider extends ChangeNotifier {
         for (int k = 0; k < (value.data ?? []).length; k++) {
           activeLadderSimulationsTickers.add(SimulateTicker(
               value.data![k].ladTicker ?? "",
-              value.data![k].ladTickerId ?? -1));
+              value.data![k].ladTickerId ?? -1,
+              value.data![k].ladExchange ?? ""
+          ));
         }
         int i = 0;
         _isLoading = false;
 
         if (fromSimulationButtonUPAndDown == true) {
           _activeLadderTickersTemp.clear();
-          _activeLadderTickersTemp = [SimulateTicker("Select ticker", -1)];
+          _activeLadderTickersTemp = [SimulateTicker("Select ticker", -1, "")];
           _activeLadderTickersTemp += activeLadderSimulationsTickers;
         } else {
           _activeLadderTickers.clear();
-          _activeLadderTickers = [SimulateTicker("Select ticker", -1)];
+          _activeLadderTickers = [SimulateTicker("Select ticker", -1, "")];
           _activeLadderTickers += activeLadderSimulationsTickers;
         }
 

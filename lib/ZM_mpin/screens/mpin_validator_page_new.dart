@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../DD_Navigation/widgets/common_screen.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
@@ -33,6 +34,7 @@ class MpinValidatorPageNew extends StatefulWidget {
 class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
 
   SocketManager socketManager = SocketManager();
+  // late FocusNode pinFocusNode ;
   FocusNode pinFocusNode = FocusNode();
   // LadderProvider? _ladderProvider;
   // OrderProvider? _orderProvider;
@@ -79,8 +81,14 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
     // }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      pinFocusNode = FocusNode();
       FocusScope.of(context).requestFocus(pinFocusNode);
     });
+    // Future.delayed(const Duration(milliseconds: 3000), () {
+    //   if (mounted) {
+    //     FocusScope.of(context).requestFocus(pinFocusNode);
+    //   }
+    // });
     // _navigationProvider =
     //     Provider.of<NavigationProvider>(context, listen: false);
     // if (widget.fetchUserData) {
@@ -88,6 +96,14 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
     // }
 
     handleBiometric();
+  }
+
+  @override
+  void dispose() {
+    textEditingController.dispose();
+    pinFocusNode.dispose();
+    print("dispose called");
+    super.dispose();
   }
 
   handleBiometric() async {
@@ -171,6 +187,13 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
+
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   if (!pinFocusNode.hasFocus) {
+    //     FocusScope.of(context).requestFocus(pinFocusNode);
+    //   }
+    // });
+
     return Center(
         child: Container(
           width: screenWidth,
@@ -301,7 +324,7 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
         children: [
           Icon(
             Icons.fingerprint,
-            color: Colors.white,
+            color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
           ),
 
           SizedBox(
@@ -339,8 +362,8 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
             InkWell(
               child: Icon(
                 _isObscure
-                    ? Icons.visibility
-                    : Icons.visibility_off,
+                    ? Icons.visibility_off
+                    : Icons.visibility,
                 color: Colors.white,
               ),
               onTap: () {
@@ -357,10 +380,13 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
         ),
 
         PinCodeTextField(
+          key: ValueKey(Uuid().toString()),
+          // autoFocus: true,
           focusNode: pinFocusNode,
           keyboardType: TextInputType.number,
           textInputAction: TextInputAction.done,
           onSubmitted: (_) {
+            print("on Submitted");
             FocusScope.of(context).unfocus(); // Close keyboard when "Done" pressed
           },
           inputFormatters: [
@@ -386,9 +412,11 @@ class _MpinValidatorPageNewState extends State<MpinValidatorPageNew> {
           const Duration(milliseconds: 300),
           controller: textEditingController,
           onCompleted: (v) async {
+            print("inside oncomplete");
             await _submitUserMpin();
           },
           onChanged: (value) {
+
             print(value);
           },
           beforeTextPaste: (text) {

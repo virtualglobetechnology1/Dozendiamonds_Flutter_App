@@ -45,7 +45,7 @@ class NotAuthorizedDialog extends StatelessWidget {
                 style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xfff0f0f0)
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0)
                 ),
               ),
             ),
@@ -88,7 +88,7 @@ class NotAuthorizedDialog extends StatelessWidget {
               style: GoogleFonts.poppins(
                   fontSize: 18,
                   fontWeight: FontWeight.w500,
-                  color: Color(0xfff0f0f0)
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0)
               ),
             ),
           ),
@@ -122,7 +122,7 @@ class NotAuthorizedDialog extends StatelessWidget {
                   style: GoogleFonts.poppins(
                       fontSize: 14.5,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xfff0f0f0)
+                      color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0)
                   )
               ),
             ),

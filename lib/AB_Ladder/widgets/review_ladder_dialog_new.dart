@@ -38,6 +38,7 @@ class ReviewLadderDialogNew extends StatefulWidget {
   final int tickerId;
   final double initialyProvidedTargetPrice;
   final String stockName;
+  final String stockExchange;
   final String initialPurchasePrice;
   final String currentStockPrice;
   final double minimumPriceForUpdateLadder;
@@ -88,6 +89,7 @@ class ReviewLadderDialogNew extends StatefulWidget {
     required this.actualCashAllocated,
     this.ladTargetPriceMultiplier = 0,
     this.assignedCash = 0,
+    this.stockExchange = "",
   }) : super(key: key);
 
   @override
@@ -617,7 +619,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
           height: 850,
           width: screenWidth,
           decoration: BoxDecoration(
-            color: Color(0xff2c2c31),
+            color: (themeProvider.defaultTheme)?Colors.white:Color(0xff2c2c31),
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(12),
               topRight: Radius.circular(12),
@@ -640,7 +642,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                           fontFamily: 'Britanica',
                           fontSize: 18,
                           fontWeight: FontWeight.w400,
-                          color: Color(0xfff0f0f0),
+                          color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                         ),
                       ),
 
@@ -650,7 +652,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                         },
                         child: Icon(
                           Icons.close,
-                          color: Colors.white,
+                          color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                         ),
                       )
                     ],
@@ -789,16 +791,42 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w400,
                   fontSize: 14,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                 ),
               ),
-              Text(
-                widget.stockName,
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w400,
-                  fontSize: 14,
-                  color: Color(0xfff0f0f0),
-                ),
+              Row(
+                children: [
+                  Text(
+                    widget.stockName,
+                    style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w400,
+                      fontSize: 14,
+                      color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                    ),
+                  ),
+
+                  CustomContainer(
+                    backgroundColor: Color(0xff3a2d7f),
+                    borderRadius: 20,
+                    child: Padding(
+                      padding: const EdgeInsets.only(
+                        left: 8,
+                        right: 8.0,
+                        top: 3,
+                        bottom: 3,
+                      ),
+                      child: Text(
+                        // "BSE",
+                        widget.stockExchange,
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w400,
+                          fontSize: 12,
+                          color: Color(0xfff0f0f0),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               )
             ],
           ),
@@ -813,7 +841,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w400,
                   fontSize: 14,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                 ),
               ),
               Text(
@@ -821,7 +849,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w400,
                   fontSize: 14,
-                  color: Color(0xfff0f0f0),
+                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                 ),
               )
             ],
@@ -1007,7 +1035,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
@@ -1015,7 +1043,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1031,7 +1059,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
@@ -1039,7 +1067,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1055,7 +1083,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
@@ -1063,7 +1091,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1079,7 +1107,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
@@ -1088,7 +1116,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1104,7 +1132,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
@@ -1112,31 +1140,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
-                  ),
-                )
-              ],
-            ),
-            SizedBox(
-              height: 8,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  TranslationKeys.initialPurchasePrice,
-                  style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 14,
-                    color: Color(0xfff0f0f0),
-                  ),
-                ),
-                Text(
-                  "${amountToInrFormat(context, _initialBuyPrice)}",
-                  style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1152,15 +1156,15 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
-                  "${widget.cashNeeded.toString()}",
+                  "${widget.cashNeeded.toStringAsFixed(2)}",
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1176,7 +1180,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
@@ -1184,7 +1188,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1255,7 +1259,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
@@ -1263,7 +1267,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1279,7 +1283,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
@@ -1287,7 +1291,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1303,7 +1307,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
@@ -1311,7 +1315,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1327,7 +1331,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
@@ -1339,7 +1343,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1355,7 +1359,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
@@ -1365,7 +1369,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1384,7 +1388,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
@@ -1398,7 +1402,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1414,7 +1418,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
@@ -1422,7 +1426,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1438,7 +1442,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
@@ -1446,7 +1450,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1462,7 +1466,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 ),
                 Text(
@@ -1470,7 +1474,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
-                    color: Color(0xfff0f0f0),
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
                 )
               ],
@@ -1521,7 +1525,7 @@ class _ReviewLadderDialogNewState extends State<ReviewLadderDialogNew> {
               context: context,
               builder: (context) {
                 return continueTradingAfterTargetDialog(
-                    "Do you want continue trading after ladder hit the target price");
+                    "Do you want to continue trading after ladder hit the target price");
               },
             );
           },

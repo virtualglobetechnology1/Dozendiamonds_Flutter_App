@@ -1,10 +1,12 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:dozen_diamond/ZI_Search/models/selected_stock_model.dart';
 import 'package:dozen_diamond/create_ladder_detailed/services/rest_api_service.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/optimal_calculation.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../../global/models/http_api_exception.dart';
 import '../../global/services/num_formatting.dart';
@@ -31,6 +33,18 @@ enum StockValueType {
 }
 
 class CreateLadderProvider extends ChangeNotifier {
+
+  String _selectedMode = "";
+
+  String get selectedMode => _selectedMode;
+
+  set selectedMode(String value) {
+    _selectedMode = value;
+    notifyListeners();
+  }
+
+  TextEditingController priorBuyStockPriceTextController = TextEditingController(text: "0");
+  TextEditingController priorBuyStockQuantityTextController = TextEditingController(text: "0");
 
   bool _showLadderIntroToolTip = false;
 
@@ -668,6 +682,47 @@ class CreateLadderProvider extends ChangeNotifier {
     print("hello 9");
   }
 
+  Future<void> saveStocksOrder() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final ids = _ladderCreationScreen1
+          .map((e) => e.clpTickerId.toString())
+          .toList();
+
+      await prefs.setStringList("clp_order", ids);
+
+      // Prepare data for backend
+      List<int> reorderedList = [];
+      for (int i = 0; i < _ladderCreationScreen1.length; i++) {
+        reorderedList.add(_ladderCreationScreen1[i].clpTickerId!);
+      }
+
+      Map<String, dynamic> request = {'reordered_stocks_ids': reorderedList};
+
+      // // Send to backend
+      await RestApiService().reorderStockListOrder(request);
+
+      notifyListeners();
+    } catch (e) {
+      print("Error saving stock order: $e");
+      throw e;
+    }
+  }
+
+  Future<void> restoreLocalOrder() async {
+    final prefs = await SharedPreferences.getInstance();
+    final savedOrder = prefs.getStringList("clp_order");
+    if (savedOrder == null) return; // nothing saved yet
+
+    final list = _ladderCreationScreen1;
+
+    list.sort((a, b) {
+      return savedOrder
+          .indexOf(a.clpTickerId.toString())
+          .compareTo(savedOrder.indexOf(b.clpTickerId.toString()));
+    });
+  }
+
   void reorderStocksInList(int oldIndex, int newIndex) {
     if (oldIndex < newIndex) {
       --newIndex;
@@ -692,6 +747,7 @@ class CreateLadderProvider extends ChangeNotifier {
 
     // cashAllocatedControllerList[item1.clpTickerId!] = _ladderCreationScreen2[oldIndex].clpCashAllocated!;
 
+    saveStocksOrder();
 
     // new code start here
 
@@ -1937,7 +1993,8 @@ class CreateLadderProvider extends ChangeNotifier {
           double stepSize =
           ((targetPrice - initialBuyPrice) / numberOfStepsAbove);
           print("here is the stepsize $stepSize");
-          stepSize = (stepSize * 100).floorToDouble() / 100;
+          // stepSize = (stepSize * 100).floorToDouble() / 100;
+          stepSize = double.parse(sqrt((((200 * (targetPrice - (initialBuyPrice))) / (double.tryParse(initialBuyQty.toString()) ?? 0.0)) * (1/2))).toStringAsFixed(2));
           int numberOfStepsBelow = (initialBuyPrice / stepSize).floor();
           int buySellQty = (initialBuyQty / numberOfStepsAbove).ceil();
           double cashNeeded = buySellQty *
@@ -1970,6 +2027,7 @@ class CreateLadderProvider extends ChangeNotifier {
             clpTickerId: tickerAndLadderData.ssTickerId,
             clpTicker: tickerAndLadderData.ssTicker,
             currentPrice: tickerAndLadderData.ssCurrentPrice,
+            clpExchange: tickerAndLadderData.ssExchange,
             ladderDetails: tickerAndLadderData.ladderDetails?.map((ladderData) {
               return LadderDetails(
                 ladId: ladderData.ladId,
@@ -2013,6 +2071,7 @@ class CreateLadderProvider extends ChangeNotifier {
 
           // Create LadderCreationScreen2 instance
           LadderCreationScreen2 screen2 = LadderCreationScreen2(
+            clpExchange: tickerAndLadderData.ssExchange,
             initialPurchasePrice: TextEditingController(
                 text: amountStringSplittedFormatted(
                     tickerAndLadderData.ssCurrentPrice)),
@@ -2037,6 +2096,7 @@ class CreateLadderProvider extends ChangeNotifier {
           );
           // Create LadderCreationScreen3 instance
           LadderCreationScreen3 screen3 = LadderCreationScreen3(
+            clpExchange: tickerAndLadderData.ssExchange,
             clpTickerId: tickerAndLadderData.ssTickerId,
             numberOfStepsAbove:
             TextEditingController(text: intToUnits(numberOfStepsAbove)),
@@ -2270,6 +2330,82 @@ class CreateLadderProvider extends ChangeNotifier {
       'ipft': ipft,
       'stampOrDpCharges': stampOrDpCharges,
       'total': total,
+    };
+  }
+
+  /// Calculates Prior Buy values based on given parameters.
+  ///
+  /// Parameters:
+  /// [R] = Rate of sell (Step Size)
+  /// [P1] = Price of prior buy
+  /// [P2] = Current price
+  /// [T] = Target price
+  /// [C] = Allocated Cash
+  /// [S1] = Number of stocks prior buy
+  ///
+  /// Returns a Map containing:
+  /// - 'x': Number of stocks to buy at P2
+  /// - 'P': Average price for ladder
+  /// - 'R': Rate of sell (recalculated)
+  /// - 'finalValue': Final value of stocks to buy/sell at P2
+  Map<String, double> priorBuyCalculation({
+    required double R,
+    required double P1,
+    required double P2,
+    required double T,
+    required double C,
+    required double S1,
+  }) {
+
+    print('R (Rate of sell (Step Size)): ${R}');
+    print('P1 (Price of prior buy): ${P1}');
+    print('P2 (Current price): ${P2}');
+    print('T (Target price): ${T}'); // - this can chcange in reverse
+    print('C (Allocated Cash): ${C}'); // and this can change in reverse
+    print('S1 (Number of stocks prior buy): ${S1}');
+    print("--------------------------------------------------------------------------------");
+    // Step 1: Calculate a, b, c
+    double a = P2 * (2 * T - P2);
+    double b = (S1 * (2 * T * (P1 + P2) - 2 * P1 * P2) - 2 * C * (T - P2));
+    double c = (S1 * P1 * (2 * T - P1) - 2 * C * (T - P1)) * S1;
+
+    print("a : ${a}");
+    print("b : ${b}");
+    print("c : ${c}");
+    // Step 2: Calculate discriminant (b² - 4ac)
+    double discriminant = pow(b, 2) - 4 * a * c;
+
+    print("discriminant : ${discriminant}");
+    // Step 3: Calculate x using quadratic formula
+    if (discriminant < 0) {
+      throw Exception("No real solution for x (discriminant < 0)");
+    }
+    double sqrtDisc = sqrt(discriminant);
+    double x1 = (-b + sqrtDisc) / (2 * a);
+    double x2 = (-b - sqrtDisc) / (2 * a);
+
+    print("sqrtDisc : ${sqrtDisc}");
+    print("x1 : $x1");
+    print("x2 : $x2");
+    // We'll assume the positive x makes practical sense (number of stocks)
+    double x = x1 > 0 ? x1 : x2;
+
+    // Step 4: Calculate P (average price)
+    double P = (S1 * P1 + x * P2) / (S1 + x);
+
+    // Step 5: Calculate R (rate of sell)
+    // R = ((S1 + x) * T - P) / (pow(S1 + x, 2) / (S1 * T + x * T - S1 * P1 - x * P2));
+    R = (S1 + x) / (T - P);
+
+    // Step 6: Final value of stocks to buy or sell at P2
+    // double finalValue = S1 + x - R * P2 - P - S1;
+    double finalValue = x - R * (P2 - P);
+
+    return {
+      'x': x,
+      'P': P,
+      'R': R,
+      'finalValue': finalValue,
     };
   }
 

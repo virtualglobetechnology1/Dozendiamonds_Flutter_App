@@ -101,7 +101,7 @@ class ProfileProvider extends ChangeNotifier {
       Map<String, dynamic> request = {
         "reg_username": nameTextEditingController.text,
         // "dob": "",
-        "reg_mobile": "${countryCode.countryCode}-${phoneTextEditingController.text}",
+        // "reg_mobile": "${countryCode.countryCode}-${phoneTextEditingController.text}",
         // "reg_user_city": "",
         // "reg_country": "",
       };

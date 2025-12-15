@@ -65,7 +65,7 @@ class AnalysisProfitVsPriceRestApiService {
   }
 
   Future<ProfitVsPriceAnalyticsCsvResponse?> profitVsPriceAnalyticsCsv(
-      stockData) async {
+      String graphType, stockData) async {
     print("inside profitVsPriceAnalyticsCsv");
     print(stockData);
     try {
@@ -76,8 +76,20 @@ class AnalysisProfitVsPriceRestApiService {
       // print(accessToken);
 
       final userId = await _getUserID;
+
       var url = Uri.parse(
+        // "$baseUrl_v2$userId/analytics/profit-vs-price/downloadCsv");
+          "$baseUrl_v2$userId/analytics/NoOfStock-vs-price/downloadCsv");
+      if(graphType == "Number of stocks vs Open Order Price") {
+        url = Uri.parse(
+          // "$baseUrl_v2$userId/analytics/profit-vs-price/downloadCsv");
+            "$baseUrl_v2$userId/analytics/NoOfStock-vs-price/downloadCsv");
+      } else {
+        url = Uri.parse(
           "$baseUrl_v2$userId/analytics/profit-vs-price/downloadCsv");
+            // "$baseUrl_v2$userId/analytics/NoOfStock-vs-price/downloadCsv");
+      }
+
 
       var payload = jsonEncode(stockData);
 

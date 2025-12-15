@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/manage_brokers/angle_one/screens/enter_angle_one_details_screen.dart';
+import 'package:dozen_diamond/manage_brokers/shoonya/screens/enter_shoonya_details_screen.dart';
 import 'package:dozen_diamond/manage_brokers/stateManagement/manage_brokers_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -15,8 +16,11 @@ import '../IIFL/screens/iifl_enter_client_id_and_secret_key_screen.dart';
 import '../kotak_neo/screens/enter_kotak_neo_details_screen.dart';
 import '../models/broker_data.dart';
 import '../motilal_oswal/screens/enter_motilal_oswal_details_screen.dart';
+import '../profitmart/screens/enter_profitmart_details_screen.dart';
 import '../smc/screens/enter_smc_details_screen.dart';
 import '../upstox/screens/upstox_enter_client_id_and_secret_key_screen.dart';
+import '../zerodha/screens/enter_zerodha_details_screen.dart';
+import 'enter_broker_details_screen.dart';
 
 class BrokerList extends StatefulWidget {
   @override
@@ -166,7 +170,31 @@ class _BrokerListState extends State<BrokerList> {
                     builder: (context) => EnterMotilalOswalDetailsScreen(),
                   ),
                 );
+              } else if (broker.brokerName == "Shoonya") {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => EnterShoonyaDetailsScreen(),
+                  ),
+                );
+              } else if (broker.brokerName == "Profitmart") {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => EnterProfitmartDetailsScreen(),
+                  ),
+                );
+              } else if (broker.brokerName == "Zerodha") {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => EnterZerodhaDetailsScreen(),
+                  ),
+                );
               } else {
+                // Navigator.of(context).push(
+                //   MaterialPageRoute(
+                //     builder: (context) => EnterProfitmartDetailsScreen(),
+                //   ),
+                // );
+
                 Fluttertoast.showToast(msg: 'This broker will unlock soon!');
               }
 

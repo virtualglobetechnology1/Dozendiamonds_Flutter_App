@@ -1,6 +1,8 @@
 import 'package:dozen_diamond/ZL_Register/constants/countryCodeFlags.dart';
+import 'package:dozen_diamond/ZL_Register/models/country_state_model.dart';
 import 'package:dozen_diamond/ZL_Register/models/mobile_number_codes_model.dart';
 import 'package:dozen_diamond/global/widgets/shimmer_loading_view.dart';
+import 'package:dozen_diamond/profile/widgets/country_state_city_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -47,17 +49,34 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
     _key.currentState!.openDrawer();
   }
 
+  // @override
+  // void initState() {
+  //   super.initState();
+  //
+  //   // profileProvider = Provider.of<ProfileProvider>(context, listen: false);
+  //   // WidgetsBinding.instance.addPostFrameCallback((_) {
+  //   //   profileProvider.getProfileData();
+  //   // });
+  //
+  //   _listenForOtp();
+  //
+  // }
+
+  CountryStateCityData cscData = CountryStateCityData();
+
+  String? _country = "India";
+  String? _state;
+  City? _city;
   @override
   void initState() {
     super.initState();
-
+    cscData.load();
     // profileProvider = Provider.of<ProfileProvider>(context, listen: false);
     // WidgetsBinding.instance.addPostFrameCallback((_) {
     //   profileProvider.getProfileData();
     // });
 
     _listenForOtp();
-
   }
 
   void _listenForOtp() async {
@@ -184,9 +203,11 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
                                 height: 25,
                               ),
                           
-                              (profileProvider.isEditProfileEnable)
-                                  ?buildEditProfileSection(context, screenWidth)
-                                  :buildProfileDetailSection(context, screenWidth),
+                              // (profileProvider.isEditProfileEnable)
+                              //     ?buildEditProfileSection(context, screenWidth)
+                              //     :buildProfileDetailSection(context, screenWidth),
+
+                              buildProfileDetailSection(context, screenWidth),
                           
                               SizedBox(
                                 height: 25,
@@ -348,598 +369,785 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
     );
   }
 
+  // Widget buildProfileDetailSection(BuildContext context, double screenWidth) {
+  //   return (profileProvider.isProfileLoading)?buildProfileDetailSectionLoading(context, screenWidth):Column(
+  //     children: [
+  //       Padding(
+  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
+  //         child: Row(
+  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //           children: [
+  //             Text(
+  //               TranslationKeys.name,
+  //               style: GoogleFonts.poppins(
+  //                 fontWeight: FontWeight.w400,
+  //                 fontSize: 16,
+  //                 color: (themeProvider.defaultTheme)
+  //                     ?Color(0xff141414)
+  //                     :Color(0xfff0f0f0)
+  //               ),
+  //             ),
+  //
+  //             Container(
+  //               width: screenWidth * 0.8,
+  //               child: Text(
+  //                 profileProvider.profileData.regUsername ?? "-",
+  //                 // "Abdul Shadaab",
+  //                 textAlign: TextAlign.end,
+  //                 style: GoogleFonts.poppins(
+  //                     fontWeight: FontWeight.w500,
+  //                     fontSize: 16,
+  //                     color: (themeProvider.defaultTheme)
+  //                         ?Color(0xff141414)
+  //                         :Color(0xfff0f0f0)
+  //                 ),
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //
+  //       SizedBox(
+  //         height: 20,
+  //       ),
+  //
+  //       Padding(
+  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
+  //         child: Row(
+  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //           children: [
+  //             Text(
+  //               TranslationKeys.phoneNumber,
+  //               style: GoogleFonts.poppins(
+  //                   fontWeight: FontWeight.w400,
+  //                   fontSize: 16,
+  //                   color: (themeProvider.defaultTheme)
+  //                       ?Color(0xff141414)
+  //                       :Color(0xfff0f0f0)
+  //               ),
+  //             ),
+  //
+  //             Container(
+  //               width: screenWidth * 0.6,
+  //               child: Text(
+  //                 profileProvider.profileData.regMobile ?? "-",
+  //                 textAlign: TextAlign.end,
+  //                 style: GoogleFonts.poppins(
+  //                     fontWeight: FontWeight.w500,
+  //                     fontSize: 16,
+  //                     color: (themeProvider.defaultTheme)
+  //                         ?Color(0xff141414)
+  //                         :Color(0xfff0f0f0)
+  //                 ),
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //
+  //       SizedBox(
+  //         height: 20,
+  //       ),
+  //
+  //       Padding(
+  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
+  //         child: Row(
+  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //           children: [
+  //             Text(
+  //               TranslationKeys.email,
+  //               style: GoogleFonts.poppins(
+  //                   fontWeight: FontWeight.w400,
+  //                   fontSize: 16,
+  //                   color: (themeProvider.defaultTheme)
+  //                       ?Color(0xff141414)
+  //                       :Color(0xfff0f0f0)
+  //               ),
+  //             ),
+  //
+  //             Container(
+  //               width: screenWidth * 0.8,
+  //               child: Text(
+  //                 profileProvider.profileData.regEmail ?? "-",
+  //                 textAlign: TextAlign.end,
+  //                 style: GoogleFonts.poppins(
+  //                     fontWeight: FontWeight.w500,
+  //                     fontSize: 16,
+  //                     color: (themeProvider.defaultTheme)
+  //                         ?Color(0xff141414)
+  //                         :Color(0xfff0f0f0)
+  //                 ),
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //
+  //       SizedBox(
+  //         height: 20,
+  //       ),
+  //
+  //       Padding(
+  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
+  //         child: Row(
+  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //           children: [
+  //             Text(
+  //               TranslationKeys.joinedOn,
+  //               style: GoogleFonts.poppins(
+  //                   fontWeight: FontWeight.w400,
+  //                   fontSize: 16,
+  //                   color: (themeProvider.defaultTheme)
+  //                       ?Color(0xff141414)
+  //                       :Color(0xfff0f0f0)
+  //               ),
+  //             ),
+  //
+  //             Container(
+  //               width: screenWidth * 0.6,
+  //               child: Text(
+  //                 "${DateFormat('dd.MM.yyyy').format(DateTime.parse(profileProvider.profileData.regDateTime ?? DateTime.now().toString()))}",
+  //                 textAlign: TextAlign.end,
+  //                 style: GoogleFonts.poppins(
+  //                     fontWeight: FontWeight.w500,
+  //                     fontSize: 16,
+  //                     color: (themeProvider.defaultTheme)
+  //                         ?Color(0xff141414)
+  //                         :Color(0xfff0f0f0)
+  //                 ),
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //
+  //       SizedBox(
+  //         height: 20,
+  //       ),
+  //
+  //
+  //       Padding(
+  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
+  //         child: Row(
+  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //           children: [
+  //             Text(
+  //               TranslationKeys.brokerDetails,
+  //               style: GoogleFonts.poppins(
+  //                   fontWeight: FontWeight.w400,
+  //                   fontSize: 16,
+  //                   color: (themeProvider.defaultTheme)
+  //                       ?Color(0xff141414)
+  //                       :Color(0xfff0f0f0)
+  //               ),
+  //             ),
+  //
+  //             Container(
+  //               width: screenWidth * 0.6,
+  //               child: Text(
+  //                 profileProvider.profileData.brokerName ?? "-",
+  //                 // "Groww",
+  //                 textAlign: TextAlign.end,
+  //                 style: GoogleFonts.poppins(
+  //                     fontWeight: FontWeight.w500,
+  //                     fontSize: 16,
+  //                     color: (themeProvider.defaultTheme)
+  //                         ?Color(0xff141414)
+  //                         :Color(0xfff0f0f0)
+  //                 ),
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //
+  //       SizedBox(
+  //         height: 20,
+  //       ),
+  //
+  //       Padding(
+  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
+  //         child: Row(
+  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //           children: [
+  //             Text(
+  //               TranslationKeys.clientCode,
+  //               style: GoogleFonts.poppins(
+  //                   fontWeight: FontWeight.w400,
+  //                   fontSize: 16,
+  //                   color: (themeProvider.defaultTheme)
+  //                       ?Color(0xff141414)
+  //                       :Color(0xfff0f0f0)
+  //               ),
+  //             ),
+  //
+  //             Container(
+  //               width: screenWidth * 0.6,
+  //               child: Text(
+  //                 profileProvider.profileData.clientCode ?? "-",
+  //                 // "Groww",
+  //                 textAlign: TextAlign.end,
+  //                 style: GoogleFonts.poppins(
+  //                     fontWeight: FontWeight.w500,
+  //                     fontSize: 16,
+  //                     color: (themeProvider.defaultTheme)
+  //                         ?Color(0xff141414)
+  //                         :Color(0xfff0f0f0)
+  //                 ),
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //
+  //       SizedBox(
+  //         height: 20,
+  //       ),
+  //     ],
+  //   );
+  // }
+  //
+  // Widget buildEditProfileSection(BuildContext context, double screenWidth) {
+  //   return (profileProvider.isProfileLoading)?buildProfileDetailSectionLoading(context, screenWidth):Column(
+  //     children: [
+  //       Padding(
+  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
+  //         child: Row(
+  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //           children: [
+  //             Text(
+  //               TranslationKeys.name,
+  //               style: GoogleFonts.poppins(
+  //                   fontWeight: FontWeight.w400,
+  //                   fontSize: 16,
+  //                   color: (themeProvider.defaultTheme)
+  //                       ?Color(0xff141414)
+  //                       :Color(0xfff0f0f0)
+  //               ),
+  //             ),
+  //
+  //             SizedBox(
+  //               height: 33,
+  //               width: screenWidth * 0.7,
+  //               child: MyTextField(
+  //                 isFilled: true,
+  //                 fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Colors.transparent,
+  //                 labelText: "",
+  //                 maxLength: 50,
+  //                 elevation: 0,
+  //                 controller: profileProvider.nameTextEditingController,
+  //                 textInputFormatters: <TextInputFormatter>[
+  //                   // FilteringTextInputFormatter.allow(
+  //                   //   RegExp(r'^[0-9,\.]+$'),
+  //                   // ),
+  //                   // NumberToCurrencyFormatter()
+  //                 ],
+  //                 keyboardType: TextInputType.text,
+  //                 textStyle: GoogleFonts.poppins(
+  //                   fontWeight: FontWeight.w400,
+  //                   fontSize: 14,
+  //                   color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+  //                 ),
+  //                 borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+  //                 margin: EdgeInsets.zero,
+  //                 contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+  //                 focusedBorderColor: Color(0xff5cbbff),
+  //                 showLeadingWidget: false  ,
+  //                 showTrailingWidget: false,
+  //
+  //                 prefixText: "", //currencyConstants.currency,
+  //
+  //                 counterText: "",
+  //                 borderRadius: 8,
+  //                 hintText: '',
+  //                 onChanged: (value) {
+  //
+  //                 },
+  //                 onFieldSubmitted: (value) {
+  //
+  //                 },
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //
+  //       SizedBox(
+  //         height: 20,
+  //       ),
+  //
+  //       // Padding(
+  //       //   padding: const EdgeInsets.only(left: 16, right: 16.0),
+  //       //   child: Row(
+  //       //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //       //     children: [
+  //       //       Text(
+  //       //         TranslationKeys.phone,
+  //       //         style: GoogleFonts.poppins(
+  //       //             fontWeight: FontWeight.w400,
+  //       //             fontSize: 16,
+  //       //             color: (themeProvider.defaultTheme)
+  //       //                 ?Color(0xff141414)
+  //       //                 :Color(0xfff0f0f0)
+  //       //         ),
+  //       //       ),
+  //       //
+  //       //       SizedBox(
+  //       //         height: 33,
+  //       //         width: screenWidth * 0.7,
+  //       //         child: MyTextField(
+  //       //           isFilled: true,
+  //       //           fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Colors.transparent,
+  //       //           labelText: "",
+  //       //           maxLength: 50,
+  //       //           elevation: 0,
+  //       //           controller: profileProvider.phoneTextEditingController,
+  //       //           selectedCountryCode: profileProvider.countryCode,
+  //       //           textInputFormatters: <TextInputFormatter>[
+  //       //             // FilteringTextInputFormatter.allow(
+  //       //             //   RegExp(r'^[0-9,\.]+$'),
+  //       //             // ),
+  //       //             // NumberToCurrencyFormatter()
+  //       //           ],
+  //       //           onChangedForNumber: (MobileNumberCodeModel? newValue) {
+  //       //             if (newValue != null) {
+  //       //               setState(() {
+  //       //                 // print("here is the value ${newValue.countryCode}");
+  //       //                 profileProvider.countryCode = newValue;
+  //       //                 // print("here is the value ${selectedCountryCode.countryCode}");
+  //       //               });
+  //       //             }
+  //       //           },
+  //       //           keyboardType: TextInputType.numberWithOptions(),
+  //       //           textStyle: GoogleFonts.poppins(
+  //       //             fontWeight: FontWeight.w400,
+  //       //             fontSize: 14,
+  //       //             color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+  //       //           ),
+  //       //           borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+  //       //           margin: EdgeInsets.zero,
+  //       //           contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+  //       //           focusedBorderColor: Color(0xff5cbbff),
+  //       //           showLeadingWidget: false  ,
+  //       //           showTrailingWidget: false,
+  //       //
+  //       //           prefixText: "", //currencyConstants.currency,
+  //       //
+  //       //           counterText: "",
+  //       //           borderRadius: 8,
+  //       //           hintText: '',
+  //       //           autovalidateMode: AutovalidateMode.onUserInteraction,
+  //       //           isForPhoneNumber: true,
+  //       //           onChanged: (value) {
+  //       //
+  //       //           },
+  //       //           onFieldSubmitted: (value) {
+  //       //
+  //       //           },
+  //       //         ),
+  //       //       ),
+  //       //
+  //       //     ],
+  //       //   ),
+  //       // ),
+  //       //
+  //       // SizedBox(
+  //       //   height: 20,
+  //       // ),
+  //
+  //       Padding(
+  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
+  //         child: Row(
+  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //           children: [
+  //             Text(
+  //               TranslationKeys.email,
+  //               style: GoogleFonts.poppins(
+  //                   fontWeight: FontWeight.w400,
+  //                   fontSize: 16,
+  //                   color: (themeProvider.defaultTheme)
+  //                       ?Color(0xff141414)
+  //                       :Color(0xfff0f0f0)
+  //               ),
+  //             ),
+  //
+  //             // SizedBox(
+  //             //   height: 33,
+  //             //   width: screenWidth * 0.7,
+  //             //   child: MyTextField(
+  //             //     isFilled: true,
+  //             //     fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Colors.transparent,
+  //             //     labelText: "",
+  //             //     maxLength: 50,
+  //             //     elevation: 0,
+  //             //     controller: profileProvider.emailTextEditingController,
+  //             //     textInputFormatters: <TextInputFormatter>[
+  //             //       // FilteringTextInputFormatter.allow(
+  //             //       //   RegExp(r'^[0-9,\.]+$'),
+  //             //       // ),
+  //             //       // NumberToCurrencyFormatter()
+  //             //     ],
+  //             //     keyboardType: TextInputType.emailAddress,
+  //             //     textStyle: GoogleFonts.poppins(
+  //             //       fontWeight: FontWeight.w400,
+  //             //       fontSize: 14,
+  //             //       color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+  //             //     ),
+  //             //     borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+  //             //     margin: EdgeInsets.zero,
+  //             //     contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+  //             //     focusedBorderColor: Color(0xff5cbbff),
+  //             //     showLeadingWidget: false  ,
+  //             //     showTrailingWidget: false,
+  //             //
+  //             //     prefixText: "", //currencyConstants.currency,
+  //             //
+  //             //     counterText: "",
+  //             //     borderRadius: 8,
+  //             //     hintText: '',
+  //             //     onChanged: (value) {
+  //             //
+  //             //     },
+  //             //     onFieldSubmitted: (value) {
+  //             //
+  //             //     },
+  //             //   ),
+  //             // ),
+  //             Container(
+  //               width: screenWidth * 0.8,
+  //               child: Text(
+  //                 profileProvider.profileData.regEmail ?? "-",
+  //                 textAlign: TextAlign.end,
+  //                 style: GoogleFonts.poppins(
+  //                     fontWeight: FontWeight.w500,
+  //                     fontSize: 16,
+  //                     color: (themeProvider.defaultTheme)
+  //                         ?Color(0xff141414)
+  //                         :Color(0xfff0f0f0)
+  //                 ),
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //
+  //       SizedBox(
+  //         height: 20,
+  //       ),
+  //
+  //       Padding(
+  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
+  //         child: Row(
+  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //           children: [
+  //             Text(
+  //               TranslationKeys.joined,
+  //               style: GoogleFonts.poppins(
+  //                   fontWeight: FontWeight.w400,
+  //                   fontSize: 16,
+  //                   color: (themeProvider.defaultTheme)
+  //                       ?Color(0xff141414)
+  //                       :Color(0xfff0f0f0)
+  //               ),
+  //             ),
+  //
+  //             Container(
+  //               width: screenWidth * 0.7,
+  //               child: Text(
+  //                 "${DateFormat('dd.MM.yyyy').format(DateTime.parse(profileProvider.profileData.regDateTime ?? DateTime.now().toString()))}",
+  //                 textAlign: TextAlign.end,
+  //                 style: GoogleFonts.poppins(
+  //                     fontWeight: FontWeight.w500,
+  //                     fontSize: 16,
+  //                     color: (themeProvider.defaultTheme)
+  //                         ?Color(0xff141414)
+  //                         :Color(0xfff0f0f0)
+  //                 ),
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //
+  //       SizedBox(
+  //         height: 20,
+  //       ),
+  //
+  //       Padding(
+  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
+  //         child: Row(
+  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //           children: [
+  //             Text(
+  //               TranslationKeys.broker,
+  //               style: GoogleFonts.poppins(
+  //                   fontWeight: FontWeight.w400,
+  //                   fontSize: 16,
+  //                   color: (themeProvider.defaultTheme)
+  //                       ?Color(0xff141414)
+  //                       :Color(0xfff0f0f0)
+  //               ),
+  //             ),
+  //
+  //             // InkWell(
+  //             //   onTap: () {
+  //             //     print("taptap");
+  //             //   },
+  //             //   child: SizedBox(
+  //             //     height: 33,
+  //             //     width: screenWidth * 0.7,
+  //             //     child: IgnorePointer(
+  //             //       child: MyTextField(
+  //             //         isFilled: true,
+  //             //         fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Colors.transparent,
+  //             //         labelText: "",
+  //             //         maxLength: 50,
+  //             //         elevation: 0,
+  //             //         // controller: profileProvider.emailTextEditingController,
+  //             //         textInputFormatters: <TextInputFormatter>[
+  //             //           // FilteringTextInputFormatter.allow(
+  //             //           //   RegExp(r'^[0-9,\.]+$'),
+  //             //           // ),
+  //             //           // NumberToCurrencyFormatter()
+  //             //         ],
+  //             //         keyboardType: TextInputType.emailAddress,
+  //             //         textStyle: GoogleFonts.poppins(
+  //             //           fontWeight: FontWeight.w400,
+  //             //           fontSize: 14,
+  //             //           color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+  //             //         ),
+  //             //         borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+  //             //         margin: EdgeInsets.zero,
+  //             //         contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+  //             //         focusedBorderColor: Color(0xff5cbbff),
+  //             //         showLeadingWidget: false  ,
+  //             //         showTrailingWidget: false,
+  //             //
+  //             //         prefixText: "", //currencyConstants.currency,
+  //             //
+  //             //         counterText: "",
+  //             //         borderRadius: 8,
+  //             //         hintText: '',
+  //             //         onChanged: (value) {
+  //             //
+  //             //         },
+  //             //         onFieldSubmitted: (value) {
+  //             //
+  //             //         },
+  //             //       ),
+  //             //     ),
+  //             //   ),
+  //             // ),
+  //
+  //             Container(
+  //               width: screenWidth * 0.7,
+  //               child: Text(
+  //                 profileProvider.profileData.brokerName ?? "-",
+  //                 textAlign: TextAlign.end,
+  //                 style: GoogleFonts.poppins(
+  //                     fontWeight: FontWeight.w500,
+  //                     fontSize: 16,
+  //                     color: (themeProvider.defaultTheme)
+  //                         ?Color(0xff141414)
+  //                         :Color(0xfff0f0f0)
+  //                 ),
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //
+  //       SizedBox(
+  //         height: 20,
+  //       ),
+  //     ],
+  //   );
+  // }
+
   Widget buildProfileDetailSection(BuildContext context, double screenWidth) {
-    return (profileProvider.isProfileLoading)?buildProfileDetailSectionLoading(context, screenWidth):Column(
-      children: [
-        Padding(
+    List<Map<String, dynamic>> profileDataMap = [
+      {
+        "title": TranslationKeys.name,
+        "value": profileProvider.profileData.regUsername ?? "-",
+        "isEditable": true,
+      },
+      {
+        "title": TranslationKeys.phoneNumber,
+        "value": profileProvider.profileData.regMobile ?? "-",
+        "isEditable": false,
+      },
+      {
+        "title": TranslationKeys.email,
+        "value": profileProvider.profileData.regEmail ?? "-",
+        "isEditable": false,
+      },
+      {
+        "title": TranslationKeys.country,
+        "value": profileProvider.profileData.regCountry ?? "-",
+        "isEditable": false,
+      },
+      {
+        "title": TranslationKeys.state,
+        "value": profileProvider.profileData.regUserState ?? "-",
+        "isEditable": true,
+      },
+      {
+        "title": TranslationKeys.city,
+        "value": profileProvider.profileData.regUserCity ?? "-",
+        "isEditable": true,
+      },
+
+      {
+        "title": TranslationKeys.joinedOn,
+        "value":
+        "${DateFormat('dd.MM.yyyy').format(DateTime.parse(profileProvider.profileData.regDateTime ?? DateTime.now().toString()))}",
+        "isEditable": false,
+      },
+      {
+        "title": TranslationKeys.brokerDetails,
+        "value": profileProvider.profileData.brokerName ?? "-",
+        "isEditable": false,
+      },
+      {
+        "title": TranslationKeys.clientCode,
+        "value": profileProvider.profileData.clientCode ?? "-",
+        "isEditable": false,
+      },
+    ];
+
+    Widget buildEditField(String title) {
+      switch (title) {
+        case TranslationKeys.name:
+          return SizedBox(
+            height: 33,
+            width: screenWidth * 0.7,
+            child: MyTextField(
+              isFilled: true,
+              fillColor: (themeProvider.defaultTheme)
+                  ? Color(0xffDADDE6)
+                  : Colors.transparent,
+              labelText: "",
+              maxLength: 50,
+              elevation: 0,
+              controller: profileProvider.nameTextEditingController,
+              textInputFormatters: <TextInputFormatter>[
+                // FilteringTextInputFormatter.allow(
+                //   RegExp(r'^[0-9,\.]+$'),
+                // ),
+                // NumberToCurrencyFormatter()
+              ],
+              keyboardType: TextInputType.text,
+              textStyle: GoogleFonts.poppins(
+                fontWeight: FontWeight.w400,
+                fontSize: 14,
+                color: (themeProvider.defaultTheme)
+                    ? Colors.black
+                    : Color(0xfff0f0f0),
+              ),
+              borderColor: (themeProvider.defaultTheme)
+                  ? Color(0xffDADDE6)
+                  : Color(0xff2c2c31),
+              margin: EdgeInsets.zero,
+              contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+              focusedBorderColor: Color(0xff5cbbff),
+              showLeadingWidget: false,
+              showTrailingWidget: false,
+
+              prefixText: "", //currencyConstants.currency,
+
+              counterText: "",
+              borderRadius: 8,
+              hintText: '',
+              onChanged: (value) {},
+              onFieldSubmitted: (value) {},
+            ),
+          );
+        case TranslationKeys.country:
+          return CountryDropdown(
+            data: cscData,
+            value: _country,
+            onChanged: (val) {
+              setState(() {
+                _country = val;
+                _state = null;
+                _city = null;
+              });
+            },
+          );
+        case TranslationKeys.state:
+          return StateDropdown(
+            data: cscData,
+            selectedCountry: _country,
+            value: _state,
+            onChanged: (val) {
+              setState(() {
+                _state = val;
+                _city = null;
+              });
+            },
+          );
+        case TranslationKeys.city:
+          return CityDropdown(
+            data: cscData,
+            selectedCountry: _country,
+            selectedState: _state,
+            value: _city,
+            onChanged: (val) {
+              setState(() {
+                _city = val;
+              });
+            },
+          );
+        default:
+          return Container();
+      }
+    }
+
+    return (profileProvider.isProfileLoading)
+        ? buildProfileDetailSectionLoading(context, screenWidth)
+        : ListView.separated(
+      shrinkWrap: true,
+      physics: NeverScrollableScrollPhysics(),
+      itemCount: profileDataMap.length,
+      separatorBuilder: (context, index) {
+        return SizedBox(height: 20);
+      },
+      itemBuilder: (context, index) {
+        return Padding(
           padding: const EdgeInsets.only(left: 16, right: 16.0),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Text(
-                TranslationKeys.name,
+              Expanded(
+                child: Text(
+                  profileDataMap[index]['title'].toString(),
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 16,
+                    color: (themeProvider.defaultTheme)
+                        ? Color(0xff141414)
+                        : Color(0xfff0f0f0),
+                  ),
+                ),
+              ),
+              (profileDataMap[index]['isEditable'] &&
+                  profileProvider.isEditProfileEnable)
+                  ? buildEditField(profileDataMap[index]['title'])
+                  : Text(
+                profileDataMap[index]['value'].toString(),
+                textAlign: TextAlign.end,
                 style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w400,
+                  fontWeight: FontWeight.w500,
                   fontSize: 16,
                   color: (themeProvider.defaultTheme)
-                      ?Color(0xff141414)
-                      :Color(0xfff0f0f0)
-                ),
-              ),
-
-              Container(
-                width: screenWidth * 0.8,
-                child: Text(
-                  profileProvider.profileData.regUsername ?? "-",
-                  // "Abdul Shadaab",
-                  textAlign: TextAlign.end,
-                  style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
-                      color: (themeProvider.defaultTheme)
-                          ?Color(0xff141414)
-                          :Color(0xfff0f0f0)
-                  ),
+                      ? Color(0xff141414)
+                      : Color(0xfff0f0f0),
                 ),
               ),
             ],
           ),
-        ),
-
-        SizedBox(
-          height: 20,
-        ),
-
-        Padding(
-          padding: const EdgeInsets.only(left: 16, right: 16.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                TranslationKeys.phoneNumber,
-                style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 16,
-                    color: (themeProvider.defaultTheme)
-                        ?Color(0xff141414)
-                        :Color(0xfff0f0f0)
-                ),
-              ),
-
-              Container(
-                width: screenWidth * 0.6,
-                child: Text(
-                  profileProvider.profileData.regMobile ?? "-",
-                  textAlign: TextAlign.end,
-                  style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
-                      color: (themeProvider.defaultTheme)
-                          ?Color(0xff141414)
-                          :Color(0xfff0f0f0)
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-
-        SizedBox(
-          height: 20,
-        ),
-
-        Padding(
-          padding: const EdgeInsets.only(left: 16, right: 16.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                TranslationKeys.email,
-                style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 16,
-                    color: (themeProvider.defaultTheme)
-                        ?Color(0xff141414)
-                        :Color(0xfff0f0f0)
-                ),
-              ),
-
-              Container(
-                width: screenWidth * 0.8,
-                child: Text(
-                  profileProvider.profileData.regEmail ?? "-",
-                  textAlign: TextAlign.end,
-                  style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
-                      color: (themeProvider.defaultTheme)
-                          ?Color(0xff141414)
-                          :Color(0xfff0f0f0)
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-
-        SizedBox(
-          height: 20,
-        ),
-
-        Padding(
-          padding: const EdgeInsets.only(left: 16, right: 16.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                TranslationKeys.joinedOn,
-                style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 16,
-                    color: (themeProvider.defaultTheme)
-                        ?Color(0xff141414)
-                        :Color(0xfff0f0f0)
-                ),
-              ),
-
-              Container(
-                width: screenWidth * 0.6,
-                child: Text(
-                  "${DateFormat('dd.MM.yyyy').format(DateTime.parse(profileProvider.profileData.regDateTime ?? DateTime.now().toString()))}",
-                  textAlign: TextAlign.end,
-                  style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
-                      color: (themeProvider.defaultTheme)
-                          ?Color(0xff141414)
-                          :Color(0xfff0f0f0)
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-
-        SizedBox(
-          height: 20,
-        ),
-
-
-        Padding(
-          padding: const EdgeInsets.only(left: 16, right: 16.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                TranslationKeys.brokerDetails,
-                style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 16,
-                    color: (themeProvider.defaultTheme)
-                        ?Color(0xff141414)
-                        :Color(0xfff0f0f0)
-                ),
-              ),
-
-              Container(
-                width: screenWidth * 0.6,
-                child: Text(
-                  profileProvider.profileData.brokerName ?? "-",
-                  // "Groww",
-                  textAlign: TextAlign.end,
-                  style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
-                      color: (themeProvider.defaultTheme)
-                          ?Color(0xff141414)
-                          :Color(0xfff0f0f0)
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-
-        SizedBox(
-          height: 20,
-        ),
-
-        Padding(
-          padding: const EdgeInsets.only(left: 16, right: 16.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                TranslationKeys.clientCode,
-                style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 16,
-                    color: (themeProvider.defaultTheme)
-                        ?Color(0xff141414)
-                        :Color(0xfff0f0f0)
-                ),
-              ),
-
-              Container(
-                width: screenWidth * 0.6,
-                child: Text(
-                  profileProvider.profileData.clientCode ?? "-",
-                  // "Groww",
-                  textAlign: TextAlign.end,
-                  style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
-                      color: (themeProvider.defaultTheme)
-                          ?Color(0xff141414)
-                          :Color(0xfff0f0f0)
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-
-        SizedBox(
-          height: 20,
-        ),
-      ],
-    );
-  }
-
-  Widget buildEditProfileSection(BuildContext context, double screenWidth) {
-    return (profileProvider.isProfileLoading)?buildProfileDetailSectionLoading(context, screenWidth):Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 16, right: 16.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                TranslationKeys.name,
-                style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 16,
-                    color: (themeProvider.defaultTheme)
-                        ?Color(0xff141414)
-                        :Color(0xfff0f0f0)
-                ),
-              ),
-
-              SizedBox(
-                height: 33,
-                width: screenWidth * 0.7,
-                child: MyTextField(
-                  isFilled: true,
-                  fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Colors.transparent,
-                  labelText: "",
-                  maxLength: 50,
-                  elevation: 0,
-                  controller: profileProvider.nameTextEditingController,
-                  textInputFormatters: <TextInputFormatter>[
-                    // FilteringTextInputFormatter.allow(
-                    //   RegExp(r'^[0-9,\.]+$'),
-                    // ),
-                    // NumberToCurrencyFormatter()
-                  ],
-                  keyboardType: TextInputType.text,
-                  textStyle: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 14,
-                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                  ),
-                  borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-                  margin: EdgeInsets.zero,
-                  contentPadding: EdgeInsets.only(left: 12, bottom: 5),
-                  focusedBorderColor: Color(0xff5cbbff),
-                  showLeadingWidget: false  ,
-                  showTrailingWidget: false,
-
-                  prefixText: "", //currencyConstants.currency,
-
-                  counterText: "",
-                  borderRadius: 8,
-                  hintText: '',
-                  onChanged: (value) {
-
-                  },
-                  onFieldSubmitted: (value) {
-
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-
-        SizedBox(
-          height: 20,
-        ),
-
-        Padding(
-          padding: const EdgeInsets.only(left: 16, right: 16.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                TranslationKeys.phone,
-                style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 16,
-                    color: (themeProvider.defaultTheme)
-                        ?Color(0xff141414)
-                        :Color(0xfff0f0f0)
-                ),
-              ),
-
-              SizedBox(
-                height: 33,
-                width: screenWidth * 0.7,
-                child: MyTextField(
-                  isFilled: true,
-                  fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Colors.transparent,
-                  labelText: "",
-                  maxLength: 50,
-                  elevation: 0,
-                  controller: profileProvider.phoneTextEditingController,
-                  selectedCountryCode: profileProvider.countryCode,
-                  textInputFormatters: <TextInputFormatter>[
-                    // FilteringTextInputFormatter.allow(
-                    //   RegExp(r'^[0-9,\.]+$'),
-                    // ),
-                    // NumberToCurrencyFormatter()
-                  ],
-                  onChangedForNumber: (MobileNumberCodeModel? newValue) {
-                    if (newValue != null) {
-                      setState(() {
-                        // print("here is the value ${newValue.countryCode}");
-                        profileProvider.countryCode = newValue;
-                        // print("here is the value ${selectedCountryCode.countryCode}");
-                      });
-                    }
-                  },
-                  keyboardType: TextInputType.numberWithOptions(),
-                  textStyle: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 14,
-                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                  ),
-                  borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-                  margin: EdgeInsets.zero,
-                  contentPadding: EdgeInsets.only(left: 12, bottom: 5),
-                  focusedBorderColor: Color(0xff5cbbff),
-                  showLeadingWidget: false  ,
-                  showTrailingWidget: false,
-
-                  prefixText: "", //currencyConstants.currency,
-
-                  counterText: "",
-                  borderRadius: 8,
-                  hintText: '',
-                  autovalidateMode: AutovalidateMode.onUserInteraction,
-                  isForPhoneNumber: true,
-                  onChanged: (value) {
-
-                  },
-                  onFieldSubmitted: (value) {
-
-                  },
-                ),
-              ),
-
-            ],
-          ),
-        ),
-
-        SizedBox(
-          height: 20,
-        ),
-
-        Padding(
-          padding: const EdgeInsets.only(left: 16, right: 16.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                TranslationKeys.email,
-                style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 16,
-                    color: (themeProvider.defaultTheme)
-                        ?Color(0xff141414)
-                        :Color(0xfff0f0f0)
-                ),
-              ),
-
-              // SizedBox(
-              //   height: 33,
-              //   width: screenWidth * 0.7,
-              //   child: MyTextField(
-              //     isFilled: true,
-              //     fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Colors.transparent,
-              //     labelText: "",
-              //     maxLength: 50,
-              //     elevation: 0,
-              //     controller: profileProvider.emailTextEditingController,
-              //     textInputFormatters: <TextInputFormatter>[
-              //       // FilteringTextInputFormatter.allow(
-              //       //   RegExp(r'^[0-9,\.]+$'),
-              //       // ),
-              //       // NumberToCurrencyFormatter()
-              //     ],
-              //     keyboardType: TextInputType.emailAddress,
-              //     textStyle: GoogleFonts.poppins(
-              //       fontWeight: FontWeight.w400,
-              //       fontSize: 14,
-              //       color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-              //     ),
-              //     borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-              //     margin: EdgeInsets.zero,
-              //     contentPadding: EdgeInsets.only(left: 12, bottom: 5),
-              //     focusedBorderColor: Color(0xff5cbbff),
-              //     showLeadingWidget: false  ,
-              //     showTrailingWidget: false,
-              //
-              //     prefixText: "", //currencyConstants.currency,
-              //
-              //     counterText: "",
-              //     borderRadius: 8,
-              //     hintText: '',
-              //     onChanged: (value) {
-              //
-              //     },
-              //     onFieldSubmitted: (value) {
-              //
-              //     },
-              //   ),
-              // ),
-              Container(
-                width: screenWidth * 0.8,
-                child: Text(
-                  profileProvider.profileData.regEmail ?? "-",
-                  textAlign: TextAlign.end,
-                  style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
-                      color: (themeProvider.defaultTheme)
-                          ?Color(0xff141414)
-                          :Color(0xfff0f0f0)
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-
-        SizedBox(
-          height: 20,
-        ),
-
-        Padding(
-          padding: const EdgeInsets.only(left: 16, right: 16.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                TranslationKeys.joined,
-                style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 16,
-                    color: (themeProvider.defaultTheme)
-                        ?Color(0xff141414)
-                        :Color(0xfff0f0f0)
-                ),
-              ),
-
-              Container(
-                width: screenWidth * 0.7,
-                child: Text(
-                  "${DateFormat('dd.MM.yyyy').format(DateTime.parse(profileProvider.profileData.regDateTime ?? DateTime.now().toString()))}",
-                  textAlign: TextAlign.end,
-                  style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
-                      color: (themeProvider.defaultTheme)
-                          ?Color(0xff141414)
-                          :Color(0xfff0f0f0)
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-
-        SizedBox(
-          height: 20,
-        ),
-
-        Padding(
-          padding: const EdgeInsets.only(left: 16, right: 16.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                TranslationKeys.broker,
-                style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 16,
-                    color: (themeProvider.defaultTheme)
-                        ?Color(0xff141414)
-                        :Color(0xfff0f0f0)
-                ),
-              ),
-
-              // InkWell(
-              //   onTap: () {
-              //     print("taptap");
-              //   },
-              //   child: SizedBox(
-              //     height: 33,
-              //     width: screenWidth * 0.7,
-              //     child: IgnorePointer(
-              //       child: MyTextField(
-              //         isFilled: true,
-              //         fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Colors.transparent,
-              //         labelText: "",
-              //         maxLength: 50,
-              //         elevation: 0,
-              //         // controller: profileProvider.emailTextEditingController,
-              //         textInputFormatters: <TextInputFormatter>[
-              //           // FilteringTextInputFormatter.allow(
-              //           //   RegExp(r'^[0-9,\.]+$'),
-              //           // ),
-              //           // NumberToCurrencyFormatter()
-              //         ],
-              //         keyboardType: TextInputType.emailAddress,
-              //         textStyle: GoogleFonts.poppins(
-              //           fontWeight: FontWeight.w400,
-              //           fontSize: 14,
-              //           color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-              //         ),
-              //         borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-              //         margin: EdgeInsets.zero,
-              //         contentPadding: EdgeInsets.only(left: 12, bottom: 5),
-              //         focusedBorderColor: Color(0xff5cbbff),
-              //         showLeadingWidget: false  ,
-              //         showTrailingWidget: false,
-              //
-              //         prefixText: "", //currencyConstants.currency,
-              //
-              //         counterText: "",
-              //         borderRadius: 8,
-              //         hintText: '',
-              //         onChanged: (value) {
-              //
-              //         },
-              //         onFieldSubmitted: (value) {
-              //
-              //         },
-              //       ),
-              //     ),
-              //   ),
-              // ),
-
-              Container(
-                width: screenWidth * 0.7,
-                child: Text(
-                  profileProvider.profileData.brokerName ?? "-",
-                  textAlign: TextAlign.end,
-                  style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
-                      color: (themeProvider.defaultTheme)
-                          ?Color(0xff141414)
-                          :Color(0xfff0f0f0)
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-
-        SizedBox(
-          height: 20,
-        ),
-      ],
+        );
+      },
     );
   }
 

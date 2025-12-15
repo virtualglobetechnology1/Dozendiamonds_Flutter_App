@@ -480,6 +480,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                         i++) {
                       createLadderEasyProvider.ladderDetailsList
                           .add(LadderDetails(
+                        ladExchange: value.ladderCreationScreen1[i].clpExchange ?? '',
                         ladTickerId: value.ladderCreationScreen1[i].clpTickerId,
                         ladTicker: value.ladderCreationScreen1[i].clpTicker,
                         ladInitialBuyPrice: value.ladderCreationScreen1[i]
@@ -591,6 +592,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
                           createLadderEasyProvider.ladderDetailsList
                               .add(LadderDetails(
+                            ladExchange: value.ladderCreationScreen1[i].clpExchange,
                             ladTickerId:
                                 value.ladderCreationScreen1[i].clpTickerId,
                             ladTicker: value.ladderCreationScreen1[i].clpTicker,

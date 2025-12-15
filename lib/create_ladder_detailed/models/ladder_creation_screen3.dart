@@ -13,6 +13,7 @@ class LadderCreationScreen3 {
   double? cashNeeded;
   double? cashLeft;
   double? actualCashAllocated;
+  String? clpExchange;
 
   LadderCreationScreen3({
     TextEditingController? clpInitialBuyQuantity, // Optional initialization
@@ -26,6 +27,7 @@ class LadderCreationScreen3 {
     required this.cashNeeded,
     required this.cashLeft,
     required this.actualCashAllocated,
+    required this.clpExchange,
   }) : clpInitialBuyQuantity = clpInitialBuyQuantity ??
             TextEditingController(text: "0"); // Non-const initialization
 }

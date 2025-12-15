@@ -822,7 +822,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
               context: context,
               builder: (context) {
                 return continueTradingAfterTargetDialog(
-                    "Do you want continue trading after ladder hit the target price");
+                    "Do you want to continue trading after ladder hit the target price");
               },
             );
           },

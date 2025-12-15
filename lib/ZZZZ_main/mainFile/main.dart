@@ -19,6 +19,7 @@ import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_p
 import 'package:dozen_diamond/ZZZZ_main/services/push_notification.dart';
 import 'package:dozen_diamond/authentication/stateManagement/authenticationProvider.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/manage_brokers/shoonya/stateManagement/shoonya_broker_provider.dart';
 import 'package:dozen_diamond/prior_buy_create_ladder/stateManagement/create_ladder_provider.dart' as prior_buy;
 import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
@@ -58,9 +59,11 @@ import '../../manage_brokers/ICICISecurities/stateManagement/icici_security_prov
 import '../../manage_brokers/angle_one/stateManagement/angle_one_broker_provider.dart';
 import '../../manage_brokers/kotak_neo/stateManagement/kotak_neo_broker_provider.dart';
 import '../../manage_brokers/motilal_oswal/stateManagement/motilal_oswal_broker_provider.dart';
+import '../../manage_brokers/profitmart/stateManagement/profitmart_provider.dart';
 import '../../manage_brokers/smc/stateManagement/smc_broker_provider.dart';
 import '../../manage_brokers/stateManagement/manage_brokers_provider.dart';
 import '../../manage_brokers/upstox/stateManagement/upstox_broker_provider.dart';
+import '../../manage_brokers/zerodha/stateManagement/zerodha_provider.dart';
 import '../../merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
 import '../../modify_ladder_target_price/stateManagment/modifyLadderTargetPriceProvider.dart';
 import '../../move_funds_to_ladder/stateManagement/move_funds_to_ladder_provider.dart';
@@ -92,12 +95,12 @@ class MyHttpOverrides extends HttpOverrides {
 
 Future _firebaseBackgroundMessage(RemoteMessage message) async {
   if (message.notification != null) {
-    print("Some notification received");
+    // print("Some notification received");
   }
 }
 
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  print("Handling background message: ${message.notification?.title}");
+  // print("Handling background message: ${message.notification?.title}");
 }
 
 void main() async {
@@ -138,11 +141,29 @@ void main() async {
 
   ReminderService().start();
 
-  // Handle errors from Dart Zones
-  runZonedGuarded(() {
-    runApp(MyApp());
-  }, FirebaseCrashlytics.instance.recordError);
+  if(kIsWeb) {
 
+    runApp(const MyApp());
+
+  } else {
+    // Initialize Analytics instance
+    FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+
+    // Handle Flutter framework errors
+    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+
+    // Handle errors from Dart Zones
+    runZonedGuarded(() {
+      runApp(MyApp());
+    }, FirebaseCrashlytics.instance.recordError);
+  }
+
+  // Handle errors from Dart Zones
+
+  // runZonedGuarded(() {
+  //   runApp(MyApp());
+  // }, FirebaseCrashlytics.instance.recordError);
+  //
   // runApp(const MyApp());
 }
 
@@ -239,6 +260,9 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => ProfileProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => UserConfigProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => WebinarOtpProvider(navigatorKey)),
+        ChangeNotifierProvider(create: (_) => ProfitmartProvider(navigatorKey)),
+        ChangeNotifierProvider(create: (_) => ShoonyaBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider(create: (_) => ZerodhaProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return GetMaterialApp(

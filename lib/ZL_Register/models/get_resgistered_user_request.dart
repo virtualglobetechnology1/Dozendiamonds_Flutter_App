@@ -8,6 +8,9 @@ class RegisterUserRequest implements ApiRequestResponse {
   String? emailId;
   String? mobileNo;
   String? fcmToken;
+  String? country;
+  String? state;
+  String? city;
 
 
   RegisterUserRequest({
@@ -18,6 +21,9 @@ class RegisterUserRequest implements ApiRequestResponse {
     this.mobileNo,
     this.confirmPassword,
     this.fcmToken,
+    this.country,
+    this.state,
+    this.city,
   });
 
   @override
@@ -29,6 +35,9 @@ class RegisterUserRequest implements ApiRequestResponse {
     emailId = json['emailId'];
     mobileNo = json['mobileNo'];
     fcmToken = json['fcm_token'];
+    country = json['country'];
+    state = json['state'];
+    city = json['city'];
     return this;
   }
 
@@ -42,6 +51,9 @@ class RegisterUserRequest implements ApiRequestResponse {
     data['emailId'] = emailId;
     data['mobileNo'] = mobileNo;
     data['fcm_token'] = fcmToken;
+    data['country'] = country;
+    data['state'] = state;
+    data['city'] = city;
     return data;
   }
 }

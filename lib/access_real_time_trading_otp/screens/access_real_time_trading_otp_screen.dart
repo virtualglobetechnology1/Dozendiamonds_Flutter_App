@@ -8,6 +8,7 @@ import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
+import '../../global/functions/custom_code_input_formatter.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/stateManagement/user_config_provider.dart';
 import '../../localization/translation_keys.dart';
@@ -40,7 +41,7 @@ class _AccessRealTimeTradingOtpScreenState extends State<AccessRealTimeTradingOt
   bool showOtpFieldError = false;
   String otpFieldError = "";
 
-  bool _isObscure = true;
+  bool _isObscure = false;
 
   @override
   void initState() {
@@ -126,7 +127,8 @@ class _AccessRealTimeTradingOtpScreenState extends State<AccessRealTimeTradingOt
                                     ),
 
                                     Text(
-                                      "${TranslationKeys.weSentYourA6DigitVerificationCodeAt} your registered email",
+                                      "Enter 8-Charector OTP that is shared with you in our weekly webinar.",
+                                      // "${TranslationKeys.weSentYourA6DigitVerificationCodeAt} your registered email",
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.w400,
@@ -139,6 +141,21 @@ class _AccessRealTimeTradingOtpScreenState extends State<AccessRealTimeTradingOt
                                     ),
 
                                     buildOtpSection(context, screenWidth),
+
+                                    SizedBox(
+                                      height: 8,
+                                    ),
+
+                                    Text(
+                                      "Note: The first two fields of the OTP are your referral code. If you don’t have a referral code, enter DD in the first two fields. \nRemember, the code is case-sensitive. \n Example: DD123456",
+                                      // "${TranslationKeys.weSentYourA6DigitVerificationCodeAt} your registered email",
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w400,
+                                        color: Colors.yellow,
+                                        fontFamily: "Britanica",
+                                      ),
+                                    ),
 
                                     // questionnaireSection(context, screenWidth),
                                   ],
@@ -179,8 +196,8 @@ class _AccessRealTimeTradingOtpScreenState extends State<AccessRealTimeTradingOt
             InkWell(
               child: Icon(
                 _isObscure
-                    ? Icons.visibility
-                    : Icons.visibility_off,
+                    ? Icons.visibility_off
+                    : Icons.visibility,
                 color: Colors.white,
               ),
               onTap: () {
@@ -198,11 +215,13 @@ class _AccessRealTimeTradingOtpScreenState extends State<AccessRealTimeTradingOt
 
         PinCodeTextField(
           focusNode: otpFocusNode,
-          keyboardType: TextInputType.number,
+          keyboardType: TextInputType.text,
           inputFormatters: [
-            FilteringTextInputFormatter.digitsOnly
+            // FilteringTextInputFormatter.digitsOnly
+            // FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
+            CustomCodeInputFormatter(),
           ],
-          length: 6,
+          length: 8, // 6,
           obscureText: _isObscure,
           obscuringCharacter: "*",
           animationType: AnimationType.fade,
@@ -222,18 +241,29 @@ class _AccessRealTimeTradingOtpScreenState extends State<AccessRealTimeTradingOt
           const Duration(milliseconds: 300),
           controller: webinarOtpProvider.webinarOtpTextEditingController,
           onCompleted: (v) async {
+            print("insdie oncompleted");
             // await _submitUserMpin();
-            await webinarOtpProvider.verifyWebinarOtp().then((value) {
 
-              if(value) {
-                navigationProvider.previousSelectedIndex = navigationProvider.selectedIndex;
-                navigationProvider.selectedIndex = 23;
-                userConfigProvider.getUserConfigData();
-              }
-            });
+            if(webinarOtpProvider.apiCalled == false) {
+              webinarOtpProvider.apiCalled = true;
+              await webinarOtpProvider.verifyWebinarOtp().then((value) {
+
+                if(value) {
+                  webinarOtpProvider.apiCalled = false;
+                  navigationProvider.previousSelectedIndex = navigationProvider.selectedIndex;
+                  navigationProvider.selectedIndex = 23;
+                  userConfigProvider.getUserConfigData();
+
+                }
+              });
+            }
+
           },
           onChanged: (value) {
             print(value);
+            if(value.length == 8) {
+
+            }
           },
           beforeTextPaste: (text) {
             print("Allowing to paste $text");

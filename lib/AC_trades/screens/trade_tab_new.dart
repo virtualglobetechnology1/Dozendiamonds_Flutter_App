@@ -17,6 +17,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
+import '../../global/functions/timeConverter.dart';
 import '../../global/services/num_formatting.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/shimmer_loading_view.dart';
@@ -768,7 +769,7 @@ class _TradeTabNewState extends State<TradeTabNew> {
 
   Widget buildTradeSectionNew({required Data tradeData, required int i, required TradesProvider tradeState}) {
     if(_tradeMainProvider!.selectedTickerForSimulation.ticker == "Select ticker" ||
-        _tradeMainProvider!.selectedTickerForSimulation.ticker == tradeData.tradeTicker) {
+        (_tradeMainProvider!.selectedTickerForSimulation.ticker == tradeData.tradeTicker && _tradeMainProvider!.selectedTickerForSimulation.tickerExchange == tradeData.tradeExchange)) {
       return Padding(
         padding: const EdgeInsets.only(top: 8.0, bottom: 8, left: 12, right: 12),
         child: CustomContainer(
@@ -1067,6 +1068,34 @@ class _TradeTabNewState extends State<TradeTabNew> {
                           ),
                           Text(
                             "${amountToInrFormat(context, tradeData.otherBrokerageCharges)}",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.indigo[800]:Colors.indigo[200],
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Date:",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.indigo[800]:Colors.indigo[200],
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+                          Text(
+                            "${TimeConverter().convertToISTTimeFormatDate(DateFormat("dd-MM-yyyy HH:mm:ss").tryParse(tradeData.updatedAt ?? DateTime.now().toString()) ?? DateTime.now())}",
                             style: GoogleFonts.poppins(
                               fontWeight: FontWeight.w600,
                               fontSize: 14,

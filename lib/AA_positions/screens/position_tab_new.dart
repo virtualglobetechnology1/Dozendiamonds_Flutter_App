@@ -867,7 +867,7 @@ class _PositionTabNewState extends State<PositionTabNew> {
     int newIndex = index + 1;
     double currentValue = (position.postnTotalQuantity * position.currentPrice);
     if (_tradeMainProvider!.selectedTickerForSimulation.ticker == "Select ticker" ||
-        _tradeMainProvider!.selectedTickerForSimulation.ticker == position.postnTicker) {
+        (_tradeMainProvider!.selectedTickerForSimulation.ticker == position.postnTicker && _tradeMainProvider!.selectedTickerForSimulation.tickerExchange == position.postnExchange)) {
       return Padding(
         padding: const EdgeInsets.only(top: 8.0, bottom: 8, left: 12, right: 12),
         child: CustomContainer(

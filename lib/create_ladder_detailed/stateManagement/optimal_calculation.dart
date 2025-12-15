@@ -32,10 +32,10 @@ class OptimalLadderCalculation {
             ((initialBuyQuantityValue ?? 0) / buySellQuantityValue)
                 .toStringAsFixed(2)) ??
         0.0;
-    stepSizeValue = double.tryParse(
-            ((targetValue - initialBuyPrice!) / numberOfStepsAboveValue)
-                .toStringAsFixed(2)) ??
-        0.0;
+
+    // stepSizeValue = double.tryParse((((200 * (targetValue - initialBuyPrice!)) / numberOfStepsAboveValue) * (1/2)).toStringAsFixed(2)) ?? 0.0;
+    stepSizeValue = double.tryParse(((targetValue - initialBuyPrice!) / numberOfStepsAboveValue).toStringAsFixed(2)) ?? 0.0;
+
     // stepSizeValue = (stepSizeValue * 100).truncateToDouble() / 100;
     // print("stepSizevalue is $stepSizeValue");
     numberOfStepsBelow = (initialBuyPrice! / stepSizeValue).floor();

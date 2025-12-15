@@ -29,6 +29,7 @@ import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../ZZZZ_main/stateManagement/notification_provider.dart';
 import '../../access_real_time_trading_otp/screens/access_real_time_trading_otp_screen.dart';
 import '../../create_ladder_detailed/screens/createladderSelectStock_new.dart';
+import '../../create_ladder_detailed/screens/createladder_step1.dart';
 import '../../create_ladder_detailed/screens/createladder_step2_new.dart';
 import '../../create_ladder_detailed/screens/createladder_step3_new.dart';
 import '../../create_ladder_detailed/screens/createladder_step4_new.dart';
@@ -36,6 +37,7 @@ import '../../create_ladder_easy/screens/create_ladder_easy_screen_new.dart';
 import '../../depositories_verification/screens/in_progress_dialog.dart';
 import '../../depositories_verification/screens/not_authorized_dialog.dart';
 import '../../depositories_verification/stateManagement/depositories_verification_provider.dart';
+import '../../download/screens/download_screen.dart';
 import '../../global/functions/utils.dart';
 import '../../global/screens/no_internet_screen.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
@@ -45,6 +47,7 @@ import '../../modify_ladder_target_price/screen/adjust_order_size_screen_new.dar
 import '../../modify_ladder_target_price/screen/adjust_step_size_screen_new.dart';
 import '../../modify_ladder_target_price/screen/adjust_target_price_screen_new.dart';
 import '../../monitor/screens/monitor_screen.dart';
+import '../../prior_buy_create_ladder/screens/createladder_step1_prior_buy.dart';
 import '../../profile/screens/profile_screen.dart';
 import '../../profile/stateManagement/profile_provider.dart';
 import '../../questionnaire/screens/questionnaire_screen.dart';
@@ -208,6 +211,12 @@ class _CommonScreenState extends State<CommonScreen> {
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
         ), //25
+
+        DownloadScreen(
+          updateIndex: navigationProvider.onItemTapped,
+          isAuthenticationPresent: true,
+        ), //26
+        CreateLadder1New(), // 27
       ];
 
   @override
@@ -339,13 +348,27 @@ class _CommonScreenState extends State<CommonScreen> {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     int buildNumber = int.parse(packageInfo.buildNumber);
 
-    if(Platform.isIOS) {
+    if(kIsWeb) {
+
+      if(appConfigProvider.appConfigData.data != null) {
+        if(appConfigProvider.appConfigData.data!.updateMessageInSide != null) {
+          if(appConfigProvider.appConfigData.data!.updateMessageInSide!.web != null) {
+            if((appConfigProvider.appConfigData.data!.updateMessageInSide!.web!.minBuildNumber ?? 0) >= buildNumber) {
+              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageInSide!.web!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageInSide!.web!.subMessage ?? "Message");
+            }
+          }
+        }
+      }
+
+      // Utility().showInAppMessage(context, "Message", "web description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
+
+    } else if(Platform.isIOS) {
 
       if(appConfigProvider.appConfigData.data != null) {
         if(appConfigProvider.appConfigData.data!.updateMessageInSide != null) {
           if(appConfigProvider.appConfigData.data!.updateMessageInSide!.ios != null) {
-            if((appConfigProvider.appConfigData.data!.updateMessageInSide!.ios!.minBuildNumber ?? 100) <= buildNumber) {
-              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageInSide!.ios!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageInSide!.ios!.message ?? "Message");
+            if((appConfigProvider.appConfigData.data!.updateMessageInSide!.ios!.minBuildNumber ?? 0) >= buildNumber) {
+              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageInSide!.ios!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageInSide!.ios!.subMessage ?? "Message");
             }
           }
         }
@@ -357,28 +380,14 @@ class _CommonScreenState extends State<CommonScreen> {
       if(appConfigProvider.appConfigData.data != null) {
         if(appConfigProvider.appConfigData.data!.updateMessageInSide != null) {
           if(appConfigProvider.appConfigData.data!.updateMessageInSide!.android != null) {
-            if((appConfigProvider.appConfigData.data!.updateMessageInSide!.android!.minBuildNumber ?? 100) <= buildNumber) {
-              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageInSide!.android!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageInSide!.android!.message ?? "Message");
+            if((appConfigProvider.appConfigData.data!.updateMessageInSide!.android!.minBuildNumber ?? 0) >= buildNumber) {
+              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageInSide!.android!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageInSide!.android!.subMessage ?? "Message");
             }
           }
         }
       }
 
       // Utility().showInAppMessage(context, "Message", "android description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
-
-    } else if(kIsWeb) {
-
-      if(appConfigProvider.appConfigData.data != null) {
-        if(appConfigProvider.appConfigData.data!.updateMessageInSide != null) {
-          if(appConfigProvider.appConfigData.data!.updateMessageInSide!.web != null) {
-            if((appConfigProvider.appConfigData.data!.updateMessageInSide!.web!.minBuildNumber ?? 100) <= buildNumber) {
-              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageInSide!.web!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageInSide!.web!.message ?? "Message");
-            }
-          }
-        }
-      }
-
-      // Utility().showInAppMessage(context, "Message", "web description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
 
     }
   }

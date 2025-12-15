@@ -9,6 +9,7 @@ class LadderCreationScreen2 {
   TextEditingController? initialBuyCash;
   TextEditingController? clpInitialBuyQuantity;
   TextEditingController? actualInitialBuyCash;
+  String? clpExchange;
 
   LadderCreationScreen2({
     required this.clpTickerId,
@@ -19,5 +20,6 @@ class LadderCreationScreen2 {
     required this.initialBuyCash,
     required this.clpInitialBuyQuantity,
     required this.actualInitialBuyCash,
+    required this.clpExchange,
   });
 }

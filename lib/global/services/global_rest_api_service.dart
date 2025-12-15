@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:dozen_diamond/global/models/graded_order_list_response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -44,8 +45,9 @@ class GlobalRestApiService {
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
 
+      log("below is url of body app/config");
       print(url);
-      print(response.body);
+      log(response.body);
       if (httpStatusChecker(response)) {
         return AppConfigResponse.fromJson(jsonDecode(response.body));
       } else {
