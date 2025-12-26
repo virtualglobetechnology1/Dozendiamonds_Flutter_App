@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 
-import '../../core/custom_colors_light.dart';
-import '../../widgets/bottom_nav_bar.dart';
+import '../../global/constants/custom_colors_light.dart';
 
 class LoginButton extends StatelessWidget {
-  final int? switchIndex;
+  final int? bottomNavigatonIndex;
+  final double? sizeOfButton;
   const LoginButton({
     Key? key,
+    required this.sizeOfButton,
     required this.buttonText,
-    required this.switchIndex,
+    required this.bottomNavigatonIndex,
     this.fun,
   }) : super(key: key);
 
@@ -18,7 +19,7 @@ class LoginButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width * 0.30,
+      width: MediaQuery.of(context).size.width * sizeOfButton!,
       decoration: BoxDecoration(
         color: const Color(0xFF0099CC),
         borderRadius: BorderRadius.circular(5),
@@ -34,14 +35,14 @@ class LoginButton extends StatelessWidget {
         ),
         onPressed: (() {
           if (fun == null) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const BottomNavigationbar(
-                  switchIndex: 2,
-                ),
-              ),
-            );
+            // Navigator.push(
+            //   context,
+            //   MaterialPageRoute(
+            //     builder: (context) => const BottomNavigationbar(
+            //       bottomNavigatonIndex: 2,
+            //     ),
+            //   ),
+            // );
           } else {
             fun!();
           }

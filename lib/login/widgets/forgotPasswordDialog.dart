@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:provider/provider.dart';
+import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 
-import '../../Provider/api_data_provider.dart';
-import '../../components/helper.dart';
-import '../models/reset_password_link_request.dart';
+import '../../global/functions/helper.dart';
+
+import '../../global/models/http_api_exception.dart';
+import '../../login/models/reset_password_link_request.dart';
+import '../services/login_rest_api_service.dart';
 
 class ForgotPasswordDialog extends StatefulWidget {
   const ForgotPasswordDialog({super.key});
@@ -17,11 +21,16 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
   final otpController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
-
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
+
+  late NavigateAuthenticationProvider navigateAuthenticationProvider;
 
   bool _isObscure = true;
   bool _isObscure2 = true;
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   void dispose() {
@@ -32,20 +41,23 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
   }
 
   Future<void> resetPassword() async {
-    progressbar(context);
-    final result =
-        await ApiDataProvider().resetPasswordLink(ResetPasswordLinkRequest(
-      newpassword: passwordController.text,
-      confirmPassword: confirmPasswordController.text,
-      otp: otpController.text,
-    ));
-    Navigator.of(context).pop();
-    if (result?.error == false) {
+    try {
+      progressbar(context);
+      final result = await LoginRestApiService()
+          .resetPasswordLink(ResetPasswordLinkRequest(
+        newpassword: passwordController.text,
+        confirmPassword: confirmPasswordController.text,
+        otp: otpController.text,
+      ));
+
       Navigator.of(context).pop();
       Navigator.of(context).pop();
-      await showCustomAlertDialogFromHelper(context, result?.msg ?? "");
-    } else {
-      await showCustomAlertDialogFromHelper(context, result?.msg ?? "");
+      navigateAuthenticationProvider.selectedIndex =
+          navigateAuthenticationProvider.previousIndex;
+      // Navigator.of(context).pop();
+      await showCustomAlertDialogFromHelper(context, result?.message ?? "");
+    } on HttpApiException catch (err) {
+      print(err.errorTitle);
     }
   }
 
@@ -132,6 +144,8 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
 
   @override
   Widget build(BuildContext context) {
+    navigateAuthenticationProvider =
+        Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     return AlertDialog(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(7),
@@ -179,7 +193,6 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
                 });
               },
               beforeTextPaste: (text) {
-                print("Allowing to paste $text");
                 return true;
               },
               appContext: context,

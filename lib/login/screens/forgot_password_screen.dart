@@ -1,13 +1,18 @@
-import 'package:dozen_diamond/components/helper.dart';
-import 'package:dozen_diamond/login/screens/login_page.dart';
-import 'package:dozen_diamond/screens/signup_page.dart';
-import 'package:dozen_diamond/login/widgets/forgotPasswordDialog.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
+import 'package:provider/provider.dart';
+
+import '../../global/functions/helper.dart';
+
+import '../../global/models/http_api_exception.dart';
+import '../../login/widgets/forgotPasswordDialog.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import '../models/forgot_password_request.dart';
-import '../services/login_rest_api_service.dart';
+import '../../login/models/forgot_password_request.dart';
+import '../../login/services/login_rest_api_service.dart';
+import '../../navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -18,43 +23,38 @@ class ForgotPasswordScreen extends StatefulWidget {
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final emailController = TextEditingController();
-
+  late NavigateAuthenticationProvider navigateAuthenticationProvider;
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
-
+  ApiStateProvider? _apiStateProvider;
   final bool _isObscure1 = false;
+  @override
+  void initState() {
+    super.initState();
+    _apiStateProvider = Provider.of(context, listen: false);
+  }
 
   Future<void> forgotPassword() async {
     try {
-      final result =
-          await LoginRestApiService().forgotPassword(ForgotPasswordRequest(
+      await LoginRestApiService().forgotPassword(ForgotPasswordRequest(
         email: emailController.text.toString(),
       ));
+      ApiStateProvider().resetApiRetry();
       if (mounted) {
-        if (result?.status == true) {
-          Fluttertoast.showToast(
-              msg:
-                  'Email sent successfully to registered email ID containing OTP to reset password.',
-              backgroundColor: Colors.black38);
-          // ScaffoldMessenger.of(context).showSnackBar(
-          //   SnackBar(
-          //     content: Text(
-          //         'Email sent successfully to registered email ID containing OTP to reset password.'),
-          //   ),
-          // );
-          showDialog(
-            context: context,
-            builder: (context) {
-              return const ForgotPasswordDialog();
-            },
-          );
-        } else {
-          showCustomAlertDialogFromHelper(context, result?.msg ?? "");
-        }
+        Fluttertoast.showToast(
+            msg:
+                'Email sent successfully to registered email ID containing OTP to reset password.',
+            backgroundColor: Colors.black38);
+        showDialog(
+          context: context,
+          builder: (context) {
+            return const ForgotPasswordDialog();
+          },
+        );
       }
-    } catch (e) {
-      showCustomAlertDialogFromHelper(
-          context, "Please Enter Valid Email Address $e");
+    } on HttpApiException catch (err) {
       emailController.clear();
+      restApiErrorDialog(context,
+          error: err, action: forgotPassword, apiState: _apiStateProvider!);
     }
   }
 
@@ -135,202 +135,237 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidthRecoginzer = screenWidthRecognizer(context);
+    navigateAuthenticationProvider =
+        Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     return Scaffold(
       backgroundColor: const Color(0xFF15181F),
       appBar: AppBar(
+        leading: InkWell(
+          onTap: () {
+            if (navigateAuthenticationProvider.previousIndex == 5) {
+              navigateAuthenticationProvider.previousIndex = 3;
+              navigateAuthenticationProvider.selectedIndex = 5;
+            } else {
+              navigateAuthenticationProvider.selectedIndex = 1;
+            }
+          },
+          child: Icon(
+            Icons.arrow_back_ios,
+            color: Colors.white,
+          ),
+        ),
         elevation: 0,
         backgroundColor: const Color(0xFF15181F),
         centerTitle: true,
         title: const Text("Forgot Password"),
       ),
       body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Center(
-              child: SizedBox(
-                width: 150,
-                height: 150,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(7),
-                  child: Image.asset(
-                    "lib/assets/logos/dozendiamond_logo.jpeg",
-                    fit: BoxFit.fill,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        color: Colors.amber,
-                        alignment: Alignment.center,
-                        child: const Text(
-                          'Whoops!',
-                          style: TextStyle(fontSize: 30),
-                        ),
-                      );
-                    },
+        child: Center(
+          child: Container(
+            width: screenWidthRecoginzer,
+            child: Column(
+              children: [
+                Center(
+                  child: SizedBox(
+                    width: 150,
+                    height: 150,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(7),
+                      child: Image.asset(
+                        "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                        fit: BoxFit.fill,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            color: Colors.amber,
+                            alignment: Alignment.center,
+                            child: const Text(
+                              'Whoops!',
+                              style: TextStyle(fontSize: 30),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.only(top: 10.0),
-              child: const Center(
-                child: Text(
-                  "Enter Email Address",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-                ),
-              ),
-            ),
-            Form(
-              key: _formkey,
-              child: Container(
-                margin:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
-                child: formFieldMaker(
-                  isHidden: _isObscure1,
-                  autovalidateMode: AutovalidateMode.onUserInteraction,
-                  onPressed: () {},
-                  label: 'Email',
-                  hintText: "example@gmail.com",
-                  keyboardType: TextInputType.emailAddress,
-                  validator: (value2) {
-                    if (value2!.isEmpty) {
-                      return "* Required";
-                    } else if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
-                        .hasMatch(value2)) {
-                      return "Enter Correct Email Address";
-                    } else {
-                      return null;
-                    }
-                  },
-                  controllerName: emailController,
-                  iconName: FontAwesomeIcons.envelope,
-                  validatorName: 'email',
-                ),
-              ),
-            ),
-            Center(
-              child: InkWell(
-                onTap: () {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                      // PlanBuy()
-                      builder: (context) => const LoginPage(),
+                Container(
+                  margin: const EdgeInsets.only(top: 10.0),
+                  child: const Center(
+                    child: Text(
+                      "Enter Email Address",
+                      textAlign: TextAlign.center,
+                      style:
+                          TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                     ),
-                  );
-                },
-                child: const Text(
-                  "Back to sign in",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.normal),
+                  ),
                 ),
-              ),
-            ),
-            Row(
-              children: [
-                Expanded(
+                Form(
+                  key: _formkey,
                   child: Container(
                     margin: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 20),
-                    child: ElevatedButton(
-                      onPressed: () async {
-                        if (_formkey.currentState?.validate() == true) {
-                          if (emailController.text.toString() == "") {
-                            showCustomAlertDialogFromHelper(
-                                context, "email is required ");
-                            emailController.clear();
-                          }
-                          await forgotPassword();
+                        horizontal: 20, vertical: 30),
+                    child: formFieldMaker(
+                      isHidden: _isObscure1,
+                      autovalidateMode: AutovalidateMode.onUserInteraction,
+                      onPressed: () {},
+                      label: 'Email',
+                      hintText: "example@gmail.com",
+                      keyboardType: TextInputType.emailAddress,
+                      // validator: (value2) {
+                      //   if (value2!.isEmpty) {
+                      //     return "* Required";
+                      //   } else if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+                      //       .hasMatch(value2)) {
+                      //     return "Enter Correct Email Address";
+                      //   } else {
+                      //     return null;
+                      //   }
+                      // },
+                      validator: (value2) {
+                        if (value2!.isEmpty) {
+                          return "* Required";
+                        } else if (!RegExp(
+                            r'^[\w\-.+]+@([\w-]+\.)+[\w-]{2,4}$')
+                            .hasMatch(value2)) {
+                          return "Enter Correct Email Address";
+                        } else {
+                          return null;
                         }
                       },
-                      child: const Text("Send"),
+                      controllerName: emailController,
+                      iconName: FontAwesomeIcons.envelope,
+                      validatorName: 'email',
                     ),
                   ),
                 ),
-              ],
-            ),
-            // Center(
-            //   child: Container(
-            //     margin: EdgeInsets.only(top: 30, bottom: 10),
-            //     child: Text(
-            //       "or",
-            //       textAlign: TextAlign.center,
-            //       style: TextStyle(fontSize: 18, fontWeight: FontWeight.normal),
-            //     ),
-            //   ),
-            // ),
-            // Row(
-            //   mainAxisAlignment: MainAxisAlignment.center,
-            //   children: [
-            //     Image.asset(
-            //       "lib/assets/images/google.png",
-            //       scale: 2,
-            //     ),
-            //     SizedBox(
-            //       width: MediaQuery.of(context).size.width * 0.04,
-            //     ),
-            //     Image.asset(
-            //       "lib/assets/images/facebook.png",
-            //       scale: 2,
-            //     ),
-            //     SizedBox(
-            //       width: MediaQuery.of(context).size.width * 0.04,
-            //     ),
-            //     Image.asset(
-            //       "lib/assets/images/apple.png",
-            //       scale: 2,
-            //       color: Colors.white,
-            //     ),
-            //   ],
-            // ),
-            Center(
-              child: Container(
-                margin: const EdgeInsets.only(top: 20),
-                child: const Text(
-                  "Don't have an Account?",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.normal),
+                Center(
+                  child: InkWell(
+                    onTap: () {
+                      navigateAuthenticationProvider.previousIndex =
+                          navigateAuthenticationProvider.selectedIndex;
+                      navigateAuthenticationProvider.selectedIndex = 1;
+                    },
+                    child: const Text(
+                      "Back to sign in",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.normal),
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            Row(
-              children: [
-                Expanded(
+                Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(
+                            horizontal: 20, vertical: 20),
+                        child: ElevatedButton(
+                          onPressed: () async {
+                            if (_formkey.currentState?.validate() == true) {
+                              if (emailController.text.toString() == "") {
+                                showCustomAlertDialogFromHelper(
+                                    context, "email is required ");
+                                emailController.clear();
+                              }
+                              await forgotPassword();
+                            }
+                          },
+                          child: const Text("Send"),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                // Center(
+                //   child: Container(
+                //     margin: EdgeInsets.only(top: 30, bottom: 10),
+                //     child: Text(
+                //       "or",
+                //       textAlign: TextAlign.center,
+                //       style: TextStyle(fontSize: 18, fontWeight: FontWeight.normal),
+                //     ),
+                //   ),
+                // ),
+                // Row(
+                //   mainAxisAlignment: MainAxisAlignment.center,
+                //   children: [
+                //     Image.asset(
+                //       "lib/global/assets/images/google.png",
+                //       scale: 2,
+                //     ),
+                //     SizedBox(
+                //       width: MediaQuery.of(context).size.width * 0.04,
+                //     ),
+                //     Image.asset(
+                //       "lib/global/assets/images/facebook.png",
+                //       scale: 2,
+                //     ),
+                //     SizedBox(
+                //       width: MediaQuery.of(context).size.width * 0.04,
+                //     ),
+                //     Image.asset(
+                //       "lib/global/assets/images/apple.png",
+                //       scale: 2,
+                //       color: Colors.white,
+                //     ),
+                //   ],
+                // ),
+                Center(
                   child: Container(
-                    margin: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 20),
-                    child: OutlinedButton(
-                      onPressed: () {
-                        Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                            // PlanBuy()
-                            builder: (context) => const SignUpPage(),
+                    margin: const EdgeInsets.only(top: 20),
+                    child: const Text(
+                      "Don't have an Account?",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.normal),
+                    ),
+                  ),
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(
+                            horizontal: 20, vertical: 20),
+                        child: OutlinedButton(
+                          onPressed: () {
+                            navigateAuthenticationProvider.previousIndex =
+                                navigateAuthenticationProvider.selectedIndex;
+                            navigateAuthenticationProvider.selectedIndex = 0;
+                            // Navigator.pushReplacement(
+                            //   context,
+                            //   MaterialPageRoute(
+                            //     // PlanBuy()
+                            //     builder: (context) => const SignUpPage(),
+                            //   ),
+                            // );
+                          },
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            side: const BorderSide(
+                              color: Color(0xFF0099CC),
+                            ),
                           ),
-                        );
-                      },
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        side: const BorderSide(
-                          color: Color(0xFF0099CC),
-                        ),
-                      ),
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 10),
-                        child: Text(
-                          'Sign up',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Color(0xFF0099CC),
-                            fontSize: 17,
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 10),
+                            child: Text(
+                              'Sign up',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Color(0xFF0099CC),
+                                fontSize: 17,
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
               ],
             ),
-          ],
+          ),
         ),
       ),
     );
