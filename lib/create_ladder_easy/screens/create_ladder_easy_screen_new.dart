@@ -12,6 +12,7 @@ import '../../AB_Ladder/widgets/review_ladder_dialog.dart';
 import '../../AB_Ladder/widgets/review_ladder_dialog_new.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
@@ -111,7 +112,7 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
     createLadderEasyProvider.targetPriceMultiplierTextEditingController.text = createLadderEasyProvider.targetPriceMultiplierValue.toString();
 
     createLadderEasyProvider.targetTextEditingController.text =
-        createLadderEasyProvider.targetValue.toString();
+        createLadderEasyProvider.targetValue.toStringAsFixed(2);
 
     createLadderEasyProvider.initialBuyQuantityValue =
         Utility().calculateInitialBuyQuantityMaxValue(
@@ -138,10 +139,14 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
 
       createLadderEasyProvider.isRecommendedParametersEnabledStepSize[createLadderEasyProvider.ticker] = true;
 
-      double stepSize = (createLadderEasyProvider.stockRecommendedParametersDataEasyLadderCreate[createLadderEasyProvider.ticker]?.stepsSize ?? 20).toDouble();
+      // double stepSize = (createLadderEasyProvider.stockRecommendedParametersDataEasyLadderCreate[createLadderEasyProvider.ticker]?.stepsSize ?? 20).toDouble();
+      double stepAbove = (createLadderEasyProvider.stockRecommendedParametersDataEasyLadderCreate[createLadderEasyProvider.ticker]?.stepsAbove ?? 20).toDouble();
 
-      createLadderEasyProvider.stepSizeTextEditingController.text = stepSize.toString();
-      createLadderEasyProvider.stepSizeValue = stepSize;
+      createLadderEasyProvider.numberOfStepsAboveTextEditingController.text = stepAbove.toString();
+      createLadderEasyProvider.numberOfStepsAboveValue = stepAbove;
+
+      // createLadderEasyProvider.stepSizeTextEditingController.text = stepSize.toString();
+      // createLadderEasyProvider.stepSizeValue = stepSize;
 
     } else {
 
@@ -291,7 +296,7 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
                   child: Container(
                       width: screenWidth,
                       child: Scaffold(
-                        drawer: const NavigationDrawerWidget(),
+                        drawer: const NavDrawerNew(),
                         key: _key,
                         backgroundColor: (themeProvider.defaultTheme)
                             ? Color(0XFFF5F5F5)
@@ -779,7 +784,7 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
           child: Row(
             children: [
               Text(
-                "Selected Value: ${createLadderEasyProvider.targetTextEditingController.text}",
+                "Selected Value: ${double.tryParse(createLadderEasyProvider.targetTextEditingController.text)?.toStringAsFixed(2)}",
                 style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
@@ -2666,30 +2671,54 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
                 createLadderEasyProvider.isRecommendedParametersEnabledStepSize[createLadderEasyProvider.ticker] = value;
                 print("after changing value");
 
-                double stepSize = ((createLadderEasyProvider.targetValue - createLadderEasyProvider.initialBuyPrice) / createLadderEasyProvider.numberOfStepsAboveValue);
-                print("here is the stepsize $stepSize");
-                stepSize = (stepSize * 100).floorToDouble() / 100;
+                // double stepSize = ((createLadderEasyProvider.targetValue - createLadderEasyProvider.initialBuyPrice) / createLadderEasyProvider.numberOfStepsAboveValue);
+                // print("here is the stepsize $stepSize");
+                // stepSize = (stepSize * 100).floorToDouble() / 100;
+
+
+                // if(value) {
+                //   stepSize = (createLadderEasyProvider.stockRecommendedParametersDataEasyLadderCreate[createLadderEasyProvider.ticker]?.stepsSize ?? 20).toDouble();
+                //   createLadderEasyProvider.stepSizeTextEditingController.text = stepSize.toString();
+                //   createLadderEasyProvider.stepSizeValue = stepSize;
+                //
+                // } else {
+                //   createLadderEasyProvider.stepSizeTextEditingController.text = stepSize.toString();
+                //   createLadderEasyProvider.stepSizeValue = stepSize;
+                // }
+                //
+                // createLadderEasyProvider.validateNumberOfStepsAbove();
+                //
+                // createLadderEasyProvider.validateTargetValue(
+                //     createLadderEasyProvider.targetTextEditingController.text);
+                // createLadderEasyProvider.validateInitialBuyQuantityValue(
+                //     createLadderEasyProvider
+                //         .initialBuyQuantityTextEditingController.text);
+                //
+                // createLadderEasyProvider.validateStepSizeValue(stepSize.toString());
 
 
                 if(value) {
-                  stepSize = (createLadderEasyProvider.stockRecommendedParametersDataEasyLadderCreate[createLadderEasyProvider.ticker]?.stepsSize ?? 20).toDouble();
-                  createLadderEasyProvider.stepSizeTextEditingController.text = stepSize.toString();
-                  createLadderEasyProvider.stepSizeValue = stepSize;
+                  double stepAbove = (createLadderEasyProvider.stockRecommendedParametersDataEasyLadderCreate[createLadderEasyProvider.ticker]?.stepsAbove ?? 20).toDouble();
+                  createLadderEasyProvider.numberOfStepsAboveTextEditingController.text = stepAbove.toString();
+                  createLadderEasyProvider.numberOfStepsAboveValue = stepAbove;
 
                 } else {
-                  createLadderEasyProvider.stepSizeTextEditingController.text = stepSize.toString();
-                  createLadderEasyProvider.stepSizeValue = stepSize;
+                  // createLadderEasyProvider.stepSizeTextEditingController.text = stepSize.toString();
+                  // createLadderEasyProvider.stepSizeValue = stepSize;
                 }
 
                 createLadderEasyProvider.validateNumberOfStepsAbove();
 
                 createLadderEasyProvider.validateTargetValue(
-                    createLadderEasyProvider.targetTextEditingController.text);
+                    createLadderEasyProvider
+                        .targetTextEditingController.text);
                 createLadderEasyProvider.validateInitialBuyQuantityValue(
                     createLadderEasyProvider
                         .initialBuyQuantityTextEditingController.text);
 
-                createLadderEasyProvider.validateStepSizeValue(stepSize.toString());
+                createLadderEasyProvider.isRecommendedParametersEnabledStepSize[createLadderEasyProvider.ticker] = false;
+                createLadderEasyProvider.validateStepSizeValue(createLadderEasyProvider
+                    .stepSizeTextEditingController.text);
                 setState(() {
 
                 });

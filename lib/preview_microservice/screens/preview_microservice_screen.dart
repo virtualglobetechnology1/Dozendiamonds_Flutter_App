@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_Analysis/screens/select_analysis_type.dart';
 
@@ -18,7 +19,7 @@ class PreviewMicroserviceScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       key: _key,
-      drawer: const NavigationDrawerWidget(),
+      drawer: const NavDrawerNew(),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Stack(

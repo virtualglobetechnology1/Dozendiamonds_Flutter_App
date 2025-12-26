@@ -846,19 +846,44 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                     Padding(
                       padding: const EdgeInsets.only(left: 20, right: 20.0),
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.start,
                         children: [
-                          Text(
-                            "Menu",
-                            style: TextStyle(
-                              fontFamily: "Britanica",
-                              fontWeight: FontWeight.w400,
-                              fontSize: 18,
-                              color: (themeProvider.defaultTheme)
-                                  ? Color(0xff0f0f0f)
-                                  : Color(0xfff0f0f0),
+                          Expanded(
+                            child: Text(
+                              "Menu",
+                              style: TextStyle(
+                                fontFamily: "Britanica",
+                                fontWeight: FontWeight.w400,
+                                fontSize: 18,
+                                color: (themeProvider.defaultTheme)
+                                    ? Color(0xff0f0f0f)
+                                    : Color(0xfff0f0f0),
+                              ),
                             ),
                           ),
+                          CustomContainer(
+                            onTap: () {
+                              Navigator.of(context).pop();
+
+                              _navigationProvider.previousSelectedIndex =
+                                  _navigationProvider.selectedIndex;
+                              _navigationProvider.selectedIndex = 29;
+                            },
+                            backgroundColor: (themeProvider.defaultTheme)
+                                ? Color(0xffd9d9d9)
+                                : Color(0xff2b2b2f),
+                            padding: 0,
+                            margin: EdgeInsets.zero,
+                            borderRadius: 50,
+                            height: 25,
+                            width: 25,
+                            child: Icon(
+                              Icons.notifications,
+                              size: 20,
+                              color: Color(0xffa8a8a8),
+                            ),
+                          ),
+                          SizedBox(width: 10),
                           CustomContainer(
                             onTap: () {
                               Navigator.of(context).pop();
@@ -876,7 +901,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                               size: 15,
                               color: Color(0xffa8a8a8),
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -1552,7 +1577,9 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                       backgroundColor: Colors.transparent,
                                       height: 50,
                                       onTap: () {
-                                        Utility().showReminderDialog(context);
+                                        Navigator.pop(context);
+                                        _navigationProvider.selectedIndex = 28;
+                                        // Utility().showReminderDialog(context);
                                       },
                                       child: Row(
                                         children: [

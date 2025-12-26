@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:dozen_diamond/ZI_Search/models/selected_stock_model.dart';
 import 'package:dozen_diamond/create_ladder_detailed/services/rest_api_service.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/optimal_calculation.dart';
+import 'package:dozen_diamond/global/functions/helper.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -423,6 +424,42 @@ class CreateLadderProvider extends ChangeNotifier {
     _index = indexBunch;
   }
 
+  double _priorBuyInitialBuyQuantity = 0;
+
+  double get priorBuyInitialBuyQuantity => _priorBuyInitialBuyQuantity;
+
+  set priorBuyInitialBuyQuantity(double value) {
+    _priorBuyInitialBuyQuantity = value;
+    notifyListeners();
+  }
+
+  double _priorBuyInitialPurchasePrice = 0;
+
+  double get priorBuyInitialPurchasePrice => _priorBuyInitialPurchasePrice;
+
+  set priorBuyInitialPurchasePrice(double value) {
+    _priorBuyInitialPurchasePrice = value;
+    notifyListeners();
+  }
+
+  double _priorBuyRateOfSell = 0;
+
+  double get priorBuyRateOfSell => _priorBuyRateOfSell;
+
+  set priorBuyRateOfSell(double value) {
+    _priorBuyRateOfSell = value;
+    notifyListeners();
+  }
+
+  double _priorBuyXDash = 0;
+
+  double get priorBuyXDash => _priorBuyXDash;
+
+  set priorBuyXDash(double value) {
+    _priorBuyXDash = value;
+    notifyListeners();
+  }
+
   set updateCeilingBuySellQtyBool(bool ceil) {
     _ceilBuySellQty = ceil;
     updateLimitCashNeeded(false);
@@ -506,6 +543,26 @@ class CreateLadderProvider extends ChangeNotifier {
     _calculateBuySellQty(defaultValCalculations: true);
     _calculateStepSize();
     notifyListeners();
+
+    if(selectedMode == "Prior Buy") {
+      final result = priorBuyCalculation(
+        R: double.tryParse(ladderCreationScreen3[index].clpStepSize!.text) ?? 0, // 1.324,
+        P1: double.tryParse(priorBuyStockPriceTextController.text) ?? 0,
+        P2: double.tryParse(ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+        T: targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0,
+        C: double.tryParse(cashAllocatedControllerList[ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+        S1: double.tryParse(priorBuyStockQuantityTextController.text) ?? 0,
+      );
+
+      print('x (Stocks to buy at P2): ${result['x']}');
+      print('P (Average Price): ${result['P']}');
+      print('R (Rate of sell): ${result['R']}');
+      print('Final Value: ${result['finalValue']}');
+      notifyListeners();
+    }
+
+
+
   }
 
   void updateMinimumPrice(
@@ -650,7 +707,10 @@ class CreateLadderProvider extends ChangeNotifier {
             : numberOfStepsAboveTemp,
         targetValue: targetPrice,
         priorCashAllocation: cashAllocated,
-        tickerPrice: initialBuyPrice);
+        tickerPrice: initialBuyPrice,
+        selectedMode: selectedMode,
+        priorBuyInitialPurchasePrice: priorBuyInitialPurchasePrice
+    );
 
     print("initialBuyPrice: $initialBuyPrice");
     print("numberOfStepsAboveValue: $numberOfStepsAbove");
@@ -873,7 +933,10 @@ class CreateLadderProvider extends ChangeNotifier {
             double.parse(stringNumberOfStepsAbove ?? "0.0"),
         targetValue: targetPrice,
         priorCashAllocation: cashAllocated,
-        tickerPrice: initialBuyPrice);
+        tickerPrice: initialBuyPrice,
+        selectedMode: selectedMode,
+        priorBuyInitialPurchasePrice: priorBuyInitialPurchasePrice
+    );
     print("hello 0");
     Map<String, dynamic> listOfItems =
         optimalLadderCalculation!.calculateLadderParameter();
@@ -930,6 +993,24 @@ class CreateLadderProvider extends ChangeNotifier {
     _calculateEstInitialBuyCash();
     _calculateActualInitialBuyCash();
     notifyListeners();
+
+    if(selectedMode == "Prior Buy") {
+      final result = priorBuyCalculation(
+        R: double.tryParse(ladderCreationScreen3[index].clpStepSize!.text) ?? 0, // 1.324,
+        P1: double.tryParse(priorBuyStockPriceTextController.text) ?? 0,
+        P2: double.tryParse(ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+        T: targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0,
+        C: double.tryParse(cashAllocatedControllerList[ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+        S1: double.tryParse(priorBuyStockQuantityTextController.text) ?? 0,
+      );
+
+      print('x (Stocks to buy at P2): ${result['x']}');
+      print('P (Average Price): ${result['P']}');
+      print('R (Rate of sell): ${result['R']}');
+      print('Final Value: ${result['finalValue']}');
+      notifyListeners();
+    }
+
   }
 
   void updateCashAllocated(String? stringCashAllocated,
@@ -1020,7 +1101,10 @@ class CreateLadderProvider extends ChangeNotifier {
             numberOfStepsAboveValue: (targetPrice - initialBuyPrice) / stepSize,
             targetValue: targetPrice,
             priorCashAllocation: cashAllocated,
-            tickerPrice: initialBuyPrice);
+            tickerPrice: initialBuyPrice,
+            selectedMode: selectedMode,
+          priorBuyInitialPurchasePrice: priorBuyInitialPurchasePrice
+        );
 
         Map<String, dynamic> listOfItems =
             optimalLadderCalculation!.calculateLadderParameter();
@@ -1049,6 +1133,7 @@ class CreateLadderProvider extends ChangeNotifier {
     } else {
       updateStepsizeWarning = "Please enter valid step size";
     }
+
     notifyListeners();
   }
 
@@ -1380,8 +1465,22 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   void _calculateActualCashAllocated() {
-    _ladderCreationScreen3[index].actualCashAllocated =
+    if(selectedMode == "Prior Buy") {
+      // _ladderCreationScreen3[index].actualCashAllocated =
+      //   ((buySellQty * numberOfStepsAbove * priorBuyInitialPurchasePrice) + cashNeeded);
+
+      print("inside prior buy");
+      print(buySellQty);
+      print(numberOfStepsAbove);
+      print(initialBuyPrice);
+      print(cashNeeded);
+      _ladderCreationScreen3[index].actualCashAllocated =
+      ((buySellQty * numberOfStepsAbove * initialBuyPrice) + cashNeeded);
+    } else {
+      _ladderCreationScreen3[index].actualCashAllocated =
         ((buySellQty * numberOfStepsAbove * initialBuyPrice) + cashNeeded);
+    }
+
     print(
         "calculated actualCashAllocated ${_ladderCreationScreen3[index].actualCashAllocated}");
   }
@@ -1447,6 +1546,9 @@ class CreateLadderProvider extends ChangeNotifier {
       _ladderCreationScreen3 =
           ladderCreationBundles.expand((bundle) => bundle.screen3List).toList();
     }
+
+    print("below is _ladderCreationScreen3");
+    // print(_ladderCreationScreen3[0].clpStepSize!.text);
 
     double sum = 0;
     sum = cashAllocatedControllerList.values
@@ -1772,47 +1874,143 @@ class CreateLadderProvider extends ChangeNotifier {
 
       if(stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""] != null) {
 
-        String inputStepSize = stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]!.stepsSize!.toString();
+        String inputStepAbove = stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]!.stepsAbove!.toString();
 
-        stepSizeController.value = TextEditingValue(
-          text: inputStepSize.toString(),
-          selection: TextSelection.fromPosition(TextPosition(
-              offset: stepSizeController.selection.baseOffset)),
-        );
+        if(((double.tryParse(inputStepAbove) ?? 0) < minStepAbove) || ((double.tryParse(inputStepAbove) ?? 0) > maxStepAbove)) {
 
-        List<String> splittedValues =
-        doublValueSplitterBydot(stepSizeController.text);
-        updateStepSize(
-          splittedValues[0],
-          splittedValues[1],
-          stepSizeController.selection.baseOffset,
-        );
-        print(stepSizeController.text);
+          recommendedParametersNotAvailable[ladderCreationParametersScreen1.clpTicker ?? ""] = true;
 
-        if (stepSizeController.text != "" &&
-            stepSizeController.text != "0") {
-          numberOfStepsAboveController.text = (calculateFieldNumberOfStepAbove(
-              double.parse(stepSizeController.text.replaceAll(",", ""))))
-              .toString();
+          if((double.tryParse(inputStepAbove) ?? 0) < minStepAbove) {
+            inputStepAbove = minStepAbove.toStringAsFixed(2);
+            numberOfStepsAboveController.text = minStepAbove.toStringAsFixed(2);
+          }
+
+          if((double.tryParse(inputStepAbove) ?? 0) > maxStepAbove) {
+            inputStepAbove = maxStepAbove.toStringAsFixed(2);
+            numberOfStepsAboveController.text = maxStepAbove.toStringAsFixed(2);
+          }
+
+        } else {
+          numberOfStepsAboveController.text = inputStepAbove;
+        }
+       
+
+        if(selectedMode == "Prior Buy") {
+          print("updateRecommendedParameterScreen3 prior buy");
+          final result = priorBuyCalculation(
+            R: double.tryParse(ladderCreationScreen3[index].clpStepSize!.text) ?? 0, // 1.324,
+            P1: double.tryParse(priorBuyStockPriceTextController.text) ?? 0,
+            P2: double.tryParse(ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+            T: targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0,
+            C: actualCashAllocated, // double.tryParse(cashAllocatedControllerList[ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+            S1: double.tryParse(priorBuyStockQuantityTextController.text) ?? 0,
+          );
+
+          print("after calling prior buy");
+
+          calculatePriorBuyStepSize(targetPrice: targetPrice, stepAbove: double.tryParse(numberOfStepsAboveController.text) ?? 40);
+          print("after calling calculatePriorBuyStepSize");
+          calculatePriorBuyOrderSize(stepAbove: double.tryParse(numberOfStepsAboveController.text) ?? 40);
+        } else {
+          updateNumberOfStepsAbove(
+            inputStepAbove,
+            numberOfStepsAboveController.selection.baseOffset,
+          );
         }
 
-        print("-----------inside recommended parameter screen 3 -------------");
-        print(numberOfStepsAboveController.text);
-        print(stepSizeController.text);
 
-        // List<String> splittedValues =
-        // doublValueSplitterBydot(inputStepSize);
-        // _stateProvider!.updateStepSize(
-        //   splittedValues[0],
-        //   splittedValues[1],
-        //   _stateProvider!.stepSizeController.selection.baseOffset,
-        // );
+        if (numberOfStepsAboveController.text != "" &&
+            numberOfStepsAboveController.text != "0") {
+
+          if(selectedMode == "Prior Buy") {
+
+          } else {
+            stepSizeController.text = (calculateFieldStepSize(double.parse(numberOfStepsAboveController.text)))
+                .toStringAsFixed(2);
+
+            calculateStepSize(
+                stepAbove: double.tryParse(numberOfStepsAboveController.text) ?? 0,
+                initialPurchasePrice: initialBuyPrice
+            );
+          }
+
+        }
+
+
       } else {
         recommendedParametersNotAvailable[ladderCreationParametersScreen1.clpTicker ?? ""] = true;
       }
 
 
 
+    } else {
+      if(selectedMode == "Prior Buy") {
+        final result = priorBuyCalculation(
+          R: double.tryParse(ladderCreationScreen3[index].clpStepSize!.text) ?? 0, // 1.324,
+          P1: double.tryParse(priorBuyStockPriceTextController.text) ?? 0,
+          P2: double.tryParse(ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+          T: targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0,
+          C: actualCashAllocated, // double.tryParse(cashAllocatedControllerList[ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+          S1: double.tryParse(priorBuyStockQuantityTextController.text) ?? 0,
+        );
+
+        print('x (Stocks to buy at P2): ${result['x']}');
+        print('P (Average Price): ${result['P']}');
+        print('R (Rate of sell): ${result['R']}');
+        print('Final Value: ${result['finalValue']}');
+        notifyListeners();
+
+        numberOfStepsAboveController.text = maxStepAbove.toStringAsFixed(2);
+
+        if (numberOfStepsAboveController.text != "" &&
+            numberOfStepsAboveController.text != "0") {
+          calculatePriorBuyStepSize(
+              targetPrice: targetPrice,
+              stepAbove: double.tryParse(numberOfStepsAboveController.text) ?? 0
+          );
+          calculatePriorBuyOrderSize(
+              stepAbove: double.tryParse(numberOfStepsAboveController.text) ?? 0
+          );
+        } else {
+          calculatePriorBuyStepSize(
+              targetPrice: targetPrice,
+              stepAbove: 40
+          );
+          calculatePriorBuyOrderSize(
+              stepAbove: 40
+          );
+        }
+
+      } else {
+
+        if(((double.tryParse(numberOfStepsAboveController.text) ?? 0) < minStepAbove) || ((double.tryParse(numberOfStepsAboveController.text) ?? 0) > maxStepAbove)) {
+          numberOfStepsAboveController.text = maxStepAbove.toStringAsFixed(2);
+
+          updateNumberOfStepsAbove(
+            numberOfStepsAboveController.text,
+            numberOfStepsAboveController.selection.baseOffset,
+          );
+
+          if (numberOfStepsAboveController.text != "" &&
+              numberOfStepsAboveController.text != "0") {
+
+            if(selectedMode == "Prior Buy") {
+
+            } else {
+              stepSizeController.text = (calculateFieldStepSize(double.parse(numberOfStepsAboveController.text)))
+                  .toStringAsFixed(2);
+
+              calculateStepSize(
+                  stepAbove: double.tryParse(numberOfStepsAboveController.text) ?? 0,
+                  initialPurchasePrice: initialBuyPrice
+              );
+            }
+
+          }
+
+        }
+
+      }
     }
   }
 
@@ -1993,8 +2191,13 @@ class CreateLadderProvider extends ChangeNotifier {
           double stepSize =
           ((targetPrice - initialBuyPrice) / numberOfStepsAbove);
           print("here is the stepsize $stepSize");
+          print("here is the initialBuyPrice $initialBuyPrice");
           // stepSize = (stepSize * 100).floorToDouble() / 100;
-          stepSize = double.parse(sqrt((((200 * (targetPrice - (initialBuyPrice))) / (double.tryParse(initialBuyQty.toString()) ?? 0.0)) * (1/2))).toStringAsFixed(2));
+
+          // new_min_step_size = ((200 * (target_price - initial_purchase_price)) / initial_buy_quentity) * (1/2)
+
+          // stepSize = double.parse(sqrt((((200 * (targetPrice - (initialBuyPrice))) / (double.tryParse(initialBuyQty.toString()) ?? 0.0)) * (1/2))).toStringAsFixed(2));
+
           int numberOfStepsBelow = (initialBuyPrice / stepSize).floor();
           int buySellQty = (initialBuyQty / numberOfStepsAbove).ceil();
           double cashNeeded = buySellQty *
@@ -2216,7 +2419,7 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   bool checkforBrokerkerage() {
-    int orderSize = int.parse(buySellQtyController.text.replaceAll(",", ""));
+    int orderSize = double.parse(buySellQtyController.text.replaceAll(",", "")).toInt();
     double stepSize = calculatedStepSize;
     double currentPrice = initialBuyPrice;
 
@@ -2388,7 +2591,8 @@ class CreateLadderProvider extends ChangeNotifier {
     print("x1 : $x1");
     print("x2 : $x2");
     // We'll assume the positive x makes practical sense (number of stocks)
-    double x = x1 > 0 ? x1 : x2;
+    // double x = x1 > 0 ? x1 : x2;
+    double x = x1 > x2 ? x1 : x2;
 
     // Step 4: Calculate P (average price)
     double P = (S1 * P1 + x * P2) / (S1 + x);
@@ -2401,6 +2605,16 @@ class CreateLadderProvider extends ChangeNotifier {
     // double finalValue = S1 + x - R * P2 - P - S1;
     double finalValue = x - R * (P2 - P);
 
+    priorBuyInitialPurchasePrice = P;
+    priorBuyInitialBuyQuantity = finalValue;
+    priorBuyRateOfSell = R;
+    priorBuyXDash = x;
+
+    print("below is priorBuyInitialBuyQuantity");
+    print(priorBuyInitialBuyQuantity);
+    print("P");
+    print(priorBuyInitialPurchasePrice);
+
     return {
       'x': x,
       'P': P,
@@ -2408,5 +2622,287 @@ class CreateLadderProvider extends ChangeNotifier {
       'finalValue': finalValue,
     };
   }
+
+  Future<double> calculatePriorBuyStepAbove({
+    required double targetPrice,
+    required double stepSize
+  }) async {
+
+    print("print inside calculatePriorBuyStepAbove");
+    print(targetPrice);
+    print(stepSize);
+
+    double stepAbove = (targetPrice - priorBuyInitialPurchasePrice) / stepSize;
+
+    numberOfStepsAboveController.text = stepAbove.toStringAsFixed(2);
+    print(numberOfStepsAboveController.text);
+
+    return stepAbove;
+  }
+
+  Future<double> calculateStepSize({
+    required double stepAbove,
+    required double initialPurchasePrice
+  }) async {
+    double stepSize = (targetPrice - initialPurchasePrice) / stepAbove;
+
+    stepSizeController.text = stepSize.toStringAsFixed(2);
+    ladderCreationParametersScreen3.calculatedStepSize = stepSize;
+
+    return stepSize;
+  }
+
+  Future<double> calculateStepAbove({
+    required double stepSize,
+    required double initialPurchasePrice
+  }) async {
+
+    double stepAbove = (targetPrice - initialPurchasePrice) / stepSize;
+
+    numberOfStepsAboveController.text = stepAbove.toStringAsFixed(2);
+
+    double stepSizeTemp = (targetPrice - initialPurchasePrice) / stepAbove;
+
+    ladderCreationParametersScreen3.calculatedStepSize = stepSizeTemp;
+    // numberOfStepsAbove = stepSize.toStringAsFixed(2);
+    // ladderCreationParametersScreen3.calculatedStepSize = stepSize;
+
+    return stepAbove;
+  }
+
+  Future<double> calculatePriorBuyStepSize({
+    required double targetPrice,
+    required double stepAbove
+  }) async {
+
+    print("print inside calculatePriorBuyStepSize");
+    print(targetPrice);
+    print(stepAbove);
+
+    double stepSize = (targetPrice - priorBuyInitialPurchasePrice) / stepAbove;
+    stepSizeController.text = stepSize.roundTo2().toStringAsFixed(2);
+
+    double calculatedStepAbove = ((targetPrice - priorBuyInitialPurchasePrice) / stepSize).roundTo2();
+
+    ladderCreationParametersScreen3.calculatedNumberOfStepsAbove = calculatedStepAbove;
+    ladderCreationParametersScreen3.numberOfStepsBelow = (priorBuyInitialPurchasePrice / stepSize).floor();
+
+    print(stepSizeController.text);
+    print(ladderCreationParametersScreen3.calculatedNumberOfStepsAbove);
+    print(ladderCreationParametersScreen3.numberOfStepsBelow);
+    return stepSize;
+  }
+
+  Future<double> calculatePriorBuyOrderSize({
+    required double stepAbove
+  }) async {
+
+    print("print inside calculatePriorBuyStepSize");
+    print(stepAbove);
+
+    // double orderSize = ((double.tryParse(priorBuyStockQuantityTextController.text) ?? 0) + priorBuyXDash) / stepAbove;
+    double orderSize = (double.tryParse(stepSizeController.text) ?? 0) * priorBuyRateOfSell;
+
+    orderSize = orderSize.floorToDouble();
+
+    double calculatedStepSize = orderSize / priorBuyRateOfSell;
+
+    buySellQtyController.text = orderSize.toStringAsFixed(2);
+
+    ladderCreationParametersScreen3.calculatedStepSize = calculatedStepSize;
+
+    print(buySellQtyController.text);
+    print(ladderCreationParametersScreen3.calculatedStepSize);
+
+    return orderSize;
+  }
+
+  double _minK = 1.2;
+
+  double get minK => _minK;
+
+  set minK(double value) {
+    _minK = value;
+    notifyListeners();
+  }
+
+  Future<double> calculateMinimumK(double capital) async {
+    
+    double eMin = 100;
+
+    double Sa = 15;
+
+    double minKTemp = (1 + ((pow(Sa, 2) * eMin) / capital) + sqrt(pow(((pow(Sa, 2) * eMin) / capital), 2) + ((pow(Sa, 2) * eMin) / capital)));
+
+    // double minK = (1 + ((pow(Misa, 2) * 100) / capital)) + sqrt((pow(Misa, 2) * 100) / capital);
+    minKTemp = minKTemp + 0.01;
+
+    minK = minKTemp;
+    return minKTemp;
+  }
+
+  double _minStepSize = 0;
+
+  double get minStepSize => _minStepSize;
+
+  set minStepSize(double value) {
+    _minStepSize = value;
+    notifyListeners();
+  }
+
+  double _maxStepSize = 0;
+
+  double get maxStepSize => _maxStepSize;
+
+  set maxStepSize(double value) {
+    _maxStepSize = value;
+    notifyListeners();
+  }
+
+  double _minStepAbove = 15;
+
+  double get minStepAbove => _minStepAbove;
+
+  set minStepAbove(double value) {
+    _minStepAbove = value;
+    notifyListeners();
+  }
+
+  double _maxStepAbove = 0;
+
+  double get maxStepAbove => _maxStepAbove;
+
+  set maxStepAbove(double value) {
+    _maxStepAbove = value;
+    notifyListeners();
+  }
+
+  Future<double> calculateMinStepSize ({
+    required double currentPrice,
+    required double capital,
+    required double targetPrice
+  }) async {
+
+    double minStepSizeTemp = sqrt(200 * (currentPrice / capital) * (targetPrice - (currentPrice / 2)));
+
+    minStepSize = minStepSizeTemp;
+    return minStepSize;
+  }
+
+  Future<double> calculateMaxStepSize({
+    required double currentPrice,
+    required double capital,
+    required double targetPrice
+  }) async {
+
+    double maxStepSizeTemp = (targetPrice - currentPrice) / 15;
+
+    maxStepSize = maxStepSizeTemp;
+
+    return maxStepSize;
+  }
+
+  Future<double> calculateMaxStepAbove({
+    required double currentPrice,
+    required double targetPrice,
+    required double minStepSize
+  }) async {
+
+    double maxStepAboveTemp = (targetPrice - currentPrice) / minStepSize;
+
+    maxStepAbove = maxStepAboveTemp;
+
+    return maxStepAbove;
+  }
+
+  Future<double> calculateMinStepAbove({
+    required double currentPrice,
+    required double targetPrice,
+    required double maxStepSize
+  }) async {
+
+    double minStepAboveTemp = (targetPrice - currentPrice) / maxStepSize;
+
+    minStepAbove = minStepAboveTemp;
+
+    return minStepAbove;
+  }
+
+  double _minRatio = 0;
+
+  double get minRatio => _minRatio;
+
+  set minRatio(double value) {
+    _minRatio = value;
+    notifyListeners();
+  }
+
+  double _maxRatio = 0;
+
+  double get maxRatio => _maxRatio;
+
+  set maxRatio(double value) {
+    _maxRatio = value;
+    notifyListeners();
+  }
+
+  Future<double> calculatePriorBuyStockQuantityAndCapitalMinRatio({
+    required double currentPrice,
+    required double targetPrice,
+    required double priorStockPrice
+  }) async {
+
+    double z = (1 - (currentPrice / targetPrice));
+
+    double minRatio = ((priorStockPrice - currentPrice) * (1 - sqrt(1 -pow(z, 2)))) / pow(z, 2);
+
+    return minRatio;
+  }
+
+  Future<double> calculatePriorBuyStockQuantityAndCapitalMaxRatio({
+    required double currentPrice,
+    required double targetPrice,
+    required double priorStockPrice
+  }) async {
+
+    print("calculatePriorBuyStockQuantityAndCapitalMaxRatio");
+    print(currentPrice);
+    print(targetPrice);
+    print(priorStockPrice);
+
+    double z = (1 - (currentPrice / targetPrice));
+
+    print(z);
+
+    double maxRatioTemp = ((priorStockPrice - currentPrice) * (1 + sqrt(1 -pow(z, 2)))) / pow(z, 2);
+
+    print(maxRatioTemp);
+
+    maxRatio = maxRatioTemp;
+
+    return maxRatioTemp;
+  }
+
+  Future<double> calculateMinCapitalForPriorBuy({
+    required double maxRatioTemp,
+    required double priorStockQuantity,
+  }) async {
+
+   double minC = maxRatioTemp * priorStockQuantity;
+
+    return minC;
+  }
+
+  Future<double> calculateMaxPriorBuyStocks({
+    required double maxRatioTemp,
+    required double capital,
+  }) async {
+
+    double maxP = capital / maxRatioTemp;
+
+    return maxP;
+  }
+
+
 
 }

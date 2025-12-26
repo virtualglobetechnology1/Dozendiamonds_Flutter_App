@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
@@ -112,7 +113,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
       key: _key,
       resizeToAvoidBottomInset: false,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+      drawer: NavDrawerNew(updateIndex: widget.updateIndex),
       body: SafeArea(
         child: Stack(
           children: [

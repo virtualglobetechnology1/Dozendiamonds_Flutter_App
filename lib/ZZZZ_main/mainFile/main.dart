@@ -20,7 +20,7 @@ import 'package:dozen_diamond/ZZZZ_main/services/push_notification.dart';
 import 'package:dozen_diamond/authentication/stateManagement/authenticationProvider.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/manage_brokers/shoonya/stateManagement/shoonya_broker_provider.dart';
-import 'package:dozen_diamond/prior_buy_create_ladder/stateManagement/create_ladder_provider.dart' as prior_buy;
+// import 'package:dozen_diamond/prior_buy_create_ladder/stateManagement/create_ladder_provider.dart' as prior_buy;
 import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/constants/theme_manager.dart';
@@ -60,6 +60,7 @@ import '../../manage_brokers/angle_one/stateManagement/angle_one_broker_provider
 import '../../manage_brokers/kotak_neo/stateManagement/kotak_neo_broker_provider.dart';
 import '../../manage_brokers/motilal_oswal/stateManagement/motilal_oswal_broker_provider.dart';
 import '../../manage_brokers/profitmart/stateManagement/profitmart_provider.dart';
+import '../../manage_brokers/sharekhan/stateManagement/sharekhan_provider.dart';
 import '../../manage_brokers/smc/stateManagement/smc_broker_provider.dart';
 import '../../manage_brokers/stateManagement/manage_brokers_provider.dart';
 import '../../manage_brokers/upstox/stateManagement/upstox_broker_provider.dart';
@@ -69,6 +70,7 @@ import '../../modify_ladder_target_price/stateManagment/modifyLadderTargetPriceP
 import '../../move_funds_to_ladder/stateManagement/move_funds_to_ladder_provider.dart';
 import '../../profile/stateManagement/profile_provider.dart';
 import '../../questionnaire/stateManagement/questionnaire_provider.dart';
+import '../../reminders/stateManagement/reminder_provider.dart';
 import '../../replicate_or_reduce/stateManagement/replicate_or_reduce_provider.dart';
 import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
 import '../../strategies/stateManagement/strategies_provider.dart';
@@ -190,7 +192,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: BuySellProvider()),
         ChangeNotifierProvider.value(value: CustomHomeAppBarProvider()),
         ChangeNotifierProvider.value(value: CreateLadderProvider()),
-        ChangeNotifierProvider.value(value: prior_buy.CreateLadderProvider()),
+        // ChangeNotifierProvider.value(value: prior_buy.CreateLadderProvider()),
         ChangeNotifierProvider.value(value: StockPriceListener()),
         ChangeNotifierProvider.value(value: PositionProvider()),
         ChangeNotifierProvider.value(value: LadderProvider()),
@@ -263,6 +265,8 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => ProfitmartProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => ShoonyaBrokersProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => ZerodhaProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: SharekhanProvider(navigatorKey)),
+        ChangeNotifierProvider(create: (_) => ReminderProvider()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return GetMaterialApp(

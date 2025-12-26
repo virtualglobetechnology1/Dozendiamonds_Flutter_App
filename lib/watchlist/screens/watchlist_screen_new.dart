@@ -554,6 +554,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew>
                 context,
                 screenWidth,
                 index,
+                    () {},
               ),
             ),
         ],
@@ -571,6 +572,23 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew>
             contextdata,
             screenWidth,
             index,
+                () async {
+              // await searchProvider.updateSelectedStockListNew(i, context);
+              createLadderProvider.ladderCreationScreen1.clear();
+              createLadderProvider.ladderCreationScreen2.clear();
+              createLadderProvider.ladderCreationScreen3.clear();
+              await searchProvider.updateSelectedStockListFromWatchList(
+                webSocketServiceProvider.ddWatchlistStockList[index],
+                context,
+              );
+              _navigationProvider.previousSelectedIndex =
+                  _navigationProvider.selectedIndex;
+
+              _navigationProvider.selectedIndex = 4;
+              // createLadderProvider.stockRecommendationParameters(
+              //   searchProvider.selectedStockList.data!,
+              // );
+            },
           );
         },
         separatorBuilder: (context, index) {
@@ -722,6 +740,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew>
       BuildContext context,
       double screenWidth,
       int index,
+      VoidCallback onLadderTap,
       ) {
     return CustomContainer(
       backgroundColor: (themeProvider.defaultTheme)
@@ -1043,20 +1062,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew>
                 Padding(
                   padding: const EdgeInsets.only(left: 12.0),
                   child: InkWell(
-                    onTap: () async {
-                      // await searchProvider.updateSelectedStockListNew(i, context);
-                      await searchProvider.updateSelectedStockListFromWatchList(
-                        webSocketServiceProvider.ddWatchlistStockList[index],
-                        context,
-                      );
-                      _navigationProvider.previousSelectedIndex =
-                          _navigationProvider.selectedIndex;
-
-                      _navigationProvider.selectedIndex = 4;
-                      createLadderProvider.stockRecommendationParameters(
-                        searchProvider.selectedStockList.data!,
-                      );
-                    },
+                    onTap: onLadderTap,
                     child: Image.asset(
                       "lib/DD_Navigation/assets/ladder_icon_image.png",
                       height: 24,
@@ -1070,7 +1076,6 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew>
                   InkWell(
                     onTap: () {
                       Map<String, dynamic> messageData = {
-                        "add": false,
                         "remove": true,
                         "tickerIds": [
                           webSocketServiceProvider
@@ -1589,7 +1594,6 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew>
                               .removeWhere((item) => item.tickerId == tickerId);
 
                           webSocketServiceProvider.sendMessage({
-                            "add": false,
                             "remove": true,
                             "tickerIds": [tickerId],
                           });

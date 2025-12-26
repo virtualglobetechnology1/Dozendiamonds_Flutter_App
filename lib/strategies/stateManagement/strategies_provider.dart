@@ -8,6 +8,7 @@ class StrategiesProvider extends ChangeNotifier {
   List<String> _strategyList = [
     "Stressless trading method (STM)",
     "Stressless Cash Less Method (SCM)",
+    "Adaptive STM (ASTM)",
     "Suppressed STM (SSTM)",
     "Leverage STM (LSTM)",
     "AI STM",

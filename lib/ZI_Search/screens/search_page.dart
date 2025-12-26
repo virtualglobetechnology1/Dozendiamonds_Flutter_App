@@ -8,6 +8,7 @@ import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../create_ladder_detailed/stateManagement/create_ladder_provider.dart';
 import '../../global/constants/custom_colors_light.dart';
 import '../../global/widgets/selected_stock_warning_dialog.dart';
@@ -89,7 +90,7 @@ class _SearchPageState extends State<SearchPage> {
       backgroundColor: Color(0xFF15181F),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       resizeToAvoidBottomInset: false,
-      drawer: const NavigationDrawerWidget(),
+      drawer: const NavDrawerNew(),
       body: SafeArea(
         child: Stack(
           children: [

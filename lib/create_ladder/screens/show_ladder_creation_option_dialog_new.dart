@@ -747,8 +747,13 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                 print("inside prior but option");
                 widget.navigationProvider.previousSelectedIndex =
                     widget.navigationProvider.selectedIndex;
-                widget.navigationProvider.selectedIndex = 27;
+                widget.navigationProvider.selectedIndex = 5;
                 Navigator.pop(context); // Close the current screen
+
+                // widget.navigationProvider.previousSelectedIndex =
+                //     widget.navigationProvider.selectedIndex;
+                // widget.navigationProvider.selectedIndex = 27;
+                // Navigator.pop(context); // Close the current screen
               }
             },
             child: Padding(

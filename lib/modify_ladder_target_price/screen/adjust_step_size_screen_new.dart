@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/functions/helper.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -465,13 +466,20 @@ class AdjustStepSizeScreenNew extends StatelessWidget {
               labelText: '',
               onChanged: (value) {
                 modifyLadderTargetPriceProvider.stepSizeCheckBox = false;
-                if (modifyLadderTargetPriceProvider
-                    .modifiedStepSizeController.text !=
-                    "") {
+                if (modifyLadderTargetPriceProvider.modifiedStepSizeController.text != "") {
+
                   modifyLadderTargetPriceProvider.modifiedStepSize =
                       double.tryParse(modifyLadderTargetPriceProvider
                           .modifiedStepSizeController.text) ??
                           0.0;
+
+                  if(modifyLadderTargetPriceProvider.modifiedStepSize < modifyLadderTargetPriceProvider.minStepSize || modifyLadderTargetPriceProvider.modifiedStepSize > modifyLadderTargetPriceProvider.maxStepSize) {
+
+                    modifyLadderTargetPriceProvider.stepSizeError = "Step Size should be in  range ${modifyLadderTargetPriceProvider.minStepSize.roundTo2()} to ${modifyLadderTargetPriceProvider.maxStepSize.roundTo2()}";
+
+                  } else {
+                    modifyLadderTargetPriceProvider.stepSizeError = "";
+                  }
                 }
               },
               validator: (value) {
@@ -486,14 +494,13 @@ class AdjustStepSizeScreenNew extends StatelessWidget {
             height: 3,
           ),
 
-          // (modifyLadderTargetPriceProvider.targetPriceError ==
-          //     "")
-          //     ? Container()
-          //     : Text(
-          //   modifyLadderTargetPriceProvider
-          //       .targetPriceError,
-          //   style: const TextStyle(color: Colors.red),
-          // ),
+          (modifyLadderTargetPriceProvider.stepSizeError ==
+              "")
+              ? Container()
+              : Text(
+            modifyLadderTargetPriceProvider.stepSizeError,
+            style: const TextStyle(color: Colors.red),
+          ),
           SizedBox(
             height: 5,
           ),
@@ -523,7 +530,15 @@ class AdjustStepSizeScreenNew extends StatelessWidget {
                         ? Colors.black
                         : Colors.white),
                 onChanged: (bool? newValue) {
-                  modifyLadderTargetPriceProvider.modifyStepSize();
+                  if(modifyLadderTargetPriceProvider.modifiedStepSize < modifyLadderTargetPriceProvider.minStepSize || modifyLadderTargetPriceProvider.modifiedStepSize > modifyLadderTargetPriceProvider.maxStepSize) {
+
+                    modifyLadderTargetPriceProvider.stepSizeError = "Step Size should be in range ${modifyLadderTargetPriceProvider.minStepSize.roundTo2()} to ${modifyLadderTargetPriceProvider.maxStepSize.roundTo2()}";
+                  } else {
+
+                    modifyLadderTargetPriceProvider.stepSizeError = "";
+                    modifyLadderTargetPriceProvider.modifyStepSize();
+                  }
+
                   // setState(() {
                   //   value = newValue;
                   // });
@@ -545,15 +560,15 @@ class AdjustStepSizeScreenNew extends StatelessWidget {
         // (ladderAddOrWithdrawCashProvider.updateCheckbox &&
         //         ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
         //             "")
-        (true)
-            ? Row(
+        (modifyLadderTargetPriceProvider.isModifyingStepSize)
+            ? CircularProgressIndicator()
+            :  Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             buildCancelAndGoBackButton(context),
             buildAcceptChangeButton(context),
           ],
         )
-            : Container()
       ],
     );
   }

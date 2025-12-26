@@ -31,14 +31,35 @@ class RunRevertProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> getAllRunOfAUser() async {
-    try {
-      print("heelo from the ln 9");
-      _fetchRunIdResponse = await RunRevertService().getAllRunOfAUser();
+  int currentPage = 1;
+  int limit = 10;
+  int totalPages = 1;
+  bool isLoading = false;
 
+  Future<void> getAllRunOfAUser({int? page}) async {
+    if (isLoading) return;
+
+    try {
+      isLoading = true;
       notifyListeners();
+
+      final response = await RunRevertService().getAllRunOfAUser(
+        page: page ?? currentPage,
+        limit: limit,
+      );
+
+      _fetchRunIdResponse = response;
+
+      // Server-driven pagination
+      currentPage = response.data?.page ?? 1;
+      totalPages = response.data?.totalPages ?? 1;
+
+      revertRunData = response.data?.recentRun ?? [];
     } catch (e) {
-      throw e;
+      rethrow;
+    } finally {
+      isLoading = false;
+      notifyListeners();
     }
   }
 

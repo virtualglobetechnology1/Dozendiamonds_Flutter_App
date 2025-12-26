@@ -554,7 +554,10 @@ class CreateLadderEasyProvider extends ChangeNotifier {
           numberOfStepsAboveValue: numberOfStepsAboveValue.toDouble(),
           targetValue: targetValue,
           priorCashAllocation: priorCashAllocation,
-          tickerPrice: tickerPrice);
+          tickerPrice: tickerPrice,
+          selectedMode: "Easy",
+          priorBuyInitialPurchasePrice: 0
+      );
       print("number of steps above ${numberOfStepsAboveValue}");
       Map<String, dynamic> listOfItems =
           optimalLadderCalculation.calculateLadderParameter();

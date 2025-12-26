@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../F_Funds/stateManagement/funds_provider.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../create_ladder_easy/model/ladder_creation_tickers_response.dart';
@@ -736,7 +737,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       child: Scaffold(
         key: _key,
         resizeToAvoidBottomInset: false,
-        drawer: const NavigationDrawerWidget(),
+        drawer: const NavDrawerNew(),
         body: SafeArea(
           child: Stack(
             children: [

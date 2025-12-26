@@ -92,7 +92,13 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
 
     return PopScope(
       onPopInvokedWithResult: ((value, result) async {
-        _navigationProvider.selectedIndex = 5;
+
+        if(_stateProvider!.selectedMode == "Prior Buy") {
+          _navigationProvider.selectedIndex = 27;
+        } else {
+          _navigationProvider.selectedIndex = 5;
+        }
+
         // return false;
       }),
       canPop: false,
@@ -181,7 +187,13 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
               InkWell(
                 onTap: () async {
 
-                  _navigationProvider.selectedIndex = 5;
+                  if(_stateProvider!.selectedMode == "Prior Buy") {
+                    _navigationProvider.selectedIndex = 27;
+                  } else {
+                    _navigationProvider.selectedIndex = 5;
+                  }
+
+
 
                 },
                 child: Icon(
@@ -1007,7 +1019,7 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
     double result = initialBuyCash / initialBuyPrice;
 
 // Print the result with two decimal places
-    print("Result: ${result.toStringAsFixed(2)}");
+//     print("Result: ${result.toStringAsFixed(2)}");
 
     return Column(
       children: [
@@ -1057,7 +1069,10 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
                   height: 30,
                   width: screenWidth * 0.3,
                   child: MyTextField(
-                    controller: _stateProvider!.initialBuyQtyController,
+
+                    controller: (_stateProvider!.selectedMode == "Prior Buy")
+                        ?TextEditingController(text: _stateProvider!.priorBuyInitialBuyQuantity.floor().toString())
+                        :_stateProvider!.initialBuyQtyController,
                     labelText: "",
                     isEnabled: true,
                     maxLength: 8,
@@ -1194,17 +1209,17 @@ class _CreateLadder3NewState extends State<CreateLadder3New> {
       targetPrice = 1;
     }
 
-    print("below are values of buildBuyQtySlider");
-    print(targetPrice);
-    print((targetPrice > max));
-    print((targetPrice < min));
-    print("lllllllll");
-    print((_stateProvider!.initialBuyQtyController.text.isEmpty));
-    print(min);
-    print(max);
-    print('targetPrice');
-    print(targetPrice);
-    print(result);
+    // print("below are values of buildBuyQtySlider");
+    // print(targetPrice);
+    // print((targetPrice > max));
+    // print((targetPrice < min));
+    // print("lllllllll");
+    // print((_stateProvider!.initialBuyQtyController.text.isEmpty));
+    // print(min);
+    // print(max);
+    // print('targetPrice');
+    // print(targetPrice);
+    // print(result);
     return SizedBox(
       height: 15,
       child: Slider(

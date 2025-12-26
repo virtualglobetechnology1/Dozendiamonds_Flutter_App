@@ -986,11 +986,14 @@ class _SettingPageState extends State<SettingPage> {
           InkWell(
             onTap: () {
 
-              if(userConfigProvider.userConfigData.userSubscriptionVerified ?? false) {
+              if (userConfigProvider.userConfigData.userSubscriptionVerified ??
+                  false) {
                 subscriptionProvider.getSubscribedDetails(context);
+                subscriptionProvider.getSubscriptionPlans();
+
                 Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (context) => SubscribedScreen(),
+                    builder: (context) => SubscriptionsListScreen(),
                   ),
                 );
               } else {

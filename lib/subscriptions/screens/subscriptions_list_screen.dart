@@ -84,19 +84,16 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
     var options = {
       // 'key': "rzp_test_RQAT7cczK4LfO5", // suraj test id
       // 'key': 'rzp_test_7xgb6XiL2s3DFC',
-      'key': 'rzp_live_obtwaSdefyy35Y', // Replace with your Razorpay live key
+      // 'key': 'rzp_live_obtwaSdefyy35Y', // Replace with your Razorpay live key
+      'key': 'rzp_live_RsBeeDVuymVbDR', // Replace with your Razorpay live key// Replace with your Razorpay live key
       'amount':
-          subscriptionProvider.generateOrderData.amount, // Amount in paise
+      subscriptionProvider.generateOrderData.amount, // Amount in paise
       'currency': subscriptionProvider.generateOrderData.currency,
       'name': 'DozenDiamonds Trading Platform',
       'description': 'Access to trading platform',
       'order_id':
-          subscriptionProvider.generateOrderData.id, // Razorpay order ID
-      'prefill': {
-        'name': '',
-        'email': '',
-        'contact': '',
-      },
+      subscriptionProvider.generateOrderData.id, // Razorpay order ID
+      'prefill': {'name': '', 'email': '', 'contact': ''},
       'theme': {'color': '#F37254'},
     };
 
@@ -119,9 +116,14 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
 
   void _handlePaymentSuccess(PaymentSuccessResponse response) {
     print(
-        "Payment successful: ${response.paymentId} ${response.paymentId} ${response.signature}");
+      "Payment successful: ${response.paymentId} ${response.paymentId} ${response.signature}",
+    );
     subscriptionProvider.verifyPayment(
-        response.orderId, response.paymentId, response.signature, context);
+      response.orderId,
+      response.paymentId,
+      response.signature,
+      context,
+    );
     // Handle successful subscription activation here.
   }
 
@@ -144,14 +146,17 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
-    subscriptionProvider =
-        Provider.of<SubscriptionProvider>(context, listen: true);
-    currencyConstantsProvider =
-        Provider.of<CurrencyConstants>(context, listen: true);
+    subscriptionProvider = Provider.of<SubscriptionProvider>(
+      context,
+      listen: true,
+    );
+    currencyConstantsProvider = Provider.of<CurrencyConstants>(
+      context,
+      listen: true,
+    );
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return PopScope(
       onPopInvokedWithResult: ((value, result) async {
-
         Navigator.pop(context);
         // return false;
       }),
@@ -170,57 +175,69 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(
-                          height: 45,
-                        ),
+                        SizedBox(height: 45),
 
-                        SizedBox(
-                          height: 10,
-                        ),
+                        SizedBox(height: 10),
+
                         // SizedBox(
                         //   height: AppBar().preferredSize.height * 1.5,
                         // ),
-
                         Container(
                           margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
                           child: Text(
                             "Subscription",
                             style: TextStyle(
-                                fontSize: 22,
-                                fontFamily: 'Britanica',
-                                color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xFFffffff),
-                                fontWeight: FontWeight.w400),
+                              fontSize: 22,
+                              fontFamily: 'Britanica',
+                              color: (themeProvider.defaultTheme)
+                                  ? Color(0xff141414)
+                                  : Color(0xFFffffff),
+                              fontWeight: FontWeight.w400,
+                            ),
                           ),
                         ),
 
-                        SizedBox(
-                          height: 10,
-                        ),
+                        SizedBox(height: 10),
 
-                        // ...subscriptionProvider.subscriptionList
-                        //     .map((subscription) => subscriptionCardNew(subscription, context))
-                        //     .toList(),
-                        //
-                        // SizedBox(
-                        //   height: 10,
-                        // ),
+                        if (subscriptionProvider.isSubscribed) ...[
+                          SizedBox(height: 10),
 
+                          subscribedCard(context),
+                          SizedBox(height: 10),
+                          Container(
+                            margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
+                            child: Text(
+                              "More Plans",
+                              style: TextStyle(
+                                fontSize: 22,
+                                fontFamily: 'Britanica',
+                                color: (themeProvider.defaultTheme)
+                                    ? Color(0xff141414)
+                                    : Color(0xFFffffff),
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ),
+                        ],
                         if (subscriptionProvider.isGettingSubscriptionPlans)
-                          Center(child: CircularProgressIndicator(color: Colors.white)),
+                          Center(
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                            ),
+                          ),
                         if (!subscriptionProvider.isGettingSubscriptionPlans)
                           ...(subscriptionProvider.subscriptionList.isNotEmpty)
                               ? subscriptionProvider.subscriptionList
-                                  .map((subscription) =>
-                                      // subscriptionCard(subscription, context))
-                                      subscriptionCardNew(subscription, context))
-                                  .toList()
-                              : [
-                                Center(
-                                  child: Text(
-                                    "No Subscription found",
-                                  ),
-                                ),
-                          ],
+                              .map(
+                                (subscription) =>
+                            // subscriptionCard(subscription, context))
+                            subscriptionCardNew(
+                              subscription,
+                              context,
+                            ),
+                          )
+                              .toList()
+                              : [Center(child: Text("No Subscription found"))],
                       ],
                     ),
                   ),
@@ -229,8 +246,8 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                   backButton: true,
                   widthOfWidget: screenWidth,
                   isForPop:
-                      true, //these leadingAction button is not working, I have tired making it work, but it isn't.
-                )
+                  true, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                ),
               ],
             ),
           ),
@@ -239,15 +256,19 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
     );
   }
 
-  Widget subscriptionCard(SubscriptionPlanData subscription, BuildContext context) {
+  Widget subscribedCard(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 12, right: 12.0, bottom: 0),
       child: CustomContainer(
         borderRadius: 15,
-        backgroundColor: Color(0xff28282a),
+        // backgroundColor: Color(0xff28282a),
+        backgroundColor: (themeProvider.defaultTheme)
+            ? Color(0xffdadde6)
+            : Color(0xff2c2c31),
         child: Padding(
           padding: const EdgeInsets.all(15.0),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -257,111 +278,126 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        // '${subscription.subscriptionPlanName ?? "-"}',
-                        '${subscription.name ?? "-"}',
+                        '${subscriptionProvider.subscribedData.planName ?? "-"}',
                         // "Basic Plan",
-                        style: TextStyle(color: Colors.white, fontSize: 18),
+                        style: GoogleFonts.poppins(
+                          color: (themeProvider.defaultTheme)
+                              ? Color(0xff141414)
+                              : Color(0xfff0f0f0),
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                       Container(
-                        width: screenWidthRecognizer(context) * 0.6,
+                        width: screenWidthRecognizer(context) * 0.7,
                         child: Text(
-                          // '${subscription.subscriptionPlanDescription ?? "-"}',
-                          '${subscription.description ?? "-"}',
-                          // "You will get full app access with paper trading in this plan.",
+                          '${subscriptionProvider.subscribedData.description ?? "-"}',
 
+                          // "You will get full app access with paper trading in this plan.",
                           style: TextStyle(
-                            color: Color(0xff777779), //Color(0xff545455),
-                            fontSize: 12,
+                            color: (themeProvider.defaultTheme)
+                                ? Color(0xff141414)
+                                : Color(0xffa2b0bc), //Color(0xff545455),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
                             // Optional: limits the text to 2 lines
                           ),
                         ),
-                      )
+                      ),
                     ],
                   ),
-                  Icon(
-                    CupertinoIcons.cube_box,
-                    color: Colors.white,
-                    size: 20,
-                  )
+                  // Icon(
+                  //   CupertinoIcons.cube_box,
+                  //   color: Colors.white,
+                  //   size: 20,
+                  // )
                 ],
               ),
-              SizedBox(
-                height: 40,
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text.rich(TextSpan(text: '', children: <InlineSpan>[
-                    TextSpan(
-                      text:
-                        // (subscription.subscriptionPlanAmount == null)
-                        (subscription.amountPaise == null)
-                            ?"-"
-                            // :"${currencyConstantsProvider.currency}${(subscription.subscriptionPlanAmount!.toDouble() / 100)} ",
-                            :"${currencyConstantsProvider.currency}${(subscription.amountPaise!.toDouble() / 100)} ",
-                      style: TextStyle(fontSize: 25, color: Colors.white),
-                    ),
-                    TextSpan(
-                      text: "per month",
-                      style: TextStyle(fontSize: 12, color: Color(0xff777779)),
-                    )
-                  ])),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  CustomContainer(
-                    paddingEdge: EdgeInsets.zero,
-                    margin: EdgeInsets.zero,
-                    padding: 0,
-                    borderRadius: 8,
-                    height: 40,
-                    backgroundColor: (subscriptionProvider.isPaymentLoading[subscription.id.toString()] == true)?Colors.grey:Color(0xff3b3b3d),
-                    onTap: () async {
-                      // subscriptionProvider.isPaymentLoading[subscription.planId.toString()] = true;
-                      subscriptionProvider.isPaymentLoading[subscription.id.toString()] = true;
-                      setState(() {
 
-                      });
-                      // final value = await subscriptionProvider.subscribe(subscription.planId.toString());
-                      final value = await subscriptionProvider.subscribe(subscription.id.toString());
-                      // final value = await subscriptionProvider.createOrder(
-                      //     subscription.subscriptionPlanId.toString());
-                      //
-                      // print("below is vlaue");
-                      // print(value);
-                      // if (value) {
-                      //   // if(subscriptionProvider.subscribeData.id != null){
-                      //   //   openCheckout(subscriptionProvider.subscribeData.id!);
-                      //   // } else {
-                      //   //   Fluttertoast.showToast(msg: "Something When Wrong");
-                      //   // }
-                      //
-                      //   if (subscriptionProvider.generateOrderData.id != null) {
-                      //     openCheckout(
-                      //         subscriptionProvider.generateOrderData.id!);
-                      //   } else {
-                      //     Fluttertoast.showToast(msg: "Something When Wrong");
-                      //   }
-                      // } else {
-                      //   // Fluttertoast.showToast(msg: "Something When Wrong");
-                      // }
-                    },
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        // (subscriptionProvider.isPaymentLoading[subscription.planId.toString()] == true)
-                        // (subscriptionProvider.isPaymentLoading[subscription.id.toString()] == true)
-                        //     ?CircularProgressIndicator()
-                        //     :
-                        Text(
-                              "Subscribe & Pay",
-                              style: TextStyle(fontSize: 15, color: Colors.white),
+              SizedBox(height: 10),
+
+              Text(
+                "Billed monthly on ${subscriptionProvider.subscribedData.nextBillingDate}",
+                style: GoogleFonts.poppins(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  fontStyle: FontStyle.italic,
+                  color: (themeProvider.defaultTheme)
+                      ? Color(0xff141414)
+                      : Color(0xfff0f0f0),
+                ),
+              ),
+
+              SizedBox(height: 20),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text.rich(
+                        TextSpan(
+                          text: '',
+                          children: <InlineSpan>[
+                            TextSpan(
+                              text:
+                              // (subscription.subscriptionPlanAmount == null)
+                              //     ?"-"
+                              //     :"${currencyConstantsProvider.currency}${(subscription.subscriptionPlanAmount!.toDouble() / 100)} ",
+                              (subscriptionProvider.subscribedData.amount ==
+                                  null)
+                                  ? "-"
+                                  : "${currencyConstantsProvider.currency}${(subscriptionProvider.subscribedData.amount!.toDouble() / 100)} ",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: (themeProvider.defaultTheme)
+                                    ? Color(0xff141414)
+                                    : Color(0xfff0f0f0),
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
-                      ],
+                            TextSpan(
+                              text:
+                              "/${subscriptionProvider.subscribedData.duration ?? ""}",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: (themeProvider.defaultTheme)
+                                    ? Color(0xff141414)
+                                    : Color(0xfff0f0f0),
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      Text(
+                        // "Subscribe & Pay",
+                        "Subscribed",
+                        style: GoogleFonts.poppins(
+                          fontSize: 15,
+                          color: (themeProvider.defaultTheme)
+                              ? Color(0xff141414)
+                              : Color(0xfff0f0f0),
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  SizedBox(height: 10),
+
+                  Text(
+                    "",
+                    // "Cancel subscription",
+                    style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w400,
+                      color: Color(0xff1a94f2),
+                      fontSize: 16,
                     ),
-                  )
+                  ),
                 ],
-              )
+              ),
             ],
           ),
         ),
@@ -369,13 +405,18 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
     );
   }
 
-  Widget subscriptionCardNew(SubscriptionPlanData subscription, BuildContext context) {
+  Widget subscriptionCardNew(
+      SubscriptionPlanData subscription,
+      BuildContext context,
+      ) {
     return Padding(
       padding: const EdgeInsets.only(left: 12, right: 12.0, bottom: 0),
       child: CustomContainer(
         borderRadius: 15,
         // backgroundColor: Color(0xff28282a),
-        backgroundColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+        backgroundColor: (themeProvider.defaultTheme)
+            ? Color(0xffdadde6)
+            : Color(0xff2c2c31),
         child: Padding(
           padding: const EdgeInsets.all(15.0),
           child: Column(
@@ -392,9 +433,11 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                         '${subscription.name ?? "-"}',
                         // "Basic Plan",
                         style: GoogleFonts.poppins(
-                            color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
+                          color: (themeProvider.defaultTheme)
+                              ? Color(0xff141414)
+                              : Color(0xfff0f0f0),
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       Container(
@@ -402,16 +445,18 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                         child: Text(
                           // '${subscription.subscriptionPlanDescription ?? "-"}',
                           '${subscription.description ?? "-"}',
-                          // "You will get full app access with paper trading in this plan.",
 
+                          // "You will get full app access with paper trading in this plan.",
                           style: TextStyle(
-                            color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xffa2b0bc), //Color(0xff545455),
+                            color: (themeProvider.defaultTheme)
+                                ? Color(0xff141414)
+                                : Color(0xffa2b0bc), //Color(0xff545455),
                             fontSize: 16,
-                            fontWeight: FontWeight.w400
+                            fontWeight: FontWeight.w400,
                             // Optional: limits the text to 2 lines
                           ),
                         ),
-                      )
+                      ),
                     ],
                   ),
                   // Icon(
@@ -421,54 +466,66 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                   // )
                 ],
               ),
-              SizedBox(
-                height: 20,
-              ),
+              SizedBox(height: 20),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text.rich(TextSpan(text: '', children: <InlineSpan>[
+                      Text.rich(
                         TextSpan(
-                          text:
-                          // (subscription.subscriptionPlanAmount == null)
-                          (subscription.amountPaise == null)
-                              ?"-"
+                          text: '',
+                          children: <InlineSpan>[
+                            TextSpan(
+                              text:
+                              // (subscription.subscriptionPlanAmount == null)
+                              (subscription.amountPaise == null)
+                                  ? "-"
                               // :"${currencyConstantsProvider.currency}${(subscription.subscriptionPlanAmount!.toDouble() / 100).toStringAsFixed(2)} ",
-                              :"${currencyConstantsProvider.currency}${(subscription.amountPaise!.toDouble() / 100).toStringAsFixed(2)} ",
-                          style: TextStyle(
-                              fontSize: 16,
-                              color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
-                            fontWeight: FontWeight.w700
-                          ),
+                                  : "${currencyConstantsProvider.currency}${(subscription.amountPaise!.toDouble() / 100).toStringAsFixed(2)} ",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: (themeProvider.defaultTheme)
+                                    ? Color(0xff141414)
+                                    : Color(0xfff0f0f0),
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            TextSpan(
+                              text: "/month",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: (themeProvider.defaultTheme)
+                                    ? Color(0xff141414)
+                                    : Color(0xfff0f0f0),
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
                         ),
-                        TextSpan(
-                          text: "/month",
-                          style: TextStyle(
-                              fontSize: 16,
-                              color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
-                              fontWeight: FontWeight.w700
-                          ),
-                        )
-                      ])),
+                      ),
 
                       CustomContainer(
                         paddingEdge: EdgeInsets.zero,
                         margin: EdgeInsets.zero,
                         padding: 0,
                         borderRadius: 10,
-                        backgroundColor: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xffffffff),
+                        backgroundColor: (themeProvider.defaultTheme)
+                            ? Color(0xff141414)
+                            : Color(0xffffffff),
                         onTap: () async {
-                          if(subscriptionProvider.isSubscriptionButtonLoading == false) {
-
-                            subscriptionProvider.isSubscriptionButtonLoading = true;
+                          if (subscriptionProvider
+                              .isSubscriptionButtonLoading ==
+                              false) {
+                            subscriptionProvider.isSubscriptionButtonLoading =
+                            true;
 
                             // final value = await subscriptionProvider.subscribe(subscription.planId.toString());
                             final value = await subscriptionProvider.createOrder(
-                                // subscription.subscriptionPlanId.toString());
-                                subscription.id.toString());
+                              // subscription.subscriptionPlanId.toString());
+                              subscription.id.toString(),
+                            );
 
                             print("below is vlaue");
                             print(value);
@@ -479,119 +536,65 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                               //   Fluttertoast.showToast(msg: "Something When Wrong");
                               // }
 
-                              if (subscriptionProvider.generateOrderData.id != null) {
+                              if (subscriptionProvider.generateOrderData.id !=
+                                  null) {
                                 openCheckout(
-                                    subscriptionProvider.generateOrderData.id!);
+                                  subscriptionProvider.generateOrderData.id!,
+                                );
                               } else {
-                                subscriptionProvider.isSubscriptionButtonLoading = false;
-                                Fluttertoast.showToast(msg: "Something When Wrong");
+                                subscriptionProvider
+                                    .isSubscriptionButtonLoading =
+                                false;
+                                Fluttertoast.showToast(
+                                  msg: "Something When Wrong",
+                                );
                               }
                             } else {
                               // Fluttertoast.showToast(msg: "Something When Wrong");
                             }
-
                           }
-
                         },
                         child: Padding(
-                          padding: const EdgeInsets.only(left: 10, right: 10, top: 6, bottom: 6.0),
-                          child: (subscriptionProvider.isSubscriptionButtonLoading)
-                              ?Padding(
-                                padding: const EdgeInsets.only(left: 15, right: 15.0),
-                                child: SizedBox(
-                                  height: 15,
-                                  width: 15,
-                                  child: CircularProgressIndicator(
-                                    color: (themeProvider.defaultTheme)?Color(0xff1a94f2):Color(0xff141414),
-                                  ),
-                                ),
-                              ):Text(
+                          padding: const EdgeInsets.only(
+                            left: 10,
+                            right: 10,
+                            top: 6,
+                            bottom: 6.0,
+                          ),
+                          child:
+                          (subscriptionProvider.isSubscriptionButtonLoading)
+                              ? Padding(
+                            padding: const EdgeInsets.only(
+                              left: 15,
+                              right: 15.0,
+                            ),
+                            child: SizedBox(
+                              height: 15,
+                              width: 15,
+                              child: CircularProgressIndicator(
+                                color: (themeProvider.defaultTheme)
+                                    ? Color(0xff1a94f2)
+                                    : Color(0xff141414),
+                              ),
+                            ),
+                          )
+                              : Text(
                             // "Subscribe & Pay",
                             "Subscribe",
                             style: GoogleFonts.poppins(
-                                fontSize: 15,
-                                color: (themeProvider.defaultTheme)?Color(0xff1a94f2):Color(0xff141414),
+                              fontSize: 15,
+                              color: (themeProvider.defaultTheme)
+                                  ? Color(0xff1a94f2)
+                                  : Color(0xff141414),
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
-                      )
-
-                    ],
-                  ),
-
-                ],
-              )
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget subscriptionCardOld(
-      Map<String, dynamic> subscription, BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 8, right: 8.0, bottom: 0),
-      child: CustomContainer(
-        onTap: () {
-          if (false) {
-          } else {
-            Fluttertoast.showToast(msg: 'This broker will unlock soon!');
-          }
-        },
-        height: 100,
-        backgroundColor: Colors.black, //Colors.transparent, //Colors.blue[900],
-        borderColor: Colors.black, //Colors.transparent, //Colors.white,
-        borderWidth: 0,
-        borderRadius: 15,
-        elevation: 0,
-        shadowColor: Colors.white,
-        child: Padding(
-          padding:
-              const EdgeInsets.only(left: 20, right: 8, top: 8, bottom: 8.0),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Row(
-                    children: [
-                      // Image.asset(
-                      //   broker['broker_image'],
-                      //   height: 30,
-                      //   width: 30,
-                      // ),
-
-                      Icon(
-                        Icons.add_card,
-                        size: 30,
-                      ),
-
-                      SizedBox(width: 10),
-
-                      Text(
-                        "Rs. 1000 per month",
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w500,
-                            fontSize: 18),
                       ),
                     ],
                   ),
-                  Icon(
-                    // Icons.check,
-                    Icons.arrow_forward_ios,
-                    color: Colors.blue,
-                    size: 15,
-                  )
                 ],
               ),
-
-              // Divider(
-              //   color: Colors.white,
-              // )
             ],
           ),
         ),

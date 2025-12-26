@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
@@ -126,7 +127,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
       },
       child: Scaffold(
         key: _key,
-        drawer: const NavigationDrawerWidget(),
+        drawer: const NavDrawerNew(),
         body: SingleChildScrollView(
           child: SafeArea(
             child: Stack(

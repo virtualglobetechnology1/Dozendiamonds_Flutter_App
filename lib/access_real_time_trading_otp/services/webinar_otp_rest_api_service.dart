@@ -49,7 +49,7 @@ class WebinarOtpRestApiService {
       print(url);
       print(response.body);
       if (httpStatusChecker(response)) {
-        return WebinarOtpDataResponse.fromJson(jsonDecode(response.body));
+        return WebinarOtpDataResponse().fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

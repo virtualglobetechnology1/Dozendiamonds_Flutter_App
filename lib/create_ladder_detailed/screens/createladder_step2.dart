@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../create_ladder/screens/show_ladder_creation_option_dialog_new.dart';
 import '../../create_ladder_easy/utils/utility.dart';
@@ -560,7 +561,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
         Provider.of<CreateLadderEasyProvider>(context, listen: true);
     return Scaffold(
         key: _key,
-        drawer: const NavigationDrawerWidget(),
+        drawer: const NavDrawerNew(),
         body: SafeArea(
           child: Stack(
             children: [

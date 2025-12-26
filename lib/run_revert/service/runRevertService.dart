@@ -33,17 +33,25 @@ class RunRevertService {
     return userId;
   }
 
-  Future<FetchRunIdResponse> getAllRunOfAUser() async {
+  Future<FetchRunIdResponse> getAllRunOfAUser({
+    required int page,
+    required int limit,
+  }) async {
     try {
       print("at the ln 38");
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl_v2$userId/recent-run/fetch-all");
-      var response = await http.get(url, headers: {
-        "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
-      });
+      final url = Uri.parse(
+        "$baseUrl_v2$userId/recent-run/fetch-all?page=$page&limit=$limit",
+      );
+      var response = await http.get(
+        url,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
 
       print("here is the url getAllRunOfAUser $url");
       print("here is the body getAllRunOfAUser ${response.body}");
@@ -56,6 +64,7 @@ class RunRevertService {
       throw e;
     }
   }
+
 
   Future<RevertRunIdResponse> revertTheRunIdOfAUser(
       RevertRunIdRequest revertRunIdRequest) async {

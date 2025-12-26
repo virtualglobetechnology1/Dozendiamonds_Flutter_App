@@ -11,6 +11,7 @@ import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladd
 import 'package:dozen_diamond/create_ladder_detailed/widgets/info_icon_display.dart';
 import 'package:dozen_diamond/create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:dozen_diamond/global/functions/helper.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
@@ -73,6 +74,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
   final GlobalKey<TooltipState> currentPriceKey = GlobalKey<TooltipState>();
   final GlobalKey<TooltipState> targetPriceMultiplierTooltipKey = GlobalKey<TooltipState>();
   final GlobalKey<TooltipState> targetPriceTooltipKey = GlobalKey<TooltipState>();
+  final GlobalKey<TooltipState> cashAssignedTooltipKey = GlobalKey<TooltipState>();
 
   void initState() {
     super.initState();
@@ -93,7 +95,55 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
 
       // _stateProvider!.updateRecommendedParameter();
 
+      calculateMinAndMaxStepSizeAndMinK();
+
+      calculateTargetPrice();
+
     });
+  }
+  
+  calculateTargetPrice() {
+
+    _stateProvider!.calculateMinimumK(double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0);
+
+    _stateProvider!.ladderCreationParametersScreen1.targetPriceMultiplier[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text = _stateProvider!.minK.toStringAsFixed(2);
+    _stateProvider!.updateTargetPriceMultiplier(
+      _stateProvider!.ladderCreationParametersScreen1
+          .targetPriceMultiplier[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text,
+      _stateProvider!.ladderCreationParametersScreen1
+          .targetPriceMultiplier[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text.length,
+    );
+
+    calculateMinAndMaxStepSizeAndMinK();
+  }
+
+  calculateMinAndMaxStepSizeAndMinK() async {
+
+    // _stateProvider!.calculateMinimumK(double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0);
+
+    await _stateProvider!.calculateMinStepSize(
+      currentPrice: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+      capital: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+      targetPrice: _stateProvider!.targetPrice,
+    );
+
+    await _stateProvider!.calculateMaxStepSize(
+      currentPrice: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+      capital: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+      targetPrice: _stateProvider!.targetPrice,
+    );
+
+    await _stateProvider!.calculateMaxStepAbove(
+      currentPrice: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+      targetPrice: _stateProvider!.targetPrice,
+      minStepSize: _stateProvider!.minStepSize,
+    );
+
+    await _stateProvider!.calculateMinStepAbove(
+      currentPrice: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+      targetPrice: _stateProvider!.targetPrice,
+      maxStepSize: _stateProvider!.maxStepSize,
+    );
   }
 
   void _triggerDrawer() {
@@ -119,7 +169,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
             // _stateProvider!.recommendedParametersNotAvailable ?
             // false
             // : _stateProvider!.isRecommendedParametersEnabledScreen1,
-            onChanged: (bool value) {
+            onChanged: (bool value) async {
               // Fluttertoast.showToast(msg: "Feature Locked");
               print(_stateProvider!.recommendedParametersNotAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]);
               if (_stateProvider!.recommendedParametersNotAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? true) {
@@ -132,9 +182,11 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 print(value);
                 print(_stateProvider!.isRecommendedParametersEnabledScreen1);
                 _stateProvider!.isRecommendedParametersEnabledScreen1[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = value;
-                _stateProvider!.updateRecommendedParameter();
+                await _stateProvider!.updateRecommendedParameter();
                 print("after changing value");
                 print(_stateProvider!.isRecommendedParametersEnabledScreen1);
+
+                calculateMinAndMaxStepSizeAndMinK();
                 setState(() {
 
                 });
@@ -162,7 +214,24 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
 
         if(_stateProvider!.selectedMode == "Prior Buy") {
 
-          _navigationProvider.selectedIndex = 27;
+          // _navigationProvider.selectedIndex = 27;
+
+          await _stateProvider!.changeCashAllocated();
+
+          CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+              LadderCreationOptionScreenNew(
+                indexOfLadder: _stateProvider!.index,
+                message: "Choose your ladder creation option",
+                navigationProvider: _navigationProvider,
+                createLadderEasyProvider: createLadderEasyProvider,
+                value: _stateProvider, // Replace with the correct value object
+              ),
+              context,
+              // height: 500
+              height: 580
+          );
+
+          _navigationProvider.selectedIndex = 4;
 
         } else {
 
@@ -283,7 +352,24 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
 
                   if(_stateProvider!.selectedMode == "Prior Buy") {
 
-                    _navigationProvider.selectedIndex = 27;
+                    // _navigationProvider.selectedIndex = 27;
+
+                    await _stateProvider!.changeCashAllocated();
+
+                    CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                        LadderCreationOptionScreenNew(
+                          indexOfLadder: _stateProvider!.index,
+                          message: "Choose your ladder creation option",
+                          navigationProvider: _navigationProvider,
+                          createLadderEasyProvider: createLadderEasyProvider,
+                          value: _stateProvider, // Replace with the correct value object
+                        ),
+                        context,
+                        // height: 500
+                        height: 580
+                    );
+
+                    _navigationProvider.selectedIndex = 4;
 
                   } else {
 
@@ -323,7 +409,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
               SizedBox(
                 width: screenWidth * 0.5,
                 child: Text(
-                  "${TranslationKeys.selectPrice} (${_stateProvider!.ladderCreationParametersScreen1.clpTicker} (${_stateProvider!.ladderCreationParametersScreen1.clpExchange}))",
+                  "Select target price (${_stateProvider!.ladderCreationParametersScreen1.clpTicker} (${_stateProvider!.ladderCreationParametersScreen1.clpExchange}))",
                   style: TextStyle(
                     fontFamily: "Britannica",
                     fontWeight: FontWeight.w400,
@@ -480,10 +566,15 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                               maxLength: 14,
                               elevation: 0,
                               textInputFormatters: <TextInputFormatter>[
+                                // FilteringTextInputFormatter.allow(
+                                //   RegExp(r'^[0-9,\.]+$'),
+                                // ),
+                                // NumberToCurrencyFormatter()
+
                                 FilteringTextInputFormatter.allow(
-                                  RegExp(r'^[0-9,\.]+$'),
+                                  RegExp(r'^\d*\.?\d*$'),
                                 ),
-                                NumberToCurrencyFormatter()
+                                NumberToCurrencyFormatter(),
                               ],
                               keyboardType: TextInputType.number,
                               textStyle: GoogleFonts.poppins(
@@ -506,6 +597,19 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                               hintText: '',
                               onChanged: (value) {
 
+                                if (value.isEmpty || value == '.') {
+                                  _stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text = '1';
+                                  _stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.selection = TextSelection.fromPosition(
+                                    TextPosition(offset: _stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.length),
+                                  );
+                                }
+
+                                _stateProvider!.updateTargetPriceMultiplier(
+                                  _stateProvider!.ladderCreationParametersScreen1
+                                      .targetPriceMultiplier[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text,
+                                  _stateProvider!.ladderCreationParametersScreen1
+                                      .targetPriceMultiplier[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text.length,
+                                );
                               },
                               onFieldSubmitted: (value) {
 
@@ -522,6 +626,188 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                   //   height: 5,
                   // ),
 
+                  // Row(
+                  //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //   children: [
+                  //
+                  //     Row(
+                  //       children: [
+                  //         Text(
+                  //           TranslationKeys.currentPrice,
+                  //           style: GoogleFonts.poppins(
+                  //             fontWeight: FontWeight.w300,
+                  //             fontSize: 14,
+                  //             color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
+                  //           ),
+                  //         ),
+                  //
+                  //         SizedBox(
+                  //           width: 3,
+                  //         ),
+                  //
+                  //         InkWell(
+                  //           onTap: () {
+                  //             currentPriceKey.currentState?.ensureTooltipVisible();
+                  //           },
+                  //           child: Tooltip(
+                  //             key: currentPriceKey,
+                  //             message: TranslationKeys.stockCurrentPrice,
+                  //             margin: EdgeInsets.only(left: 20, right: 20),
+                  //             preferBelow: false,
+                  //             child: Icon(
+                  //               Icons.info_outline,
+                  //               size: 15,
+                  //               color: (themeProvider.defaultTheme)?Color(0xff6e6e6e):Color(0xffa2b0bc),
+                  //             ),
+                  //           ),
+                  //         )
+                  //       ],
+                  //     ),
+                  //
+                  //
+                  //     IgnorePointer(
+                  //       child: SizedBox(
+                  //         height: 30,
+                  //         width: screenWidth * 0.3,
+                  //         child: MyTextField(
+                  //           controller: TextEditingController(text: "${currencyConstantsProvider.currency}${_stateProvider!.ladderCreationParametersScreen1.currentPrice}"),
+                  //           labelText : "",
+                  //           isEnabled: true,
+                  //           maxLength: 14,
+                  //           elevation: 0,
+                  //           textInputFormatters: <TextInputFormatter>[
+                  //             FilteringTextInputFormatter.allow(
+                  //               RegExp(r'^[0-9,\.]+$'),
+                  //             ),
+                  //             NumberToCurrencyFormatter()
+                  //           ],
+                  //           keyboardType: TextInputType.number,
+                  //           textStyle: GoogleFonts.poppins(
+                  //             fontWeight: FontWeight.w400,
+                  //             fontSize: 14,
+                  //             color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                  //           ),
+                  //           // borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                  //           // fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                  //           borderColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
+                  //           fillColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
+                  //           isFilled: true,
+                  //           margin: EdgeInsets.zero,
+                  //           contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                  //           focusedBorderColor: Color(0xff5cbbff),
+                  //           showLeadingWidget: false  ,
+                  //           showTrailingWidget: false,
+                  //           // prefixText: currencyConstantsProvider.currency,
+                  //
+                  //           counterText: "",
+                  //           borderRadius: 8,
+                  //           hintText: '',
+                  //           onChanged: (value) {
+                  //
+                  //           },
+                  //           onFieldSubmitted: (value) {
+                  //
+                  //           },
+                  //         ),
+                  //       ),
+                  //     )
+                  //
+                  //   ],
+                  // ),
+
+                  // SizedBox(
+                  //   height: 5,
+                  // ),
+
+                  // Row(
+                  //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //   children: [
+                  //
+                  //     Row(
+                  //       children: [
+                  //         Text(
+                  //           TranslationKeys.minimumPrice,
+                  //           style: GoogleFonts.poppins(
+                  //             fontWeight: FontWeight.w300,
+                  //             fontSize: 14,
+                  //             color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
+                  //           ),
+                  //         ),
+                  //
+                  //         SizedBox(
+                  //           width: 3,
+                  //         ),
+                  //
+                  //         InkWell(
+                  //           onTap: () {
+                  //             minimumPriceTooltipKey.currentState?.ensureTooltipVisible();
+                  //           },
+                  //           child: Tooltip(
+                  //             key: minimumPriceTooltipKey,
+                  //             message: TranslationKeys.itIsTheLowestPriceAtWhichAStockCanBeBoughtInTheLadder,
+                  //             margin: EdgeInsets.only(left: 20, right: 20),
+                  //             preferBelow: false,
+                  //             child: Icon(
+                  //               Icons.info_outline,
+                  //               size: 15,
+                  //               color: (themeProvider.defaultTheme)?Color(0xff6e6e6e):Color(0xffa2b0bc),
+                  //             ),
+                  //           ),
+                  //         )
+                  //       ],
+                  //     ),
+                  //
+                  //
+                  //     IgnorePointer(
+                  //       child: SizedBox(
+                  //         height: 30,
+                  //         width: screenWidth * 0.3,
+                  //         child: MyTextField(
+                  //           controller: TextEditingController(text: "${currencyConstantsProvider.currency}${_stateProvider!.minimumPrice}"),
+                  //           labelText : "",
+                  //           isEnabled: true,
+                  //           maxLength: 14,
+                  //           elevation: 0,
+                  //           textInputFormatters: <TextInputFormatter>[
+                  //             FilteringTextInputFormatter.allow(
+                  //               RegExp(r'^[0-9,\.]+$'),
+                  //             ),
+                  //             NumberToCurrencyFormatter()
+                  //           ],
+                  //           keyboardType: TextInputType.number,
+                  //           textStyle: GoogleFonts.poppins(
+                  //             fontWeight: FontWeight.w400,
+                  //             fontSize: 14,
+                  //             color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                  //           ),
+                  //           // borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                  //           // fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                  //           borderColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
+                  //           fillColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
+                  //           isFilled: true,
+                  //           margin: EdgeInsets.zero,
+                  //           contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                  //           focusedBorderColor: Color(0xff5cbbff),
+                  //           showLeadingWidget: false  ,
+                  //           showTrailingWidget: false,
+                  //           // prefixText: currencyConstantsProvider.currency,
+                  //
+                  //           counterText: "",
+                  //           borderRadius: 8,
+                  //           hintText: '',
+                  //           onChanged: (value) {
+                  //
+                  //           },
+                  //           onFieldSubmitted: (value) {
+                  //
+                  //           },
+                  //         ),
+                  //       ),
+                  //     )
+                  //
+                  //   ],
+                  // ),
+
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -529,7 +815,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                       Row(
                         children: [
                           Text(
-                            TranslationKeys.currentPrice,
+                            TranslationKeys.cashAssigned,
                             style: GoogleFonts.poppins(
                               fontWeight: FontWeight.w300,
                               fontSize: 14,
@@ -543,11 +829,11 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
 
                           InkWell(
                             onTap: () {
-                              currentPriceKey.currentState?.ensureTooltipVisible();
+                              cashAssignedTooltipKey.currentState?.ensureTooltipVisible();
                             },
                             child: Tooltip(
-                              key: currentPriceKey,
-                              message: TranslationKeys.stockCurrentPrice,
+                              key: cashAssignedTooltipKey,
+                              message: TranslationKeys.cashAssignedDescription,
                               margin: EdgeInsets.only(left: 20, right: 20),
                               preferBelow: false,
                               child: Icon(
@@ -566,8 +852,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                           height: 30,
                           width: screenWidth * 0.3,
                           child: MyTextField(
-                            controller: TextEditingController(text: "${currencyConstantsProvider.currency}${_stateProvider!.ladderCreationParametersScreen1.currentPrice}"),
-                            labelText : "",
+                            controller: TextEditingController(text: "${currencyConstantsProvider.currency}${amountToInrFormatCLP(double.tryParse(_stateProvider!.ladderCreationParametersScreen2.clpCashAllocated!.text.isNotEmpty ? _stateProvider!.ladderCreationParametersScreen2.clpCashAllocated!.text.replaceAll(",", "") : "2.0") ?? 1.0, decimalDigit: 2)}"),
+                            labelText: "",
                             isEnabled: true,
                             maxLength: 14,
                             elevation: 0,
@@ -583,11 +869,11 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                               fontSize: 14,
                               color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                             ),
-                            // borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-                            // fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                            isFilled: false,
+                            // fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                            // borderColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
                             borderColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
                             fillColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
-                            isFilled: true,
                             margin: EdgeInsets.zero,
                             contentPadding: EdgeInsets.only(left: 12, bottom: 5),
                             focusedBorderColor: Color(0xff5cbbff),
@@ -611,10 +897,6 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                     ],
                   ),
 
-                  // SizedBox(
-                  //   height: 5,
-                  // ),
-
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -622,7 +904,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                       Row(
                         children: [
                           Text(
-                            TranslationKeys.minimumPrice,
+                            "Min Steps Above",
                             style: GoogleFonts.poppins(
                               fontWeight: FontWeight.w300,
                               fontSize: 14,
@@ -634,22 +916,6 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                             width: 3,
                           ),
 
-                          InkWell(
-                            onTap: () {
-                              minimumPriceTooltipKey.currentState?.ensureTooltipVisible();
-                            },
-                            child: Tooltip(
-                              key: minimumPriceTooltipKey,
-                              message: TranslationKeys.itIsTheLowestPriceAtWhichAStockCanBeBoughtInTheLadder,
-                              margin: EdgeInsets.only(left: 20, right: 20),
-                              preferBelow: false,
-                              child: Icon(
-                                Icons.info_outline,
-                                size: 15,
-                                color: (themeProvider.defaultTheme)?Color(0xff6e6e6e):Color(0xffa2b0bc),
-                              ),
-                            ),
-                          )
                         ],
                       ),
 
@@ -659,8 +925,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                           height: 30,
                           width: screenWidth * 0.3,
                           child: MyTextField(
-                            controller: TextEditingController(text: "${currencyConstantsProvider.currency}${_stateProvider!.minimumPrice}"),
-                            labelText : "",
+                            controller: TextEditingController(text: _stateProvider!.minStepAbove.toStringAsFixed(2)),
+                            labelText: "",
                             isEnabled: true,
                             maxLength: 14,
                             elevation: 0,
@@ -676,11 +942,11 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                               fontSize: 14,
                               color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                             ),
-                            // borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-                            // fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                            isFilled: false,
+                            // fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                            // borderColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
                             borderColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
                             fillColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
-                            isFilled: true,
                             margin: EdgeInsets.zero,
                             contentPadding: EdgeInsets.only(left: 12, bottom: 5),
                             focusedBorderColor: Color(0xff5cbbff),
@@ -702,7 +968,80 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                       )
 
                     ],
-                  )
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+
+                      Row(
+                        children: [
+                          Text(
+                            "Min Extra Cash",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w300,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
+                            ),
+                          ),
+
+                          SizedBox(
+                            width: 3,
+                          ),
+
+                        ],
+                      ),
+
+
+                      IgnorePointer(
+                        child: SizedBox(
+                          height: 30,
+                          width: screenWidth * 0.3,
+                          child: MyTextField(
+                            controller: TextEditingController(text: "100"),
+                            labelText: "",
+                            isEnabled: true,
+                            maxLength: 14,
+                            elevation: 0,
+                            textInputFormatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.allow(
+                                RegExp(r'^[0-9,\.]+$'),
+                              ),
+                              NumberToCurrencyFormatter()
+                            ],
+                            keyboardType: TextInputType.number,
+                            textStyle: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                            ),
+                            isFilled: false,
+                            // fillColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                            // borderColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+                            borderColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
+                            fillColor: (themeProvider.defaultTheme)?Color(0xffbedaf0):Color(0xff1b1b1b),
+                            margin: EdgeInsets.zero,
+                            contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                            focusedBorderColor: Color(0xff5cbbff),
+                            showLeadingWidget: false  ,
+                            showTrailingWidget: false,
+                            // prefixText: currencyConstantsProvider.currency,
+
+                            counterText: "",
+                            borderRadius: 8,
+                            hintText: '',
+                            onChanged: (value) {
+
+                            },
+                            onFieldSubmitted: (value) {
+
+                            },
+                          ),
+                        ),
+                      )
+
+                    ],
+                  ),
                 ],
               ),
             ),
@@ -714,6 +1053,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
 
   Widget buildConfigurationSection(BuildContext context, double screenWidth) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: const EdgeInsets.only(left: 16, right: 16.0),
@@ -756,8 +1096,35 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
           height: 10,
         ),
 
-        buildTargetPriceSection(context, screenWidth)
+        buildTargetPriceSection(context, screenWidth),
+
+        SizedBox(
+          height: 10,
+        ),
+
+        buildNoteSection(context),
       ],
+    );
+  }
+
+  Widget buildNoteSection(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 16, right: 16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Note: According to target price \nMin Step Size = ${_stateProvider!.minStepSize.toStringAsFixed(2)} \nMax Step Size = ${_stateProvider!.maxStepSize.toStringAsFixed(2)}", // \nMin Step Above: ${_stateProvider!.minStepAbove.toStringAsFixed(2)} \nMAX Step Above: ${_stateProvider!.maxStepAbove.toStringAsFixed(2)}",
+            // "${TranslationKeys.weSentYourA6DigitVerificationCodeAt} your registered email",
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w400,
+              color: Colors.yellow,
+              fontFamily: "Britanica",
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -844,6 +1211,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                           .targetPriceMultiplier[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text.length,
                     );
                     _stateProvider!.isRecommendedParametersEnabledScreen1[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+
+                    calculateMinAndMaxStepSizeAndMinK();
                     setState((){
 
                     });
@@ -872,6 +1241,9 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                             .selection.baseOffset,
                       );
                       _stateProvider!.isRecommendedParametersEnabledScreen1[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+
+                      calculateMinAndMaxStepSizeAndMinK();
+
                       setState((){
 
                       });
@@ -924,7 +1296,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "1.2",
+                _stateProvider!.minK.toStringAsFixed(2),
+                // "1.2",
                 style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
@@ -942,7 +1315,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
               // ),
 
               Text(
-                "50",
+                "20",
                 style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
@@ -957,25 +1330,29 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
   }
 
   Widget buildTargetPriceMultiplierSlider(BuildContext context, double screenWidth) {
+
+    double min = _stateProvider!.minK;
+    double max = 20;
+
     return SizedBox(
       height: 15,
       child: Slider(
         inactiveColor: Color(0xff2c2c31),
         activeColor: Color(0xff47b2ff),
         value: (_stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text == "" || _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text == ".")
-            ? 2
+            ? min // 2
             : ((double.tryParse(_stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) ?? 0) >
-            50)
-            ? 50
+            max) // 50)
+            ? max // 50
             : ((double.tryParse(_stateProvider!
             .targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) ?? 0) <
-            2)
-            ? 2
+            min) // 2)
+            ? min // 2
             : double.tryParse(
             _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) ?? 2,
-        max: 50,
-        divisions: 50 - 2,
-        min: 2,
+        max: max, //50,
+        divisions: (max - min).toInt(), // 50 - 2,
+        min: min, // 2,
 
         label: _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text,
         onChanged: (double value) {
@@ -993,6 +1370,9 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
             _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.selection.baseOffset,
           );
           _stateProvider!.isRecommendedParametersEnabledScreen1[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+
+          calculateMinAndMaxStepSizeAndMinK();
+
           setState((){
 
           });
@@ -1269,6 +1649,9 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                       _stateProvider!.ladderCreationParametersScreen1
                           .clpTargetPrice!.text.length,
                     );
+
+                    calculateMinAndMaxStepSizeAndMinK();
+
                     setState((){
 
                     });
@@ -1285,6 +1668,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                       _stateProvider!
                           .targetPriceController.selection.baseOffset,
                     );
+
+                    calculateMinAndMaxStepSizeAndMinK();
                     setState((){
 
                     });
@@ -1335,7 +1720,7 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "${amountToInrFormat(context, _stateProvider!.initialBuyPrice * 1.2)}",
+                "${amountToInrFormat(context, _stateProvider!.initialBuyPrice * _stateProvider!.minK.roundTo2())}",
                 style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
@@ -1359,8 +1744,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
   }
 
   Widget buildTargetPriceSlider(BuildContext context, double screenWidth){
-    double min = _stateProvider!.initialBuyPrice * 1.2;
-    double max = _stateProvider!.initialBuyPrice * 50;
+    double min = _stateProvider!.initialBuyPrice * _stateProvider!.minK;
+    double max = _stateProvider!.initialBuyPrice * 20;
     double targetPrice = double.parse(
         _stateProvider!.targetPriceController.text.replaceAll(",", ""));
 
@@ -1395,6 +1780,9 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
             splittedValues[1],
             _stateProvider!.targetPriceController.selection.baseOffset,
           );
+
+          calculateMinAndMaxStepSizeAndMinK();
+
           setState((){
 
           });
@@ -1428,33 +1816,106 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 // backgroundColor: (true)
                 //     ?Color(0xfff0f0f0):Color(0xffa8a8a8),
                 onTap: () async {
-                  print(
-                      "here is the value of the following ${_stateProvider!.targetPriceController.text}");
-                  if (_stateProvider!.targetPrice <= 0 || _stateProvider!.k <= 0) {
-                    showDialog(
-                      context: context,
-                      barrierDismissible: false,
-                      builder: (context) {
-                        return warningMessageDialog(
-                            "Cash Allocated is not enough for creating a ladder please add more cash",
-                            context);
-                      },
-                    );
-                  } else {
-                    if (!_isBtnClicked) {
-                      if (_stateProvider!.minimumPriceWarning.length == 0 &&
-                          _stateProvider!.targetPriceWarning.length == 0) {
-                        _isBtnClicked = true;
-                        // _navigationProvider.previousSelectedIndex =
-                        //     _navigationProvider.selectedIndex;
-                        _navigationProvider.selectedIndex = 6;
-                        // Navigator.of(context).push(MaterialPageRoute(builder: (context) {
-                        //   _isBtnClicked = false;
-                        //   return CreateLadder3();
-                        // }));
+
+                  double minK = await _stateProvider!.calculateMinimumK(double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0);
+                  double k = (double.tryParse(_stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) ?? 0);
+                  print("below is k and min k");
+                  print(minK);
+                  print(k);
+
+                  if(_stateProvider!.selectedMode == "Prior Buy") {
+
+                    if(k.roundTo2() < minK.roundTo2()) {
+
+                      showDialog(
+                        context: context,
+                        barrierDismissible: false,
+                        builder: (context) {
+                          return warningMessageDialog(
+                              "Your current target price is infeasible, Please increase your target price",
+                              context);
+                        },
+                      );
+                    } else {
+
+                      print(
+                          "here is the value of the following ${_stateProvider!.targetPriceController.text}");
+                      if (_stateProvider!.targetPrice <= 0 || _stateProvider!.k <= 0) {
+                        showDialog(
+                          context: context,
+                          barrierDismissible: false,
+                          builder: (context) {
+                            return warningMessageDialog(
+                                "Cash Allocated is not enough for creating a ladder please add more cash",
+                                context);
+                          },
+                        );
+                      } else {
+                        if (!_isBtnClicked) {
+                          if (_stateProvider!.minimumPriceWarning.length == 0 &&
+                              _stateProvider!.targetPriceWarning.length == 0) {
+                            _isBtnClicked = true;
+                            // _navigationProvider.previousSelectedIndex =
+                            //     _navigationProvider.selectedIndex;
+                            _navigationProvider.selectedIndex = 27;
+                            // Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+                            //   _isBtnClicked = false;
+                            //   return CreateLadder3();
+                            // }));
+                          }
+                        }
                       }
+
                     }
+
+                  } else {
+
+                    if(k.roundTo2() < minK.roundTo2()) {
+
+                      showDialog(
+                        context: context,
+                        barrierDismissible: false,
+                        builder: (context) {
+                          return warningMessageDialog(
+                              "Your current target price is infeasible, Please increase your target price",
+                              context);
+                        },
+                      );
+                    } else {
+
+                      print(
+                          "here is the value of the following ${_stateProvider!.targetPriceController.text}");
+                      if (_stateProvider!.targetPrice <= 0 || _stateProvider!.k <= 0) {
+                        showDialog(
+                          context: context,
+                          barrierDismissible: false,
+                          builder: (context) {
+                            return warningMessageDialog(
+                                "Cash Allocated is not enough for creating a ladder please add more cash",
+                                context);
+                          },
+                        );
+                      } else {
+                        if (!_isBtnClicked) {
+                          if (_stateProvider!.minimumPriceWarning.length == 0 &&
+                              _stateProvider!.targetPriceWarning.length == 0) {
+                            _isBtnClicked = true;
+                            // _navigationProvider.previousSelectedIndex =
+                            //     _navigationProvider.selectedIndex;
+                            _navigationProvider.selectedIndex = 6;
+                            // Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+                            //   _isBtnClicked = false;
+                            //   return CreateLadder3();
+                            // }));
+                          }
+                        }
+                      }
+
+                    }
+
                   }
+
+
                 },
                 child: Padding(
                   padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),

@@ -93,7 +93,11 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
       progressProvider = Provider.of(context, listen: false);
       progressProvider.updateProgress(0.8);
 
+
+
       _stateProvider!.updateRecommendedParameterScreen3();
+
+
 
     });
   }
@@ -406,7 +410,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
               ),
 
               Text(
-                "${_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text}",
+                (_stateProvider!.selectedMode == "Prior Buy")?"${_stateProvider!.priorBuyInitialBuyQuantity.floor().toString()}":"${_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text}",
                 style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
@@ -1078,23 +1082,60 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                     counterText: "",
                     borderRadius: 8,
                     hintText: '',
-                    onChanged: (inputNumberOfStepsAbove) {
-                      _stateProvider!.updateNumberOfStepsAbove(
-                        inputNumberOfStepsAbove,
-                        _stateProvider!
-                            .numberOfStepsAboveController.selection.baseOffset,
-                      );
+                    onChanged: (inputNumberOfStepsAbove) async {
 
-                      if (_stateProvider!.numberOfStepsAboveController.text != "" &&
-                          _stateProvider!.numberOfStepsAboveController.text !=
-                              "0") {
-                        _stateProvider!.stepSizeController.text = (_stateProvider!
-                            .calculateFieldStepSize(double.parse(_stateProvider!
-                            .numberOfStepsAboveController.text)))
-                            .toStringAsFixed(2);
+                      if(_stateProvider!.selectedMode == "Prior Buy") {
+                        await _stateProvider!.calculatePriorBuyStepSize(targetPrice: _stateProvider!.targetPrice, stepAbove: double.tryParse(inputNumberOfStepsAbove) ?? 40);
+                        _stateProvider!.calculatePriorBuyOrderSize(stepAbove: double.tryParse(inputNumberOfStepsAbove) ?? 40);
+
+                        _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+
+                      } else {
+
+                        _stateProvider!.updateNumberOfStepsAbove(
+                          inputNumberOfStepsAbove,
+                          _stateProvider!
+                              .numberOfStepsAboveController.selection.baseOffset,
+                        );
+
+                        // if(_stateProvider!.selectedMode == "Prior Buy") {
+                        //   final result = _stateProvider!.priorBuyCalculation(
+                        //     R: double.tryParse(_stateProvider!.ladderCreationScreen3[_stateProvider!.index].clpStepSize!.text) ?? 0, // 1.324,
+                        //     P1: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0,
+                        //     P2: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+                        //     T: _stateProvider!.targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0,
+                        //     C: _stateProvider!.actualCashAllocated, // double.tryParse(cashAllocatedControllerList[ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+                        //     S1: double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0,
+                        //   );
+                        //
+                        //   print('x (Stocks to buy at P2): ${result['x']}');
+                        //   print('P (Average Price): ${result['P']}');
+                        //   print('R (Rate of sell): ${result['R']}');
+                        //   print('Final Value: ${result['finalValue']}');
+                        //
+                        // }
+
+                        if (_stateProvider!.numberOfStepsAboveController.text != "" &&
+                            _stateProvider!.numberOfStepsAboveController.text !=
+                                "0") {
+                          _stateProvider!.stepSizeController.text = (_stateProvider!
+                              .calculateFieldStepSize(double.parse(_stateProvider!
+                              .numberOfStepsAboveController.text)))
+                              .toStringAsFixed(2);
+
+                          _stateProvider!.calculateStepSize(
+                            stepAbove: double.parse(_stateProvider!.numberOfStepsAboveController.text),
+                            initialPurchasePrice: _stateProvider!.initialBuyPrice,
+                          );
+                        }
+
+                        _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+
+
                       }
 
-                      _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+
+
                       setState((){
 
                       });
@@ -1118,7 +1159,7 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
             child: Row(
               children: [
                 Text(
-                  "Selected Value: ${_stateProvider!.numberOfStepsAboveController.text}",
+                  "Selected Value: ${(double.tryParse(_stateProvider!.numberOfStepsAboveController.text) ?? 1).toStringAsFixed(2)}",
                   style: GoogleFonts.poppins(
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
@@ -1133,9 +1174,9 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
               height: 5
           ),
 
-          buildStepsAboveSlider(context, screenWidth),
+          ((_stateProvider!.maxStepAbove - _stateProvider!.minStepAbove) < 1)?Container():buildStepsAboveSlider(context, screenWidth),
 
-          SizedBox(
+          ((_stateProvider!.maxStepAbove - _stateProvider!.minStepAbove) < 1)?Container():SizedBox(
             height: 5,
           ),
 
@@ -1145,7 +1186,8 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "1",
+                  "${_stateProvider!.minStepAbove.toStringAsFixed(2)}",
+                  // "1",
                   style: GoogleFonts.poppins(
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
@@ -1154,7 +1196,8 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                 ),
 
                 Text(
-                  "${_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text}",
+                  "${_stateProvider!.maxStepAbove.toStringAsFixed(2)}",
+                  // "${_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text}",
                   style: GoogleFonts.poppins(
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
@@ -1186,11 +1229,14 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
           .replaceAll(",", ""));
     }
 
-    print("below are values of buildBuyQtySliderbuildStepAboveSuggestedSlider");
-    print(min);
-    print(max);
-    print(stepsAbove);
-    print(_stateProvider!.numberOfStepsAboveController.text);
+    min = _stateProvider!.minStepAbove;
+    max = _stateProvider!.maxStepAbove;
+
+    // print("below are values of buildBuyQtySliderbuildStepAboveSuggestedSlider");
+    // print(min);
+    // print(max);
+    // print(stepsAbove);
+    // print(_stateProvider!.numberOfStepsAboveController.text);
 
     return SizedBox(
       height: 15,
@@ -1206,10 +1252,11 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
             : stepsAbove,
         max: max <= 1 ? 2 : max,
         divisions:
-        ((max - min) <= 0) ? 10 : int.parse((max - min).toStringAsFixed(0)),
+        ((max - min) <= 1) ? 1 : int.parse((max - min).toStringAsFixed(0)),
         min: min,
         label: _stateProvider!.numberOfStepsAboveController.text,
-        onChanged: (double value) {
+        onChanged: (double value) async {
+
           _stateProvider!.numberOfStepsAboveController.value = TextEditingValue(
             text: value.toString(),
             selection: TextSelection.fromPosition(TextPosition(
@@ -1217,20 +1264,53 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                     .numberOfStepsAboveController.selection.baseOffset)),
           );
 
-          _stateProvider!.updateNumberOfStepsAbove(
-            _stateProvider!.numberOfStepsAboveController.text,
-            _stateProvider!.numberOfStepsAboveController.selection.baseOffset,
-          );
+          if(_stateProvider!.selectedMode == "Prior Buy") {
+            await _stateProvider!.calculatePriorBuyStepSize(targetPrice: _stateProvider!.targetPrice, stepAbove: double.tryParse(_stateProvider!.numberOfStepsAboveController.text) ?? 40);
+            _stateProvider!.calculatePriorBuyOrderSize(stepAbove: double.tryParse(_stateProvider!.numberOfStepsAboveController.text) ?? 40);
+          } else {
+            _stateProvider!.updateNumberOfStepsAbove(
+              _stateProvider!.numberOfStepsAboveController.text,
+              _stateProvider!.numberOfStepsAboveController.selection.baseOffset,
+            );
 
-          if (_stateProvider!.numberOfStepsAboveController.text != "" &&
-              _stateProvider!.numberOfStepsAboveController.text != "0") {
-            _stateProvider!.stepSizeController.text = (_stateProvider!
-                .calculateFieldStepSize(double.parse(
-                _stateProvider!.numberOfStepsAboveController.text)))
-                .toStringAsFixed(2);
+            // if(_stateProvider!.selectedMode == "Prior Buy") {
+            //   final result = _stateProvider!.priorBuyCalculation(
+            //     R: double.tryParse(_stateProvider!.ladderCreationScreen3[_stateProvider!.index].clpStepSize!.text) ?? 0, // 1.324,
+            //     P1: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0,
+            //     P2: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+            //     T: _stateProvider!.targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0,
+            //     C: _stateProvider!.actualCashAllocated, // double.tryParse(cashAllocatedControllerList[ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+            //     S1: double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0,
+            //   );
+            //
+            //   print('x (Stocks to buy at P2): ${result['x']}');
+            //   print('P (Average Price): ${result['P']}');
+            //   print('R (Rate of sell): ${result['R']}');
+            //   print('Final Value: ${result['finalValue']}');
+            //
+            // }
+
+            if (_stateProvider!.numberOfStepsAboveController.text != "" &&
+                _stateProvider!.numberOfStepsAboveController.text != "0") {
+              _stateProvider!.stepSizeController.text = (_stateProvider!
+                  .calculateFieldStepSize(double.parse(
+                  _stateProvider!.numberOfStepsAboveController.text)))
+                  .toStringAsFixed(2);
+
+              _stateProvider!.calculateStepSize(
+                  stepAbove: double.parse(_stateProvider!.numberOfStepsAboveController.text),
+                  initialPurchasePrice: _stateProvider!.initialBuyPrice,
+              );
+            }
           }
 
+
+
+
           _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+
+
+
           setState((){
 
           });
@@ -1325,28 +1405,112 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                     counterText: "",
                     borderRadius: 8,
                     hintText: '',
-                    onTap: () {
-                      List<String> splittedValues = doublValueSplitterBydot(
-                          _stateProvider!
-                              .ladderCreationParametersScreen3.clpStepSize!.text);
-                      _stateProvider!.updateStepSize(
-                        splittedValues[0],
-                        splittedValues[1],
-                        _stateProvider!.ladderCreationParametersScreen3.clpStepSize!
-                            .text.length,
-                      );
-                      _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
-                    },
-                    onChanged: (inputStepSize) {
-                      List<String> splittedValues =
-                      doublValueSplitterBydot(inputStepSize);
-                      _stateProvider!.updateStepSize(
-                        splittedValues[0],
-                        splittedValues[1],
-                        _stateProvider!.stepSizeController.selection.baseOffset,
-                      );
+                    onTap: () async {
 
-                      _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+                      if(_stateProvider!.selectedMode == "Prior Buy") {
+
+                        final stepAbove = await _stateProvider!.calculatePriorBuyStepAbove(targetPrice: _stateProvider!.targetPrice, stepSize: (double.tryParse(_stateProvider!.stepSizeController.text) ?? 0));
+                        _stateProvider!.calculatePriorBuyOrderSize(stepAbove: stepAbove);
+
+                        _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+                      } else {
+                        List<String> splittedValues = doublValueSplitterBydot(
+                            _stateProvider!
+                                .ladderCreationParametersScreen3.clpStepSize!.text);
+                        _stateProvider!.updateStepSize(
+                          splittedValues[0],
+                          splittedValues[1],
+                          _stateProvider!.ladderCreationParametersScreen3.clpStepSize!
+                              .text.length,
+                        );
+
+                        // if(_stateProvider!.selectedMode == "Prior Buy") {
+                        //   final result = _stateProvider!.priorBuyCalculation(
+                        //     R: double.tryParse(_stateProvider!.ladderCreationScreen3[_stateProvider!.index].clpStepSize!.text) ?? 0, // 1.324,
+                        //     P1: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0,
+                        //     P2: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+                        //     T: _stateProvider!.targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0,
+                        //     C: _stateProvider!.actualCashAllocated, // double.tryParse(cashAllocatedControllerList[ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+                        //     S1: double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0,
+                        //   );
+                        //
+                        //   print('x (Stocks to buy at P2): ${result['x']}');
+                        //   print('P (Average Price): ${result['P']}');
+                        //   print('R (Rate of sell): ${result['R']}');
+                        //   print('Final Value: ${result['finalValue']}');
+                        //
+                        // }
+                        _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+
+                        if (_stateProvider!.stepSizeController.text != "" &&
+                            _stateProvider!.stepSizeController.text != "0") {
+                          _stateProvider!.numberOfStepsAboveController.text = (_stateProvider!
+                              .calculateFieldNumberOfStepAbove(
+                              double.parse(_stateProvider!.stepSizeController.text.replaceAll(",", ""))))
+                              .toString();
+
+                          _stateProvider!.calculateStepAbove(
+                            stepSize: double.tryParse(_stateProvider!.stepSizeController.text) ?? 0,
+                            initialPurchasePrice: _stateProvider!.initialBuyPrice,
+                          );
+
+                        }
+                      }
+
+
+
+                    },
+                    onChanged: (inputStepSize) async {
+                      if(_stateProvider!.selectedMode == "Prior Buy") {
+                        _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+
+                        final stepAbove = await _stateProvider!.calculatePriorBuyStepAbove(targetPrice: _stateProvider!.targetPrice, stepSize: (double.tryParse(_stateProvider!.stepSizeController.text) ?? 0));
+                        _stateProvider!.calculatePriorBuyOrderSize(stepAbove: stepAbove);
+                      } else {
+                        List<String> splittedValues =
+                        doublValueSplitterBydot(inputStepSize);
+                        _stateProvider!.updateStepSize(
+                          splittedValues[0],
+                          splittedValues[1],
+                          _stateProvider!.stepSizeController.selection.baseOffset,
+                        );
+
+                        // if(_stateProvider!.selectedMode == "Prior Buy") {
+                        //   final result = _stateProvider!.priorBuyCalculation(
+                        //     R: double.tryParse(_stateProvider!.ladderCreationScreen3[_stateProvider!.index].clpStepSize!.text) ?? 0, // 1.324,
+                        //     P1: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0,
+                        //     P2: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+                        //     T: _stateProvider!.targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0,
+                        //     C: _stateProvider!.actualCashAllocated, // double.tryParse(cashAllocatedControllerList[ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+                        //     S1: double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0,
+                        //   );
+                        //
+                        //   print('x (Stocks to buy at P2): ${result['x']}');
+                        //   print('P (Average Price): ${result['P']}');
+                        //   print('R (Rate of sell): ${result['R']}');
+                        //   print('Final Value: ${result['finalValue']}');
+                        //
+                        // }
+
+                        _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
+
+                        if (_stateProvider!.stepSizeController.text != "" &&
+                            _stateProvider!.stepSizeController.text != "0") {
+                          _stateProvider!.numberOfStepsAboveController.text = (_stateProvider!
+                              .calculateFieldNumberOfStepAbove(
+                              double.parse(_stateProvider!.stepSizeController.text.replaceAll(",", ""))))
+                              .toString();
+
+                          _stateProvider!.calculateStepAbove(
+                            stepSize: double.tryParse(_stateProvider!.stepSizeController.text) ?? 0,
+                            initialPurchasePrice: _stateProvider!.initialBuyPrice,
+                          );
+
+                        }
+
+                      }
+
+
                       setState((){
 
                       });
@@ -1385,9 +1549,9 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
               height: 5
           ),
 
-          buildStepSizeSlider(context, screenWidth),
+          ((_stateProvider!.maxStepSize - _stateProvider!.minStepSize) < 1)?Container():buildStepSizeSlider(context, screenWidth),
 
-          SizedBox(
+          ((_stateProvider!.maxStepSize - _stateProvider!.minStepSize) < 1)?Container():SizedBox(
             height: 5,
           ),
 
@@ -1397,8 +1561,9 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
+                  "${_stateProvider!.minStepSize.toStringAsFixed(2)}",
                   // "${(((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0)) / (double.tryParse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text.replaceAll(",", "")) ?? 0.0)).toStringAsFixed(2)}",
-                  "${(sqrt((200 * ((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0))) / (double.tryParse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text.replaceAll(",", "")) ?? 0.0))).toStringAsFixed(2)}",
+                  // "${(sqrt((200 * ((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0))) / (double.tryParse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text.replaceAll(",", "")) ?? 0.0))).toStringAsFixed(2)}",
                   style: GoogleFonts.poppins(
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
@@ -1407,7 +1572,8 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                 ),
 
                 Text(
-                  "${((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0)).toStringAsFixed(2)}",
+                  "${_stateProvider!.maxStepSize.toStringAsFixed(2)}",
+                  // "${((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0)).toStringAsFixed(2)}",
                   style: GoogleFonts.poppins(
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
@@ -1424,7 +1590,6 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
 
   Widget buildStepSizeSlider(BuildContext context, double screenWidth) {
 
-    double min = double.parse(sqrt((((200 * ((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0))) / (double.tryParse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text.replaceAll(",", "")) ?? 0.0)) * (1/2))).toStringAsFixed(2));
 
     // double min = double.parse(
     //     (((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ??
@@ -1440,15 +1605,17 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
     //             .replaceAll(",", "")) ??
     //             0.0))
     //         .toStringAsFixed(2));
-    double max = double.parse(((double.tryParse(_stateProvider!
-        .ladderCreationParametersScreen1.clpTargetPrice!.text
-        .replaceAll(",", "")) ??
-        0.0) -
-        (double.tryParse(_stateProvider!.ladderCreationParametersScreen1
-            .clpInitialPurchasePrice!.text
-            .replaceAll(",", "")) ??
-            0.0))
-        .toStringAsFixed(2));
+    // double max = double.parse(((double.tryParse(_stateProvider!
+    //     .ladderCreationParametersScreen1.clpTargetPrice!.text
+    //     .replaceAll(",", "")) ??
+    //     0.0) -
+    //     (double.tryParse(_stateProvider!.ladderCreationParametersScreen1
+    //         .clpInitialPurchasePrice!.text
+    //         .replaceAll(",", "")) ??
+    //         0.0))
+    //     .toStringAsFixed(2));
+    double min = _stateProvider!.minStepSize;
+    double max = _stateProvider!.maxStepSize;
     double stepsAbove = (_stateProvider!.stepSizeController.text == "")
         ? min
         : double.parse(
@@ -1471,28 +1638,68 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
         ((max - min) <= 0) ? 1 : int.parse((max - min).toStringAsFixed(0)),
         min: min,
         label: _stateProvider!.stepSizeController.text,
-        onChanged: (double value) {
+        onChanged: (double value) async {
+
           _stateProvider!.stepSizeController.value = TextEditingValue(
             text: value.toString(),
             selection: TextSelection.fromPosition(TextPosition(
                 offset: _stateProvider!.stepSizeController.selection.baseOffset)),
           );
 
-          List<String> splittedValues =
-          doublValueSplitterBydot(_stateProvider!.stepSizeController.text);
-          _stateProvider!.updateStepSize(
-            splittedValues[0],
-            splittedValues[1],
-            _stateProvider!.stepSizeController.selection.baseOffset,
-          );
+          if(_stateProvider!.selectedMode == "Prior Buy") {
+            _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
 
-          if (_stateProvider!.stepSizeController.text != "" &&
-              _stateProvider!.stepSizeController.text != "0") {
-            _stateProvider!.numberOfStepsAboveController.text = (_stateProvider!
-                .calculateFieldNumberOfStepAbove(
-                double.parse(_stateProvider!.stepSizeController.text.replaceAll(",", ""))))
-                .toString();
+            final stepAbove = await _stateProvider!.calculatePriorBuyStepAbove(targetPrice: _stateProvider!.targetPrice, stepSize: (double.tryParse(_stateProvider!.stepSizeController.text) ?? 0));
+            _stateProvider!.calculatePriorBuyOrderSize(stepAbove: stepAbove);
+          } else {
+            _stateProvider!.stepSizeController.value = TextEditingValue(
+              text: value.toString(),
+              selection: TextSelection.fromPosition(TextPosition(
+                  offset: _stateProvider!.stepSizeController.selection.baseOffset)),
+            );
+
+            List<String> splittedValues =
+            doublValueSplitterBydot(_stateProvider!.stepSizeController.text);
+            _stateProvider!.updateStepSize(
+              splittedValues[0],
+              splittedValues[1],
+              _stateProvider!.stepSizeController.selection.baseOffset,
+            );
+
+            // if(_stateProvider!.selectedMode == "Prior Buy") {
+            //   final result = _stateProvider!.priorBuyCalculation(
+            //     R: double.tryParse(_stateProvider!.ladderCreationScreen3[_stateProvider!.index].clpStepSize!.text) ?? 0, // 1.324,
+            //     P1: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0,
+            //     P2: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+            //     T: _stateProvider!.targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0,
+            //     C: _stateProvider!.actualCashAllocated, // double.tryParse(cashAllocatedControllerList[ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+            //     S1: double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0,
+            //   );
+            //
+            //   print('x (Stocks to buy at P2): ${result['x']}');
+            //   print('P (Average Price): ${result['P']}');
+            //   print('R (Rate of sell): ${result['R']}');
+            //   print('Final Value: ${result['finalValue']}');
+            //
+            // }
+
+            if (_stateProvider!.stepSizeController.text != "" &&
+                _stateProvider!.stepSizeController.text != "0") {
+              _stateProvider!.numberOfStepsAboveController.text = (_stateProvider!
+                  .calculateFieldNumberOfStepAbove(
+                  double.parse(_stateProvider!.stepSizeController.text.replaceAll(",", ""))))
+                  .toString();
+
+              _stateProvider!.calculateStepAbove(
+                stepSize: double.tryParse(_stateProvider!.stepSizeController.text) ?? 0,
+                initialPurchasePrice: _stateProvider!.initialBuyPrice,
+              );
+
+            }
           }
+
+
+
 
           _stateProvider!.isRecommendedParametersEnabledScreen3[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] = false;
           setState((){
@@ -1628,6 +1835,43 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                   print(_stateProvider!
                       .ladderCreationParametersScreen3.clpInitialBuyQuantity.text);
 
+                  print("below are values");
+                  print(_stateProvider!.numberOfStepsAboveController.text);
+                  print(_stateProvider!.minStepAbove);
+                  print(_stateProvider!.maxStepAbove);
+
+                  print(_stateProvider!.calculatedStepSize);
+                  print(_stateProvider!.minStepSize);
+                  print(_stateProvider!.maxStepSize);
+
+                  if(((double.tryParse(_stateProvider!.numberOfStepsAboveController.text) ?? 0) < (double.tryParse(_stateProvider!.minStepAbove.toStringAsFixed(2)) ?? 0)) || ((double.tryParse(_stateProvider!.numberOfStepsAboveController.text) ?? 0) > (double.tryParse(_stateProvider!.maxStepAbove.toStringAsFixed(2)) ?? 0))) {
+
+                    showDialog(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (context) {
+                        return warningMessageDialog(
+                            "Invalid step above please enter step above in below range \nMin Step Above = ${_stateProvider!.minStepAbove.toStringAsFixed(2)} \nMax Step Above = ${_stateProvider!.maxStepAbove.toStringAsFixed(2)}",
+                            context);
+                      },
+                    );
+                    return;
+                  }
+
+                  if(((double.tryParse(_stateProvider!.calculatedStepSize.toStringAsFixed(2)) ?? 0) < (double.tryParse(_stateProvider!.minStepSize.toStringAsFixed(2)) ?? 0)) || ((double.tryParse(_stateProvider!.calculatedStepSize.toStringAsFixed(2)) ?? 0) > (double.tryParse(_stateProvider!.maxStepSize.toStringAsFixed(2)) ?? 0))) {
+
+                    showDialog(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (context) {
+                        return warningMessageDialog(
+                            "Invalid step size please enter step size in below range \nMin Step Size = ${_stateProvider!.minStepSize.toStringAsFixed(2)} \nMax Step Size = ${_stateProvider!.maxStepSize.toStringAsFixed(2)}",
+                            context);
+                      },
+                    );
+                    return;
+                  }
+
                   double initialBuyQty = 0;
                   if (_stateProvider!
                       .ladderCreationParametersScreen3.clpInitialBuyQuantity.text !=
@@ -1696,7 +1940,8 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                             numberOfStepsAbove:
                             _stateProvider!.calculatedNumberOfStepsAbove,
                             numberOfStepsBelow: _stateProvider!.numberOfStepsBelow,
-                            initialBuyQty: int.tryParse((_stateProvider!
+                            initialBuyQty: (_stateProvider!.selectedMode == "Prior Buy")
+                                ?_stateProvider!.priorBuyInitialBuyQuantity.ceil():int.tryParse((_stateProvider!
                                 .ladderCreationParametersScreen3
                                 .clpInitialBuyQuantity
                                 .text

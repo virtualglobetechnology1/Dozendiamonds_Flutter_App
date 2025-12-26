@@ -1,3 +1,4 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 class ProfileData {
   int? regId;
   String? regEmail;
@@ -7,6 +8,7 @@ class ProfileData {
   String? regUserState;
   String? regCountry;
   String? broker;
+  String? subscription;
   String? regDateTime;
   String? brokerName;
   String? clientCode;
@@ -23,6 +25,7 @@ class ProfileData {
     this.regUserState,
     this.regCountry,
     this.broker,
+    this.subscription,
     this.regDateTime,
     this.brokerName,
     this.clientCode,
@@ -36,9 +39,10 @@ class ProfileData {
     regEmail = json['reg_email'];
     regUsername = json['reg_username'];
     regMobile = json['reg_mobile'];
-    regUserCity = json['reg_user_city'];
-    regUserState = json['reg_user_state'];
+    regUserCity = json['city'];
+    regUserState = json['state'];
     regCountry = json['reg_country'];
+    subscription = json['subscription'];
     broker = json['broker'];
     regDateTime = json['reg_datetime'] ?? DateTime.now().toString();
     brokerName = json['broker_name'];
@@ -66,10 +70,11 @@ class ProfileData {
     data['reg_email'] = this.regEmail;
     data['reg_username'] = this.regUsername;
     data['reg_mobile'] = this.regMobile;
-    data['reg_user_city'] = this.regUserCity;
-    data['reg_user_state'] = this.regUserState;
+    data['city'] = this.regUserCity;
+    data['state'] = this.regUserState;
     data['reg_country'] = this.regCountry;
     data['broker'] = this.broker;
+    data['subscription'] = this.subscription;
     data['reg_datetime'] = this.regDateTime;
     data['broker_name'] = this.brokerName;
     data['client_code'] = this.clientCode;
@@ -77,5 +82,10 @@ class ProfileData {
     data['phone_verified'] = this.phoneVerified;
     data['mpin_exist'] = this.isMpinGenerated;
     return data;
+  }
+
+  @override
+  String toString() {
+    return 'ProfileData(regId: $regId, regEmail: $regEmail, regUsername: $regUsername, regMobile: $regMobile, regUserCity: $regUserCity, regUserState: $regUserState, regCountry: $regCountry, subscription: $subscription, broker: $broker, regDateTime: $regDateTime, brokerName: $brokerName, clientCode: $clientCode, emailVerified: $emailVerified, phoneVerified: $phoneVerified, isMpinGenerated: $isMpinGenerated)';
   }
 }

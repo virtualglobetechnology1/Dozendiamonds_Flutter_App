@@ -146,6 +146,35 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
     );
   }
 
+  calculateMinAndMaxStepSizeAndMinK() async {
+
+    // _stateProvider!.calculateMinimumK(double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0);
+
+    await _stateProvider!.calculateMinStepSize(
+      currentPrice: _stateProvider!.priorBuyInitialPurchasePrice,
+      capital: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+      targetPrice: _stateProvider!.targetPrice,
+    );
+
+    await _stateProvider!.calculateMaxStepSize(
+      currentPrice: _stateProvider!.priorBuyInitialPurchasePrice,
+      capital: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+      targetPrice: _stateProvider!.targetPrice,
+    );
+
+    await _stateProvider!.calculateMaxStepAbove(
+      currentPrice: _stateProvider!.priorBuyInitialPurchasePrice,
+      targetPrice: _stateProvider!.targetPrice,
+      minStepSize: _stateProvider!.minStepSize,
+    );
+
+    await _stateProvider!.calculateMinStepAbove(
+      currentPrice: _stateProvider!.priorBuyInitialPurchasePrice,
+      targetPrice: _stateProvider!.targetPrice,
+      maxStepSize: _stateProvider!.maxStepSize,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
@@ -160,22 +189,24 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
     return PopScope(
       onPopInvokedWithResult: ((value, result) async {
 
-        await _stateProvider!.changeCashAllocated();
+        _navigationProvider.selectedIndex = 5;
 
-        CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-            LadderCreationOptionScreenNew(
-              indexOfLadder: _stateProvider!.index,
-              message: "Choose your ladder creation option",
-              navigationProvider: _navigationProvider,
-              createLadderEasyProvider: createLadderEasyProvider,
-              value: _stateProvider, // Replace with the correct value object
-            ),
-            context,
-            // height: 500
-            height: 580
-        );
-
-        _navigationProvider.selectedIndex = 4;
+        // await _stateProvider!.changeCashAllocated();
+        //
+        // CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+        //     LadderCreationOptionScreenNew(
+        //       indexOfLadder: _stateProvider!.index,
+        //       message: "Choose your ladder creation option",
+        //       navigationProvider: _navigationProvider,
+        //       createLadderEasyProvider: createLadderEasyProvider,
+        //       value: _stateProvider, // Replace with the correct value object
+        //     ),
+        //     context,
+        //     // height: 500
+        //     height: 580
+        // );
+        //
+        // _navigationProvider.selectedIndex = 4;
         // return false;
       }),
       canPop: false,
@@ -272,22 +303,24 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
               InkWell(
                 onTap: () async {
 
-                  await _stateProvider!.changeCashAllocated();
+                  _navigationProvider.selectedIndex = 5;
 
-                  CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                      LadderCreationOptionScreenNew(
-                        indexOfLadder: _stateProvider!.index,
-                        message: "Choose your ladder creation option",
-                        navigationProvider: _navigationProvider,
-                        createLadderEasyProvider: createLadderEasyProvider,
-                        value: _stateProvider, // Replace with the correct value object
-                      ),
-                      context,
-                      // height: 500
-                      height: 580
-                  );
-
-                  _navigationProvider.selectedIndex = 4;
+                  // await _stateProvider!.changeCashAllocated();
+                  //
+                  // CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                  //     LadderCreationOptionScreenNew(
+                  //       indexOfLadder: _stateProvider!.index,
+                  //       message: "Choose your ladder creation option",
+                  //       navigationProvider: _navigationProvider,
+                  //       createLadderEasyProvider: createLadderEasyProvider,
+                  //       value: _stateProvider, // Replace with the correct value object
+                  //     ),
+                  //     context,
+                  //     // height: 500
+                  //     height: 580
+                  // );
+                  //
+                  // _navigationProvider.selectedIndex = 4;
 
                 },
                 child: Icon(
@@ -734,7 +767,7 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
           height: 10,
         ),
 
-        buildTextTestSectionTemp(context),
+        // buildTextTestSectionTemp(context),
 
       ],
     );
@@ -757,7 +790,7 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
             ),
 
             Text(
-              _stateProvider!.ladderCreationScreen3[0].calculatedStepSize.toString(),
+              _stateProvider!.ladderCreationScreen3[_stateProvider!.index].clpStepSize!.text,
               // _stateProvider!.calculatedStepSize.toString()
             )
           ],
@@ -932,14 +965,20 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
                 //       .targetPriceController.selection.baseOffset,
                 // );
 
+                _stateProvider!.calculatePriorBuyStockQuantityAndCapitalMaxRatio(
+                    currentPrice: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+                    targetPrice: _stateProvider!.targetPrice,
+                    priorStockPrice: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0
+                );
+
                 if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) != null && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) != null) {
                   if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text)! > 0 && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text)! > 0) {
 
-                    if(double.tryParse(_stateProvider!.targetPriceController.text) != 0) {
-
-                    }
+                    // if(double.tryParse(_stateProvider!.targetPriceController.text) != 0) {
+                    //
+                    // }
                     final result = _stateProvider!.priorBuyCalculation(
-                      R: _stateProvider!.calculatedStepSize, // 1.324,
+                      R: double.tryParse(_stateProvider!.ladderCreationScreen3[_stateProvider!.index].clpStepSize!.text) ?? 0, // 1.324,
                       P1: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0,
                       P2: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
                       T: _stateProvider!.targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0,
@@ -951,6 +990,11 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
                     print('P (Average Price): ${result['P']}');
                     print('R (Rate of sell): ${result['R']}');
                     print('Final Value: ${result['finalValue']}');
+
+                    calculateMinAndMaxStepSizeAndMinK();
+
+
+
                     setState((){
 
                     });
@@ -1053,32 +1097,7 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
                 //       .clpTargetPrice!.text.length,
                 // );
 
-                if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) != null && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) != null) {
-                  if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text)! > 0 && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text)! > 0) {
 
-                    if(double.tryParse(_stateProvider!.targetPriceController.text) != 0) {
-                      final result = _stateProvider!.priorBuyCalculation(
-                        R: _stateProvider!.calculatedStepSize,
-                        P1: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0,
-                        P2: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
-                      T: double.tryParse(_stateProvider!.targetPriceController.text) ?? 0, // 1400.0,
-                      C: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
-                      S1: double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0,
-                      );
-
-                      print('x (Stocks to buy at P2): ${result['x']}');
-                      print('P (Average Price): ${result['P']}');
-                      print('R (Rate of sell): ${result['R']}');
-                      print('Final Value: ${result['finalValue']}');
-                      setState((){
-
-                      });
-                    }
-
-
-
-                  }
-                }
 
               },
               counterText: "",
@@ -1093,6 +1112,35 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
                 //   _stateProvider!
                 //       .targetPriceController.selection.baseOffset,
                 // );
+
+                if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) != null && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) != null) {
+                  if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text)! > 0 && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text)! > 0) {
+
+                    if(double.tryParse(_stateProvider!.targetPriceController.text) != 0) {
+                      final result = _stateProvider!.priorBuyCalculation(
+                        R: double.tryParse(_stateProvider!.ladderCreationScreen3[_stateProvider!.index].clpStepSize!.text) ?? 0,
+                        P1: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0,
+                        P2: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+                        T: _stateProvider!.targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0, // 1400.0,
+                        C: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+                        S1: double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0,
+                      );
+
+                      print('x (Stocks to buy at P2): ${result['x']}');
+                      print('P (Average Price): ${result['P']}');
+                      print('R (Rate of sell): ${result['R']}');
+                      print('Final Value: ${result['finalValue']}');
+
+                      calculateMinAndMaxStepSizeAndMinK();
+                      setState((){
+
+                      });
+                    }
+
+
+
+                  }
+                }
                 setState((){
 
                 });
@@ -1580,7 +1628,6 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
 
   Widget buildTargetPriceSection(BuildContext context, double screenWidth) {
 
-
     return Column(
       children: [
         Padding(
@@ -1826,32 +1873,62 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
                 onTap: () async {
                   print(
                       "here is the value of the following ${_stateProvider!.targetPriceController.text}");
-                  if (_stateProvider!.targetPrice <= 0 || _stateProvider!.k <= 0) {
+
+                  double ratio = (double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0) / (double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0);
+
+                  print(ratio);
+                  print(_stateProvider!.maxRatio);
+                  if(ratio < _stateProvider!.maxRatio) {
+
+                    double maxCapital = await _stateProvider!.calculateMinCapitalForPriorBuy(
+                      maxRatioTemp: _stateProvider!.maxRatio,
+                      priorStockQuantity: double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0
+                    );
+                    
+                    double minPriorBuyQuantity = await _stateProvider!.calculateMaxPriorBuyStocks(
+                        maxRatioTemp: _stateProvider!.maxRatio,
+                        capital: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+                    );
+
                     showDialog(
                       context: context,
                       barrierDismissible: false,
                       builder: (context) {
                         return warningMessageDialog(
-                            "Cash Allocated is not enough for creating a ladder please add more cash",
+                            "Reduce your prior buy stock quantity to ${minPriorBuyQuantity.toStringAsFixed(0)} or Increase you allocated cash up to ${amountToInrFormatCLP(maxCapital)}",
                             context);
                       },
                     );
+
                   } else {
-                    if (!_isBtnClicked) {
-                      if (_stateProvider!.minimumPriceWarning.length == 0 &&
-                          _stateProvider!.targetPriceWarning.length == 0) {
-                        _isBtnClicked = true;
-                        // _navigationProvider.previousSelectedIndex =
-                        //     _navigationProvider.selectedIndex;
-                        _navigationProvider.selectedIndex = 5;
-                        // _navigationProvider.selectedIndex = 6;
-                        // Navigator.of(context).push(MaterialPageRoute(builder: (context) {
-                        //   _isBtnClicked = false;
-                        //   return CreateLadder3();
-                        // }));
+                    if (_stateProvider!.targetPrice <= 0 || _stateProvider!.k <= 0) {
+                      showDialog(
+                        context: context,
+                        barrierDismissible: false,
+                        builder: (context) {
+                          return warningMessageDialog(
+                              "Cash Allocated is not enough for creating a ladder please add more cash",
+                              context);
+                        },
+                      );
+                    } else {
+                      if (!_isBtnClicked) {
+                        if (_stateProvider!.minimumPriceWarning.length == 0 &&
+                            _stateProvider!.targetPriceWarning.length == 0) {
+                          _isBtnClicked = true;
+                          // _navigationProvider.previousSelectedIndex =
+                          //     _navigationProvider.selectedIndex;
+                          // _navigationProvider.selectedIndex = 5;
+                          _navigationProvider.selectedIndex = 6;
+                          // Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+                          //   _isBtnClicked = false;
+                          //   return CreateLadder3();
+                          // }));
+                        }
                       }
                     }
                   }
+
                 },
                 child: Padding(
                   padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 8.0),

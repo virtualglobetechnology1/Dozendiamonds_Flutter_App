@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../create_ladder_detailed/widgets/info_icon_display.dart';
 import '../../global/constants/custom_colors_light.dart';
@@ -601,7 +602,7 @@ class _AddFundsState extends State<AddFunds> {
       key: _key,
       resizeToAvoidBottomInset: false,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+      drawer: NavDrawerNew(updateIndex: widget.updateIndex),
       body: SafeArea(
         child: Stack(
           children: [

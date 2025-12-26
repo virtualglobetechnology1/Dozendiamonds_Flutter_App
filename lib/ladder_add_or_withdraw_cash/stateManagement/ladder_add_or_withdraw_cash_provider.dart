@@ -512,9 +512,11 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
     }
   }
 
+  bool isAddWithdrawCash = false;
   Future<void> addCashToLadder() async {
+    isAddWithdrawCash = true;
+    notifyListeners();
     try {
-
       double? tempLimitPrice = null;
       int? timeInMin = null;
 
@@ -538,43 +540,48 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       AddCashRequest addCashRequest;
       if (initialBuyExecuted) {
         addCashRequest = AddCashRequest(
-            ladId: ladId,
-            // newCashAdded: cashAdded,
-            newCashAdded: double.tryParse(addOrWithdrawCashTextController.text),
-            stocksToBeBought: newStockToBuy,
-            newCashNeeded: newCashNeeded,
-            newStepSize: newStepSize,
-            newOrderSize: newOrderSize,
-            time: 5,
+          ladId: ladId,
+          // newCashAdded: cashAdded,
+          newCashAdded: double.tryParse(addOrWithdrawCashTextController.text),
+          stocksToBeBought: newStockToBuy,
+          newCashNeeded: newCashNeeded,
+          newStepSize: newStepSize,
+          newOrderSize: newOrderSize,
+          time: 5,
           minLimitPrice: tempLimitPrice,
           timeInMin: timeInMin,
         );
       } else {
         addCashRequest = AddCashRequest(
-            ladId: ladId,
-            // newCashAdded: cashAdded,
+          ladId: ladId,
+          // newCashAdded: cashAdded,
           newCashAdded: double.tryParse(addOrWithdrawCashTextController.text),
-            newInitialBuyQuantity: newInitialBuyQuantity,
-            newCashNeeded: newCashNeeded,
-            newStepSize: newStepSize,
-            newOrderSize: newOrderSize,
-            time: 5,
+          newInitialBuyQuantity: newInitialBuyQuantity,
+          newCashNeeded: newCashNeeded,
+          newStepSize: newStepSize,
+          newOrderSize: newOrderSize,
+          time: 5,
           minLimitPrice: tempLimitPrice,
           timeInMin: timeInMin,
         );
       }
 
-      await LadderAddOrWithdrawCashService()
-          .addCashToLadderService(addCashRequest);
+      await LadderAddOrWithdrawCashService().addCashToLadderService(
+        addCashRequest,
+      );
     } catch (e) {
       print("error in the addCashToLadder function in the provider $e");
       throw e;
+    } finally {
+      isAddWithdrawCash = false;
+      notifyListeners();
     }
   }
 
   Future<void> withdrawCashToLadder() async {
+    isAddWithdrawCash = true;
+    notifyListeners();
     try {
-
       double? tempLimitPrice = null;
       int? timeInMin = null;
 
@@ -584,35 +591,39 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       WithdrawCashRequest withdrawCashRequest;
       if (initialBuyExecuted) {
         withdrawCashRequest = WithdrawCashRequest(
-            ladId: ladId,
-            newCashWithdraw: cashWithdrawn,
-            stocksToBeSold: newStockToBuy,
-            newCashNeeded: newCashNeeded,
-            newStepSize: newStepSize,
-            newOrderSize: newOrderSize,
-            time: 5,
+          ladId: ladId,
+          newCashWithdraw: cashWithdrawn,
+          stocksToBeSold: newStockToBuy,
+          newCashNeeded: newCashNeeded,
+          newStepSize: newStepSize,
+          newOrderSize: newOrderSize,
+          time: 5,
           minLimitPrice: tempLimitPrice,
           timeInMin: timeInMin,
         );
       } else {
         withdrawCashRequest = WithdrawCashRequest(
-            ladId: ladId,
-            newCashWithdraw: cashWithdrawn,
-            stocksToBeSold: newStockToBuy,
-            newInitialBuyQuantity: newInitialBuyQuantity,
-            newCashNeeded: newCashNeeded,
-            newStepSize: newStepSize,
-            newOrderSize: newOrderSize,
-            time: 5,
+          ladId: ladId,
+          newCashWithdraw: cashWithdrawn,
+          stocksToBeSold: newStockToBuy,
+          newInitialBuyQuantity: newInitialBuyQuantity,
+          newCashNeeded: newCashNeeded,
+          newStepSize: newStepSize,
+          newOrderSize: newOrderSize,
+          time: 5,
           minLimitPrice: tempLimitPrice,
           timeInMin: timeInMin,
         );
       }
-      await LadderAddOrWithdrawCashService()
-          .withdrawCashToLadderService(withdrawCashRequest);
+      await LadderAddOrWithdrawCashService().withdrawCashToLadderService(
+        withdrawCashRequest,
+      );
     } catch (e) {
       print("error in the addCashToLadder function in the provider $e");
       throw e;
+    } finally {
+      isAddWithdrawCash = false;
+      notifyListeners();
     }
   }
 }

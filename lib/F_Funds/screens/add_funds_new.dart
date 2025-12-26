@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/constants/currency_constants.dart';
@@ -155,7 +156,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
                 width: screenWidth,
                 child: Scaffold(
                   drawer:
-                      NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                  NavDrawerNew(updateIndex: widget.updateIndex),
                   key: _key,
                   // backgroundColor: Colors.red,
                   backgroundColor: (themeProvider.defaultTheme)

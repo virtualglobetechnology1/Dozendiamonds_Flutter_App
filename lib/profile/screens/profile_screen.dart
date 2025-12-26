@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer_new.dart';
 import 'package:dozen_diamond/ZL_Register/constants/countryCodeFlags.dart';
 import 'package:dozen_diamond/ZL_Register/models/country_state_model.dart';
 import 'package:dozen_diamond/ZL_Register/models/mobile_number_codes_model.dart';
@@ -27,17 +28,17 @@ import 'package:sms_autofill/sms_autofill.dart';
 class ProfileScreen extends StatefulWidget {
   final Function updateIndex;
   final bool isAuthenticationPresent;
-  ProfileScreen(
-      {super.key,
-        this.isAuthenticationPresent = false,
-        required this.updateIndex});
+  ProfileScreen({
+    super.key,
+    this.isAuthenticationPresent = false,
+    required this.updateIndex,
+  });
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
-
+class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
 
   late ThemeProvider themeProvider;
@@ -67,10 +68,21 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
   String? _country = "India";
   String? _state;
   City? _city;
+
+  loadCountries() async {
+    await cscData.load();
+    profileProvider = Provider.of<ProfileProvider>(context, listen: false);
+    _state = profileProvider.profileData.regUserState;
+    final cities = cscData.citiesOf(_country!, _state!);
+    _city = cities.firstWhere((city) {
+      return city.name == profileProvider.profileData.regUserCity;
+    });
+  }
+
   @override
   void initState() {
     super.initState();
-    cscData.load();
+    loadCountries();
     // profileProvider = Provider.of<ProfileProvider>(context, listen: false);
     // WidgetsBinding.instance.addPostFrameCallback((_) {
     //   profileProvider.getProfileData();
@@ -86,7 +98,7 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
 
   @override
   void codeUpdated() {
-    setState((){
+    setState(() {
       print(code);
     });
 
@@ -99,10 +111,8 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
     super.dispose();
   }
 
-
   @override
   Widget build(BuildContext context) {
-
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     profileProvider = Provider.of<ProfileProvider>(context, listen: true);
@@ -110,150 +120,153 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
     double screenWidth = screenWidthRecognizer(context);
 
     return SafeArea(
-        child: Center(
-          child: Stack(
-            children: [
-              Center(
-                child: Container(
-                  color: (themeProvider.defaultTheme)
+      child: Center(
+        child: Stack(
+          children: [
+            Center(
+              child: Container(
+                color: (themeProvider.defaultTheme)
+                    ? Color(0XFFF5F5F5)
+                    : Colors.transparent,
+                width: screenWidth,
+                child: Scaffold(
+                  drawer: NavDrawerNew(
+                    updateIndex: widget.updateIndex,
+                  ),
+                  key: _key,
+                  backgroundColor: (themeProvider.defaultTheme)
                       ? Color(0XFFF5F5F5)
-                      : Colors.transparent,
-                  width: screenWidth,
-                  child: Scaffold(
-                    drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-                    key: _key,
-                    backgroundColor: (themeProvider.defaultTheme)
-                        ? Color(0XFFF5F5F5)
-                        : Color(0xFF15181F),
-                    body: Stack(
-                      children: [
+                      : Color(0xFF15181F),
+                  body: Stack(
+                    children: [
+                      SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            SizedBox(height: 45),
+                            SizedBox(height: 10),
 
-                        SingleChildScrollView(
-                          child: Column(
-                            children: [
-                          
-                              SizedBox(
-                                height: 45,
+                            SizedBox(height: 10),
+
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                left: 16,
+                                right: 16.0,
                               ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                          
-                              SizedBox(
-                                height: 10,
-                              ),
-                          
-                              Padding(
-                                padding: const EdgeInsets.only(left: 16, right: 16.0),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      TranslationKeys.myProfile,
+                              child: Row(
+                                mainAxisAlignment:
+                                MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    TranslationKeys.myProfile,
+                                    style: TextStyle(
+                                      fontFamily: 'Britanica',
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w400,
+                                      color: (themeProvider.defaultTheme)
+                                          ? Color(0xff141414)
+                                          : Color(0xfff0f0f0),
+                                    ),
+                                  ),
+
+                                  InkWell(
+                                    onTap: () async {
+                                      profileProvider.isEditProfileEnable =
+                                      !profileProvider.isEditProfileEnable;
+                                      // profileProvider.isProfileLoading = !profileProvider.isProfileLoading;
+                                      if (profileProvider.isEditProfileEnable) {
+                                        profileProvider.fillDataInTextField();
+                                      } else {
+                                        await profileProvider.updateProfile();
+                                        profileProvider.resetDataInTextField();
+                                      }
+                                    },
+                                    child: (profileProvider.isEditProfileEnable)
+                                        ? Text(
+                                      TranslationKeys.saveChanges,
                                       style: TextStyle(
                                         fontFamily: 'Britanica',
-                                        fontSize: 18,
+                                        fontSize: 16,
                                         fontWeight: FontWeight.w400,
-                                        color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
-                                      ),
-                                    ),
-                          
-                                    InkWell(
-                                      onTap: () async {
-                                        profileProvider.isEditProfileEnable = !profileProvider.isEditProfileEnable;
-                                        // profileProvider.isProfileLoading = !profileProvider.isProfileLoading;
-                                        if(profileProvider.isEditProfileEnable) {
-                                          profileProvider.fillDataInTextField();
-                                        } else {
-                                          await profileProvider.updateProfile();
-                                          profileProvider.resetDataInTextField();
-                                        }
-                                      },
-                                      child: (profileProvider.isEditProfileEnable)?Text(
-                                        TranslationKeys.saveChanges,
-                                        style: TextStyle(
-                                          fontFamily: 'Britanica',
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w400,
-                                          color: (themeProvider.defaultTheme)?Color(0xff0090ff):Color(0xff0090ff),
-                                        ),
-                                      ):Text(
-                                        TranslationKeys.edit,
-                                        style: TextStyle(
-                                          fontFamily: 'Britanica',
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w400,
-                                          color: (themeProvider.defaultTheme)?Color(0xff0090ff):Color(0xff0090ff),
-                                        ),
+                                        color:
+                                        (themeProvider.defaultTheme)
+                                            ? Color(0xff0090ff)
+                                            : Color(0xff0090ff),
                                       ),
                                     )
-                          
-                          
-                                  ],
-                                ),
+                                        : Text(
+                                      TranslationKeys.edit,
+                                      style: TextStyle(
+                                        fontFamily: 'Britanica',
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w400,
+                                        color:
+                                        (themeProvider.defaultTheme)
+                                            ? Color(0xff0090ff)
+                                            : Color(0xff0090ff),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                          
-                              SizedBox(
-                                height: 10,
-                              ),
-                          
-                              buildProfilePicSection(context),
-                          
-                              SizedBox(
-                                height: 25,
-                              ),
-                          
-                              // (profileProvider.isEditProfileEnable)
-                              //     ?buildEditProfileSection(context, screenWidth)
-                              //     :buildProfileDetailSection(context, screenWidth),
+                            ),
 
-                              buildProfileDetailSection(context, screenWidth),
-                          
-                              SizedBox(
-                                height: 25,
-                              ),
+                            SizedBox(height: 10),
 
-                              (userConfigProvider.userConfigData.phoneVerified == false)
-                                  ?buildVerifyPhoneNumberSection(context, screenWidth)
-                                  :Container()
-                          
-                            ],
-                          ),
+                            buildProfilePicSection(context),
+
+                            SizedBox(height: 25),
+
+                            // (profileProvider.isEditProfileEnable)
+                            //     ?buildEditProfileSection(context, screenWidth)
+                            //     :buildProfileDetailSection(context, screenWidth),
+                            buildProfileDetailSection(context, screenWidth),
+
+                            SizedBox(height: 25),
+
+                            (userConfigProvider.userConfigData.phoneVerified ==
+                                false)
+                                ? buildVerifyPhoneNumberSection(
+                              context,
+                              screenWidth,
+                            )
+                                : Container(),
+                          ],
                         ),
+                      ),
 
-
-                        CustomHomeAppBarWithProviderNew(
-                          backButton: true,
-                          backIndex: navigationProvider.previousSelectedIndex,
-                          leadingAction: _triggerDrawer,
-                        ),
-                      ],
-                    ),
-                  )
+                      CustomHomeAppBarWithProviderNew(
+                        backButton: true,
+                        backIndex: navigationProvider.previousSelectedIndex,
+                        leadingAction: _triggerDrawer,
+                      ),
+                    ],
+                  ),
                 ),
-              )
-            ],
-          ),
-        )
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   Widget buildProfilePicSection(BuildContext context) {
     return (profileProvider.isProfileLoading)
-        ?(themeProvider.defaultTheme)?ShimmerLoadingView.circularLoadingViewDark(40):ShimmerLoadingView.circularLoadingView(40)
-        :CustomContainer(
+        ? (themeProvider.defaultTheme)
+        ? ShimmerLoadingView.circularLoadingViewDark(40)
+        : ShimmerLoadingView.circularLoadingView(40)
+        : CustomContainer(
       padding: 0,
       borderRadius: 50,
       backgroundColor: Color(0xffebfbfe),
-      child: Icon(
-        Icons.person,
-        color: Color(0xff0b87ac),
-        size: 80,
-      ),
+      child: Icon(Icons.person, color: Color(0xff0b87ac), size: 80),
     );
   }
 
-  Widget buildProfileDetailSectionLoading(BuildContext context, double screenWidth) {
+  Widget buildProfileDetailSectionLoading(
+      BuildContext context,
+      double screenWidth,
+      ) {
     return Column(
       children: [
         Padding(
@@ -262,21 +275,20 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               (themeProvider.defaultTheme)
-                  ?ShimmerLoadingView.loadingContainerDark(60, 25)
-                  :ShimmerLoadingView.loadingContainer(60, 25),
+                  ? ShimmerLoadingView.loadingContainerDark(60, 25)
+                  : ShimmerLoadingView.loadingContainer(60, 25),
 
               (themeProvider.defaultTheme)
-                  ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.6, 25)
-                  :ShimmerLoadingView.loadingContainer(
-                screenWidth * 0.6, 25
-              ),
+                  ? ShimmerLoadingView.loadingContainerDark(
+                screenWidth * 0.6,
+                25,
+              )
+                  : ShimmerLoadingView.loadingContainer(screenWidth * 0.6, 25),
             ],
           ),
         ),
 
-        SizedBox(
-          height: 20,
-        ),
+        SizedBox(height: 20),
 
         Padding(
           padding: const EdgeInsets.only(left: 16, right: 16.0),
@@ -284,21 +296,20 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               (themeProvider.defaultTheme)
-                  ?ShimmerLoadingView.loadingContainerDark(60, 25)
-                  :ShimmerLoadingView.loadingContainer(60, 25),
+                  ? ShimmerLoadingView.loadingContainerDark(60, 25)
+                  : ShimmerLoadingView.loadingContainer(60, 25),
 
               (themeProvider.defaultTheme)
-                  ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.6, 25)
-                  :ShimmerLoadingView.loadingContainer(
-                  screenWidth * 0.6, 25
-              ),
+                  ? ShimmerLoadingView.loadingContainerDark(
+                screenWidth * 0.6,
+                25,
+              )
+                  : ShimmerLoadingView.loadingContainer(screenWidth * 0.6, 25),
             ],
           ),
         ),
 
-        SizedBox(
-          height: 20,
-        ),
+        SizedBox(height: 20),
 
         Padding(
           padding: const EdgeInsets.only(left: 16, right: 16.0),
@@ -306,21 +317,20 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               (themeProvider.defaultTheme)
-                  ?ShimmerLoadingView.loadingContainerDark(60, 25)
-                  :ShimmerLoadingView.loadingContainer(60, 25),
+                  ? ShimmerLoadingView.loadingContainerDark(60, 25)
+                  : ShimmerLoadingView.loadingContainer(60, 25),
 
               (themeProvider.defaultTheme)
-                  ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.6, 25)
-                  :ShimmerLoadingView.loadingContainer(
-                  screenWidth * 0.6, 25
-              ),
+                  ? ShimmerLoadingView.loadingContainerDark(
+                screenWidth * 0.6,
+                25,
+              )
+                  : ShimmerLoadingView.loadingContainer(screenWidth * 0.6, 25),
             ],
           ),
         ),
 
-        SizedBox(
-          height: 20,
-        ),
+        SizedBox(height: 20),
 
         Padding(
           padding: const EdgeInsets.only(left: 16, right: 16.0),
@@ -328,21 +338,20 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               (themeProvider.defaultTheme)
-                  ?ShimmerLoadingView.loadingContainerDark(60, 25)
-                  :ShimmerLoadingView.loadingContainer(60, 25),
+                  ? ShimmerLoadingView.loadingContainerDark(60, 25)
+                  : ShimmerLoadingView.loadingContainer(60, 25),
 
               (themeProvider.defaultTheme)
-                  ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.6, 25)
-                  :ShimmerLoadingView.loadingContainer(
-                  screenWidth * 0.6, 25
-              ),
+                  ? ShimmerLoadingView.loadingContainerDark(
+                screenWidth * 0.6,
+                25,
+              )
+                  : ShimmerLoadingView.loadingContainer(screenWidth * 0.6, 25),
             ],
           ),
         ),
 
-        SizedBox(
-          height: 20,
-        ),
+        SizedBox(height: 20),
 
         Padding(
           padding: const EdgeInsets.only(left: 16, right: 16.0),
@@ -350,619 +359,23 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               (themeProvider.defaultTheme)
-                  ?ShimmerLoadingView.loadingContainerDark(60, 25)
-                  :ShimmerLoadingView.loadingContainer(60, 25),
+                  ? ShimmerLoadingView.loadingContainerDark(60, 25)
+                  : ShimmerLoadingView.loadingContainer(60, 25),
 
               (themeProvider.defaultTheme)
-                  ?ShimmerLoadingView.loadingContainerDark(screenWidth * 0.6, 25)
-                  :ShimmerLoadingView.loadingContainer(
-                  screenWidth * 0.6, 25
-              ),
+                  ? ShimmerLoadingView.loadingContainerDark(
+                screenWidth * 0.6,
+                25,
+              )
+                  : ShimmerLoadingView.loadingContainer(screenWidth * 0.6, 25),
             ],
           ),
         ),
 
-        SizedBox(
-          height: 20,
-        ),
+        SizedBox(height: 20),
       ],
     );
   }
-
-  // Widget buildProfileDetailSection(BuildContext context, double screenWidth) {
-  //   return (profileProvider.isProfileLoading)?buildProfileDetailSectionLoading(context, screenWidth):Column(
-  //     children: [
-  //       Padding(
-  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
-  //         child: Row(
-  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //           children: [
-  //             Text(
-  //               TranslationKeys.name,
-  //               style: GoogleFonts.poppins(
-  //                 fontWeight: FontWeight.w400,
-  //                 fontSize: 16,
-  //                 color: (themeProvider.defaultTheme)
-  //                     ?Color(0xff141414)
-  //                     :Color(0xfff0f0f0)
-  //               ),
-  //             ),
-  //
-  //             Container(
-  //               width: screenWidth * 0.8,
-  //               child: Text(
-  //                 profileProvider.profileData.regUsername ?? "-",
-  //                 // "Abdul Shadaab",
-  //                 textAlign: TextAlign.end,
-  //                 style: GoogleFonts.poppins(
-  //                     fontWeight: FontWeight.w500,
-  //                     fontSize: 16,
-  //                     color: (themeProvider.defaultTheme)
-  //                         ?Color(0xff141414)
-  //                         :Color(0xfff0f0f0)
-  //                 ),
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //
-  //       SizedBox(
-  //         height: 20,
-  //       ),
-  //
-  //       Padding(
-  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
-  //         child: Row(
-  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //           children: [
-  //             Text(
-  //               TranslationKeys.phoneNumber,
-  //               style: GoogleFonts.poppins(
-  //                   fontWeight: FontWeight.w400,
-  //                   fontSize: 16,
-  //                   color: (themeProvider.defaultTheme)
-  //                       ?Color(0xff141414)
-  //                       :Color(0xfff0f0f0)
-  //               ),
-  //             ),
-  //
-  //             Container(
-  //               width: screenWidth * 0.6,
-  //               child: Text(
-  //                 profileProvider.profileData.regMobile ?? "-",
-  //                 textAlign: TextAlign.end,
-  //                 style: GoogleFonts.poppins(
-  //                     fontWeight: FontWeight.w500,
-  //                     fontSize: 16,
-  //                     color: (themeProvider.defaultTheme)
-  //                         ?Color(0xff141414)
-  //                         :Color(0xfff0f0f0)
-  //                 ),
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //
-  //       SizedBox(
-  //         height: 20,
-  //       ),
-  //
-  //       Padding(
-  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
-  //         child: Row(
-  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //           children: [
-  //             Text(
-  //               TranslationKeys.email,
-  //               style: GoogleFonts.poppins(
-  //                   fontWeight: FontWeight.w400,
-  //                   fontSize: 16,
-  //                   color: (themeProvider.defaultTheme)
-  //                       ?Color(0xff141414)
-  //                       :Color(0xfff0f0f0)
-  //               ),
-  //             ),
-  //
-  //             Container(
-  //               width: screenWidth * 0.8,
-  //               child: Text(
-  //                 profileProvider.profileData.regEmail ?? "-",
-  //                 textAlign: TextAlign.end,
-  //                 style: GoogleFonts.poppins(
-  //                     fontWeight: FontWeight.w500,
-  //                     fontSize: 16,
-  //                     color: (themeProvider.defaultTheme)
-  //                         ?Color(0xff141414)
-  //                         :Color(0xfff0f0f0)
-  //                 ),
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //
-  //       SizedBox(
-  //         height: 20,
-  //       ),
-  //
-  //       Padding(
-  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
-  //         child: Row(
-  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //           children: [
-  //             Text(
-  //               TranslationKeys.joinedOn,
-  //               style: GoogleFonts.poppins(
-  //                   fontWeight: FontWeight.w400,
-  //                   fontSize: 16,
-  //                   color: (themeProvider.defaultTheme)
-  //                       ?Color(0xff141414)
-  //                       :Color(0xfff0f0f0)
-  //               ),
-  //             ),
-  //
-  //             Container(
-  //               width: screenWidth * 0.6,
-  //               child: Text(
-  //                 "${DateFormat('dd.MM.yyyy').format(DateTime.parse(profileProvider.profileData.regDateTime ?? DateTime.now().toString()))}",
-  //                 textAlign: TextAlign.end,
-  //                 style: GoogleFonts.poppins(
-  //                     fontWeight: FontWeight.w500,
-  //                     fontSize: 16,
-  //                     color: (themeProvider.defaultTheme)
-  //                         ?Color(0xff141414)
-  //                         :Color(0xfff0f0f0)
-  //                 ),
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //
-  //       SizedBox(
-  //         height: 20,
-  //       ),
-  //
-  //
-  //       Padding(
-  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
-  //         child: Row(
-  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //           children: [
-  //             Text(
-  //               TranslationKeys.brokerDetails,
-  //               style: GoogleFonts.poppins(
-  //                   fontWeight: FontWeight.w400,
-  //                   fontSize: 16,
-  //                   color: (themeProvider.defaultTheme)
-  //                       ?Color(0xff141414)
-  //                       :Color(0xfff0f0f0)
-  //               ),
-  //             ),
-  //
-  //             Container(
-  //               width: screenWidth * 0.6,
-  //               child: Text(
-  //                 profileProvider.profileData.brokerName ?? "-",
-  //                 // "Groww",
-  //                 textAlign: TextAlign.end,
-  //                 style: GoogleFonts.poppins(
-  //                     fontWeight: FontWeight.w500,
-  //                     fontSize: 16,
-  //                     color: (themeProvider.defaultTheme)
-  //                         ?Color(0xff141414)
-  //                         :Color(0xfff0f0f0)
-  //                 ),
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //
-  //       SizedBox(
-  //         height: 20,
-  //       ),
-  //
-  //       Padding(
-  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
-  //         child: Row(
-  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //           children: [
-  //             Text(
-  //               TranslationKeys.clientCode,
-  //               style: GoogleFonts.poppins(
-  //                   fontWeight: FontWeight.w400,
-  //                   fontSize: 16,
-  //                   color: (themeProvider.defaultTheme)
-  //                       ?Color(0xff141414)
-  //                       :Color(0xfff0f0f0)
-  //               ),
-  //             ),
-  //
-  //             Container(
-  //               width: screenWidth * 0.6,
-  //               child: Text(
-  //                 profileProvider.profileData.clientCode ?? "-",
-  //                 // "Groww",
-  //                 textAlign: TextAlign.end,
-  //                 style: GoogleFonts.poppins(
-  //                     fontWeight: FontWeight.w500,
-  //                     fontSize: 16,
-  //                     color: (themeProvider.defaultTheme)
-  //                         ?Color(0xff141414)
-  //                         :Color(0xfff0f0f0)
-  //                 ),
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //
-  //       SizedBox(
-  //         height: 20,
-  //       ),
-  //     ],
-  //   );
-  // }
-  //
-  // Widget buildEditProfileSection(BuildContext context, double screenWidth) {
-  //   return (profileProvider.isProfileLoading)?buildProfileDetailSectionLoading(context, screenWidth):Column(
-  //     children: [
-  //       Padding(
-  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
-  //         child: Row(
-  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //           children: [
-  //             Text(
-  //               TranslationKeys.name,
-  //               style: GoogleFonts.poppins(
-  //                   fontWeight: FontWeight.w400,
-  //                   fontSize: 16,
-  //                   color: (themeProvider.defaultTheme)
-  //                       ?Color(0xff141414)
-  //                       :Color(0xfff0f0f0)
-  //               ),
-  //             ),
-  //
-  //             SizedBox(
-  //               height: 33,
-  //               width: screenWidth * 0.7,
-  //               child: MyTextField(
-  //                 isFilled: true,
-  //                 fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Colors.transparent,
-  //                 labelText: "",
-  //                 maxLength: 50,
-  //                 elevation: 0,
-  //                 controller: profileProvider.nameTextEditingController,
-  //                 textInputFormatters: <TextInputFormatter>[
-  //                   // FilteringTextInputFormatter.allow(
-  //                   //   RegExp(r'^[0-9,\.]+$'),
-  //                   // ),
-  //                   // NumberToCurrencyFormatter()
-  //                 ],
-  //                 keyboardType: TextInputType.text,
-  //                 textStyle: GoogleFonts.poppins(
-  //                   fontWeight: FontWeight.w400,
-  //                   fontSize: 14,
-  //                   color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-  //                 ),
-  //                 borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-  //                 margin: EdgeInsets.zero,
-  //                 contentPadding: EdgeInsets.only(left: 12, bottom: 5),
-  //                 focusedBorderColor: Color(0xff5cbbff),
-  //                 showLeadingWidget: false  ,
-  //                 showTrailingWidget: false,
-  //
-  //                 prefixText: "", //currencyConstants.currency,
-  //
-  //                 counterText: "",
-  //                 borderRadius: 8,
-  //                 hintText: '',
-  //                 onChanged: (value) {
-  //
-  //                 },
-  //                 onFieldSubmitted: (value) {
-  //
-  //                 },
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //
-  //       SizedBox(
-  //         height: 20,
-  //       ),
-  //
-  //       // Padding(
-  //       //   padding: const EdgeInsets.only(left: 16, right: 16.0),
-  //       //   child: Row(
-  //       //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //       //     children: [
-  //       //       Text(
-  //       //         TranslationKeys.phone,
-  //       //         style: GoogleFonts.poppins(
-  //       //             fontWeight: FontWeight.w400,
-  //       //             fontSize: 16,
-  //       //             color: (themeProvider.defaultTheme)
-  //       //                 ?Color(0xff141414)
-  //       //                 :Color(0xfff0f0f0)
-  //       //         ),
-  //       //       ),
-  //       //
-  //       //       SizedBox(
-  //       //         height: 33,
-  //       //         width: screenWidth * 0.7,
-  //       //         child: MyTextField(
-  //       //           isFilled: true,
-  //       //           fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Colors.transparent,
-  //       //           labelText: "",
-  //       //           maxLength: 50,
-  //       //           elevation: 0,
-  //       //           controller: profileProvider.phoneTextEditingController,
-  //       //           selectedCountryCode: profileProvider.countryCode,
-  //       //           textInputFormatters: <TextInputFormatter>[
-  //       //             // FilteringTextInputFormatter.allow(
-  //       //             //   RegExp(r'^[0-9,\.]+$'),
-  //       //             // ),
-  //       //             // NumberToCurrencyFormatter()
-  //       //           ],
-  //       //           onChangedForNumber: (MobileNumberCodeModel? newValue) {
-  //       //             if (newValue != null) {
-  //       //               setState(() {
-  //       //                 // print("here is the value ${newValue.countryCode}");
-  //       //                 profileProvider.countryCode = newValue;
-  //       //                 // print("here is the value ${selectedCountryCode.countryCode}");
-  //       //               });
-  //       //             }
-  //       //           },
-  //       //           keyboardType: TextInputType.numberWithOptions(),
-  //       //           textStyle: GoogleFonts.poppins(
-  //       //             fontWeight: FontWeight.w400,
-  //       //             fontSize: 14,
-  //       //             color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-  //       //           ),
-  //       //           borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-  //       //           margin: EdgeInsets.zero,
-  //       //           contentPadding: EdgeInsets.only(left: 12, bottom: 5),
-  //       //           focusedBorderColor: Color(0xff5cbbff),
-  //       //           showLeadingWidget: false  ,
-  //       //           showTrailingWidget: false,
-  //       //
-  //       //           prefixText: "", //currencyConstants.currency,
-  //       //
-  //       //           counterText: "",
-  //       //           borderRadius: 8,
-  //       //           hintText: '',
-  //       //           autovalidateMode: AutovalidateMode.onUserInteraction,
-  //       //           isForPhoneNumber: true,
-  //       //           onChanged: (value) {
-  //       //
-  //       //           },
-  //       //           onFieldSubmitted: (value) {
-  //       //
-  //       //           },
-  //       //         ),
-  //       //       ),
-  //       //
-  //       //     ],
-  //       //   ),
-  //       // ),
-  //       //
-  //       // SizedBox(
-  //       //   height: 20,
-  //       // ),
-  //
-  //       Padding(
-  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
-  //         child: Row(
-  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //           children: [
-  //             Text(
-  //               TranslationKeys.email,
-  //               style: GoogleFonts.poppins(
-  //                   fontWeight: FontWeight.w400,
-  //                   fontSize: 16,
-  //                   color: (themeProvider.defaultTheme)
-  //                       ?Color(0xff141414)
-  //                       :Color(0xfff0f0f0)
-  //               ),
-  //             ),
-  //
-  //             // SizedBox(
-  //             //   height: 33,
-  //             //   width: screenWidth * 0.7,
-  //             //   child: MyTextField(
-  //             //     isFilled: true,
-  //             //     fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Colors.transparent,
-  //             //     labelText: "",
-  //             //     maxLength: 50,
-  //             //     elevation: 0,
-  //             //     controller: profileProvider.emailTextEditingController,
-  //             //     textInputFormatters: <TextInputFormatter>[
-  //             //       // FilteringTextInputFormatter.allow(
-  //             //       //   RegExp(r'^[0-9,\.]+$'),
-  //             //       // ),
-  //             //       // NumberToCurrencyFormatter()
-  //             //     ],
-  //             //     keyboardType: TextInputType.emailAddress,
-  //             //     textStyle: GoogleFonts.poppins(
-  //             //       fontWeight: FontWeight.w400,
-  //             //       fontSize: 14,
-  //             //       color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-  //             //     ),
-  //             //     borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-  //             //     margin: EdgeInsets.zero,
-  //             //     contentPadding: EdgeInsets.only(left: 12, bottom: 5),
-  //             //     focusedBorderColor: Color(0xff5cbbff),
-  //             //     showLeadingWidget: false  ,
-  //             //     showTrailingWidget: false,
-  //             //
-  //             //     prefixText: "", //currencyConstants.currency,
-  //             //
-  //             //     counterText: "",
-  //             //     borderRadius: 8,
-  //             //     hintText: '',
-  //             //     onChanged: (value) {
-  //             //
-  //             //     },
-  //             //     onFieldSubmitted: (value) {
-  //             //
-  //             //     },
-  //             //   ),
-  //             // ),
-  //             Container(
-  //               width: screenWidth * 0.8,
-  //               child: Text(
-  //                 profileProvider.profileData.regEmail ?? "-",
-  //                 textAlign: TextAlign.end,
-  //                 style: GoogleFonts.poppins(
-  //                     fontWeight: FontWeight.w500,
-  //                     fontSize: 16,
-  //                     color: (themeProvider.defaultTheme)
-  //                         ?Color(0xff141414)
-  //                         :Color(0xfff0f0f0)
-  //                 ),
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //
-  //       SizedBox(
-  //         height: 20,
-  //       ),
-  //
-  //       Padding(
-  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
-  //         child: Row(
-  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //           children: [
-  //             Text(
-  //               TranslationKeys.joined,
-  //               style: GoogleFonts.poppins(
-  //                   fontWeight: FontWeight.w400,
-  //                   fontSize: 16,
-  //                   color: (themeProvider.defaultTheme)
-  //                       ?Color(0xff141414)
-  //                       :Color(0xfff0f0f0)
-  //               ),
-  //             ),
-  //
-  //             Container(
-  //               width: screenWidth * 0.7,
-  //               child: Text(
-  //                 "${DateFormat('dd.MM.yyyy').format(DateTime.parse(profileProvider.profileData.regDateTime ?? DateTime.now().toString()))}",
-  //                 textAlign: TextAlign.end,
-  //                 style: GoogleFonts.poppins(
-  //                     fontWeight: FontWeight.w500,
-  //                     fontSize: 16,
-  //                     color: (themeProvider.defaultTheme)
-  //                         ?Color(0xff141414)
-  //                         :Color(0xfff0f0f0)
-  //                 ),
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //
-  //       SizedBox(
-  //         height: 20,
-  //       ),
-  //
-  //       Padding(
-  //         padding: const EdgeInsets.only(left: 16, right: 16.0),
-  //         child: Row(
-  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //           children: [
-  //             Text(
-  //               TranslationKeys.broker,
-  //               style: GoogleFonts.poppins(
-  //                   fontWeight: FontWeight.w400,
-  //                   fontSize: 16,
-  //                   color: (themeProvider.defaultTheme)
-  //                       ?Color(0xff141414)
-  //                       :Color(0xfff0f0f0)
-  //               ),
-  //             ),
-  //
-  //             // InkWell(
-  //             //   onTap: () {
-  //             //     print("taptap");
-  //             //   },
-  //             //   child: SizedBox(
-  //             //     height: 33,
-  //             //     width: screenWidth * 0.7,
-  //             //     child: IgnorePointer(
-  //             //       child: MyTextField(
-  //             //         isFilled: true,
-  //             //         fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Colors.transparent,
-  //             //         labelText: "",
-  //             //         maxLength: 50,
-  //             //         elevation: 0,
-  //             //         // controller: profileProvider.emailTextEditingController,
-  //             //         textInputFormatters: <TextInputFormatter>[
-  //             //           // FilteringTextInputFormatter.allow(
-  //             //           //   RegExp(r'^[0-9,\.]+$'),
-  //             //           // ),
-  //             //           // NumberToCurrencyFormatter()
-  //             //         ],
-  //             //         keyboardType: TextInputType.emailAddress,
-  //             //         textStyle: GoogleFonts.poppins(
-  //             //           fontWeight: FontWeight.w400,
-  //             //           fontSize: 14,
-  //             //           color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-  //             //         ),
-  //             //         borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-  //             //         margin: EdgeInsets.zero,
-  //             //         contentPadding: EdgeInsets.only(left: 12, bottom: 5),
-  //             //         focusedBorderColor: Color(0xff5cbbff),
-  //             //         showLeadingWidget: false  ,
-  //             //         showTrailingWidget: false,
-  //             //
-  //             //         prefixText: "", //currencyConstants.currency,
-  //             //
-  //             //         counterText: "",
-  //             //         borderRadius: 8,
-  //             //         hintText: '',
-  //             //         onChanged: (value) {
-  //             //
-  //             //         },
-  //             //         onFieldSubmitted: (value) {
-  //             //
-  //             //         },
-  //             //       ),
-  //             //     ),
-  //             //   ),
-  //             // ),
-  //
-  //             Container(
-  //               width: screenWidth * 0.7,
-  //               child: Text(
-  //                 profileProvider.profileData.brokerName ?? "-",
-  //                 textAlign: TextAlign.end,
-  //                 style: GoogleFonts.poppins(
-  //                     fontWeight: FontWeight.w500,
-  //                     fontSize: 16,
-  //                     color: (themeProvider.defaultTheme)
-  //                         ?Color(0xff141414)
-  //                         :Color(0xfff0f0f0)
-  //                 ),
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //
-  //       SizedBox(
-  //         height: 20,
-  //       ),
-  //     ],
-  //   );
-  // }
 
   Widget buildProfileDetailSection(BuildContext context, double screenWidth) {
     List<Map<String, dynamic>> profileDataMap = [
@@ -1011,6 +424,11 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
       {
         "title": TranslationKeys.clientCode,
         "value": profileProvider.profileData.clientCode ?? "-",
+        "isEditable": false,
+      },
+      {
+        "title": TranslationKeys.subscription,
+        "value": profileProvider.profileData.subscription ?? "-",
         "isEditable": false,
       },
     ];
@@ -1083,6 +501,8 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
               setState(() {
                 _state = val;
                 _city = null;
+                profileProvider.state = val;
+                profileProvider.city = null;
               });
             },
           );
@@ -1095,6 +515,7 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
             onChanged: (val) {
               setState(() {
                 _city = val;
+                profileProvider.city = val;
               });
             },
           );
@@ -1151,13 +572,18 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
     );
   }
 
-  Widget buildVerifyPhoneNumberSection(BuildContext context, double screenWidth) {
+  Widget buildVerifyPhoneNumberSection(
+      BuildContext context,
+      double screenWidth,
+      ) {
     return Padding(
       padding: const EdgeInsets.only(left: 12, right: 12.0, bottom: 0),
       child: CustomContainer(
         borderRadius: 15,
         // backgroundColor: Color(0xff28282a),
-        backgroundColor: (themeProvider.defaultTheme)?Color(0xffdadde6):Color(0xff2c2c31),
+        backgroundColor: (themeProvider.defaultTheme)
+            ? Color(0xffdadde6)
+            : Color(0xff2c2c31),
         child: Padding(
           padding: const EdgeInsets.all(15.0),
           child: Column(
@@ -1172,22 +598,23 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
                     children: [
                       Row(
                         children: [
-
                           Icon(
                             Icons.warning_amber,
-                            color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                            color: (themeProvider.defaultTheme)
+                                ? Color(0xff141414)
+                                : Color(0xfff0f0f0),
                             size: 16,
                           ),
 
-                          SizedBox(
-                            width: 5,
-                          ),
+                          SizedBox(width: 5),
 
                           Text(
                             'Verify your phone number',
                             // "Basic Plan",
                             style: GoogleFonts.poppins(
-                              color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xfff0f0f0),
+                              color: (themeProvider.defaultTheme)
+                                  ? Color(0xff141414)
+                                  : Color(0xfff0f0f0),
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
                             ),
@@ -1195,23 +622,23 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
                         ],
                       ),
 
-                      SizedBox(
-                        height: 10,
-                      ),
+                      SizedBox(height: 10),
                       Container(
                         width: screenWidthRecognizer(context) * 0.8,
                         child: Text(
                           'We will send you a verification code on your phone number',
-                          // "You will get full app access with paper trading in this plan.",
 
+                          // "You will get full app access with paper trading in this plan.",
                           style: TextStyle(
-                              color: (themeProvider.defaultTheme)?Color(0xff141414):Color(0xffa2b0bc), //Color(0xff545455),
-                              fontSize: 16,
-                              fontWeight: FontWeight.w400
+                            color: (themeProvider.defaultTheme)
+                                ? Color(0xff141414)
+                                : Color(0xffa2b0bc), //Color(0xff545455),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
                             // Optional: limits the text to 2 lines
                           ),
                         ),
-                      )
+                      ),
                     ],
                   ),
                   // Icon(
@@ -1225,11 +652,7 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-
-
-                  SizedBox(
-                    height: 10,
-                  ),
+                  SizedBox(height: 10),
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
@@ -1239,24 +662,24 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
                           profileProvider.sendVerifyPhoneNumberOtp(context);
                           double screenWidth = screenWidthRecognizer(context);
                           CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-                              buildPhoneOtpBottomSheet(context, screenWidth),
-                              context,
-                              height: 260
+                            buildPhoneOtpBottomSheet(context, screenWidth),
+                            context,
+                            height: 260,
                           );
                         },
                         child: Text(
-                            "Verify",
-                            style: GoogleFonts.poppins(
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xff1a94f2),
-                                fontSize: 16
-                            )
+                          "Verify",
+                          style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xff1a94f2),
+                            fontSize: 16,
+                          ),
                         ),
                       ),
                     ],
-                  )
+                  ),
                 ],
-              )
+              ),
             ],
           ),
         ),
@@ -1269,8 +692,8 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
       width: screenWidth,
       decoration: BoxDecoration(
         color: (themeProvider.defaultTheme)
-            ?Color(0xfff0f0f0)
-            :Color(0xff1d1d1f),
+            ? Color(0xfff0f0f0)
+            : Color(0xff1d1d1f),
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(20),
           topRight: Radius.circular(20),
@@ -1280,142 +703,130 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill{
       child: Padding(
         padding: const EdgeInsets.only(left: 16, right: 16.0),
         child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(height: 22),
 
-              SizedBox(
-                height: 22,
+            // Icon(
+            //   Icons.money_outlined,
+            //   color: Color(0xff0090ff),
+            //   size: 35,
+            // ),
+            //
+            // SizedBox(
+            //   height: 12,
+            // ),
+            Text(
+              "Enter OTP",
+              style: GoogleFonts.poppins(
+                fontWeight: FontWeight.w600,
+                fontSize: 18,
+                color: (themeProvider.defaultTheme)
+                    ? Colors.black
+                    : Color(0xfff0f0f0),
               ),
+            ),
 
-              // Icon(
-              //   Icons.money_outlined,
-              //   color: Color(0xff0090ff),
-              //   size: 35,
-              // ),
-              //
-              // SizedBox(
-              //   height: 12,
-              // ),
+            SizedBox(height: 15),
 
-              Text(
-                "Enter OTP",
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 18,
-                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+            PinCodeTextField(
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              length: 6,
+              obscureText: false,
+              obscuringCharacter: "*",
+              animationType: AnimationType.fade,
+              pinTheme: PinTheme(
+                shape: PinCodeFieldShape.box,
+                activeColor: Color(0xff2c2c31),
+                activeFillColor: Color(0xff2c2c31),
+                disabledColor: Color(0xff2c2c31),
+                errorBorderColor: Color(0xffd42f1f),
+                inactiveColor: Color(0xff2c2c31),
+                inactiveFillColor: Color(0xff2c2c31),
+                selectedColor: Color(0xff5cbbff),
+                selectedFillColor: Color(0xff2c2c31),
+                borderRadius: BorderRadius.circular(9),
+              ),
+              animationDuration: const Duration(milliseconds: 300),
+              // controller: profileProvider.phoneVerifyOtpEditingController,
+              onCompleted: (v) async {
+                print("below is otp");
+                print(v);
+                profileProvider.phoneVerificationOtp = v;
+              },
+              onChanged: (value) {
+                print(value);
+              },
+              beforeTextPaste: (text) {
+                print("Allowing to paste $text");
+                return true;
+              },
+              appContext: context,
+            ),
+
+            SizedBox(height: 22),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                InkWell(
+                  onTap: () {
+                    profileProvider.phoneVerificationOtp = "";
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "Cancel",
+                    style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 16.5,
+                      // color: Color(0xfff0f0f0)
+                      color: Color(0xff0090ff),
+                    ),
+                  ),
                 ),
-              ),
 
-              SizedBox(
-                height: 15,
-              ),
-
-              PinCodeTextField(
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                length: 6,
-                obscureText: false,
-                obscuringCharacter: "*",
-                animationType: AnimationType.fade,
-                pinTheme: PinTheme(
-                  shape: PinCodeFieldShape.box,
-                  activeColor: Color(0xff2c2c31),
-                  activeFillColor: Color(0xff2c2c31),
-                  disabledColor: Color(0xff2c2c31),
-                  errorBorderColor: Color(0xffd42f1f),
-                  inactiveColor: Color(0xff2c2c31),
-                  inactiveFillColor: Color(0xff2c2c31),
-                  selectedColor: Color(0xff5cbbff),
-                  selectedFillColor: Color(0xff2c2c31),
-                  borderRadius: BorderRadius.circular(9),
-                ),
-                animationDuration: const Duration(milliseconds: 300),
-                // controller: profileProvider.phoneVerifyOtpEditingController,
-                onCompleted: (v) async {
-                  print("below is otp");
-                  print(v);
-                  profileProvider.phoneVerificationOtp = v;
-
-                },
-                onChanged: (value) {
-                  print(value);
-                },
-                beforeTextPaste: (text) {
-                  print("Allowing to paste $text");
-                  return true;
-                },
-                appContext: context,
-              ),
-
-              SizedBox(
-                height: 22,
-              ),
-
-
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  InkWell(
-                    onTap: () {
-                      profileProvider.phoneVerificationOtp = "";
-                      Navigator.pop(context);
-                    },
+                SizedBox(width: 22),
+                //
+                CustomContainer(
+                  // backgroundColor: (themeProvider.defaultTheme)
+                  //     ?Colors.black
+                  //     :Color(0xfff0f0f0),
+                  backgroundColor: Color(0xff0090ff),
+                  borderRadius: 12,
+                  paddingEdge: EdgeInsets.zero,
+                  margin: EdgeInsets.zero,
+                  padding: 0,
+                  onTap: () async {
+                    Navigator.pop(context);
+                    await profileProvider.verifyPhoneNumber(context);
+                    userConfigProvider.getUserConfigData();
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                      left: 32,
+                      right: 32,
+                      top: 8,
+                      bottom: 8.0,
+                    ),
                     child: Text(
-                      "Cancel",
+                      "Confirm",
                       style: GoogleFonts.poppins(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 16.5,
-                          // color: Color(0xfff0f0f0)
-                          color: Color(0xff0090ff)
+                        fontWeight: FontWeight.w500,
+                        fontSize: 16.5,
+                        color: Color(0xfff0f0f0),
+                        // color: (themeProvider.defaultTheme)
+                        //     ?Color(0xfff0f0f0)
+                        //     :Color(0xff1a1a25)
                       ),
                     ),
                   ),
+                ),
 
-                  SizedBox(
-                    width: 22,
-                  ),
-                  //
-                  CustomContainer(
-                    // backgroundColor: (themeProvider.defaultTheme)
-                    //     ?Colors.black
-                    //     :Color(0xfff0f0f0),
-                    backgroundColor: Color(0xff0090ff),
-                    borderRadius: 12,
-                    paddingEdge: EdgeInsets.zero,
-                    margin: EdgeInsets.zero,
-                    padding: 0,
-                    onTap: () async {
-                      Navigator.pop(context);
-                      await profileProvider.verifyPhoneNumber(context);
-                      userConfigProvider.getUserConfigData();
-
-
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 32, right: 32, top: 8, bottom: 8.0),
-                      child: Text(
-                        "Confirm",
-                        style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 16.5,
-                            color: Color(0xfff0f0f0)
-                          // color: (themeProvider.defaultTheme)
-                          //     ?Color(0xfff0f0f0)
-                          //     :Color(0xff1a1a25)
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  SizedBox(
-                    width: 18,
-                  ),
-                ],
-              ),
-
-
-            ]
+                SizedBox(width: 18),
+              ],
+            ),
+          ],
         ),
       ),
     );

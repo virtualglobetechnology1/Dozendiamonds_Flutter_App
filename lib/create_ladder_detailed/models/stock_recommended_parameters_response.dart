@@ -31,7 +31,8 @@ class StockRecommendedParametersData {
   int? ddSrpId;
   String? ticker;
   String? targetPriceMultipler;
-  int? stepsSize;
+  // int? stepsSize;
+  int? stepsAbove;
   String? ratioMAvgExcStdNormExc;
   String? normExC;
   String? mAvgExcStd;
@@ -51,7 +52,8 @@ class StockRecommendedParametersData {
       {this.ddSrpId,
         this.ticker,
         this.targetPriceMultipler,
-        this.stepsSize,
+        // this.stepsSize,
+        this.stepsAbove,
         this.ratioMAvgExcStdNormExc,
         this.normExC,
         this.mAvgExcStd,
@@ -71,7 +73,8 @@ class StockRecommendedParametersData {
     ddSrpId = json['dd_srp_id'];
     ticker = json['ticker'];
     targetPriceMultipler = json['target_price_multipler'];
-    stepsSize = json['steps_size'];
+    // stepsSize = json['steps_size'];
+    stepsAbove = json['steps_above'];
     ratioMAvgExcStdNormExc = json['ratio_M_avg_exc_std_norm_exc'];
     normExC = json['norm_exC'];
     mAvgExcStd = json['m_avg_exc_std'];
@@ -93,7 +96,8 @@ class StockRecommendedParametersData {
     data['dd_srp_id'] = this.ddSrpId;
     data['ticker'] = this.ticker;
     data['target_price_multipler'] = this.targetPriceMultipler;
-    data['steps_size'] = this.stepsSize;
+    // data['steps_size'] = this.stepsSize;
+    data['steps_above'] = this.stepsAbove;
     data['ratio_M_avg_exc_std_norm_exc'] = this.ratioMAvgExcStdNormExc;
     data['norm_exC'] = this.normExC;
     data['m_avg_exc_std'] = this.mAvgExcStd;

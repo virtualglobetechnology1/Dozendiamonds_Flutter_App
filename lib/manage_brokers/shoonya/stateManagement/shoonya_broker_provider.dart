@@ -96,7 +96,7 @@ class ShoonyaBrokersProvider extends ChangeNotifier {
       ShoonyaLoginResponse? res =
       await ShoonyaRestApiService().doShoonyaLogin(request);
 
-      if (res.message!.toLowerCase() == "success") {
+      if (res.message!.toLowerCase() == "success" || res.message!.toLowerCase() == "shoonya login successful") {
         buttonLoading = false;
         Fluttertoast.showToast(msg: res.message ?? "");
         return true;

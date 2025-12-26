@@ -693,15 +693,15 @@ class LadderAddOrWithdrawCashScreenNew extends StatelessWidget {
         // (ladderAddOrWithdrawCashProvider.updateCheckbox &&
         //         ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
         //             "")
-        (true)
-            ? Row(
+        (ladderAddOrWithdrawCashProvider.isAddWithdrawCash)
+            ? CircularProgressIndicator()
+            : Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             buildCancelAndGoBackButton(context),
             buildAcceptChangeButton(context),
           ],
-        )
-            : Container()
+        ),
       ],
     );
   }

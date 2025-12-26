@@ -47,10 +47,12 @@ import '../../modify_ladder_target_price/screen/adjust_order_size_screen_new.dar
 import '../../modify_ladder_target_price/screen/adjust_step_size_screen_new.dart';
 import '../../modify_ladder_target_price/screen/adjust_target_price_screen_new.dart';
 import '../../monitor/screens/monitor_screen.dart';
-import '../../prior_buy_create_ladder/screens/createladder_step1_prior_buy.dart';
+// import '../../prior_buy_create_ladder/screens/createladder_step1_prior_buy.dart';
+import '../../notifications/screens/notification_screen.dart';
 import '../../profile/screens/profile_screen.dart';
 import '../../profile/stateManagement/profile_provider.dart';
 import '../../questionnaire/screens/questionnaire_screen.dart';
+import '../../reminders/screens/reminder_screen.dart';
 import '../../replicate_or_reduce/screens/replicate_or_reduce_screen_new.dart';
 import '../../strategies/screens/strategies_screen.dart';
 import '../../watchlist/screens/watchlist_screen_new.dart';
@@ -79,6 +81,8 @@ import '../../replicate_or_reduce/screens/replicate_or_reduce_screen.dart';
 import '../../watchlist/screens/watchlist_screen.dart';
 import 'bottom_nav_bar_new.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
+
+import 'nav_drawer_new.dart' show NavDrawerNew;
 
 class CommonScreen extends StatefulWidget {
   final int? bottomNavigatonIndex;
@@ -217,6 +221,8 @@ class _CommonScreenState extends State<CommonScreen> {
           isAuthenticationPresent: true,
         ), //26
         CreateLadder1New(), // 27
+        ReminderScreen(updateIndex: navigationProvider.onItemTapped), //28
+        NotificationScreen(updateIndex: navigationProvider.onItemTapped), //29
       ];
 
   @override
@@ -437,7 +443,8 @@ class _CommonScreenState extends State<CommonScreen> {
                   child: Scaffold(
                       backgroundColor: const Color(0xFF15181F),
                       drawer:
-                          NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                          // NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                          NavDrawerNew(updateIndex: widget.updateIndex),
                       body: Stack(
                         children: [
                           Column(

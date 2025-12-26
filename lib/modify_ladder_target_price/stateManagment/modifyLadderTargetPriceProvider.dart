@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:dozen_diamond/modify_ladder_target_price/model/modifyOrderSizeRequest.dart';
 import 'package:dozen_diamond/modify_ladder_target_price/model/modifyStepSizeRequest.dart';
 import 'package:dozen_diamond/modify_ladder_target_price/model/modifyTargetPriceRequest.dart';
@@ -204,6 +206,15 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  String _stepSizeError = "";
+
+  String get stepSizeError => _stepSizeError;
+
+  set stepSizeError(String value) {
+    _stepSizeError = value;
+    notifyListeners();
+  }
+
   String _limitPrice = "null";
 
   String get limitPrice => _limitPrice;
@@ -262,7 +273,7 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
       return -1;
     }
 
-    double r = orderSize/stepSize;
+    double r = orderSize / stepSize;
     print(orderSize);
     print(stepSize);
     print("below is r");
@@ -273,11 +284,16 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
       //         ((targetPrice - currentPrice) *
       //             (2 * modifiedTargetPrice - currentPrice)))
       //     .floor();
-      stocksToBuy = (r * (((modifiedTargetPrice - currentPrice) * (targetPrice - currentPrice / 2) / (modifiedTargetPrice - currentPrice / 2)) - (targetPrice - currentPrice))).floor();
-      newOrderSize = ((quantitiesOwned + stocksToBuy) /
-              (modifiedTargetPrice - currentPrice) *
-              stepSize)
-          .ceil();
+      stocksToBuy =
+          (r *
+              (((modifiedTargetPrice - currentPrice) *
+                  (targetPrice - currentPrice / 2) /
+                  (modifiedTargetPrice - currentPrice / 2)) -
+                  (targetPrice - currentPrice)))
+              .floor();
+      newOrderSize =
+          ((quantitiesOwned + stocksToBuy) / (modifiedTargetPrice - currentPrice) * stepSize)
+              .ceil();
       print("in if 1");
       print(quantitiesOwned);
       print(stocksToBuy);
@@ -298,7 +314,13 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
       //         ((targetPrice - currentPrice) *
       //             (2 * modifiedTargetPrice - currentPrice)))
       //     .ceil();
-      stocksToSell = (r * (((modifiedTargetPrice - currentPrice) * (targetPrice - currentPrice / 2) / (modifiedTargetPrice - currentPrice / 2)) - (targetPrice - currentPrice))).ceil();
+      stocksToSell =
+          (r *
+              (((modifiedTargetPrice - currentPrice) *
+                  (targetPrice - currentPrice / 2) /
+                  (modifiedTargetPrice - currentPrice / 2)) -
+                  (targetPrice - currentPrice)))
+              .ceil();
       print("before newOrderSize");
       // print((r * (((modifiedTargetPrice - currentPrice) * (targetPrice - currentPrice / 2) / (modifiedTargetPrice - currentPrice / 2)) - (targetPrice - currentPrice))));
       print(stocksToSell);
@@ -313,10 +335,11 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
       //         (modifiedTargetPrice - currentPrice) *
       //         stepSize)
       //     .floor();
-      newOrderSize = ((quantitiesOwned + stocksToSell) /
-          (modifiedTargetPrice - currentPrice) *
-          stepSize)
-          .floor();
+      newOrderSize =
+          ((quantitiesOwned + stocksToSell) /
+              (modifiedTargetPrice - currentPrice) *
+              stepSize)
+              .floor();
 
       print("in if 2");
       print(quantitiesOwned);
@@ -337,7 +360,8 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     print(newStepSize);
     newNumberOfStepsBelow = (currentPrice / newStepSize).floor();
     // newCashNeeded = newNumberOfStepsBelow * newOrderSize * currentPrice / 2;
-    newCashNeeded = (currentPrice / newStepSize) * newOrderSize * currentPrice / 2;
+    newCashNeeded =
+        (currentPrice / newStepSize) * newOrderSize * currentPrice / 2;
     targetPriceCheckBox = true;
     return 1;
   }
@@ -352,7 +376,9 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
       stepSizeCheckBox = false;
       return -1;
     }
-    double p = (selectedLadder.ladInitialBuyExecuted == 1) ? selectedLadder.ladLastTradeOrderPrice : selectedLadder.ladInitialBuyPrice;
+    double p = (selectedLadder.ladInitialBuyExecuted == 1)
+        ? selectedLadder.ladLastTradeOrderPrice
+        : selectedLadder.ladInitialBuyPrice;
 
     print("below is p");
     print(selectedLadder.ladInitialBuyExecuted);
@@ -360,7 +386,7 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     print(selectedLadder.ladInitialBuyPrice);
     print(selectedLadder.ladId);
     print(p);
-    double tempNumberOfStepsAbove = (targetPrice - p)/ stepSize;
+    double tempNumberOfStepsAbove = (targetPrice - p) / stepSize;
 
     print(tempNumberOfStepsAbove);
     print(orderSize);
@@ -391,13 +417,18 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
       return -1;
     }
 
-    double p = (selectedLadder.ladInitialBuyExecuted == 1) ? selectedLadder.ladLastTradeOrderPrice : selectedLadder.ladInitialBuyPrice;
-    double tempNumberOfStepsAbove = (targetPrice - p)/ stepSize;
+    double p = (selectedLadder.ladInitialBuyExecuted == 1)
+        ? selectedLadder.ladLastTradeOrderPrice
+        : selectedLadder.ladInitialBuyPrice;
+    double tempNumberOfStepsAbove = (targetPrice - p) / stepSize;
 
     print("D $modifiedOrderSize");
     // newNumberOfStepsAbove = numberOfStepsAbove * orderSize / modifiedOrderSize;
-    newNumberOfStepsAbove = tempNumberOfStepsAbove * orderSize / modifiedOrderSize;
-    print("modifiedOrder is $tempNumberOfStepsAbove and $newNumberOfStepsAbove");
+    newNumberOfStepsAbove =
+        tempNumberOfStepsAbove * orderSize / modifiedOrderSize;
+    print(
+      "modifiedOrder is $tempNumberOfStepsAbove and $newNumberOfStepsAbove",
+    );
     // newStepSize = (targetPrice - currentPrice) / newNumberOfStepsAbove;
     newStepSize = (targetPrice - p) / newNumberOfStepsAbove;
     print("modifiedOrder is $newStepSize  ${(targetPrice - p)}");
@@ -405,9 +436,9 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     newNumberOfStepsBelow = (p / newStepSize).floor();
     print("modifiedOrder is $newNumberOfStepsBelow");
     newCashNeeded =
-        // currentPrice / 2 * modifiedOrderSize * newNumberOfStepsBelow;
-        // currentPrice / 2 * modifiedOrderSize * (currentPrice / newStepSize);
-        p / 2 * modifiedOrderSize * (p / newStepSize);
+    // currentPrice / 2 * modifiedOrderSize * newNumberOfStepsBelow;
+    // currentPrice / 2 * modifiedOrderSize * (currentPrice / newStepSize);
+    p / 2 * modifiedOrderSize * (p / newStepSize);
     print("modifiedOrder $newCashNeeded");
     print("below is p/newStepSize");
     print(p / newStepSize);
@@ -418,57 +449,176 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     return 0;
   }
 
+  bool isModifyingTargetPrice = false;
   void modifyTargetPriceBusinessLogic(BuildContext context) async {
+    isModifyingTargetPrice = true;
+    notifyListeners();
+    try {
+      double? tempLimitPrice = null;
+      int? timeInMin = null;
 
-    double? tempLimitPrice = null;
-    int? timeInMin = null;
+      tempLimitPrice = double.tryParse(limitPrice);
+      timeInMin = int.tryParse(limitPriceTimeInMin);
 
-    tempLimitPrice = double.tryParse(limitPrice);
-    timeInMin = int.tryParse(limitPriceTimeInMin);
-
-    ModifyTargetPriceRequest _modifyTargetPriceRequest =
-        ModifyTargetPriceRequest(
-      ladCashNeeded: newCashNeeded,
-      ladDefaultBuySellQuantity: newOrderSize,
-      ladId: ladId,
-      ladNumOfStepsAbove: newNumberOfStepsAbove,
-      ladNumOfStepsBelow: newNumberOfStepsBelow,
-      ladStepSize: newStepSize,
-      ladTargetPrice: modifiedTargetPrice,
-      stockToBeBought:
-          modifiedTargetPrice > targetPrice ? stocksToBuy : stocksToSell,
-      minLimitPrice: tempLimitPrice,
-      timeInMin: timeInMin,
-      currentPrice: currentPrice
-    );
-    await ModifyLadderTargetPriceService()
-        .changeTargetPrice(_modifyTargetPriceRequest, context);
+      ModifyTargetPriceRequest _modifyTargetPriceRequest =
+      ModifyTargetPriceRequest(
+        ladCashNeeded: newCashNeeded,
+        ladDefaultBuySellQuantity: newOrderSize,
+        ladId: ladId,
+        ladNumOfStepsAbove: newNumberOfStepsAbove,
+        ladNumOfStepsBelow: newNumberOfStepsBelow,
+        ladStepSize: newStepSize,
+        ladTargetPrice: modifiedTargetPrice,
+        stockToBeBought: modifiedTargetPrice > targetPrice
+            ? stocksToBuy
+            : stocksToSell,
+        minLimitPrice: tempLimitPrice,
+        timeInMin: timeInMin,
+        currentPrice: currentPrice,
+      );
+      await ModifyLadderTargetPriceService().changeTargetPrice(
+        _modifyTargetPriceRequest,
+        context,
+      );
+    } catch (e) {
+      print("Error while modifying step size: $e");
+      // optionally show a snackbar / dialog here
+    } finally {
+      isModifyingTargetPrice = false;
+      notifyListeners();
+    }
   }
 
+  bool isModifyingOrderSize = false;
   void modifyOrderSizeBusinessLogic(BuildContext context) async {
-    ModifyOrderSizeRequest _modifyOrderSizeRequest = ModifyOrderSizeRequest(
-      ladCashNeeded: newCashNeeded,
-      ladDefaultBuySellQuantity: modifiedOrderSize,
-      ladId: ladId,
-      ladNumOfStepsAbove: newNumberOfStepsAbove,
-      ladNumOfStepsBelow: newNumberOfStepsBelow,
-      ladStepSize: newStepSize,
-    );
-    var returnVar = await ModifyLadderTargetPriceService()
-        .changeOrderSize(_modifyOrderSizeRequest, context);
-    print("here is the returned variable $returnVar");
+    isModifyingOrderSize = true;
+    notifyListeners();
+    try {
+      ModifyOrderSizeRequest _modifyOrderSizeRequest = ModifyOrderSizeRequest(
+        ladCashNeeded: newCashNeeded,
+        ladDefaultBuySellQuantity: modifiedOrderSize,
+        ladId: ladId,
+        ladNumOfStepsAbove: newNumberOfStepsAbove,
+        ladNumOfStepsBelow: newNumberOfStepsBelow,
+        ladStepSize: newStepSize,
+      );
+      var returnVar = await ModifyLadderTargetPriceService().changeOrderSize(
+        _modifyOrderSizeRequest,
+        context,
+      );
+      print("here is the returned variable $returnVar");
+    } catch (e) {
+      print("Error while modifying step size: $e");
+      // optionally show a snackbar / dialog here
+    } finally {
+      isModifyingOrderSize = false;
+      notifyListeners();
+    }
   }
 
+  bool isModifyingStepSize = false;
   void modifyStepSizeBusinessLogic(BuildContext context) async {
-    ModifyStepSizeRequest _modifyStepSizeRequest = ModifyStepSizeRequest(
-      ladCashNeeded: newCashNeeded,
-      ladDefaultBuySellQuantity: newOrderSize,
-      ladId: ladId,
-      ladNumOfStepsAbove: newNumberOfStepsAbove,
-      ladNumOfStepsBelow: newNumberOfStepsBelow,
-      ladStepSize: calculatedStepSize,
-    );
-    await ModifyLadderTargetPriceService()
-        .changeStepSize(_modifyStepSizeRequest, context);
+    isModifyingStepSize = true;
+    notifyListeners();
+    print("isModifyingStepSize $isModifyingStepSize");
+    try {
+      ModifyStepSizeRequest _modifyStepSizeRequest = ModifyStepSizeRequest(
+        ladCashNeeded: newCashNeeded,
+        ladDefaultBuySellQuantity: newOrderSize,
+        ladId: ladId,
+        ladNumOfStepsAbove: newNumberOfStepsAbove,
+        ladNumOfStepsBelow: newNumberOfStepsBelow,
+        ladStepSize: calculatedStepSize,
+      );
+      await ModifyLadderTargetPriceService().changeStepSize(
+        _modifyStepSizeRequest,
+        context,
+      );
+    } catch (e) {
+      print("Error while modifying step size: $e");
+      // optionally show a snackbar / dialog here
+    } finally {
+      isModifyingStepSize = false;
+      notifyListeners();
+      print("isModifyingStepSize $isModifyingStepSize");
+    }
   }
+
+  double _minK = 1.2;
+
+  double get minK => _minK;
+
+  set minK(double value) {
+    _minK = value;
+    notifyListeners();
+  }
+
+  Future<double> calculateMinimumK(double capital) async {
+
+    double eMin = 100;
+
+    double Sa = 15;
+
+    double minKTemp = (1 + ((pow(Sa, 2) * eMin) / capital) + sqrt(pow(((pow(Sa, 2) * eMin) / capital), 2) + ((pow(Sa, 2) * eMin) / capital)));
+
+    // double minK = (1 + ((pow(Misa, 2) * 100) / capital)) + sqrt((pow(Misa, 2) * 100) / capital);
+    minKTemp = minKTemp + 0.01;
+
+    minK = minKTemp;
+
+    print("below is calculateMinimumK");
+    print(minK);
+    return minKTemp;
+  }
+
+  double _minStepSize = 0;
+
+  double get minStepSize => _minStepSize;
+
+  set minStepSize(double value) {
+    _minStepSize = value;
+    notifyListeners();
+  }
+
+  double _maxStepSize = 0;
+
+  double get maxStepSize => _maxStepSize;
+
+  set maxStepSize(double value) {
+    _maxStepSize = value;
+    notifyListeners();
+  }
+
+  Future<double> calculateMinStepSize ({
+    required double currentPrice,
+    required double capital,
+    required double targetPrice
+  }) async {
+
+    double minStepSizeTemp = sqrt(200 * (currentPrice / capital) * (targetPrice - (currentPrice / 2)));
+
+    minStepSize = minStepSizeTemp;
+
+    print("below is minStepSize");
+    print(minStepSize);
+
+    return minStepSize;
+  }
+
+  Future<double> calculateMaxStepSize({
+    required double currentPrice,
+    required double capital,
+    required double targetPrice
+  }) async {
+
+    double maxStepSizeTemp = (targetPrice - currentPrice) / 15;
+
+    maxStepSize = maxStepSizeTemp;
+
+    print("below is maxStepSize");
+    print(maxStepSize);
+
+    return maxStepSize;
+  }
+
 }

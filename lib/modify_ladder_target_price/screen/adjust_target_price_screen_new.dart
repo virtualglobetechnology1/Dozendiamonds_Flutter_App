@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/functions/helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -522,8 +523,10 @@ class AdjustTargetPriceScreenNew extends StatelessWidget {
                         ? Colors.black
                         : Colors.white),
                 onChanged: (bool? newValue) {
-                  if(modifyLadderTargetPriceProvider.modifiedTargetPrice < modifyLadderTargetPriceProvider.currentPrice * 1.2) {
-                    modifyLadderTargetPriceProvider.targetPriceError = "Target price should be greater then ${modifyLadderTargetPriceProvider.currentPrice * 1.2}";
+                  // if(modifyLadderTargetPriceProvider.modifiedTargetPrice < modifyLadderTargetPriceProvider.currentPrice * 1.2) {
+                  if(modifyLadderTargetPriceProvider.modifiedTargetPrice < modifyLadderTargetPriceProvider.currentPrice * modifyLadderTargetPriceProvider.minK) {
+                    // modifyLadderTargetPriceProvider.targetPriceError = "Target price should be greater then ${modifyLadderTargetPriceProvider.currentPrice * 1.2}";
+                    modifyLadderTargetPriceProvider.targetPriceError = "Target price should be greater then ${modifyLadderTargetPriceProvider.currentPrice * modifyLadderTargetPriceProvider.minK.roundTo2()}";
                   } else {
                     modifyLadderTargetPriceProvider.targetPriceError = "";
                     modifyLadderTargetPriceProvider.modifyTargetPrice();
@@ -546,15 +549,15 @@ class AdjustTargetPriceScreenNew extends StatelessWidget {
         // (ladderAddOrWithdrawCashProvider.updateCheckbox &&
         //         ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
         //             "")
-        (true)
-            ? Row(
+        (modifyLadderTargetPriceProvider.isModifyingTargetPrice)
+            ? CircularProgressIndicator()
+            : Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             buildCancelAndGoBackButton(context),
             buildAcceptChangeButton(context),
           ],
-        )
-            : Container()
+        ),
       ],
     );
   }

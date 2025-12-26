@@ -20,6 +20,15 @@ class WebinarOtpProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  WebinarOtpData _webinarOtpData = WebinarOtpData();
+
+  WebinarOtpData get webinarOtpData => _webinarOtpData;
+
+  set webinarOtpData(WebinarOtpData value) {
+    _webinarOtpData = value;
+    notifyListeners();
+  }
+
   Future<bool> verifyWebinarOtp() async {
 
     print("inside verifyWebinarOtp");
@@ -38,6 +47,10 @@ class WebinarOtpProvider extends ChangeNotifier {
       await WebinarOtpRestApiService().verifyWebinarOtp(request);
 
       if(res.status!) {
+        print("inside if");
+        webinarOtpData = res.data ?? WebinarOtpData();
+
+        print("after data save");
         apiCalled = false;
         return true;
       } else {
@@ -45,6 +58,8 @@ class WebinarOtpProvider extends ChangeNotifier {
         return false;
       }
     } catch (e) {
+      print("inside catch error");
+      print(e);
       apiCalled = false;
       return false;
       throw e;

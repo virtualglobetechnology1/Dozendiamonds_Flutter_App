@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../AB_Ladder/stateManagement/ladder_provider.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../create_ladder_detailed/stateManagement/create_ladder_provider.dart';
@@ -74,7 +75,7 @@ class _LadderIntroScreen1State extends State<LadderIntroScreen1> {
               : Colors.transparent,
           width: screenWidth,
           child: Scaffold(
-            drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+            drawer: NavDrawerNew(updateIndex: widget.updateIndex),
             key: _key,
             // backgroundColor: Colors.red,
             backgroundColor: (themeProvider.defaultTheme)

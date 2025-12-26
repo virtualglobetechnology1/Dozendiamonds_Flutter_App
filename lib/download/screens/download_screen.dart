@@ -7,6 +7,7 @@ import '../../AB_Ladder/stateManagement/ladder_provider.dart';
 import '../../AB_Ladder/models/ladder_list_model.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
@@ -95,7 +96,7 @@ class _DownloadScreenState extends State<DownloadScreen> {
                     : Colors.transparent,
                 width: screenWidth,
                 child: Scaffold(
-                  drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                  drawer: NavDrawerNew(updateIndex: widget.updateIndex),
                   key: _key,
                   backgroundColor: (themeProvider.defaultTheme)
                       ? Color(0XFFF5F5F5)

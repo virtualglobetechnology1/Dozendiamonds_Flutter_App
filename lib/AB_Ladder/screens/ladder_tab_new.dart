@@ -2726,6 +2726,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         ladderData.ladCashNeeded;
                     modifyLadderTargetPriceProvider.numberOfStepsAbove =
                         ladderData.ladNumOfStepsAbove;
+                    modifyLadderTargetPriceProvider.calculateMinimumK(ladderData.ladCashAllocated);
                     navigationProvider.previousSelectedIndex =
                         navigationProvider.selectedIndex;
                     navigationProvider.selectedIndex = 14;
@@ -2779,6 +2780,19 @@ class _LadderTabNewState extends State<LadderTabNew> {
                     modifyLadderTargetPriceProvider.numberOfStepsAbove =
                         ladderData.ladNumOfStepsAbove;
                     modifyLadderTargetPriceProvider.selectedLadder = ladderData;
+
+                    modifyLadderTargetPriceProvider.calculateMinStepSize(
+                        currentPrice: stockLadder.currentPrice,
+                        targetPrice: ladderData.ladTargetPrice,
+                        capital: ladderData.ladCashAllocated,
+
+                    );
+                    modifyLadderTargetPriceProvider.calculateMaxStepSize(
+                      currentPrice: stockLadder.currentPrice,
+                      targetPrice: ladderData.ladTargetPrice,
+                      capital: ladderData.ladCashAllocated,
+                    );
+
                     navigationProvider.previousSelectedIndex =
                         navigationProvider.selectedIndex;
                     navigationProvider.selectedIndex = 15;

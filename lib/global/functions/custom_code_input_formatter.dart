@@ -20,7 +20,7 @@ class CustomCodeInputFormatter extends TextInputFormatter {
       }
     }
 
-    // Next up to 6 must be digits only
+    // Next up to 6 must be digits OR uppercase letters
     if (text.length > 2) {
       final firstTwo = text.substring(0, 2);
       final remaining = text.substring(2);
@@ -28,7 +28,9 @@ class CustomCodeInputFormatter extends TextInputFormatter {
       if (!RegExp(r'^[A-Z]{2}$').hasMatch(firstTwo)) {
         return oldValue;
       }
-      if (!RegExp(r'^[0-9]*$').hasMatch(remaining)) {
+
+      // 🔹 UPDATED RULE HERE
+      if (!RegExp(r'^[A-Z0-9]*$').hasMatch(remaining)) {
         return oldValue;
       }
     }

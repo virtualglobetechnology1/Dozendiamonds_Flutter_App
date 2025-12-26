@@ -147,6 +147,15 @@ class SubscriptionProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool _isSubscribed = false;
+
+  bool get isSubscribed => _isSubscribed;
+
+  set isSubscribed(bool value) {
+    _isSubscribed = value;
+    notifyListeners();
+  }
+
   @override
   void dispose() {
     _razorpay.clear();
@@ -208,6 +217,9 @@ class SubscriptionProvider extends ChangeNotifier {
           .getSubscriptionPlans();
 
       if (res.status!) {
+        (res.data ?? []).sort(
+              (a, b) => a.amountPaise!.compareTo(b.amountPaise!),
+        );
         subscriptionList = res.data ?? [];
         isGettingSubscriptionPlans = false;
         return true;
@@ -357,23 +369,22 @@ class SubscriptionProvider extends ChangeNotifier {
     print("in getSubscribedDetails");
 
     try {
+      SubscribedDataResponse? res = await SubscriptionRestApiService()
+          .getSubscribedDetails();
 
-      SubscribedDataResponse? res =
-      await SubscriptionRestApiService().getSubscribedDetails();
-
-      if(res.status ?? false) {
-
+      if (res.status ?? false) {
+        isSubscribed = true;
         subscribedData = res.data ?? SubscribedData();
-        UserConfigProvider userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
+        UserConfigProvider userConfigProvider = Provider.of<UserConfigProvider>(
+          context,
+          listen: false,
+        );
         userConfigProvider.getUserConfigData();
         return true;
       } else {
-
         return false;
       }
-
     } on HttpApiException catch (err) {
-
       print(err.errorSuggestion);
       print(err.errorTitle);
       print(err.errorCode);

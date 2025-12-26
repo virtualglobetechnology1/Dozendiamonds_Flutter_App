@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../create_ladder/screens/show_ladder_creation_option_dialog_new.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../kyc/widgets/custom_bottom_sheets.dart';
@@ -1168,7 +1169,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
     CurrencyConstants currencyConstantsProvider = Provider.of(context);
     return Scaffold(
       key: _key,
-      drawer: const NavigationDrawerWidget(),
+      drawer: const NavDrawerNew(),
       body: SafeArea(
         child: Stack(
           children: [
@@ -1495,11 +1496,11 @@ class _CreateLadder4State extends State<CreateLadder4> {
           .replaceAll(",", ""));
     }
 
-    print("below are values of buildBuyQtySliderbuildStepAboveSuggestedSlider");
-    print(min);
-    print(max);
-    print(stepsAbove);
-    print(_stateProvider!.numberOfStepsAboveController.text);
+    // print("below are values of buildBuyQtySliderbuildStepAboveSuggestedSlider");
+    // print(min);
+    // print(max);
+    // print(stepsAbove);
+    // print(_stateProvider!.numberOfStepsAboveController.text);
 
     return Slider(
       value: (_stateProvider!.numberOfStepsAboveController.text == "")

@@ -28,6 +28,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../ZI_Search/stateManagement/search_provider.dart';
@@ -252,7 +253,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                         child: Container(
                           width: screenWidth,
                           child: Scaffold(
-                            drawer: const NavigationDrawerWidget(),
+                            drawer: const NavDrawerNew(),
                             key: _key,
                             // backgroundColor: Colors.red,
                             backgroundColor: (themeProvider.defaultTheme)
@@ -430,9 +431,12 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
               ),
 
               Text(
-                  amountToInrFormat(
-                      context, stateProvider!.accountUnallocatedCash) ??
-                      "N/A",
+                amountToInrFormat(
+                    context, stateProvider!.accountCashForNewLadders) ??
+                    "N/A",
+                  // amountToInrFormat(
+                  //     context, stateProvider!.accountUnallocatedCash) ??
+                  //     "N/A",
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
@@ -904,7 +908,14 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                                         contentPadding: EdgeInsets
                                             .zero, // Remove padding inside the TextFormField
                                       ),
-                                      onChanged: (value) {},
+                                      onChanged: (value) {
+                                        stateProvider!.updateTargetPriceMultiplier(
+                                          stateProvider!.ladderCreationParametersScreen1
+                                              .targetPriceMultiplier[stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text,
+                                          stateProvider!.ladderCreationParametersScreen1
+                                              .targetPriceMultiplier[stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text.length,
+                                        );
+                                      },
                                       onFieldSubmitted: (value) {},
                                     ),
                                   ),

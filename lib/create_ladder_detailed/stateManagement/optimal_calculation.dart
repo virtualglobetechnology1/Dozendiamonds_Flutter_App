@@ -1,3 +1,5 @@
+import 'dart:math';
+
 class OptimalLadderCalculation {
   late int buySellQuantityValue;
   int? initialBuyQuantityValue;
@@ -15,6 +17,8 @@ class OptimalLadderCalculation {
   late double initialBuyCash;
   late int numberOfStepsBelow;
   List<Map<String, dynamic>> listOfValues = [];
+  String selectedMode;
+  double priorBuyInitialPurchasePrice;
 
   // Constructor
   OptimalLadderCalculation({
@@ -24,23 +28,88 @@ class OptimalLadderCalculation {
     required this.targetValue,
     required this.priorCashAllocation,
     required this.tickerPrice,
+    required this.selectedMode,
+    required this.priorBuyInitialPurchasePrice,
   });
 
   // Calculation function
   void calculations() {
-    numberOfStepsAboveValue = double.tryParse(
-            ((initialBuyQuantityValue ?? 0) / buySellQuantityValue)
-                .toStringAsFixed(2)) ??
-        0.0;
+    if(selectedMode == "Prior Buy") {
+
+      // numberOfStepsAboveValue = (targetValue - (initialBuyPrice ?? 0)) / stepSizeValue;
+
+      numberOfStepsAboveValue = double.tryParse(
+          ((initialBuyQuantityValue ?? 0) / buySellQuantityValue)
+              .toStringAsFixed(2)) ??
+          0.0;
+
+    } else {
+
+      print("below is calculating numberOfStepsAboveValue");
+      print(initialBuyQuantityValue);
+      print(buySellQuantityValue);
+
+      numberOfStepsAboveValue = double.tryParse(
+          ((initialBuyQuantityValue ?? 0) / buySellQuantityValue)
+              .toStringAsFixed(2)) ??
+          0.0;
+
+      print(numberOfStepsAboveValue);
+    }
+
 
     // stepSizeValue = double.tryParse((((200 * (targetValue - initialBuyPrice!)) / numberOfStepsAboveValue) * (1/2)).toStringAsFixed(2)) ?? 0.0;
-    stepSizeValue = double.tryParse(((targetValue - initialBuyPrice!) / numberOfStepsAboveValue).toStringAsFixed(2)) ?? 0.0;
+    // stepSizeValue = double.tryParse(((targetValue - initialBuyPrice!) / numberOfStepsAboveValue).toStringAsFixed(2)) ?? 0.0;
+
+    if(selectedMode == "Prior Buy") {
+
+      // stepSizeValue = (sqrt((200 * (targetValue - initialBuyPrice!)) / initialBuyQuantityValue!));
+
+      stepSizeValue = double.tryParse(((targetValue - initialBuyPrice!) / numberOfStepsAboveValue).toStringAsFixed(2)) ?? 0.0;
+
+      // stepSizeValue = (targetValue - (initialBuyPrice ?? 0)) / numberOfStepsAboveValue;
+      //
+      // print("-----------------------------");
+      // print(initialBuyQuantityValue);
+      // print(buySellQuantityValue);
+      // print(targetValue);
+      // print(priorBuyInitialPurchasePrice);
+      // print(numberOfStepsAboveValue);
+      // print("below is stepsizevalue");
+      // print(stepSizeValue);
+    } else {
+      // stepSizeValue = (sqrt((200 * (targetValue - initialBuyPrice!)) / initialBuyQuantityValue!));
+
+      print("below is calculating stepsize");
+      print(targetValue);
+      print(initialBuyPrice);
+      print(numberOfStepsAboveValue);
+      stepSizeValue = double.tryParse(((targetValue - initialBuyPrice!) / numberOfStepsAboveValue).toStringAsFixed(2)) ?? 0.0;
+    }
+
 
     // stepSizeValue = (stepSizeValue * 100).truncateToDouble() / 100;
     // print("stepSizevalue is $stepSizeValue");
-    numberOfStepsBelow = (initialBuyPrice! / stepSizeValue).floor();
-    // print("stepSizevalue nb steps is $numberOfStepsBelow");
-    averagePurchasePrice = initialBuyPrice! / 2;
+    if(selectedMode == "Prior Buy") {
+      // numberOfStepsBelow = (priorBuyInitialPurchasePrice / stepSizeValue).floor();
+      // // print("stepSizevalue nb steps is $numberOfStepsBelow");
+      // averagePurchasePrice = priorBuyInitialPurchasePrice / 2;
+      //
+      // print("inside optimal calcualtion");
+      // print(priorBuyInitialPurchasePrice);
+      // print(stepSizeValue);
+      // print(numberOfStepsBelow);
+      // print(averagePurchasePrice);
+
+      numberOfStepsBelow = (initialBuyPrice! / stepSizeValue).floor();
+      // print("stepSizevalue nb steps is $numberOfStepsBelow");
+      averagePurchasePrice = initialBuyPrice! / 2;
+    } else {
+      numberOfStepsBelow = (initialBuyPrice! / stepSizeValue).floor();
+      // print("stepSizevalue nb steps is $numberOfStepsBelow");
+      averagePurchasePrice = initialBuyPrice! / 2;
+    }
+
     // print("initially $averagePurchasePrice and $initialBuyPrice");
     cashNeeded =
         numberOfStepsBelow * buySellQuantityValue * averagePurchasePrice;
@@ -62,7 +131,12 @@ class OptimalLadderCalculation {
     // finalCashAllocation = d * p * (n + ((p * n / (t - p))) / 2);
 
     initialBuyCash = initialBuyQuantityValue! * tickerPrice;
-    finalCashAllocation = cashNeeded + initialBuyCash;
+    if(selectedMode == "Prior Buy") {
+      finalCashAllocation = priorCashAllocation!;
+    } else {
+      finalCashAllocation = cashNeeded + initialBuyCash;
+    }
+
     // print(
     //     'finding error in finalCashAllocation d: $d, p: $p, n: $n, t: $t, finalCashAllocation: $finalCashAllocation');
     _addCurrentValuesToList();
@@ -88,9 +162,33 @@ class OptimalLadderCalculation {
   Map<String, dynamic> calculateLadderParameter() {
     double numberOfStepsAboveTemp = numberOfStepsAboveValue;
     int initialBuyQtyTemp = initialBuyQuantityValue ?? 0;
-    buySellQuantityValue = initialBuyQtyTemp < numberOfStepsAboveValue
-        ? (((initialBuyQtyTemp) ?? 0) / numberOfStepsAboveTemp).ceil()
-        : (((initialBuyQtyTemp) ?? 0) / numberOfStepsAboveTemp).floor();
+
+    if(selectedMode == "Prior Buy") {
+      // print("below is buySellQuantityValue");
+      // print(targetValue);
+      // print(priorBuyInitialPurchasePrice);
+      // print(numberOfStepsAboveValue);
+      // stepSizeValue = (targetValue - priorBuyInitialPurchasePrice) / numberOfStepsAboveValue;
+      // buySellQuantityValue = (stepSizeValue / priorBuyInitialPurchasePrice).ceil();
+      // print(stepSizeValue);
+      // print(buySellQuantityValue);
+
+      buySellQuantityValue = initialBuyQtyTemp < numberOfStepsAboveValue
+          ? (((initialBuyQtyTemp) ?? 0) / numberOfStepsAboveTemp).ceil()
+          : (((initialBuyQtyTemp) ?? 0) / numberOfStepsAboveTemp).floor();
+    } else {
+
+      print("below is calculating buySellQuantityValue");
+      print(initialBuyQtyTemp);
+      print(numberOfStepsAboveValue);
+      print(numberOfStepsAboveTemp);
+      buySellQuantityValue = initialBuyQtyTemp < numberOfStepsAboveValue
+          ? (((initialBuyQtyTemp) ?? 0) / numberOfStepsAboveTemp).ceil()
+          : (((initialBuyQtyTemp) ?? 0) / numberOfStepsAboveTemp).floor();
+
+      print(buySellQuantityValue);
+    }
+
     // print(
     //     "here is your buySellQuantity in the calculation ceil $buySellQuantityValue and $numberOfStepsAboveValue and $numberOfStepsAboveTemp ");
     calculations();
@@ -156,6 +254,8 @@ void main() {
     targetValue: targetValue,
     priorCashAllocation: priorCashAllocation,
     tickerPrice: tickerPrice,
+    priorBuyInitialPurchasePrice: 0,
+    selectedMode: ""
   );
 
   // Call the method to calculate ladder parameters

@@ -6,6 +6,8 @@ import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
+import '../../Settings/screens/settings_page.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/functions/custom_code_input_formatter.dart';
@@ -80,7 +82,7 @@ class _AccessRealTimeTradingOtpScreenState extends State<AccessRealTimeTradingOt
                           : Colors.transparent,
                       width: screenWidth,
                       child: Scaffold(
-                          drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                          drawer: NavDrawerNew(updateIndex: widget.updateIndex),
                           key: _key,
                           backgroundColor: (themeProvider.defaultTheme)
                               ? Color(0XFFF5F5F5)
@@ -249,10 +251,33 @@ class _AccessRealTimeTradingOtpScreenState extends State<AccessRealTimeTradingOt
               await webinarOtpProvider.verifyWebinarOtp().then((value) {
 
                 if(value) {
-                  webinarOtpProvider.apiCalled = false;
-                  navigationProvider.previousSelectedIndex = navigationProvider.selectedIndex;
-                  navigationProvider.selectedIndex = 23;
-                  userConfigProvider.getUserConfigData();
+                  if(webinarOtpProvider.webinarOtpData.isQuestionaireSolved == true) {
+                    webinarOtpProvider.apiCalled = false;
+                    userConfigProvider.getUserConfigData();
+                    print("before webinar otp verified popup");
+
+                    print("after webinar otp verified popup");
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) =>
+                        const SettingPage(),
+                      ),
+                    );
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text("Webinar Otp Verified successfully"),
+                      ),
+                    );
+                  } else {
+
+                    webinarOtpProvider.apiCalled = false;
+                    navigationProvider.previousSelectedIndex = navigationProvider.selectedIndex;
+                    navigationProvider.selectedIndex = 23;
+                    userConfigProvider.getUserConfigData();
+
+                  }
+
 
                 }
               });

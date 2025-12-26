@@ -4,6 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 late BuildContext loaderContext;
+
+extension DoubleRoundTo2 on double {
+  double roundTo2() {
+    return double.parse(toStringAsFixed(2));
+  }
+}
+
 Future<void> progressbar(BuildContext context) async {
   await showDialog(
     barrierDismissible: false,

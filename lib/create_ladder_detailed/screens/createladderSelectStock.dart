@@ -20,6 +20,7 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 
 class CreateLadderSelectStock extends StatefulWidget {
@@ -1087,7 +1088,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
         backgroundColor: Color(0xFF15181F),
         key: _key,
         resizeToAvoidBottomInset: false,
-        drawer: const NavigationDrawerWidget(),
+        drawer: const NavDrawerNew(),
         body: SafeArea(
           child: Stack(
             children: [

@@ -19,7 +19,7 @@ import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_p
 import 'package:dozen_diamond/ZZZZ_main/services/push_notification.dart';
 import 'package:dozen_diamond/authentication/stateManagement/authenticationProvider.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
-import 'package:dozen_diamond/prior_buy_create_ladder/stateManagement/create_ladder_provider.dart' as prior_buy;
+// import 'package:dozen_diamond/prior_buy_create_ladder/stateManagement/create_ladder_provider.dart' as prior_buy;
 import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/constants/theme_manager.dart';
@@ -27,6 +27,7 @@ import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:dozen_diamond/ladder_add_or_withdraw_cash/stateManagement/ladder_add_or_withdraw_cash_provider.dart';
 import 'package:dozen_diamond/manage_brokers/IIFL/stateManagement/iifl_broker_provider.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
+import 'package:dozen_diamond/reminders/stateManagement/reminder_provider.dart';
 import 'package:dozen_diamond/run_revert/stateManagement/runRevertProvider.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -75,6 +76,7 @@ import '../../welcome_screens/stateManagement/welcome_screens_provider.dart';
 import 'ZZZZ_main/stateManagement/notification_provider.dart';
 import 'global/functions/reminder_service.dart';
 import 'manage_brokers/profitmart/stateManagement/profitmart_provider.dart';
+import 'manage_brokers/sharekhan/stateManagement/sharekhan_provider.dart';
 import 'manage_brokers/shoonya/stateManagement/shoonya_broker_provider.dart';
 import 'manage_brokers/zerodha/stateManagement/zerodha_provider.dart';
 
@@ -200,7 +202,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: BuySellProvider()),
         ChangeNotifierProvider.value(value: CustomHomeAppBarProvider()),
         ChangeNotifierProvider.value(value: CreateLadderProvider()),
-        ChangeNotifierProvider.value(value: prior_buy.CreateLadderProvider()),
+        // ChangeNotifierProvider.value(value: prior_buy.CreateLadderProvider()),
         ChangeNotifierProvider.value(value: StockPriceListener()),
         ChangeNotifierProvider.value(value: PositionProvider()),
         ChangeNotifierProvider.value(value: LadderProvider()),
@@ -273,6 +275,8 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => ProfitmartProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => ShoonyaBrokersProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => ZerodhaProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: SharekhanProvider(navigatorKey)),
+        ChangeNotifierProvider(create: (_) => ReminderProvider()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return GetMaterialApp(

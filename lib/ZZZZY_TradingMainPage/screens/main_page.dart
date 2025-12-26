@@ -1719,7 +1719,7 @@ class _MainPageState extends State<MainPage>
                 child: Scaffold(
                   key: _key,
                   drawer:
-                      NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                  NavDrawerNew(updateIndex: widget.updateIndex),
                   floatingActionButtonLocation:
                       FloatingActionButtonLocation.miniEndFloat,
                   body: SafeArea(

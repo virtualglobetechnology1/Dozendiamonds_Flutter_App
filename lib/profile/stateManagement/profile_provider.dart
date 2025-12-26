@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:developer';
 
+import 'package:dozen_diamond/ZL_Register/models/country_state_model.dart';
 import 'package:dozen_diamond/profile/model/update_profile_data_response.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -67,6 +69,40 @@ class ProfileProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  String? _state = null;
+  String? get state => _state;
+
+  set state(String? value) {
+    _state = value;
+    notifyListeners();
+  }
+
+  City? _city;
+
+  City? get city => _city;
+
+  set city(City? value) {
+    _city = value;
+    _cityName = value?.name;
+    notifyListeners();
+  }
+
+  String? _cityName;
+  String? get cityName => _cityName;
+
+  set cityName(String? value) {
+    _cityName = value;
+    notifyListeners();
+  }
+
+  String _country = "India";
+  String get country => _country;
+
+  set country(String value) {
+    _country = value;
+    notifyListeners();
+  }
+
   void fillDataInTextField() {
     nameTextEditingController.text = profileData.regUsername ?? "";
     // emailTextEditingController.text = profileData.regEmail ?? "";
@@ -94,34 +130,32 @@ class ProfileProvider extends ChangeNotifier {
   }
 
   Future<void> updateProfile() async {
-
     isProfileLoading = true;
     try {
-
       Map<String, dynamic> request = {
         "reg_username": nameTextEditingController.text,
         // "dob": "",
         // "reg_mobile": "${countryCode.countryCode}-${phoneTextEditingController.text}",
-        // "reg_user_city": "",
-        // "reg_country": "",
+        "state": state,
+        "city": city?.name,
+        "country": country,
       };
+      log("updating profile");     print(request);
+      UpdateProfileDataResponse? res = await ProfileRestApiService()
+          .updateProfileData(request);
 
-      UpdateProfileDataResponse? res =
-      await ProfileRestApiService().updateProfileData(request);
-
-      if(res.status!) {
+      if (res.status!) {
         isProfileLoading = false;
+        print(res.data!);
         profileData = res.data!;
         fillDataInTextField();
       } else {
         isProfileLoading = false;
-
       }
     } catch (e) {
       isProfileLoading = false;
       throw e;
     }
-
   }
 
   Future<void> getProfileData() async {

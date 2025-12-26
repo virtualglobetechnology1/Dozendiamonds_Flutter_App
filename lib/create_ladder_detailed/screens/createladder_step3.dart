@@ -11,6 +11,7 @@ import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.da
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../DD_Navigation/widgets/nav_drawer_new.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/widgets/custom_container.dart';
 
@@ -64,7 +65,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
     double result = initialBuyCash / initialBuyPrice;
 
 // Print the result with two decimal places
-    print("Result: ${result.toStringAsFixed(2)}");
+//     print("Result: ${result.toStringAsFixed(2)}");
     return Column(
       children: [
         Row(
@@ -754,7 +755,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
     _stateProvider = Provider.of<CreateLadderProvider>(context, listen: true);
     return Scaffold(
         key: _key,
-        drawer: const NavigationDrawerWidget(),
+        drawer: const NavDrawerNew(),
         body: SafeArea(
           child: Stack(
             children: [
@@ -1041,17 +1042,17 @@ class _CreateLadder3State extends State<CreateLadder3> {
       targetPrice = 1;
     }
 
-    print("below are values of buildBuyQtySlider");
-    print(targetPrice);
-    print((targetPrice > max));
-    print((targetPrice < min));
-    print("lllllllll");
-    print((_stateProvider!.initialBuyQtyController.text.isEmpty));
-    print(min);
-    print(max);
-    print('targetPrice');
-    print(targetPrice);
-    print(result);
+    // print("below are values of buildBuyQtySlider");
+    // print(targetPrice);
+    // print((targetPrice > max));
+    // print((targetPrice < min));
+    // print("lllllllll");
+    // print((_stateProvider!.initialBuyQtyController.text.isEmpty));
+    // print(min);
+    // print(max);
+    // print('targetPrice');
+    // print(targetPrice);
+    // print(result);
     return Slider(
       value: (_stateProvider!.initialBuyQtyController.text.isEmpty)
           ? min

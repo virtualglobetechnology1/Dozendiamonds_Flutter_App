@@ -7,6 +7,7 @@ import 'package:dozen_diamond/global/widgets/my_text_field.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
@@ -92,6 +93,16 @@ class _CustomerSupportDialogState extends State<CustomerSupportDialog> {
                                 pickedFile.extension?.toLowerCase() ?? '';
 
                             print("Extension: $extension");
+
+                            final int fileSize = pickedFile.size;
+
+                            if (fileSize > 10 * 1024 * 1024) {
+                              Fluttertoast.showToast(
+                                msg: 'File size must be less than 10 MB',
+                              );
+
+                              return;
+                            }
 
                             if (kIsWeb) {
                               // WEB: Use bytes
