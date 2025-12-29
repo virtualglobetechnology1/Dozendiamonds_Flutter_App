@@ -212,6 +212,7 @@ class LadderProvider extends ChangeNotifier {
                 ladDefaultBuySellQuantity: j.ladDefaultBuySellQuantity,
                 ladExchange: j.ladExchange ?? "",
                 ladExtraCashGenerated: j.ladExtraCashGenerated,
+                ladExtraCashPerOrder: j.ladExtraCashPerOrder,
                 ladExtraCashLeft: 0.0,
                 ladId: j.ladId,
                 ladInitialBuyExecuted: j.ladInitialBuyExecuted ?? 0,

@@ -82,6 +82,7 @@ class LadderData implements ApiRequestResponse {
   double ladLastTradeOrderPrice;
   double ladMinimumPrice;
   double ladExtraCashGenerated;
+  double ladExtraCashPerOrder;
   double ladRealizedProfit;
   int ladInitialBuyQuantity;
   int ladDefaultBuySellQuantity;
@@ -128,6 +129,7 @@ class LadderData implements ApiRequestResponse {
     this.ladLastTradeOrderPrice = 0.0,
     this.ladMinimumPrice = 0.0,
     this.ladExtraCashGenerated = 0.0,
+    this.ladExtraCashPerOrder = 0.0,
     this.ladRealizedProfit = 0.0,
     this.ladInitialBuyQuantity = 0,
     this.ladDefaultBuySellQuantity = 0,
@@ -178,6 +180,9 @@ class LadderData implements ApiRequestResponse {
         double.tryParse(json['lad_minimum_price'] ?? "0.0") ?? 0.0;
     ladExtraCashGenerated =
         double.tryParse(json['lad_extra_cash_generated'] ?? "0.0") ?? 0.0;
+    ladExtraCashPerOrder =
+        // (((double.tryParse(json['lad_step_size'] ?? "0.0") ?? 0.0) * (double.tryParse(json['lad_default_buy_sell_quantity'] ?? "0.0") ?? 0.0)) / 2);
+        double.tryParse(json['lad_extra_cash_per_order'] ?? "0.0") ?? 0.0;
     ladRealizedProfit =
         double.tryParse(json['lad_realized_profit'] ?? "0.0") ?? 0.0;
     ladInitialBuyQuantity = json['lad_initial_buy_quantity'];
@@ -260,6 +265,7 @@ class LadderData implements ApiRequestResponse {
     data['lad_last_trade_order_price'] = this.ladLastTradeOrderPrice;
     data['lad_minimum_price'] = this.ladMinimumPrice;
     data['lad_extra_cash_generated'] = this.ladExtraCashGenerated;
+    data['lad_extra_cash_per_order'] = this.ladExtraCashPerOrder;
     data['lad_realized_profit'] = this.ladRealizedProfit;
     data['lad_initial_buy_quantity'] = this.ladInitialBuyQuantity;
     data['lad_default_buy_sell_quantity'] = this.ladDefaultBuySellQuantity;

@@ -33,6 +33,7 @@ class Ladder {
   double ladCashLeft;
   double ladMinimumPrice;
   double ladExtraCashGenerated;
+  double ladExtraCashPerOrder;
   double ladStepSize;
   double ladExtraCashLeft;
   double ladLastTradePrice;
@@ -87,6 +88,7 @@ class Ladder {
     required this.ladLastTradeOrderPrice,
     required this.ladMinimumPrice,
     required this.ladExtraCashGenerated,
+    required this. ladExtraCashPerOrder,
     required this.ladExtraCashLeft,
     required this.ladRealizedProfit,
     required this.ladInitialBuyQuantity,

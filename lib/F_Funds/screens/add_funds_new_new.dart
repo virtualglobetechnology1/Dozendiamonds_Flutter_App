@@ -1070,7 +1070,8 @@ class _AddFundsNewNewState extends State<AddFundsNewNew> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              "Total cash available",
+              // "Total cash available",
+              "Cash available",
               style: GoogleFonts.poppins(
                 // fontFamily: 'Britanica',
                 fontWeight: FontWeight.w400,

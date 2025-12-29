@@ -44,6 +44,7 @@ class ActivityProvider extends ChangeNotifier {
     "LEVEL2",
     "LEVEL3",
     "LEVEL4",
+    "LEVEL5"
   ];
 
   String _selectedLevelType = "LEVEL1";
