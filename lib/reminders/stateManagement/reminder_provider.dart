@@ -24,11 +24,11 @@ class ReminderProvider extends ChangeNotifier {
     isGettingReminders = true;
     notifyListeners();
     try {
-      await Future.delayed(Duration(seconds: 2));
+      await Future.delayed(Duration(seconds: 1));
       ReminderDataResponse res = await ReminderRestApiService().getReminders();
       print("getReminders");
       print(res);
-      if (res.status!) {
+      if (res.status == true) {
         _reminderList.clear();
         _reminderList =
             res.data?.where((r) => r.status == "ENQUEUED").toList() ?? [];
@@ -36,13 +36,9 @@ class ReminderProvider extends ChangeNotifier {
       } else {
         return false;
       }
-    } on HttpApiException catch (err) {
-      print(err.errorSuggestion);
-      print(err.errorTitle);
-      print(err.errorCode);
-
-      Fluttertoast.showToast(msg: err.errorTitle);
-
+    } catch (err) {
+      print(err);
+      Fluttertoast.showToast(msg: err.toString());
       return false;
     } finally {
       isGettingReminders = false;
@@ -52,24 +48,20 @@ class ReminderProvider extends ChangeNotifier {
 
   Future<bool> deleteReminder(int id) async {
     try {
-      ReminderDataResponse res = await ReminderRestApiService().deleteReminder(
+      ReminderUpdateDeleteDataResponse res = await ReminderRestApiService().deleteReminder(
         reminderId: id,
       );
       print("deleteReminder");
       print(res);
-      if (res.status!) {
+      if (res.status == true) {
         await getReminders();
         return true;
       } else {
         return false;
       }
-    } on HttpApiException catch (err) {
-      print(err.errorSuggestion);
-      print(err.errorTitle);
-      print(err.errorCode);
-
-      Fluttertoast.showToast(msg: err.errorTitle);
-
+    } catch (err) {
+      print(err);
+      Fluttertoast.showToast(msg: err.toString());
       return false;
     }
   }
@@ -86,26 +78,22 @@ class ReminderProvider extends ChangeNotifier {
           "${ist.second.toString().padLeft(2, '0')}";
       final formattedDateTime = formatted + "+05:30";
 
-      ReminderDataResponse res = await ReminderRestApiService().updateReminder(
+      ReminderUpdateDeleteDataResponse res = await ReminderRestApiService().updateReminder(
         reminderId: id,
         reminderTime: formattedDateTime,
         reminderMessage: message,
       );
       print("updateReminder");
       print(res);
-      if (res.status!) {
+      if (res.status == true) {
         await getReminders();
         return true;
       } else {
         return false;
       }
-    } on HttpApiException catch (err) {
-      print(err.errorSuggestion);
-      print(err.errorTitle);
-      print(err.errorCode);
-
-      Fluttertoast.showToast(msg: err.errorTitle);
-
+    } catch (err) {
+      print(err);
+      Fluttertoast.showToast(msg: err.toString());
       return false;
     }
   }
