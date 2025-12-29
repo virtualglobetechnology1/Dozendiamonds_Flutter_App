@@ -112,9 +112,8 @@ void main() async {
     WidgetsFlutterBinding.ensureInitialized();
     await Firebase.initializeApp(); // Initialize Firebase
     // FacebookSdk.sdkInitialize();
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
   }
-
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
   //<--------starts here ------->
   // if (!kIsWeb && Platform.isIOS == false) {
@@ -129,44 +128,20 @@ void main() async {
   // }
   //<-------ends here----------->
 
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-  ]);
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   HttpOverrides.global = MyHttpOverrides();
   TeXRenderingServer.start();
 
-  // Initialize Analytics instance
-  FirebaseAnalytics analytics = FirebaseAnalytics.instance;
-
-  // Handle Flutter framework errors
-  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
-
   ReminderService().start();
 
-  if(kIsWeb) {
-
+  // Crashlytics – Dart errors
+  if (kIsWeb) {
     runApp(const MyApp());
-
   } else {
-    // Initialize Analytics instance
-    FirebaseAnalytics analytics = FirebaseAnalytics.instance;
-
-    // Handle Flutter framework errors
-    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
-
-    // Handle errors from Dart Zones
     runZonedGuarded(() {
       runApp(MyApp());
     }, FirebaseCrashlytics.instance.recordError);
   }
-
-  // Handle errors from Dart Zones
-
-  // runZonedGuarded(() {
-  //   runApp(MyApp());
-  // }, FirebaseCrashlytics.instance.recordError);
-  //
-  // runApp(const MyApp());
 }
 
 class MyApp extends StatefulWidget {
@@ -204,101 +179,126 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: DateTimeProvider()),
         ChangeNotifierProvider.value(value: NavigationProvider()),
         ChangeNotifierProvider.value(
-            value: AuthenticationProvider(navigatorKey)),
+          value: AuthenticationProvider(navigatorKey),
+        ),
         ChangeNotifierProvider.value(
-            value: LadderAddOrWithdrawCashProvider(navigatorKey)),
+          value: LadderAddOrWithdrawCashProvider(navigatorKey),
+        ),
         ChangeNotifierProvider.value(value: SearchProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: ApiStateProvider()),
         ChangeNotifierProvider.value(
-            value: NavigateAuthenticationProvider(navigatorKey)),
+          value: NavigateAuthenticationProvider(navigatorKey),
+        ),
         ChangeNotifierProvider.value(value: CurrencyConstants()),
         ChangeNotifierProvider.value(
-            value: CreateLadderEasyProvider(navigatorKey)),
+          value: CreateLadderEasyProvider(navigatorKey),
+        ),
         ChangeNotifierProvider.value(value: SettingProvider()),
         ChangeNotifierProvider.value(value: ModifyLadderTargetPriceProvider()),
         ChangeNotifierProvider.value(value: MergeLadderProvider(navigatorKey)),
         ChangeNotifierProvider.value(
-            value: ManageBrokersProvider(navigatorKey)),
+          value: ManageBrokersProvider(navigatorKey),
+        ),
         ChangeNotifierProvider.value(
-            value: UpstoxBrokersProvider(navigatorKey)),
+          value: UpstoxBrokersProvider(navigatorKey),
+        ),
         ChangeNotifierProvider.value(value: IIFLBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(
-            value: IciciSecurityBrokersProvider(navigatorKey)),
+          value: IciciSecurityBrokersProvider(navigatorKey),
+        ),
         ChangeNotifierProvider.value(value: SubscriptionProvider(navigatorKey)),
         ChangeNotifierProvider.value(
-            value: KotakNeoBrokersProvider(navigatorKey)),
+          value: KotakNeoBrokersProvider(navigatorKey),
+        ),
         ChangeNotifierProvider.value(value: SmcBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(
-            value: PaachPaisaBrokersProvider(navigatorKey)),
+          value: PaachPaisaBrokersProvider(navigatorKey),
+        ),
         ChangeNotifierProvider.value(
-            value: ReplicateOrReduceProvider(navigatorKey)),
+          value: ReplicateOrReduceProvider(navigatorKey),
+        ),
         ChangeNotifierProvider.value(
-            value: MoveFundsToLadderProvider(navigatorKey)),
+          value: MoveFundsToLadderProvider(navigatorKey),
+        ),
         ChangeNotifierProvider.value(value: WatchlistProvider(navigatorKey)),
         ChangeNotifierProvider.value(
-            value: WebSocketServiceProvider(navigatorKey)),
+          value: WebSocketServiceProvider(navigatorKey),
+        ),
         ChangeNotifierProvider.value(
-            value: AngleOneBrokersProvider(navigatorKey)),
+          value: AngleOneBrokersProvider(navigatorKey),
+        ),
         ChangeNotifierProvider.value(value: EmptyLadderProvider()),
         ChangeNotifierProvider.value(
-            value: MotilalOswalBrokersProvider(navigatorKey)),
+          value: MotilalOswalBrokersProvider(navigatorKey),
+        ),
         ChangeNotifierProvider.value(value: BrokerInfoProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: StrategiesProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: AppConfigProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: KycProvider(navigatorKey)),
         ChangeNotifierProvider.value(
-            value: WelcomeScreensProvider(navigatorKey)),
+          value: WelcomeScreensProvider(navigatorKey),
+        ),
         ChangeNotifierProvider.value(
-            value: AuthenticationProvider(navigatorKey)),
+          value: AuthenticationProvider(navigatorKey),
+        ),
         ChangeNotifierProvider(create: (_) => NotificationProvider()),
         ChangeNotifierProvider(create: (_) => ConnectivityProvider()),
         ChangeNotifierProvider(create: (_) => ProgressProvider()),
         ChangeNotifierProvider(
-            create: (_) => DepositoriesVerificationProvider(navigatorKey)),
+          create: (_) => DepositoriesVerificationProvider(navigatorKey),
+        ),
         ChangeNotifierProvider(create: (_) => AuthProvider(navigatorKey)),
         ChangeNotifierProvider(
-            create: (_) =>
-                QuestionnaireProvider(navigatorKey)..loadQuestions()),
+          create: (_) => QuestionnaireProvider(navigatorKey)..loadQuestions(),
+        ),
         ChangeNotifierProvider(create: (_) => ProfileProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => UserConfigProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => WebinarOtpProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => ProfitmartProvider(navigatorKey)),
-        ChangeNotifierProvider(create: (_) => ShoonyaBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider(
+          create: (_) => ShoonyaBrokersProvider(navigatorKey),
+        ),
         ChangeNotifierProvider(create: (_) => ZerodhaProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: SharekhanProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => ReminderProvider()),
       ],
-      child: Consumer<ThemeProvider>(builder: (context, value, child) {
-        return GetMaterialApp(
-          navigatorKey: globalNavigatorKey,
-          builder: (context, child) {
-            return Consumer<ThemeProvider>(
+      child: Consumer<ThemeProvider>(
+        builder: (context, value, child) {
+          return GetMaterialApp(
+            navigatorKey: globalNavigatorKey,
+            builder: (context, child) {
+              return Consumer<ThemeProvider>(
                 builder: (context, themeProviderProvider, _) {
-              return MediaQuery(
-                  data: MediaQuery.of(context)
-                      // .copyWith(textScaler: TextScaler.linear(0.9)),
-                      .copyWith(
+                  return MediaQuery(
+                    data: MediaQuery.of(context)
+                        // .copyWith(textScaler: TextScaler.linear(0.9)),
+                        .copyWith(
                           textScaler: TextScaler.linear(
-                              themeProviderProvider.textScaleFactor)),
-                  child: child!);
-            });
-          },
-          debugShowCheckedModeBanner: false,
-          title: 'Dozen Diamonds Kosh',
-          // title: 'Flutter LoginPage',
-          theme: value.defaultTheme
-              ? themeManager.defaultThemeData
-              : themeManager.darkThemeData,
+                            themeProviderProvider.textScaleFactor,
+                          ),
+                        ),
+                    child: child!,
+                  );
+                },
+              );
+            },
+            debugShowCheckedModeBanner: false,
+            title: 'Dozen Diamonds Kosh',
+            // title: 'Flutter LoginPage',
+            theme: value.defaultTheme
+                ? themeManager.defaultThemeData
+                : themeManager.darkThemeData,
 
-          routes: {
-            "/": (context) => SplashScreen(),
-            // "/": (context) => ChangeBaseUrlScreen(),
-            // "/": (context) => WelcomeScreen(),
-          },
+            routes: {
+              "/": (context) => SplashScreen(),
+              // "/": (context) => ChangeBaseUrlScreen(),
+              // "/": (context) => WelcomeScreen(),
+            },
 
-          // home: const LoginPage(),
-        );
-      }),
+            // home: const LoginPage(),
+          );
+        },
+      ),
     );
   }
 }

@@ -94,7 +94,7 @@ class ReminderRestApiService {
     }
   }
 
-  Future<ReminderDataResponse> updateReminder({
+  Future<ReminderUpdateDeleteDataResponse> updateReminder({
     required int reminderId,
     required String reminderTime,
     required String reminderMessage,
@@ -124,7 +124,7 @@ class ReminderRestApiService {
 
       log(response.body);
       if (httpStatusChecker(response)) {
-        return (ReminderDataResponse.fromJson(jsonDecode(response.body)));
+        return (ReminderUpdateDeleteDataResponse.fromJson(jsonDecode(response.body)));
       } else {
         throw HttpApiException(errorCode: 404);
       }
@@ -133,7 +133,7 @@ class ReminderRestApiService {
     }
   }
 
-  Future<ReminderDataResponse> deleteReminder({required int reminderId}) async {
+  Future<ReminderUpdateDeleteDataResponse> deleteReminder({required int reminderId}) async {
     try {
       String userAccessToken =
           (await SharedPreferenceManager.getUserAccessToken()) ?? "";
@@ -150,7 +150,7 @@ class ReminderRestApiService {
 
       print(response.body);
       if (httpStatusChecker(response)) {
-        return (ReminderDataResponse.fromJson(jsonDecode(response.body)));
+        return (ReminderUpdateDeleteDataResponse.fromJson(jsonDecode(response.body)));
       } else {
         throw HttpApiException(errorCode: 404);
       }

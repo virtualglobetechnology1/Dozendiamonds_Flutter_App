@@ -35,7 +35,9 @@ class _ReminderScreenState extends State<ReminderScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<ReminderProvider>().getReminders();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<ReminderProvider>().getReminders();
+    });
   }
 
   @override
@@ -97,9 +99,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
                                 InkWell(
                                   onTap: () async {
                                     await Utility().showReminderDialog(context);
-                                    await context
-                                        .read<ReminderProvider>()
-                                        .getReminders();
+                                    await reminderProvider.getReminders();
                                   },
                                   child: Text(
                                     "Create",

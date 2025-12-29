@@ -44,17 +44,18 @@ class Data implements ApiRequestResponse {
   String? updatedAt;
   bool? isExpanded = false;
 
-  Data(
-      {this.actId,
-      this.actMessageTitle,
-        this.actTitleColor,
-      this.actMessageSubtitle,
-      this.actType,
-      this.userId,
-      this.actLevel,
-      this.createdAt,
-      this.updatedAt,
-      this.isExpanded = false});
+  Data({
+    this.actId,
+    this.actMessageTitle,
+    this.actTitleColor,
+    this.actMessageSubtitle,
+    this.actType,
+    this.userId,
+    this.actLevel,
+    this.createdAt,
+    this.updatedAt,
+    this.isExpanded = false,
+  });
 
   @override
   Data fromJson(Map<String, dynamic> json) {
@@ -145,7 +146,12 @@ class ActMessageSubtitle implements ApiRequestResponse {
     tradeExePrice = double.tryParse(json['trade_exe_price'].toString()) ?? 0.0;
     buyQuantity = int.tryParse(json['buyQuantity'].toString()) ?? 0;
     sellQuantity = json['sellQuantity'];
-    profit = (json['profit'] == null || json['profit'] == "null" || json['profit'] == "")?0.0:double.parse(json['profit'].toString());
+    profit =
+        (json['profit'] == null ||
+            json['profit'] == "null" ||
+            json['profit'] == "")
+        ? 0.0
+        : double.parse(json['profit'].toString());
     totalQuantity = int.tryParse(json['totalQuantity'].toString()) ?? 0;
     totalReturn = double.tryParse(json['totalReturn'].toString()) ?? 0.0;
     ticketNumber = json['ticketNumber'].toString();
@@ -158,7 +164,9 @@ class ActMessageSubtitle implements ApiRequestResponse {
     newBuyQty = int.tryParse(json['new_buy_qty'].toString()) ?? 0;
     targetPrice = double.tryParse(json['target_price'].toString()) ?? 0.0;
     minimumPrice = double.tryParse(json['minimum_price'].toString()) ?? 0.0;
-    stepSize = json['step_size'].toString();
+    stepSize = double.tryParse(
+      json['step_size'].toString(),
+    )?.toStringAsFixed(2);
     initialPurchasePrice =
         double.tryParse(json['initial_purchase_price'].toString()) ?? 0.0;
     ladAmount = double.tryParse(json['lad_amount'].toString()) ?? 0.0;
