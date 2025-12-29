@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -12,7 +13,8 @@ class EnterBrokerDetailsScreen extends StatefulWidget {
   EnterBrokerDetailsScreen({super.key});
 
   @override
-  State<EnterBrokerDetailsScreen> createState() => _EnterBrokerDetailsScreenState();
+  State<EnterBrokerDetailsScreen> createState() =>
+      _EnterBrokerDetailsScreenState();
 }
 
 class _EnterBrokerDetailsScreenState extends State<EnterBrokerDetailsScreen> {
@@ -25,15 +27,26 @@ class _EnterBrokerDetailsScreenState extends State<EnterBrokerDetailsScreen> {
   @override
   void initState() {
     super.initState();
+  }
 
-    // Create controllers for each field
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      manageBrokersProvider = Provider.of<ManageBrokersProvider>(context, listen: false);
+  bool _initialized = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    if (!_initialized) {
+      manageBrokersProvider = Provider.of<ManageBrokersProvider>(
+        context,
+        listen: false,
+      );
+
       for (var field in manageBrokersProvider.selectedBrokerFields) {
-        controllers[field.title ?? ""] = TextEditingController();
+        controllers[field.key!] = TextEditingController();
       }
-    });
 
+      _initialized = true;
+    }
   }
 
   @override
@@ -45,131 +58,150 @@ class _EnterBrokerDetailsScreenState extends State<EnterBrokerDetailsScreen> {
   Map<String, dynamic> collectFormData() {
     final Map<String, dynamic> data = {};
 
-    for (var field in manageBrokersProvider.selectedBrokerFields) {
-      data[field.title ?? ""] = controllers[field.title ?? ""]?.text ?? "";
-    }
-
+    controllers.forEach((key, controller) {
+      data[key] = controller.text;
+    });
     return data;
   }
 
   @override
   Widget build(BuildContext context) {
-
     double screenWidth = screenWidthRecognizer(context);
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
-    manageBrokersProvider = Provider.of<ManageBrokersProvider>(context, listen: true);
+    manageBrokersProvider = Provider.of<ManageBrokersProvider>(
+      context,
+      listen: true,
+    );
 
     return Scaffold(
       body: SingleChildScrollView(
         child: SafeArea(
           child: Stack(
             children: [
-
               Center(
                 child: Container(
                   width: screenWidth == 0 ? null : screenWidth,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(
-                        height: 45,
-                      ),
+                      SizedBox(height: 45),
 
-                      SizedBox(
-                        height: 10,
-                      ),
+                      SizedBox(height: 10),
+
                       // SizedBox(
                       //   height: AppBar().preferredSize.height * 1.5,
                       // ),
-
                       Container(
                         margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
                         child: Row(
                           children: [
-
-                            Image.asset(
-                              "lib/manage_brokers/assets/angel_one.png",
+                            Image.network(
+                              manageBrokersProvider
+                                      .selectedBroker
+                                      .brokerImage ??
+                                  "",
                               height: 35,
                               width: 35,
+                              errorBuilder: (context, error, s) {
+                                return Icon(Icons.image, size: 35);
+                              },
                             ),
 
-                            SizedBox(
-                                width: 10
-                            ),
+                            // Image.asset(
+                            //   manageBrokersProvider
+                            //           .selectedBroker
+                            //           .brokerImage ??
+                            //       "",
+                            //   height: 35,
+                            //   width: 35,
+                            // ),
+                            SizedBox(width: 10),
 
                             Text(
-                              "Dynamic Broker Details Screen",
-                              style:
-                              TextStyle(
-                                  fontSize: 25,
-                                  color: Color(0xFFffffff),
-                                  fontWeight: FontWeight.w500
+                              manageBrokersProvider.selectedBroker.brokerName ??
+                                  "",
+                              style: TextStyle(
+                                fontSize: 25,
+                                color: Color(0xFFffffff),
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
                           ],
                         ),
                       ),
 
-                      SizedBox(
-                        height: 30,
-                      ),
+                      SizedBox(height: 30),
 
-                      Padding(
-                        padding: const EdgeInsets.only(left: 12, right: 12.0),
-                        child: buildFieldsSection(context),
-                      ),
+                      buildFieldsSection(context),
 
-                      SizedBox(
-                        height: 20,
-                      ),
+                      SizedBox(height: 20),
 
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           ElevatedButton(
                             style: OutlinedButton.styleFrom(
-                              padding: EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 5,
+                              ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(5),
                               ),
-                              side: const BorderSide(
-                                color: Color(0xFF0099CC),
-                              ),
+                              side: const BorderSide(color: Color(0xFF0099CC)),
                             ),
                             onPressed: () async {
                               final body = collectFormData();
-                              manageBrokersProvider.doBrokerLogin(manageBrokersProvider.selectedBroker.brokerImage ?? "", body);
+                              var value = await manageBrokersProvider.doBrokerLogin(
+                                manageBrokersProvider
+                                        .selectedBroker
+                                        .apiEndPoints ??
+                                    "",
+                                body,
+                              );
+                              if (value) {
+                                navigationProvider.selectedIndex = 12;
+                                Navigator.of(context).pushAndRemoveUntil(
+                                  MaterialPageRoute(
+                                    builder: (context) => CommonScreen(),
+                                  ),
+                                  (Route<dynamic> route) => false,
+                                );
+                              } else {
+                                // Fluttertoast.showToast(msg: "Something When Wrong");
+                              }
                             },
                             child: (manageBrokersProvider.buttonLoading)
-                                ?Padding(
-                              padding: const EdgeInsets.only(left: 12, right: 12, bottom: 8, top: 8.0),
-                              child: CircularProgressIndicator(
-                                color: Colors.white,
-                              ),
-                            ):Text(
-                              'Save Details',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Color(0xFFffffff),
-                              ),
-                            ),
+                                ? Padding(
+                                    padding: const EdgeInsets.only(
+                                      left: 12,
+                                      right: 12,
+                                      bottom: 8,
+                                      top: 8.0,
+                                    ),
+                                    child: CircularProgressIndicator(
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : Text(
+                                    'Save Details',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(color: Color(0xFFffffff)),
+                                  ),
                           ),
                         ],
                       ),
-
-
                     ],
                   ),
                 ),
               ),
 
-
               CustomHomeAppBarWithProviderNew(
                 backButton: true,
                 widthOfWidget: screenWidth,
                 isForPop:
-                true, //these leadingAction button is not working, I have tired making it work, but it isn't.
-              )
+                    true, //these leadingAction button is not working, I have tired making it work, but it isn't.
+              ),
             ],
           ),
         ),
@@ -183,6 +215,7 @@ class _EnterBrokerDetailsScreenState extends State<EnterBrokerDetailsScreen> {
       child: ListView.builder(
         shrinkWrap: true,
         itemCount: manageBrokersProvider.selectedBrokerFields.length,
+        padding: const EdgeInsets.only(left: 20, right: 20.0),
         itemBuilder: (context, index) {
           final field = manageBrokersProvider.selectedBrokerFields[index];
           return Column(
@@ -192,22 +225,15 @@ class _EnterBrokerDetailsScreenState extends State<EnterBrokerDetailsScreen> {
                 padding: const EdgeInsets.only(left: 8.0),
                 child: Text(
                   field.title ?? "",
-                  style: TextStyle(
-                      color: Color(0xFFffffff),
-                      fontSize: 18
-                  ),
+                  style: TextStyle(color: Color(0xFFffffff), fontSize: 18),
                 ),
               ),
 
-              SizedBox(
-                height: 5,
-              ),
+              SizedBox(height: 5),
 
               _buildField(field),
 
-              SizedBox(
-                height: 20,
-              )
+              SizedBox(height: 20),
             ],
           );
         },
@@ -219,12 +245,12 @@ class _EnterBrokerDetailsScreenState extends State<EnterBrokerDetailsScreen> {
     switch (field.fieldType) {
       case "text":
         return _textField(field);
-      case "number":
-        return _numberField(field);
-      case "email":
-        return _emailField(field);
-      case "date":
-        return _dateField(field);
+      // case "number":
+      //   return _numberField(field);
+      // case "email":
+      //   return _emailField(field);
+      // case "date":
+      //   return _dateField(field);
       default:
         return _textField(field);
     }
@@ -232,7 +258,7 @@ class _EnterBrokerDetailsScreenState extends State<EnterBrokerDetailsScreen> {
 
   Widget _textField(BrokerDynamicFieldData field) {
     return MyTextField(
-      controller: controllers[field.title],
+      controller: controllers[field.key],
       borderRadius: 5,
 
       currencyFormat: false,
@@ -240,12 +266,10 @@ class _EnterBrokerDetailsScreenState extends State<EnterBrokerDetailsScreen> {
       elevation: 0,
       isLabelEnabled: false,
       borderWidth: 1,
-      fillColor: Color(0xff2c2c31),// Colors.transparent,
+      fillColor: Color(0xff2c2c31), // Colors.transparent,
       contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
-      onChanged: (value) {
-
-      },
+      onChanged: (value) {},
       borderColor: Colors.white,
       labelText: field.hint ?? "",
       hintText: field.hint ?? "",
@@ -257,53 +281,9 @@ class _EnterBrokerDetailsScreenState extends State<EnterBrokerDetailsScreen> {
       isPasswordField: false,
 
       isEnabled: true,
+
       // showLeadingWidget: true,
-
-      validator: (value) {
-
-      },
-    );
-  }
-
-  Widget _numberField(BrokerDynamicFieldData field) {
-    return Padding(
-      padding: const EdgeInsets.all(12),
-      child: TextField(
-        keyboardType: TextInputType.number,
-        decoration: InputDecoration(
-          labelText: field.title,
-          hintText: field.hint,
-        ),
-      ),
-    );
-  }
-
-  Widget _emailField(BrokerDynamicFieldData field) {
-    return Padding(
-      padding: const EdgeInsets.all(12),
-      child: TextField(
-        keyboardType: TextInputType.emailAddress,
-        decoration: InputDecoration(
-          labelText: field.title,
-          hintText: field.hint,
-        ),
-      ),
-    );
-  }
-
-  Widget _dateField(BrokerDynamicFieldData field) {
-    return Padding(
-      padding: const EdgeInsets.all(12),
-      child: GestureDetector(
-        onTap: () {},
-        child: InputDecorator(
-          decoration: InputDecoration(
-            labelText: field.title,
-            hintText: field.hint,
-          ),
-          child: Text("Select Date"),
-        ),
-      ),
+      validator: (value) {},
     );
   }
 }

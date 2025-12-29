@@ -9,15 +9,15 @@ class BrokerData {
   String? apiEndPoints;
   List<BrokerDynamicFieldData>? fields;
 
-  BrokerData(
-      {this.brokerListId,
-        this.brokerName,
-        this.brokerImage,
-        this.isIntegratedIntoSystem,
-        this.isLoggedIn,
-        this.fields,
-        this.apiEndPoints,
-      });
+  BrokerData({
+    this.brokerListId,
+    this.brokerName,
+    this.brokerImage,
+    this.isIntegratedIntoSystem,
+    this.isLoggedIn,
+    this.fields,
+    this.apiEndPoints,
+  });
 
   BrokerData.fromJson(Map<String, dynamic> json) {
     brokerListId = json['broker_list_id'];
@@ -25,10 +25,10 @@ class BrokerData {
     brokerImage = json['broker_image'];
     isIntegratedIntoSystem = json['isIntegratedIntoSystem'];
     isLoggedIn = json['is_logged_in'];
-    apiEndPoints = json['api_end_points'];
-    if (json['fields'] != null) {
+    apiEndPoints = json['endpoint'];
+    if (json['field_list'] != null) {
       fields = <BrokerDynamicFieldData>[];
-      json['fields'].forEach((v) {
+      json['field_list'].forEach((v) {
         fields!.add(new BrokerDynamicFieldData.fromJson(v));
       });
     }
@@ -41,10 +41,15 @@ class BrokerData {
     data['broker_image'] = this.brokerImage;
     data['isIntegratedIntoSystem'] = this.isIntegratedIntoSystem;
     data['is_logged_in'] = this.isLoggedIn;
-    data['api_end_points'] = this.apiEndPoints;
+    data['endpoint'] = this.apiEndPoints;
     if (this.fields != null) {
-      data['fields'] = this.fields!.map((v) => v.toJson()).toList();
+      data['field_list'] = this.fields!.map((v) => v.toJson()).toList();
     }
     return data;
+  }
+
+  @override
+  String toString() {
+    return 'BrokerData(brokerListId: $brokerListId, brokerName: $brokerName, brokerImage: $brokerImage, isIntegratedIntoSystem: $isIntegratedIntoSystem, isLoggedIn: $isLoggedIn, apiEndPoints: $apiEndPoints, fields: $fields)';
   }
 }

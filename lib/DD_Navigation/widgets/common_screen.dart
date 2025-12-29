@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:dozen_diamond/F_Funds/screens/add_funds_new.dart';
 import 'package:dozen_diamond/F_Funds/screens/add_funds_new_new.dart';
+import 'package:dozen_diamond/articles/screen/articles_screen.dart';
 import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step4_new.dart';
 import 'package:dozen_diamond/global/constants/shared_preferences_manager.dart';
 import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
@@ -128,102 +129,103 @@ class _CommonScreenState extends State<CommonScreen> {
   // final FirebaseAnalytics analytics = FirebaseAnalytics.instance;
 
   List get pages => [
-        // AddFunds(
-        //   updateIndex: navigationProvider.onItemTapped,
-        //   isAuthenticationPresent: true,
-        // ),
-        // AddFundsNew(
-        //   updateIndex: navigationProvider.onItemTapped,
-        //   isAuthenticationPresent: true,
-        // ),
-        AddFundsNewNew(
-          updateIndex: navigationProvider.onItemTapped,
-          isAuthenticationPresent: true,
-        ),
-        // MainPage(
-        //   enableBackButton: false,
-        //   enableMenuButton: true,
-        //   updateIndex: navigationProvider.onItemTapped,
-        //   goToIndex: widget.goToIndex,
-        //   initiallyExpanded: widget.initiallyExpanded,
-        //   selectedTicker: widget.selectedTicker,
-        // ),
-        MainPageNew(
-          enableBackButton: false,
-          enableMenuButton: true,
-          updateIndex: navigationProvider.onItemTapped,
-          goToIndex: widget.goToIndex,
-          initiallyExpanded: widget.initiallyExpanded,
-          selectedTicker: widget.selectedTicker,
-        ),
-        SelectAnalysisType(),
-        // SearchPage(updateIndex: () {}, refreshProviderState: true),
-        SearchPageNew(updateIndex: () {}, refreshProviderState: true),
-        // CreateLadderSelectStock(),
-        CreateLadderSelectStockNew(),
-        // CreateLadder2(),
-        CreateLadder2New(),
-        // CreateLadder3(),
-        CreateLadder3New(),
-        // CreateLadder4(),
-        CreateLadder4New(),
-        // CreateLadderEasyMain(),
-        CreateLadderEasyScreenNew(),
-        // StockBySectorPage(refreshProviderState: true),
-        StockBySectorPageNew(refreshProviderState: true),
-        // LadderAddOrWithdrawCashScreen(),
-        LadderAddOrWithdrawCashScreenNew(),
-        MergeLadderScreen(),
-        BrokerSetupSuccessfull(),
-        // ReplicateOrReduceScreen(),
-        ReplicateOrReduceScreenNew(),
-        // ModifyLadderTargetPriceScreen(),
-        AdjustTargetPriceScreenNew(),
-        // AdjustStepSizeScreen(),
-        AdjustStepSizeScreenNew(),
-        // AdjustOrderSizeScreen(),
-        AdjustOrderSizeScreenNew(),
-        MoveFundsToLadderScreen(),
-        // WatchlistScreen(
-        //   updateIndex: navigationProvider.onItemTapped,
-        //   isAuthenticationPresent: true,
-        // ),
-        WatchlistScreenNew(
-          updateIndex: navigationProvider.onItemTapped,
-          isAuthenticationPresent: true,
-        ),
-        BrokerInfoScreen(),
-        MonitorScreen(
-          updateIndex: navigationProvider.onItemTapped,
-          isAuthenticationPresent: true,
-        ), // 20
-        StrategiesScreen(
-          updateIndex: navigationProvider.onItemTapped,
-          isAuthenticationPresent: true,
-        ), // 21
+    // AddFunds(
+    //   updateIndex: navigationProvider.onItemTapped,
+    //   isAuthenticationPresent: true,
+    // ),
+    // AddFundsNew(
+    //   updateIndex: navigationProvider.onItemTapped,
+    //   isAuthenticationPresent: true,
+    // ),
+    AddFundsNewNew(
+      updateIndex: navigationProvider.onItemTapped,
+      isAuthenticationPresent: true,
+    ),
+    // MainPage(
+    //   enableBackButton: false,
+    //   enableMenuButton: true,
+    //   updateIndex: navigationProvider.onItemTapped,
+    //   goToIndex: widget.goToIndex,
+    //   initiallyExpanded: widget.initiallyExpanded,
+    //   selectedTicker: widget.selectedTicker,
+    // ),
+    MainPageNew(
+      enableBackButton: false,
+      enableMenuButton: true,
+      updateIndex: navigationProvider.onItemTapped,
+      goToIndex: widget.goToIndex,
+      initiallyExpanded: widget.initiallyExpanded,
+      selectedTicker: widget.selectedTicker,
+    ),
+    SelectAnalysisType(),
+    // SearchPage(updateIndex: () {}, refreshProviderState: true),
+    SearchPageNew(updateIndex: () {}, refreshProviderState: true),
+    // CreateLadderSelectStock(),
+    CreateLadderSelectStockNew(),
+    // CreateLadder2(),
+    CreateLadder2New(),
+    // CreateLadder3(),
+    CreateLadder3New(),
+    // CreateLadder4(),
+    CreateLadder4New(),
+    // CreateLadderEasyMain(),
+    CreateLadderEasyScreenNew(),
+    // StockBySectorPage(refreshProviderState: true),
+    StockBySectorPageNew(refreshProviderState: true),
+    // LadderAddOrWithdrawCashScreen(),
+    LadderAddOrWithdrawCashScreenNew(),
+    MergeLadderScreen(),
+    BrokerSetupSuccessfull(),
+    // ReplicateOrReduceScreen(),
+    ReplicateOrReduceScreenNew(),
+    // ModifyLadderTargetPriceScreen(),
+    AdjustTargetPriceScreenNew(),
+    // AdjustStepSizeScreen(),
+    AdjustStepSizeScreenNew(),
+    // AdjustOrderSizeScreen(),
+    AdjustOrderSizeScreenNew(),
+    MoveFundsToLadderScreen(),
+    // WatchlistScreen(
+    //   updateIndex: navigationProvider.onItemTapped,
+    //   isAuthenticationPresent: true,
+    // ),
+    WatchlistScreenNew(
+      updateIndex: navigationProvider.onItemTapped,
+      isAuthenticationPresent: true,
+    ),
+    BrokerInfoScreen(),
+    MonitorScreen(
+      updateIndex: navigationProvider.onItemTapped,
+      isAuthenticationPresent: true,
+    ), // 20
+    StrategiesScreen(
+      updateIndex: navigationProvider.onItemTapped,
+      isAuthenticationPresent: true,
+    ), // 21
 
-        LadderIntroScreen1(updateIndex: () {}, refreshProviderState: true), //22
-        QuestionnaireScreen(
-          updateIndex: navigationProvider.onItemTapped,
-          isAuthenticationPresent: true,
-        ), //23
-        AccessRealTimeTradingOtpScreen(
-          updateIndex: navigationProvider.onItemTapped,
-          isAuthenticationPresent: true,
-        ), //24
-        ProfileScreen(
-          updateIndex: navigationProvider.onItemTapped,
-          isAuthenticationPresent: true,
-        ), //25
+    LadderIntroScreen1(updateIndex: () {}, refreshProviderState: true), //22
+    QuestionnaireScreen(
+      updateIndex: navigationProvider.onItemTapped,
+      isAuthenticationPresent: true,
+    ), //23
+    AccessRealTimeTradingOtpScreen(
+      updateIndex: navigationProvider.onItemTapped,
+      isAuthenticationPresent: true,
+    ), //24
+    ProfileScreen(
+      updateIndex: navigationProvider.onItemTapped,
+      isAuthenticationPresent: true,
+    ), //25
 
-        DownloadScreen(
-          updateIndex: navigationProvider.onItemTapped,
-          isAuthenticationPresent: true,
-        ), //26
-        CreateLadder1New(), // 27
-        ReminderScreen(updateIndex: navigationProvider.onItemTapped), //28
-        NotificationScreen(updateIndex: navigationProvider.onItemTapped), //29
-      ];
+    DownloadScreen(
+      updateIndex: navigationProvider.onItemTapped,
+      isAuthenticationPresent: true,
+    ), //26
+    CreateLadder1New(), // 27
+    ReminderScreen(updateIndex: navigationProvider.onItemTapped), //28
+    NotificationScreen(updateIndex: navigationProvider.onItemTapped), //29
+    ArticlesScreen(), //30
+  ];
 
   @override
   void initState() {
@@ -235,18 +237,29 @@ class _CommonScreenState extends State<CommonScreen> {
     _checkIfBlocked(); // Async check for block status
     _checkIfBlocked(); // Async check for block status
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-
-      tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
-      webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(context, listen: false);
+      tradeMainProvider = Provider.of<TradeMainProvider>(
+        context,
+        listen: false,
+      );
+      webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(
+        context,
+        listen: false,
+      );
       webSocketServiceProvider.startFetching();
 
-      appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+      appConfigProvider = Provider.of<AppConfigProvider>(
+        context,
+        listen: false,
+      );
       orderProvider = Provider.of<OrderProvider>(context, listen: false);
 
       deviceUniqueId = await GenericRestApiService().getPlatformUniqueId();
       webSocketServiceProvider.accountBlockage(context, deviceUniqueId);
 
-      Provider.of<WebSocketServiceProvider>(context, listen: false).startFetching();
+      Provider.of<WebSocketServiceProvider>(
+        context,
+        listen: false,
+      ).startFetching();
 
       appConfigProvider.getAppConfig().then((onValue) {
         // if(Platform.isIOS || Platform.isAndroid) {
@@ -268,7 +281,6 @@ class _CommonScreenState extends State<CommonScreen> {
         // }
 
         handleAppMessage();
-
       });
 
       appConfigProvider.getGradedOrderList(context);
@@ -277,42 +289,50 @@ class _CommonScreenState extends State<CommonScreen> {
 
       checkIfSuperUser();
 
-
       print("came here in common screen initstate");
 
-      final userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
+      final userConfigProvider = Provider.of<UserConfigProvider>(
+        context,
+        listen: false,
+      );
 
       userConfigProvider.getUserConfigData().then((onValue) async {
         print("after colling getUserConfigData");
         await tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
         print("after colling getUserConfigData2");
         print(tradeMainProvider.tradingOptions);
-        if (tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash) {
-
-          if(userConfigProvider.userConfigData.planExpiryDateTime != null) {
+        if (tradeMainProvider.tradingOptions ==
+            TradingOptions.tradingWithRealCash) {
+          if (userConfigProvider.userConfigData.planExpiryDateTime != null) {
             print("inside planExpiryDateTime");
             DateTime now = DateTime.now();
-            Duration difference = userConfigProvider.userConfigData.planExpiryDateTime!.difference(now);
+            Duration difference = userConfigProvider
+                .userConfigData
+                .planExpiryDateTime!
+                .difference(now);
             print(difference.inDays);
             print(difference.isNegative);
             if (difference.inDays <= 5 && difference.isNegative == false) {
-              Utility().showPlanExpiringPopUp(context, userConfigProvider.userConfigData.planExpiryDateTime!);
+              Utility().showPlanExpiringPopUp(
+                context,
+                userConfigProvider.userConfigData.planExpiryDateTime!,
+              );
             }
-
           }
 
           print("inside real trading code");
           if (userConfigProvider.userConfigData.brokerExpired ?? false) {
             Utility().showEnterBrokerOtpPopUp(context);
           }
-
-
         }
       });
 
-      depositoriesVerificationProvider = Provider.of<DepositoriesVerificationProvider>(context, listen: false);
+      depositoriesVerificationProvider =
+          Provider.of<DepositoriesVerificationProvider>(context, listen: false);
       await tradeMainProvider.getTradeMenuButtonsVisibilityStatus();
-      depositoriesVerificationProvider.getDepositoriesVerificationStatus().then((onValue) {
+      depositoriesVerificationProvider.getDepositoriesVerificationStatus().then((
+        onValue,
+      ) {
         // if(Platform.isIOS || Platform.isAndroid) {
         //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
         //   appConfigProvider.handleAppUpdate(context);
@@ -320,27 +340,36 @@ class _CommonScreenState extends State<CommonScreen> {
 
         print("in onValue");
         print(depositoriesVerificationProvider.depositoriesVerificationStatus);
-        if (depositoriesVerificationProvider.depositoriesVerificationStatus != "authorized") {
-
-          print("inside tradeMainProvider.getTradeMenuButtonsVisibilityStatus()");
+        if (depositoriesVerificationProvider.depositoriesVerificationStatus !=
+            "authorized") {
+          print(
+            "inside tradeMainProvider.getTradeMenuButtonsVisibilityStatus()",
+          );
           print(tradeMainProvider.tradingOptions);
-          if (tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash) {
-
+          if (tradeMainProvider.tradingOptions ==
+              TradingOptions.tradingWithRealCash) {
             print("inside if if if if");
             showDialog(
-                context: context,
-                builder: (ctx) => NotAuthorizedDialog(),
-                // builder: (ctx) => InProgressDialog(),
-                barrierDismissible: false);
+              context: context,
+              builder: (ctx) => NotAuthorizedDialog(),
+              // builder: (ctx) => InProgressDialog(),
+              barrierDismissible: false,
+            );
           }
         }
       });
 
-      final profileProvider = Provider.of<ProfileProvider>(context, listen: false);
+      final profileProvider = Provider.of<ProfileProvider>(
+        context,
+        listen: false,
+      );
       profileProvider.getProfileData();
 
       if (kIsWeb) {
-        notificationProvider = Provider.of<NotificationProvider>(context, listen: false);
+        notificationProvider = Provider.of<NotificationProvider>(
+          context,
+          listen: false,
+        );
       }
     });
 
@@ -354,47 +383,117 @@ class _CommonScreenState extends State<CommonScreen> {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     int buildNumber = int.parse(packageInfo.buildNumber);
 
-    if(kIsWeb) {
-
-      if(appConfigProvider.appConfigData.data != null) {
-        if(appConfigProvider.appConfigData.data!.updateMessageInSide != null) {
-          if(appConfigProvider.appConfigData.data!.updateMessageInSide!.web != null) {
-            if((appConfigProvider.appConfigData.data!.updateMessageInSide!.web!.minBuildNumber ?? 0) >= buildNumber) {
-              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageInSide!.web!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageInSide!.web!.subMessage ?? "Message");
+    if (kIsWeb) {
+      if (appConfigProvider.appConfigData.data != null) {
+        if (appConfigProvider.appConfigData.data!.updateMessageInSide != null) {
+          if (appConfigProvider.appConfigData.data!.updateMessageInSide!.web !=
+              null) {
+            if ((appConfigProvider
+                        .appConfigData
+                        .data!
+                        .updateMessageInSide!
+                        .web!
+                        .minBuildNumber ??
+                    0) >=
+                buildNumber) {
+              Utility().showInAppMessage(
+                context,
+                appConfigProvider
+                        .appConfigData
+                        .data!
+                        .updateMessageInSide!
+                        .web!
+                        .message ??
+                    "Message",
+                appConfigProvider
+                        .appConfigData
+                        .data!
+                        .updateMessageInSide!
+                        .web!
+                        .subMessage ??
+                    "Message",
+              );
             }
           }
         }
       }
 
       // Utility().showInAppMessage(context, "Message", "web description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
-
-    } else if(Platform.isIOS) {
-
-      if(appConfigProvider.appConfigData.data != null) {
-        if(appConfigProvider.appConfigData.data!.updateMessageInSide != null) {
-          if(appConfigProvider.appConfigData.data!.updateMessageInSide!.ios != null) {
-            if((appConfigProvider.appConfigData.data!.updateMessageInSide!.ios!.minBuildNumber ?? 0) >= buildNumber) {
-              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageInSide!.ios!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageInSide!.ios!.subMessage ?? "Message");
+    } else if (Platform.isIOS) {
+      if (appConfigProvider.appConfigData.data != null) {
+        if (appConfigProvider.appConfigData.data!.updateMessageInSide != null) {
+          if (appConfigProvider.appConfigData.data!.updateMessageInSide!.ios !=
+              null) {
+            if ((appConfigProvider
+                        .appConfigData
+                        .data!
+                        .updateMessageInSide!
+                        .ios!
+                        .minBuildNumber ??
+                    0) >=
+                buildNumber) {
+              Utility().showInAppMessage(
+                context,
+                appConfigProvider
+                        .appConfigData
+                        .data!
+                        .updateMessageInSide!
+                        .ios!
+                        .message ??
+                    "Message",
+                appConfigProvider
+                        .appConfigData
+                        .data!
+                        .updateMessageInSide!
+                        .ios!
+                        .subMessage ??
+                    "Message",
+              );
             }
           }
         }
       }
       // Utility().showInAppMessage(context, "Message", "ios description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
-
     } else if (Platform.isAndroid) {
-
-      if(appConfigProvider.appConfigData.data != null) {
-        if(appConfigProvider.appConfigData.data!.updateMessageInSide != null) {
-          if(appConfigProvider.appConfigData.data!.updateMessageInSide!.android != null) {
-            if((appConfigProvider.appConfigData.data!.updateMessageInSide!.android!.minBuildNumber ?? 0) >= buildNumber) {
-              Utility().showInAppMessage(context, appConfigProvider.appConfigData.data!.updateMessageInSide!.android!.message ?? "Message", appConfigProvider.appConfigData.data!.updateMessageInSide!.android!.subMessage ?? "Message");
+      if (appConfigProvider.appConfigData.data != null) {
+        if (appConfigProvider.appConfigData.data!.updateMessageInSide != null) {
+          if (appConfigProvider
+                  .appConfigData
+                  .data!
+                  .updateMessageInSide!
+                  .android !=
+              null) {
+            if ((appConfigProvider
+                        .appConfigData
+                        .data!
+                        .updateMessageInSide!
+                        .android!
+                        .minBuildNumber ??
+                    0) >=
+                buildNumber) {
+              Utility().showInAppMessage(
+                context,
+                appConfigProvider
+                        .appConfigData
+                        .data!
+                        .updateMessageInSide!
+                        .android!
+                        .message ??
+                    "Message",
+                appConfigProvider
+                        .appConfigData
+                        .data!
+                        .updateMessageInSide!
+                        .android!
+                        .subMessage ??
+                    "Message",
+              );
             }
           }
         }
       }
 
       // Utility().showInAppMessage(context, "Message", "android description jfldsj s jfksjfls jsj lfj slfjsl jsdfldjl sjflsjf lsj slfjs fjsljfsl slfjs lfjs fsj fs;fjs;lfjs; fjs");
-
     }
   }
 
@@ -418,11 +517,15 @@ class _CommonScreenState extends State<CommonScreen> {
   @override
   Widget build(BuildContext context) {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
-    webSocketServiceProvider =
-        Provider.of<WebSocketServiceProvider>(context, listen: true);
+    webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(
+      context,
+      listen: true,
+    );
 
-    connectivityProvider =
-        Provider.of<ConnectivityProvider>(context, listen: true);
+    connectivityProvider = Provider.of<ConnectivityProvider>(
+      context,
+      listen: true,
+    );
     depositoriesVerificationProvider =
         Provider.of<DepositoriesVerificationProvider>(context, listen: true);
     appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
@@ -431,42 +534,46 @@ class _CommonScreenState extends State<CommonScreen> {
     //     "these is the socketProvider ${webSocketServiceProvider.isBlocked} and ${webSocketServiceProvider.showAnotherLoginButton}");
 
     return
-        // (connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||
-        //   connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
-        //   connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
-        //   connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn))?
-        (true)
-            ? (webSocketServiceProvider.isBlocked)
-                ? Scaffold(body: AccountBlockedScreen())
-                : Padding(
-                  padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+    // (connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||
+    //   connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
+    //   connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
+    //   connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn))?
+    (true)
+        ? (webSocketServiceProvider.isBlocked)
+              ? Scaffold(body: AccountBlockedScreen())
+              : Padding(
+                  padding: EdgeInsets.only(
+                    bottom: MediaQuery.of(context).padding.bottom,
+                  ),
                   child: Scaffold(
-                      backgroundColor: const Color(0xFF15181F),
-                      drawer:
-                          // NavigationDrawerWidget(updateIndex: widget.updateIndex),
-                          NavDrawerNew(updateIndex: widget.updateIndex),
-                      body: Stack(
-                        children: [
-                          Column(
-                            children: [
-                              Expanded(
-                                child: pages[navigationProvider.selectedIndex],
-                              ),
-                              const BottomNavBarNew(),
-                            ],
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Text(
-                              (kIsWeb == true) ? "${dataStrings.version}" : "",
-                              style: const TextStyle(
-                                  fontSize: 22, color: Colors.white),
+                    backgroundColor: const Color(0xFF15181F),
+                    drawer:
+                        // NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                        NavDrawerNew(updateIndex: widget.updateIndex),
+                    body: Stack(
+                      children: [
+                        Column(
+                          children: [
+                            Expanded(
+                              child: pages[navigationProvider.selectedIndex],
+                            ),
+                            const BottomNavBarNew(),
+                          ],
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Text(
+                            (kIsWeb == true) ? "${dataStrings.version}" : "",
+                            style: const TextStyle(
+                              fontSize: 22,
+                              color: Colors.white,
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
+                  ),
                 )
-            : NoInternetScreen();
+        : NoInternetScreen();
   }
 }

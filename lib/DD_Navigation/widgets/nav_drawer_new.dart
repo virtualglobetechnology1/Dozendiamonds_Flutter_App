@@ -119,15 +119,18 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
         username = value.getString("reg_user") ?? "";
       });
     });
-    _navigationProvider =
-        Provider.of<NavigationProvider>(context, listen: false);
+    _navigationProvider = Provider.of<NavigationProvider>(
+      context,
+      listen: false,
+    );
 
     getAppVersionInfo();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      userConfigProvider =
-          Provider.of<UserConfigProvider>(context, listen: false);
+      userConfigProvider = Provider.of<UserConfigProvider>(
+        context,
+        listen: false,
+      );
       userConfigProvider.getUserConfigData();
-
     });
   }
 
@@ -147,12 +150,8 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
             width: double.infinity,
             decoration: BoxDecoration(
               color: Colors.black,
-              borderRadius: BorderRadius.circular(
-                20,
-              ),
-              border: Border.all(
-                color: Colors.white,
-              ),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: Colors.white),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -164,25 +163,13 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                       onTap: () {
                         Navigator.of(context).pop();
                       },
-                      child: Icon(
-                        Icons.close,
-                        size: 20,
-                      ),
+                      child: Icon(Icons.close, size: 20),
                     ),
-                    Text(
-                      msg,
-                      style: const TextStyle(
-                        color: Colors.white,
-                      ),
-                    ),
-                    SizedBox(
-                      width: 1,
-                    )
+                    Text(msg, style: const TextStyle(color: Colors.white)),
+                    SizedBox(width: 1),
                   ],
                 ),
-                const SizedBox(
-                  height: 20,
-                ),
+                const SizedBox(height: 20),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
@@ -190,17 +177,17 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                       child: TextButton(
                         onPressed: () {
                           Navigator.of(context).pop();
-                          showCustomAlertDialogFromHelper(context,
-                              "Are you sure you want to reset your account?",
-                                  () async {
-                                resetRetainSimulationAccountRequest();
-                              });
+                          showCustomAlertDialogFromHelper(
+                            context,
+                            "Are you sure you want to reset your account?",
+                            () async {
+                              resetRetainSimulationAccountRequest();
+                            },
+                          );
                         },
                         child: const Text(
                           "Retain all ladders",
-                          style: TextStyle(
-                            color: Color(0xFF0099CC),
-                          ),
+                          style: TextStyle(color: Color(0xFF0099CC)),
                         ),
                       ),
                     ),
@@ -208,11 +195,13 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                       child: TextButton(
                         onPressed: () {
                           Navigator.of(context).pop();
-                          showCustomAlertDialogFromHelper(context,
-                              "Are you sure you want to reset your account?",
-                                  () async {
-                                resetSimulationAccountRequest();
-                              });
+                          showCustomAlertDialogFromHelper(
+                            context,
+                            "Are you sure you want to reset your account?",
+                            () async {
+                              resetSimulationAccountRequest();
+                            },
+                          );
                         },
                         child: const Text(
                           "Erase all ladders",
@@ -224,7 +213,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                       ),
                     ),
                   ],
-                )
+                ),
               ],
             ),
           ),
@@ -264,8 +253,9 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
         await _fundsProvider!.callInitialApi();
         await _customHomeAppBarProvider!.getAppPackageInfo();
         await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
-        await _tradeMainProvider!
-            .initialGetLadderData(_currencyConstantsProvider!);
+        await _tradeMainProvider!.initialGetLadderData(
+          _currencyConstantsProvider!,
+        );
         await _ladderProvider!.fetchAllLadder(_currencyConstantsProvider!);
         await _tradeMainProvider!.getActiveLadderTickers(context);
         await _tradesProvider!.fetchTrades(_currencyConstantsProvider!);
@@ -295,8 +285,9 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
       await _fundsProvider!.callInitialApi();
       await _customHomeAppBarProvider!.getAppPackageInfo();
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
-      await _tradeMainProvider!
-          .initialGetLadderData(_currencyConstantsProvider!);
+      await _tradeMainProvider!.initialGetLadderData(
+        _currencyConstantsProvider!,
+      );
       await _ladderProvider!.fetchAllLadder(_currencyConstantsProvider!);
       await _tradeMainProvider!.getActiveLadderTickers(context);
       await _tradesProvider!.fetchTrades(_currencyConstantsProvider!);
@@ -316,7 +307,9 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          backgroundColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+          backgroundColor: (themeProvider.defaultTheme)
+              ? Colors.white
+              : Colors.black,
           title: Text('Help'),
           content: Text('This will redirect you to our website.'),
           actions: [
@@ -328,7 +321,8 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
               onPressed: () async {
                 Navigator.of(context).pop(); // Close dialog
                 final Uri url = Uri.parse(
-                    'https://dozendiamonds.com/help-center/'); // Replace with your website URL
+                  'https://dozendiamonds.com/help-center/',
+                ); // Replace with your website URL
                 if (await canLaunchUrl(url)) {
                   await launchUrl(url);
                 } else {
@@ -836,10 +830,13 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
       child: ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(4.0)),
         child: Drawer(
-            elevation: 10,
-            child: Consumer<ThemeProvider>(builder: (context, value, child) {
+          elevation: 10,
+          child: Consumer<ThemeProvider>(
+            builder: (context, value, child) {
               return Container(
-                color: value.defaultTheme ? Color(0xFFc9d9d9) : Color(0xFF141414),
+                color: value.defaultTheme
+                    ? Color(0xFFc9d9d9)
+                    : Color(0xFF141414),
                 child: Column(
                   children: [
                     SizedBox(height: 20),
@@ -905,9 +902,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                         ],
                       ),
                     ),
-                    SizedBox(
-                      height: 20,
-                    ),
+                    SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.only(left: 18, right: 18.0),
                       child: CustomContainer(
@@ -941,9 +936,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                   size: 40,
                                 ),
                               ),
-                              SizedBox(
-                                width: 10,
-                              ),
+                              SizedBox(width: 10),
                               Column(
                                 children: [
                                   Container(
@@ -951,12 +944,13 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                     child: Text(
                                       username,
                                       style: TextStyle(
-                                          fontFamily: "Britanica",
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 18,
-                                          color: (themeProvider.defaultTheme)
-                                              ? Color(0xff0f0f0f)
-                                              : Color(0xfff0f0f0)),
+                                        fontFamily: "Britanica",
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 18,
+                                        color: (themeProvider.defaultTheme)
+                                            ? Color(0xff0f0f0f)
+                                            : Color(0xfff0f0f0),
+                                      ),
                                     ),
                                   ),
                                   Container(
@@ -964,24 +958,23 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                     child: Text(
                                       "Joined ${DateFormat('dd.MM.yyyy').format(DateTime.parse(profileProvider.profileData.regDateTime ?? DateTime.now().toString()))}",
                                       style: TextStyle(
-                                          fontFamily: "Britanica",
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 14,
-                                          color: (themeProvider.defaultTheme)
-                                              ? Color(0xff0f0f0f)
-                                              : Color(0xfff0f0f0)),
+                                        fontFamily: "Britanica",
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 14,
+                                        color: (themeProvider.defaultTheme)
+                                            ? Color(0xff0f0f0f)
+                                            : Color(0xfff0f0f0),
+                                      ),
                                     ),
-                                  )
+                                  ),
                                 ],
-                              )
+                              ),
                             ],
                           ),
                         ),
                       ),
                     ),
-                    SizedBox(
-                      height: 20,
-                    ),
+                    SizedBox(height: 20),
                     Expanded(
                       child: Container(
                         child: Stack(
@@ -1035,691 +1028,794 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                   //     ),
                                   //   ),
                                   // ),
-
-                                  (appConfigProvider.appConfigData.data
-                                      ?.addFundsEnableDrawer! ==
-                                      false)
+                                  (appConfigProvider
+                                              .appConfigData
+                                              .data
+                                              ?.addFundsEnableDrawer! ==
+                                          false)
                                       ? Container()
                                       : Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 20, right: 20.0),
-                                    child: CustomContainer(
-                                      padding: 0,
-                                      margin: EdgeInsets.zero,
-                                      backgroundColor: Colors.transparent,
-                                      height: 50,
-                                      onTap: () {
-                                        Navigator.of(context).pop();
-                                        _navigationProvider.selectedIndex =
-                                        0;
-                                      },
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons
-                                                .account_balance_wallet_outlined,
-                                            color:
-                                            (themeProvider.defaultTheme)
-                                                ? Color(0xff0f0f0f)
-                                                : Color(0xfff0f0f0),
-                                            size: 16,
+                                          padding: const EdgeInsets.only(
+                                            left: 20,
+                                            right: 20.0,
                                           ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          Container(
-                                            width: screenWidth * 0.5,
-                                            child: Text(
-                                              "Add Funds",
-                                              style: GoogleFonts.poppins(
-                                                fontWeight: FontWeight.w400,
-                                                fontSize: 15,
-                                                color: (themeProvider
-                                                    .defaultTheme)
-                                                    ? Color(0xff141414)
-                                                    : Color(0xfff0f0f0),
-                                              ),
+                                          child: CustomContainer(
+                                            padding: 0,
+                                            margin: EdgeInsets.zero,
+                                            backgroundColor: Colors.transparent,
+                                            height: 50,
+                                            onTap: () {
+                                              Navigator.of(context).pop();
+                                              _navigationProvider
+                                                      .selectedIndex =
+                                                  0;
+                                            },
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons
+                                                      .account_balance_wallet_outlined,
+                                                  color:
+                                                      (themeProvider
+                                                          .defaultTheme)
+                                                      ? Color(0xff0f0f0f)
+                                                      : Color(0xfff0f0f0),
+                                                  size: 16,
+                                                ),
+                                                SizedBox(width: 10),
+                                                Container(
+                                                  width: screenWidth * 0.5,
+                                                  child: Text(
+                                                    "Add Funds",
+                                                    style: GoogleFonts.poppins(
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      fontSize: 15,
+                                                      color:
+                                                          (themeProvider
+                                                              .defaultTheme)
+                                                          ? Color(0xff141414)
+                                                          : Color(0xfff0f0f0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
+                                          ),
+                                        ),
 
-                                  (appConfigProvider.appConfigData.data
-                                      ?.createLadderEnableDrawer! ==
-                                      false)
+                                  (appConfigProvider
+                                              .appConfigData
+                                              .data
+                                              ?.createLadderEnableDrawer! ==
+                                          false)
                                       ? Container()
                                       : Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 20, right: 20.0),
-                                    child: CustomContainer(
-                                      padding: 0,
-                                      margin: EdgeInsets.zero,
-                                      backgroundColor: Colors.transparent,
-                                      height: 50,
-                                      onTap: () {
-                                        Navigator.of(context).pop();
-                                        _navigationProvider.selectedIndex =
-                                        4;
-                                      },
-                                      child: Row(
-                                        children: [
-                                          Image.asset(
-                                            "lib/global/assets/logos/ladder.png",
-                                            width: 18,
-                                            color:
-                                            (themeProvider.defaultTheme)
-                                                ? Color(0xff0f0f0f)
-                                                : Color(0xfff0f0f0),
+                                          padding: const EdgeInsets.only(
+                                            left: 20,
+                                            right: 20.0,
                                           ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          Container(
-                                            width: screenWidth * 0.5,
-                                            child: Text(
-                                              "Create Ladder",
-                                              style: GoogleFonts.poppins(
-                                                fontWeight: FontWeight.w400,
-                                                fontSize: 15,
-                                                color: (themeProvider
-                                                    .defaultTheme)
-                                                    ? Color(0xff141414)
-                                                    : Color(0xfff0f0f0),
-                                              ),
+                                          child: CustomContainer(
+                                            padding: 0,
+                                            margin: EdgeInsets.zero,
+                                            backgroundColor: Colors.transparent,
+                                            height: 50,
+                                            onTap: () {
+                                              Navigator.of(context).pop();
+                                              _navigationProvider
+                                                      .selectedIndex =
+                                                  4;
+                                            },
+                                            child: Row(
+                                              children: [
+                                                Image.asset(
+                                                  "lib/global/assets/logos/ladder.png",
+                                                  width: 18,
+                                                  color:
+                                                      (themeProvider
+                                                          .defaultTheme)
+                                                      ? Color(0xff0f0f0f)
+                                                      : Color(0xfff0f0f0),
+                                                ),
+                                                SizedBox(width: 10),
+                                                Container(
+                                                  width: screenWidth * 0.5,
+                                                  child: Text(
+                                                    "Create Ladder",
+                                                    style: GoogleFonts.poppins(
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      fontSize: 15,
+                                                      color:
+                                                          (themeProvider
+                                                              .defaultTheme)
+                                                          ? Color(0xff141414)
+                                                          : Color(0xfff0f0f0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
+                                          ),
+                                        ),
 
-                                  (appConfigProvider.appConfigData.data
-                                      ?.tradeEnableDrawer! ==
-                                      false)
+                                  (appConfigProvider
+                                              .appConfigData
+                                              .data
+                                              ?.tradeEnableDrawer! ==
+                                          false)
                                       ? Container()
                                       : Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 20, right: 20.0),
-                                    child: CustomContainer(
-                                      padding: 0,
-                                      margin: EdgeInsets.zero,
-                                      backgroundColor: Colors.transparent,
-                                      height: 50,
-                                      onTap: () {
-                                        Navigator.of(context).pop();
-                                        _navigationProvider.selectedIndex =
-                                        1;
-                                      },
-                                      child: Row(
-                                        children: [
-                                          Image.asset(
-                                            "lib/global/assets/icons/suitcase.png",
-                                            width: 18,
-                                            color:
-                                            (themeProvider.defaultTheme)
-                                                ? Color(0xff0f0f0f)
-                                                : Color(0xfff0f0f0),
+                                          padding: const EdgeInsets.only(
+                                            left: 20,
+                                            right: 20.0,
                                           ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          Container(
-                                            width: screenWidth * 0.5,
-                                            child: Text(
-                                              "Trade",
-                                              style: GoogleFonts.poppins(
-                                                fontWeight: FontWeight.w400,
-                                                fontSize: 15,
-                                                color: (themeProvider
-                                                    .defaultTheme)
-                                                    ? Color(0xff141414)
-                                                    : Color(0xfff0f0f0),
-                                              ),
+                                          child: CustomContainer(
+                                            padding: 0,
+                                            margin: EdgeInsets.zero,
+                                            backgroundColor: Colors.transparent,
+                                            height: 50,
+                                            onTap: () {
+                                              Navigator.of(context).pop();
+                                              _navigationProvider
+                                                      .selectedIndex =
+                                                  1;
+                                            },
+                                            child: Row(
+                                              children: [
+                                                Image.asset(
+                                                  "lib/global/assets/icons/suitcase.png",
+                                                  width: 18,
+                                                  color:
+                                                      (themeProvider
+                                                          .defaultTheme)
+                                                      ? Color(0xff0f0f0f)
+                                                      : Color(0xfff0f0f0),
+                                                ),
+                                                SizedBox(width: 10),
+                                                Container(
+                                                  width: screenWidth * 0.5,
+                                                  child: Text(
+                                                    "Trade",
+                                                    style: GoogleFonts.poppins(
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      fontSize: 15,
+                                                      color:
+                                                          (themeProvider
+                                                              .defaultTheme)
+                                                          ? Color(0xff141414)
+                                                          : Color(0xfff0f0f0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
+                                          ),
+                                        ),
 
-                                  (appConfigProvider.appConfigData.data
-                                      ?.analyticsEnableDrawer! ==
-                                      false)
+                                  (appConfigProvider
+                                              .appConfigData
+                                              .data
+                                              ?.analyticsEnableDrawer! ==
+                                          false)
                                       ? Container()
                                       : Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 20, right: 20.0),
-                                    child: CustomContainer(
-                                      padding: 0,
-                                      margin: EdgeInsets.zero,
-                                      backgroundColor: Colors.transparent,
-                                      height: 50,
-                                      onTap: () {
-                                        Navigator.of(context).pop();
-                                        _navigationProvider.selectedIndex =
-                                        2;
-                                      },
-                                      child: Row(
-                                        children: [
-                                          Image.asset(
-                                            "lib/global/assets/icons/data-analytics-icon.png",
-                                            width: 18,
-                                            color:
-                                            (themeProvider.defaultTheme)
-                                                ? Color(0xff0f0f0f)
-                                                : Color(0xfff0f0f0),
+                                          padding: const EdgeInsets.only(
+                                            left: 20,
+                                            right: 20.0,
                                           ),
+                                          child: CustomContainer(
+                                            padding: 0,
+                                            margin: EdgeInsets.zero,
+                                            backgroundColor: Colors.transparent,
+                                            height: 50,
+                                            onTap: () {
+                                              Navigator.of(context).pop();
+                                              _navigationProvider
+                                                      .selectedIndex =
+                                                  2;
+                                            },
+                                            child: Row(
+                                              children: [
+                                                Image.asset(
+                                                  "lib/global/assets/icons/data-analytics-icon.png",
+                                                  width: 18,
+                                                  color:
+                                                      (themeProvider
+                                                          .defaultTheme)
+                                                      ? Color(0xff0f0f0f)
+                                                      : Color(0xfff0f0f0),
+                                                ),
 
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          Container(
-                                            width: screenWidth * 0.5,
-                                            child: Text(
-                                              "Analytics",
-                                              style: GoogleFonts.poppins(
-                                                fontWeight: FontWeight.w400,
-                                                fontSize: 15,
-                                                color: (themeProvider
-                                                    .defaultTheme)
-                                                    ? Color(0xff141414)
-                                                    : Color(0xfff0f0f0),
-                                              ),
+                                                SizedBox(width: 10),
+                                                Container(
+                                                  width: screenWidth * 0.5,
+                                                  child: Text(
+                                                    "Analytics",
+                                                    style: GoogleFonts.poppins(
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      fontSize: 15,
+                                                      color:
+                                                          (themeProvider
+                                                              .defaultTheme)
+                                                          ? Color(0xff141414)
+                                                          : Color(0xfff0f0f0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
+                                          ),
+                                        ),
 
-                                  (appConfigProvider.appConfigData.data
-                                      ?.dematInfoEnableDrawer! ==
-                                      false)
+                                  (appConfigProvider
+                                              .appConfigData
+                                              .data
+                                              ?.dematInfoEnableDrawer! ==
+                                          false)
                                       ? Container()
                                       : (tradeMainProvider.tradingOptions ==
-                                      TradingOptions.tradingWithRealCash)
+                                            TradingOptions.tradingWithRealCash)
                                       ? Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 20, right: 20.0),
-                                    child: CustomContainer(
-                                      padding: 0,
-                                      margin: EdgeInsets.zero,
-                                      backgroundColor:
-                                      Colors.transparent,
-                                      height: 50,
-                                      onTap: () {
-                                        Navigator.of(context).pop();
-                                        brokerInfoProvider
-                                            .getCustomerProfile();
-                                        brokerInfoProvider
-                                            .getHoldings();
-                                        brokerInfoProvider
-                                            .getAllHoldings();
-                                        brokerInfoProvider
-                                            .getCustomerFundsAndMargins();
-                                        _navigationProvider
-                                            .selectedIndex = 19;
-                                      },
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons.perm_device_info,
-                                            color: (themeProvider
-                                                .defaultTheme)
-                                                ? Color(0xff0f0f0f)
-                                                : Color(0xfff0f0f0),
-                                            size: 16,
+                                          padding: const EdgeInsets.only(
+                                            left: 20,
+                                            right: 20.0,
                                           ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          Container(
-                                            width: screenWidth * 0.5,
-                                            child: Text(
-                                              "Demat Info",
-                                              style:
-                                              GoogleFonts.poppins(
-                                                fontWeight:
-                                                FontWeight.w400,
-                                                fontSize: 15,
-                                                color: (themeProvider
-                                                    .defaultTheme)
-                                                    ? Color(0xff141414)
-                                                    : Color(0xfff0f0f0),
-                                              ),
+                                          child: CustomContainer(
+                                            padding: 0,
+                                            margin: EdgeInsets.zero,
+                                            backgroundColor: Colors.transparent,
+                                            height: 50,
+                                            onTap: () {
+                                              Navigator.of(context).pop();
+                                              brokerInfoProvider
+                                                  .getCustomerProfile();
+                                              brokerInfoProvider.getHoldings();
+                                              brokerInfoProvider
+                                                  .getAllHoldings();
+                                              brokerInfoProvider
+                                                  .getCustomerFundsAndMargins();
+                                              _navigationProvider
+                                                      .selectedIndex =
+                                                  19;
+                                            },
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons.perm_device_info,
+                                                  color:
+                                                      (themeProvider
+                                                          .defaultTheme)
+                                                      ? Color(0xff0f0f0f)
+                                                      : Color(0xfff0f0f0),
+                                                  size: 16,
+                                                ),
+                                                SizedBox(width: 10),
+                                                Container(
+                                                  width: screenWidth * 0.5,
+                                                  child: Text(
+                                                    "Demat Info",
+                                                    style: GoogleFonts.poppins(
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      fontSize: 15,
+                                                      color:
+                                                          (themeProvider
+                                                              .defaultTheme)
+                                                          ? Color(0xff141414)
+                                                          : Color(0xfff0f0f0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  )
+                                          ),
+                                        )
                                       : Container(),
 
-                                  (appConfigProvider.appConfigData.data
-                                      ?.monitorEnableDrawer! ==
-                                      false)
+                                  (appConfigProvider
+                                              .appConfigData
+                                              .data
+                                              ?.monitorEnableDrawer! ==
+                                          false)
                                       ? Container()
                                       : Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 20, right: 20.0),
-                                    child: CustomContainer(
-                                      padding: 0,
-                                      margin: EdgeInsets.zero,
-                                      backgroundColor: Colors.transparent,
-                                      height: 50,
-                                      onTap: () {
-                                        Navigator.of(context).pop();
-
-                                        _navigationProvider.selectedIndex =
-                                        20;
-                                      },
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons.monitor,
-                                            color:
-                                            (themeProvider.defaultTheme)
-                                                ? Color(0xff0f0f0f)
-                                                : Color(0xfff0f0f0),
-                                            size: 16,
-
+                                          padding: const EdgeInsets.only(
+                                            left: 20,
+                                            right: 20.0,
                                           ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          Container(
-                                            width: screenWidth * 0.5,
-                                            child: Text(
-                                              "Monitor",
-                                              style: GoogleFonts.poppins(
-                                                fontWeight: FontWeight.w400,
-                                                fontSize: 15,
-                                                color: (themeProvider
-                                                    .defaultTheme)
-                                                    ? Color(0xff141414)
-                                                    : Color(0xfff0f0f0),
-                                              ),
+                                          child: CustomContainer(
+                                            padding: 0,
+                                            margin: EdgeInsets.zero,
+                                            backgroundColor: Colors.transparent,
+                                            height: 50,
+                                            onTap: () {
+                                              Navigator.of(context).pop();
+
+                                              _navigationProvider
+                                                      .selectedIndex =
+                                                  20;
+                                            },
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons.monitor,
+                                                  color:
+                                                      (themeProvider
+                                                          .defaultTheme)
+                                                      ? Color(0xff0f0f0f)
+                                                      : Color(0xfff0f0f0),
+                                                  size: 16,
+                                                ),
+                                                SizedBox(width: 10),
+                                                Container(
+                                                  width: screenWidth * 0.5,
+                                                  child: Text(
+                                                    "Monitor",
+                                                    style: GoogleFonts.poppins(
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      fontSize: 15,
+                                                      color:
+                                                          (themeProvider
+                                                              .defaultTheme)
+                                                          ? Color(0xff141414)
+                                                          : Color(0xfff0f0f0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
+                                          ),
+                                        ),
 
-                                  (appConfigProvider.appConfigData.data?.strategiesEnableDrawer! == false)
+                                  (appConfigProvider
+                                              .appConfigData
+                                              .data
+                                              ?.strategiesEnableDrawer! ==
+                                          false)
                                       ? Container()
                                       : Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 20, right: 20.0),
-                                    child: CustomContainer(
-                                      padding: 0,
-                                      margin: EdgeInsets.zero,
-                                      backgroundColor: Colors.transparent,
-                                      height: 50,
-                                      onTap: () {
-                                        Navigator.of(context).pop();
+                                          padding: const EdgeInsets.only(
+                                            left: 20,
+                                            right: 20.0,
+                                          ),
+                                          child: CustomContainer(
+                                            padding: 0,
+                                            margin: EdgeInsets.zero,
+                                            backgroundColor: Colors.transparent,
+                                            height: 50,
+                                            onTap: () {
+                                              Navigator.of(context).pop();
 
-                                        _navigationProvider.selectedIndex =
-                                        21;
-                                      },
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons.app_registration_rounded,
-                                            color:
-                                            (themeProvider.defaultTheme)
-                                                ? Color(0xff0f0f0f)
-                                                : Color(0xfff0f0f0),
-                                            size: 16,
-                                          ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          Container(
-                                            width: screenWidth * 0.5,
-                                            child: Text(
-                                              "Strategies",
-                                              style: GoogleFonts.poppins(
-                                                fontWeight: FontWeight.w400,
-                                                fontSize: 15,
-                                                color: (themeProvider
-                                                    .defaultTheme)
-                                                    ? Color(0xff141414)
-                                                    : Color(0xfff0f0f0),
-                                              ),
+                                              _navigationProvider
+                                                      .selectedIndex =
+                                                  21;
+                                            },
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons
+                                                      .app_registration_rounded,
+                                                  color:
+                                                      (themeProvider
+                                                          .defaultTheme)
+                                                      ? Color(0xff0f0f0f)
+                                                      : Color(0xfff0f0f0),
+                                                  size: 16,
+                                                ),
+                                                SizedBox(width: 10),
+                                                Container(
+                                                  width: screenWidth * 0.5,
+                                                  child: Text(
+                                                    "Strategies",
+                                                    style: GoogleFonts.poppins(
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      fontSize: 15,
+                                                      color:
+                                                          (themeProvider
+                                                              .defaultTheme)
+                                                          ? Color(0xff141414)
+                                                          : Color(0xfff0f0f0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
+                                          ),
+                                        ),
 
-                                  (appConfigProvider.appConfigData.data
-                                      ?.resetCompleteSimulationEnableDrawer! ==
-                                      false)
+                                  (appConfigProvider
+                                              .appConfigData
+                                              .data
+                                              ?.resetCompleteSimulationEnableDrawer! ==
+                                          false)
                                       ? Container()
                                       : (tradeMainProvider.tradingOptions ==
-                                      TradingOptions.tradingWithRealCash)
+                                            TradingOptions.tradingWithRealCash)
                                       ? Container()
                                       : Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 20, right: 20.0),
-                                    child: CustomContainer(
-                                      padding: 0,
-                                      margin: EdgeInsets.zero,
-                                      backgroundColor:
-                                      Colors.transparent,
-                                      height: 50,
-                                      onTap: () {
-                                        showResetOptionDialog(context,
-                                            "Start a new run by?");
-                                      },
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons.loop,
-                                            color: (themeProvider
-                                                .defaultTheme)
-                                                ? Color(0xff0f0f0f)
-                                                : Color(0xfff0f0f0),
-                                            size: 16,
+                                          padding: const EdgeInsets.only(
+                                            left: 20,
+                                            right: 20.0,
                                           ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          Container(
-                                            width: screenWidth * 0.5,
-                                            child: Text(
-                                              "Start New Run",
-                                              style:
-                                              GoogleFonts.poppins(
-                                                fontWeight:
-                                                FontWeight.w400,
-                                                fontSize: 15,
-                                                color: (themeProvider
-                                                    .defaultTheme)
-                                                    ? Color(0xff141414)
-                                                    : Color(0xfff0f0f0),
-                                              ),
+                                          child: CustomContainer(
+                                            padding: 0,
+                                            margin: EdgeInsets.zero,
+                                            backgroundColor: Colors.transparent,
+                                            height: 50,
+                                            onTap: () {
+                                              showResetOptionDialog(
+                                                context,
+                                                "Start a new run by?",
+                                              );
+                                            },
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons.loop,
+                                                  color:
+                                                      (themeProvider
+                                                          .defaultTheme)
+                                                      ? Color(0xff0f0f0f)
+                                                      : Color(0xfff0f0f0),
+                                                  size: 16,
+                                                ),
+                                                SizedBox(width: 10),
+                                                Container(
+                                                  width: screenWidth * 0.5,
+                                                  child: Text(
+                                                    "Start New Run",
+                                                    style: GoogleFonts.poppins(
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      fontSize: 15,
+                                                      color:
+                                                          (themeProvider
+                                                              .defaultTheme)
+                                                          ? Color(0xff141414)
+                                                          : Color(0xfff0f0f0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
+                                          ),
+                                        ),
 
-                                  (appConfigProvider.appConfigData.data
-                                      ?.resetCompleteSimulationEnableDrawer! ==
-                                      false)
+                                  (appConfigProvider
+                                              .appConfigData
+                                              .data
+                                              ?.resetCompleteSimulationEnableDrawer! ==
+                                          false)
                                       ? Container()
                                       : (tradeMainProvider.tradingOptions ==
-                                      TradingOptions.tradingWithRealCash)
+                                            TradingOptions.tradingWithRealCash)
                                       ? Container()
                                       : Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 20, right: 20.0),
-                                    child: CustomContainer(
-                                      padding: 0,
-                                      margin: EdgeInsets.zero,
-                                      backgroundColor:
-                                      Colors.transparent,
-                                      height: 50,
-                                      onTap: () {
-                                        Navigator.of(context).pop();
-                                        runRevertProvider
-                                            .getAllRunOfAUser();
-                                        Navigator.of(context).push(
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                RunRevertScreen(),
+                                          padding: const EdgeInsets.only(
+                                            left: 20,
+                                            right: 20.0,
                                           ),
-                                        );
-                                      },
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons
-                                                .settings_backup_restore_sharp,
-                                            color: (themeProvider
-                                                .defaultTheme)
-                                                ? Color(0xff0f0f0f)
-                                                : Color(0xfff0f0f0),
-                                            size: 16,
-                                          ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          Container(
-                                            width: screenWidth * 0.5,
-                                            child: Text(
-                                              (tradeMainProvider
-                                                  .tradingOptions ==
-                                                  TradingOptions
-                                                      .simulationTradingWithSimulatedPrices)
-                                                  ? 'Revert to Previous Run' //'Reset complete simulation'
-                                                  : 'Revert to Previous Run',
-                                              style:
-                                              GoogleFonts.poppins(
-                                                fontWeight:
-                                                FontWeight.w400,
-                                                fontSize: 15,
-                                                color: (themeProvider
-                                                    .defaultTheme)
-                                                    ? Color(0xff141414)
-                                                    : Color(0xfff0f0f0),
-                                              ),
+                                          child: CustomContainer(
+                                            padding: 0,
+                                            margin: EdgeInsets.zero,
+                                            backgroundColor: Colors.transparent,
+                                            height: 50,
+                                            onTap: () {
+                                              Navigator.of(context).pop();
+                                              runRevertProvider
+                                                  .getAllRunOfAUser();
+                                              Navigator.of(context).push(
+                                                MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      RunRevertScreen(),
+                                                ),
+                                              );
+                                            },
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons
+                                                      .settings_backup_restore_sharp,
+                                                  color:
+                                                      (themeProvider
+                                                          .defaultTheme)
+                                                      ? Color(0xff0f0f0f)
+                                                      : Color(0xfff0f0f0),
+                                                  size: 16,
+                                                ),
+                                                SizedBox(width: 10),
+                                                Container(
+                                                  width: screenWidth * 0.5,
+                                                  child: Text(
+                                                    (tradeMainProvider
+                                                                .tradingOptions ==
+                                                            TradingOptions
+                                                                .simulationTradingWithSimulatedPrices)
+                                                        ? 'Revert to Previous Run' //'Reset complete simulation'
+                                                        : 'Revert to Previous Run',
+                                                    style: GoogleFonts.poppins(
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      fontSize: 15,
+                                                      color:
+                                                          (themeProvider
+                                                              .defaultTheme)
+                                                          ? Color(0xff141414)
+                                                          : Color(0xfff0f0f0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
+                                          ),
+                                        ),
 
                                   (false)
                                       ? Container()
                                       : Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 20, right: 20.0),
-                                    child: CustomContainer(
-                                      padding: 0,
-                                      margin: EdgeInsets.zero,
-                                      backgroundColor: Colors.transparent,
-                                      height: 50,
-                                      onTap: () {
-                                        Navigator.of(context).pop();
+                                          padding: const EdgeInsets.only(
+                                            left: 20,
+                                            right: 20.0,
+                                          ),
+                                          child: CustomContainer(
+                                            padding: 0,
+                                            margin: EdgeInsets.zero,
+                                            backgroundColor: Colors.transparent,
+                                            height: 50,
+                                            onTap: () {
+                                              Navigator.of(context).pop();
 
-                                        _navigationProvider.previousSelectedIndex =
-                                            _navigationProvider.selectedIndex;
-                                        _navigationProvider.selectedIndex = 26;
-                                      },
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons.download,
-                                            color:
-                                            (themeProvider.defaultTheme)
-                                                ? Color(0xff0f0f0f)
-                                                : Color(0xfff0f0f0),
-                                            size: 16,
-                                          ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          Container(
-                                            width: screenWidth * 0.5,
-                                            child: Text(
-                                              "Downloads",
-                                              style: GoogleFonts.poppins(
-                                                fontWeight: FontWeight.w400,
-                                                fontSize: 15,
-                                                color: (themeProvider
-                                                    .defaultTheme)
-                                                    ? Color(0xff141414)
-                                                    : Color(0xfff0f0f0),
-                                              ),
+                                              _navigationProvider
+                                                      .previousSelectedIndex =
+                                                  _navigationProvider
+                                                      .selectedIndex;
+                                              _navigationProvider
+                                                      .selectedIndex =
+                                                  26;
+                                            },
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons.download,
+                                                  color:
+                                                      (themeProvider
+                                                          .defaultTheme)
+                                                      ? Color(0xff0f0f0f)
+                                                      : Color(0xfff0f0f0),
+                                                  size: 16,
+                                                ),
+                                                SizedBox(width: 10),
+                                                Container(
+                                                  width: screenWidth * 0.5,
+                                                  child: Text(
+                                                    "Downloads",
+                                                    style: GoogleFonts.poppins(
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      fontSize: 15,
+                                                      color:
+                                                          (themeProvider
+                                                              .defaultTheme)
+                                                          ? Color(0xff141414)
+                                                          : Color(0xfff0f0f0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-
-                                  (false)
-                                      ? Container()
-                                      : Padding(
+                                          ),
+                                        ),
+                                  Padding(
                                     padding: const EdgeInsets.only(
-                                        left: 20, right: 20.0),
-                                    child: CustomContainer(
-                                      padding: 0,
-                                      margin: EdgeInsets.zero,
-                                      backgroundColor: Colors.transparent,
-                                      height: 50,
-                                      onTap: () {
-                                        Navigator.pop(context);
-                                        _navigationProvider.selectedIndex = 28;
-                                        // Utility().showReminderDialog(context);
-                                      },
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons.refresh,
-                                            color:
-                                            (themeProvider.defaultTheme)
-                                                ? Color(0xff0f0f0f)
-                                                : Color(0xfff0f0f0),
-                                            size: 16,
-                                          ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          Container(
-                                            width: screenWidth * 0.5,
-                                            child: Text(
-                                              "Reminder",
-                                              style: GoogleFonts.poppins(
-                                                fontWeight: FontWeight.w400,
-                                                fontSize: 15,
-                                                color: (themeProvider
-                                                    .defaultTheme)
-                                                    ? Color(0xff141414)
-                                                    : Color(0xfff0f0f0),
-                                              ),
-                                            ),
-                                          )
-                                        ],
-                                      ),
+                                      left: 20,
+                                      right: 20.0,
                                     ),
-                                  ),
-
-                                  (false)
-                                      ? Container()
-                                      : Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 20, right: 20.0),
-                                    child: CustomContainer(
-                                      padding: 0,
-                                      margin: EdgeInsets.zero,
-                                      backgroundColor: Colors.transparent,
-                                      height: 50,
-                                      onTap: () {
-                                        _showHelpDialog(context);
-                                      },
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons.help_outline,
-                                            color:
-                                            (themeProvider.defaultTheme)
-                                                ? Color(0xff0f0f0f)
-                                                : Color(0xfff0f0f0),
-                                            size: 16,
-                                          ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          Container(
-                                            width: screenWidth * 0.5,
-                                            child: Text(
-                                              "Help",
-                                              style: GoogleFonts.poppins(
-                                                fontWeight: FontWeight.w400,
-                                                fontSize: 15,
-                                                color: (themeProvider
-                                                    .defaultTheme)
-                                                    ? Color(0xff141414)
-                                                    : Color(0xfff0f0f0),
-                                              ),
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-
-                                  (false)
-                                      ? Container()
-                                      : Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 20, right: 20.0),
                                     child: CustomContainer(
                                       padding: 0,
                                       margin: EdgeInsets.zero,
                                       backgroundColor: Colors.transparent,
                                       height: 40,
                                       onTap: () {
-                                        settingProvider
-                                            .subjectTextEditingController
-                                            .clear();
-                                        settingProvider
-                                            .messageTextEditingController
-                                            .clear();
-                                        showDialog(
-                                          barrierDismissible: true,
-                                          context: context,
-                                          builder: (context) =>
-                                              contactCustomerSupportDialog(
-                                                  context),
-                                        );
+                                        Navigator.pop(context);
+                                        _navigationProvider.selectedIndex = 30;
                                       },
                                       child: Row(
                                         children: [
                                           Icon(
-                                            Icons.support_agent,
-                                            color:
-                                            (themeProvider.defaultTheme)
+                                            Icons.article,
+                                            color: (themeProvider.defaultTheme)
                                                 ? Color(0xff0f0f0f)
                                                 : Color(0xfff0f0f0),
                                             size: 16,
                                           ),
 
-                                          SizedBox(
-                                            width: 10,
-                                          ),
+                                          SizedBox(width: 10),
                                           Container(
                                             width: screenWidth * 0.5,
                                             child: Text(
-                                              "Customer Support",
+                                              "Articles",
                                               style: GoogleFonts.poppins(
                                                 fontWeight: FontWeight.w400,
                                                 fontSize: 15,
-                                                color: (themeProvider
-                                                    .defaultTheme)
+                                                color:
+                                                    (themeProvider.defaultTheme)
                                                     ? Color(0xff141414)
                                                     : Color(0xfff0f0f0),
                                               ),
                                             ),
-                                          )
+                                          ),
                                         ],
                                       ),
                                     ),
                                   ),
+                                  (false)
+                                      ? Container()
+                                      : Padding(
+                                          padding: const EdgeInsets.only(
+                                            left: 20,
+                                            right: 20.0,
+                                          ),
+                                          child: CustomContainer(
+                                            padding: 0,
+                                            margin: EdgeInsets.zero,
+                                            backgroundColor: Colors.transparent,
+                                            height: 50,
+                                            onTap: () {
+                                              Navigator.pop(context);
+                                              _navigationProvider
+                                                      .selectedIndex =
+                                                  28;
+                                              // Utility().showReminderDialog(context);
+                                            },
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons.refresh,
+                                                  color:
+                                                      (themeProvider
+                                                          .defaultTheme)
+                                                      ? Color(0xff0f0f0f)
+                                                      : Color(0xfff0f0f0),
+                                                  size: 16,
+                                                ),
+                                                SizedBox(width: 10),
+                                                Container(
+                                                  width: screenWidth * 0.5,
+                                                  child: Text(
+                                                    "Reminder",
+                                                    style: GoogleFonts.poppins(
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      fontSize: 15,
+                                                      color:
+                                                          (themeProvider
+                                                              .defaultTheme)
+                                                          ? Color(0xff141414)
+                                                          : Color(0xfff0f0f0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
 
+                                  (false)
+                                      ? Container()
+                                      : Padding(
+                                          padding: const EdgeInsets.only(
+                                            left: 20,
+                                            right: 20.0,
+                                          ),
+                                          child: CustomContainer(
+                                            padding: 0,
+                                            margin: EdgeInsets.zero,
+                                            backgroundColor: Colors.transparent,
+                                            height: 50,
+                                            onTap: () {
+                                              _showHelpDialog(context);
+                                            },
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons.help_outline,
+                                                  color:
+                                                      (themeProvider
+                                                          .defaultTheme)
+                                                      ? Color(0xff0f0f0f)
+                                                      : Color(0xfff0f0f0),
+                                                  size: 16,
+                                                ),
+                                                SizedBox(width: 10),
+                                                Container(
+                                                  width: screenWidth * 0.5,
+                                                  child: Text(
+                                                    "Help",
+                                                    style: GoogleFonts.poppins(
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      fontSize: 15,
+                                                      color:
+                                                          (themeProvider
+                                                              .defaultTheme)
+                                                          ? Color(0xff141414)
+                                                          : Color(0xfff0f0f0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
 
-                                  SizedBox(
-                                    height: 150,
-                                  )
+                                  (false)
+                                      ? Container()
+                                      : Padding(
+                                          padding: const EdgeInsets.only(
+                                            left: 20,
+                                            right: 20.0,
+                                          ),
+                                          child: CustomContainer(
+                                            padding: 0,
+                                            margin: EdgeInsets.zero,
+                                            backgroundColor: Colors.transparent,
+                                            height: 40,
+                                            onTap: () {
+                                              settingProvider
+                                                  .subjectTextEditingController
+                                                  .clear();
+                                              settingProvider
+                                                  .messageTextEditingController
+                                                  .clear();
+                                              showDialog(
+                                                barrierDismissible: true,
+                                                context: context,
+                                                builder: (context) =>
+                                                    contactCustomerSupportDialog(
+                                                      context,
+                                                    ),
+                                              );
+                                            },
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons.support_agent,
+                                                  color:
+                                                      (themeProvider
+                                                          .defaultTheme)
+                                                      ? Color(0xff0f0f0f)
+                                                      : Color(0xfff0f0f0),
+                                                  size: 16,
+                                                ),
+
+                                                SizedBox(width: 10),
+                                                Container(
+                                                  width: screenWidth * 0.5,
+                                                  child: Text(
+                                                    "Customer Support",
+                                                    style: GoogleFonts.poppins(
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      fontSize: 15,
+                                                      color:
+                                                          (themeProvider
+                                                              .defaultTheme)
+                                                          ? Color(0xff141414)
+                                                          : Color(0xfff0f0f0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+
+                                  SizedBox(height: 150),
 
                                   // (appConfigProvider.appConfigData.data?.settingsEnableDrawer! ==
                                   //     false)
@@ -1842,142 +1938,161 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
-                                    (appConfigProvider.appConfigData.data
-                                        ?.settingsEnableDrawer! ==
-                                        false)
+                                    (appConfigProvider
+                                                .appConfigData
+                                                .data
+                                                ?.settingsEnableDrawer! ==
+                                            false)
                                         ? Container()
                                         : Padding(
-                                      padding: const EdgeInsets.only(
-                                          left: 20, right: 20.0),
-                                      child: CustomContainer(
-                                        padding: 0,
-                                        margin: EdgeInsets.zero,
-                                        backgroundColor: Colors.transparent,
-                                        height: 50,
-                                        onTap: () {
-                                          Navigator.of(context).pop();
-                                          Navigator.of(context).push(
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                              const SettingPage(),
+                                            padding: const EdgeInsets.only(
+                                              left: 20,
+                                              right: 20.0,
                                             ),
-                                          );
-                                        },
-                                        child: Row(
-                                          children: [
-                                            Icon(
-                                              Icons.settings,
-                                              color: (themeProvider
-                                                  .defaultTheme)
-                                                  ? Color(0xff0f0f0f)
-                                                  : Color(0xfff0f0f0),
-                                              size: 16,
-                                            ),
-                                            SizedBox(
-                                              width: 10,
-                                            ),
-                                            Container(
-                                              width: screenWidth * 0.5,
-                                              child: Text(
-                                                "Settings",
-                                                style: GoogleFonts.poppins(
-                                                  fontWeight:
-                                                  FontWeight.w400,
-                                                  fontSize: 15,
-                                                  color: (themeProvider
-                                                      .defaultTheme)
-                                                      ? Color(0xff141414)
-                                                      : Color(0xfff0f0f0),
-                                                ),
+                                            child: CustomContainer(
+                                              padding: 0,
+                                              margin: EdgeInsets.zero,
+                                              backgroundColor:
+                                                  Colors.transparent,
+                                              height: 50,
+                                              onTap: () {
+                                                Navigator.of(context).pop();
+                                                Navigator.of(context).push(
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        const SettingPage(),
+                                                  ),
+                                                );
+                                              },
+                                              child: Row(
+                                                children: [
+                                                  Icon(
+                                                    Icons.settings,
+                                                    color:
+                                                        (themeProvider
+                                                            .defaultTheme)
+                                                        ? Color(0xff0f0f0f)
+                                                        : Color(0xfff0f0f0),
+                                                    size: 16,
+                                                  ),
+                                                  SizedBox(width: 10),
+                                                  Container(
+                                                    width: screenWidth * 0.5,
+                                                    child: Text(
+                                                      "Settings",
+                                                      style: GoogleFonts.poppins(
+                                                        fontWeight:
+                                                            FontWeight.w400,
+                                                        fontSize: 15,
+                                                        color:
+                                                            (themeProvider
+                                                                .defaultTheme)
+                                                            ? Color(0xff141414)
+                                                            : Color(0xfff0f0f0),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                    (appConfigProvider.appConfigData.data
-                                        ?.logoutEnableDrawer! ==
-                                        false)
+                                            ),
+                                          ),
+                                    (appConfigProvider
+                                                .appConfigData
+                                                .data
+                                                ?.logoutEnableDrawer! ==
+                                            false)
                                         ? Container()
                                         : Padding(
-                                      padding: const EdgeInsets.only(
-                                          left: 20, right: 20.0),
-                                      child: CustomContainer(
-                                        padding: 0,
-                                        margin: EdgeInsets.zero,
-                                        backgroundColor: Colors.transparent,
-                                        height: 50,
-                                        onTap: () {
-                                          showCustomAlertDialogFromHelper(
-                                              context,
-                                              "Are you sure you want to logout",
+                                            padding: const EdgeInsets.only(
+                                              left: 20,
+                                              right: 20.0,
+                                            ),
+                                            child: CustomContainer(
+                                              padding: 0,
+                                              margin: EdgeInsets.zero,
+                                              backgroundColor:
+                                                  Colors.transparent,
+                                              height: 50,
+                                              onTap: () {
+                                                showCustomAlertDialogFromHelper(
+                                                  context,
+                                                  "Are you sure you want to logout",
                                                   () {
-                                                SharedPreferences.getInstance()
-                                                    .then((value) async {
-                                                  LoginRestApiService()
-                                                      .signOutGoogle();
-                                                  await value.remove("reg_id");
-                                                  await value
-                                                      .remove("reg_user");
-                                                  Navigator.of(context).pop();
-                                                  navigateAuthenticationProvider
-                                                      .selectedIndex = 1;
+                                                    SharedPreferences.getInstance().then((
+                                                      value,
+                                                    ) async {
+                                                      LoginRestApiService()
+                                                          .signOutGoogle();
+                                                      await value.remove(
+                                                        "reg_id",
+                                                      );
+                                                      await value.remove(
+                                                        "reg_user",
+                                                      );
+                                                      Navigator.of(
+                                                        context,
+                                                      ).pop();
+                                                      navigateAuthenticationProvider
+                                                              .selectedIndex =
+                                                          1;
 
-                                                  Navigator.pushAndRemoveUntil(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            NavigateAuthenticationScreen()),
-                                                        (Route<dynamic> route) =>
-                                                    false, // this removes all previous routes
-                                                  );
+                                                      Navigator.pushAndRemoveUntil(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              NavigateAuthenticationScreen(),
+                                                        ),
+                                                        (
+                                                          Route<dynamic> route,
+                                                        ) =>
+                                                            false, // this removes all previous routes
+                                                      );
 
-                                                  // Navigator.of(context).pushRemove(
-                                                  //     '/', (Route<dynamic> route) => false);
-                                                });
-                                              });
-                                        },
-                                        child: Row(
-                                          children: [
-                                            Icon(
-                                              Icons.logout,
-                                              color: (themeProvider
-                                                  .defaultTheme)
-                                                  ? Color(0xff0f0f0f)
-                                                  : Color(0xfff0f0f0),
-                                              size: 16,
-                                            ),
-                                            SizedBox(
-                                              width: 10,
-                                            ),
-                                            Container(
-                                              width: screenWidth * 0.5,
-                                              child: Text(
-                                                "Logout",
-                                                style: GoogleFonts.poppins(
-                                                  fontWeight:
-                                                  FontWeight.w400,
-                                                  fontSize: 15,
-                                                  color: (themeProvider
-                                                      .defaultTheme)
-                                                      ? Color(0xff141414)
-                                                      : Color(0xfff0f0f0),
-                                                ),
+                                                      // Navigator.of(context).pushRemove(
+                                                      //     '/', (Route<dynamic> route) => false);
+                                                    });
+                                                  },
+                                                );
+                                              },
+                                              child: Row(
+                                                children: [
+                                                  Icon(
+                                                    Icons.logout,
+                                                    color:
+                                                        (themeProvider
+                                                            .defaultTheme)
+                                                        ? Color(0xff0f0f0f)
+                                                        : Color(0xfff0f0f0),
+                                                    size: 16,
+                                                  ),
+                                                  SizedBox(width: 10),
+                                                  Container(
+                                                    width: screenWidth * 0.5,
+                                                    child: Text(
+                                                      "Logout",
+                                                      style: GoogleFonts.poppins(
+                                                        fontWeight:
+                                                            FontWeight.w400,
+                                                        fontSize: 15,
+                                                        color:
+                                                            (themeProvider
+                                                                .defaultTheme)
+                                                            ? Color(0xff141414)
+                                                            : Color(0xfff0f0f0),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
                                             ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
+                                          ),
 
-                                    SizedBox(
-                                      height: 3,
-                                    ),
+                                    SizedBox(height: 3),
 
                                     Text(
                                       "v${version}+${buildNumber}",
                                       style: GoogleFonts.poppins(),
-                                    )
+                                    ),
                                   ],
                                 ),
                               ),
@@ -1985,11 +2100,13 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                           ],
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
               );
-            })),
+            },
+          ),
+        ),
       ),
     );
   }

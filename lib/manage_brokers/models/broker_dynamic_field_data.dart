@@ -4,12 +4,7 @@ class BrokerDynamicFieldData {
   String? key;
   String? fieldType; // text, number, dropdown, date etc.
 
-  BrokerDynamicFieldData({
-    this.title,
-    this.hint,
-    this.key,
-    this.fieldType,
-  });
+  BrokerDynamicFieldData({this.title, this.hint, this.key, this.fieldType});
 
   BrokerDynamicFieldData.fromJson(Map<String, dynamic> json) {
     title = json['title'];
@@ -26,5 +21,4 @@ class BrokerDynamicFieldData {
     data['field_type'] = this.title;
     return data;
   }
-
 }
