@@ -34,12 +34,18 @@ class VerifyAadhaarScreen extends StatelessWidget {
             children: [
               Center(
                 child: Container(
+                  color: (themeProvider.defaultTheme)
+                      ? Colors.white:Colors.black,
                   width: screenWidth == 0 ? null : screenWidth,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
                         height: 45,
+                      ),
+
+                      SizedBox(
+                        height: 10,
                       ),
                       // SizedBox(
                       //   height: AppBar().preferredSize.height * 1.5,
@@ -56,9 +62,9 @@ class VerifyAadhaarScreen extends StatelessWidget {
                               fontWeight: FontWeight.w500),
                         ),
                       ),
-                      SizedBox(
-                        height: 10,
-                      ),
+                      // SizedBox(
+                      //   height: 10,
+                      // ),
                       verifyAdharWidget(context),
                     ],
                   ),
@@ -191,6 +197,14 @@ class VerifyAadhaarScreen extends StatelessWidget {
           SizedBox(height: 20),
 
           MyTextField(
+            fillColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            borderColor: (themeProvider.defaultTheme)
+                ?Color(0xffCACAD3):Color(0xff2c2c31),
+            textStyle: TextStyle(
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white,
+            ),
             // focusNode: _focusNode,
             margin: EdgeInsets.zero,
             elevation: 0,
@@ -204,16 +218,16 @@ class VerifyAadhaarScreen extends StatelessWidget {
             counterText: "",
             maxLength: 12,
             // elevation: 0,
-            fillColor: Colors.transparent,
+            // fillColor: Colors.transparent,
             contentPadding: const EdgeInsets.fromLTRB(20, 15, 20, 15),
             onChanged: (value) {},
             // labelStyle: const TextStyle(
             //   fontSize: 15,
             //   color: Constanpts.accentColor
             // ),
-            borderColor: (themeProvider.defaultTheme)
-                ?Colors.black
-                :Color(0xffE2E2E2),
+            // borderColor: (themeProvider.defaultTheme)
+            //     ?Colors.black
+            //     :Color(0xffE2E2E2),
             labelText: "",
             hintText: "Enter aadhar card number",
             hintTextStyle: TextStyle(
@@ -254,12 +268,12 @@ class VerifyAadhaarScreen extends StatelessWidget {
             // ),
             isEnabled: true,
             showLeadingWidget: false,
-            textStyle: TextStyle(
-                fontSize: 14,
-                color: (themeProvider.defaultTheme)
-                    ?Colors.black
-                    :Colors.white
-            ),
+            // textStyle: TextStyle(
+            //     fontSize: 14,
+            //     color: (themeProvider.defaultTheme)
+            //         ?Colors.black
+            //         :Colors.white
+            // ),
 
             keyboardType: TextInputType.number,
             // validator: (value) {

@@ -99,7 +99,7 @@ class _ActivityTabState extends State<ActivityTab> {
                 child: InfoIconDisplay().infoIconDisplay(
                   context,
                   "About Activity Levels",
-                  "Level 1: User-visible activities (Ladder, Trades, Orders, Positions, Activity). \n\nLevel 2: Calculations during order creation, trade generation, and position updates. \n\nLevel 3: Database fetch and update operations. \n\nLevel 4: Error logs and system issues",
+                  "Level 1: User-visible activities (Ladder, Trades, Orders, Positions, Activity). \n\nLevel 2: Calculations during order creation, trade generation, and position updates. \n\nLevel 3: Database fetch and update operations. \n\nLevel 4: Error logs and system issues. \n\nLevel 5: All the modify ladder activity.",
                   color: (themeProvider.defaultTheme)
                       ? Colors.black
                       : Colors.white,

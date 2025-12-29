@@ -1674,28 +1674,61 @@ class _LadderTabNewState extends State<LadderTabNew> {
                         ),
                       )
                     ],
-                  ):Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  ):Column(
                     children: [
-                      Text(
-                        "Alloc. Cash/Extra",
-                        style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w400,
-                            fontSize: 14,
-                            color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
-                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                        ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Alloc. Cash",
+                            style: GoogleFonts.poppins(
+                                fontWeight: FontWeight.w400,
+                                fontSize: 14,
+                                color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                                // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+
+                          Text(
+                            "${amountToInrFormat(context, ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladCashAllocated)}",
+                            style: GoogleFonts.poppins(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 16,
+                                color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                                // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
                       ),
 
-                      Text(
-                        "${amountToInrFormat(context, ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladCashAllocated)}/${amountToInrFormat(context, ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladExtraCashGenerated)}",
-                        style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 16,
-                            color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
-                            // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
-                        ),
-                      )
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Extra Cash/per Order",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 14,
+                              color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          ),
+
+                          Text(
+                            "${amountToInrFormat(context, ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladExtraCashGenerated)}/${amountToInrFormat(context, ladderProvider.stockLadders[stockIndex].ladders[ladderIndex].ladExtraCashPerOrder)}",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 16,
+                              color: (themeProvider.defaultTheme)?Colors.green[800]:Colors.green,
+                              // color: (themeProvider.defaultTheme)?Color(0xff0f0f0f):Color(0xfff0f0f0)
+                            ),
+                          )
+                        ],
+                      ),
                     ],
                   ),
 
