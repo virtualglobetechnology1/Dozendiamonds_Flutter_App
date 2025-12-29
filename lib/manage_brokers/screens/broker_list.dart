@@ -79,21 +79,21 @@ class _BrokerListState extends State<BrokerList> {
                       brokerSearchBar(),
                       SizedBox(height: 10),
                       ...(manageBrokersProvider
-                          .searchBrokerTextEditingController
-                          .text ==
-                          "")
+                                  .searchBrokerTextEditingController
+                                  .text ==
+                              "")
                           ? manageBrokersProvider.brokerList
-                          .map(
-                            (analysisType) =>
-                            analysisButton(analysisType, context),
-                      )
-                          .toList()
+                                .map(
+                                  (analysisType) =>
+                                      analysisButton(analysisType, context),
+                                )
+                                .toList()
                           : manageBrokersProvider.searchedBrokerList
-                          .map(
-                            (analysisType) =>
-                            analysisButton(analysisType, context),
-                      )
-                          .toList(),
+                                .map(
+                                  (analysisType) =>
+                                      analysisButton(analysisType, context),
+                                )
+                                .toList(),
                     ],
                   ),
                 ),
@@ -102,7 +102,7 @@ class _BrokerListState extends State<BrokerList> {
                 backButton: true,
                 widthOfWidget: screenWidth,
                 isForPop:
-                true, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                    true, //these leadingAction button is not working, I have tired making it work, but it isn't.
               ),
             ],
           ),
@@ -111,32 +111,43 @@ class _BrokerListState extends State<BrokerList> {
     );
   }
 
-  final Map<String, Widget Function()> brokerRoutes = {
-    "Upstox": () => UpstoxEnterClientIdAndSecretKey(),
-    "IIFL": () => IiflEnterClientIdAndSecretKey(),
-    "ICICI Securities": () => EnterIciciSecurityDetailsScreen(),
-    "Kotak Neo": () => EnterKotakNeoDetailsScreen(),
-    "SMC": () => EnterSmcDetailsScreen(),
-    "5Paisa": () => EnterPaachPaisaDetailsScreen(),
-    "Angel One": () => EnterAngleOneDetailsScreen(),
-    "Motilal Oswal": () => EnterMotilalOswalDetailsScreen(),
-    "Shoonya": () => EnterShoonyaDetailsScreen(),
-    "Profitmart": () => EnterProfitmartDetailsScreen(),
-    "Zerodha": () => EnterZerodhaDetailsScreen(),
-    "Sharekhan": () => EnterSharekhanDetailsScreen(),
-  };
+  // final Map<String, Widget Function()> brokerRoutes = {
+  //   "Upstox": () => UpstoxEnterClientIdAndSecretKey(),
+  //   "IIFL": () => IiflEnterClientIdAndSecretKey(),
+  //   "ICICI Securities": () => EnterIciciSecurityDetailsScreen(),
+  //   "Kotak Neo": () => EnterKotakNeoDetailsScreen(),
+  //   "SMC": () => EnterSmcDetailsScreen(),
+  //   "5Paisa": () => EnterPaachPaisaDetailsScreen(),
+  //   "Angel One": () => EnterAngleOneDetailsScreen(),
+  //   "Motilal Oswal": () => EnterMotilalOswalDetailsScreen(),
+  //   "Shoonya": () => EnterShoonyaDetailsScreen(),
+  //   "Profitmart": () => EnterProfitmartDetailsScreen(),
+  //   "Zerodha": () => EnterZerodhaDetailsScreen(),
+  //   "Sharekhan": () => EnterSharekhanDetailsScreen(),
+  // };
 
   Widget analysisButton(BrokerData broker, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 8, right: 8.0, bottom: 0),
       child: CustomContainer(
         onTap: () {
-          final screenBuilder = brokerRoutes[broker.brokerName];
+          final screenBuilder =
+              broker.isIntegratedIntoSystem ??
+              false; //brokerRoutes[broker.brokerName];
 
-          if (screenBuilder != null) {
-            Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (_) => screenBuilder()));
+          if (screenBuilder) {
+            manageBrokersProvider.selectedBroker = broker;
+            manageBrokersProvider.selectedBrokerFields = broker.fields ?? [];
+
+            if (broker.brokerName != "Zerodha") {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => EnterBrokerDetailsScreen()),
+              );
+            } else {
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => EnterZerodhaDetailsScreen()));
+            }
           } else {
             Fluttertoast.showToast(msg: 'This broker will unlock soon!');
           }
@@ -160,22 +171,31 @@ class _BrokerListState extends State<BrokerList> {
                 children: [
                   Row(
                     children: [
-                      Image.asset(
-                        broker.brokerImage ?? "-",
-                        // (broker == "Upstox")
-                        //     ?"lib/manage_brokers/assets/upstox.jpeg"
-                        //     :(broker == "ICICI Securities")
-                        //     ?"lib/manage_brokers/assets/icici.png"
-                        //     :(broker == "IIFL")
-                        //     ?"lib/manage_brokers/assets/iifl.png"
-                        //     :(broker == "Angel One")
-                        //     ?"lib/manage_brokers/assets/angel_one.png"
-                        //     :(broker == "Zerodha")
-                        //     ?"lib/manage_brokers/assets/zerodha.jpeg"
-                        //     :"lib/manage_brokers/assets/upstox.jpeg",
+                      Image.network(
+                        broker.brokerImage ?? "",
                         height: 30,
                         width: 30,
+                        errorBuilder: (context, error, s) {
+                          return Icon(Icons.image, size: 30);
+                        },
                       ),
+
+                      // Image.asset(
+                      //   broker.brokerImage ?? "-",
+                      // (broker == "Upstox")
+                      //     ?"lib/manage_brokers/assets/upstox.jpeg"
+                      //     :(broker == "ICICI Securities")
+                      //     ?"lib/manage_brokers/assets/icici.png"
+                      //     :(broker == "IIFL")
+                      //     ?"lib/manage_brokers/assets/iifl.png"
+                      //     :(broker == "Angel One")
+                      //     ?"lib/manage_brokers/assets/angel_one.png"
+                      //     :(broker == "Zerodha")
+                      //     ?"lib/manage_brokers/assets/zerodha.jpeg"
+                      //     :"lib/manage_brokers/assets/upstox.jpeg",
+                      //   height: 30,
+                      //   width: 30,
+                      // ),
                       SizedBox(width: 10),
                       Text(
                         broker.brokerName ?? "-",
@@ -189,17 +209,17 @@ class _BrokerListState extends State<BrokerList> {
                   ),
                   (broker.isLoggedIn!)
                       ? GestureDetector(
-                    onTap: () {
-                      Fluttertoast.showToast(msg: 'Logout successfully');
-                    },
-                    child: Text("Logout"),
-                  )
+                          onTap: () {
+                            Fluttertoast.showToast(msg: 'Logout successfully');
+                          },
+                          child: Text("Logout"),
+                        )
                       : Icon(
-                    // Icons.check,
-                    Icons.arrow_forward_ios,
-                    color: Colors.blue,
-                    size: 15,
-                  ),
+                          // Icons.check,
+                          Icons.arrow_forward_ios,
+                          color: Colors.blue,
+                          size: 15,
+                        ),
                 ],
               ),
               Divider(color: Colors.white),
@@ -241,7 +261,7 @@ class _BrokerListState extends State<BrokerList> {
           hintText: 'Search Broker',
           hintStyle: TextStyle(
             color:
-            false // value.defaultTheme
+                false // value.defaultTheme
                 ? Colors.black54
                 : Colors.white,
           ),
@@ -252,7 +272,7 @@ class _BrokerListState extends State<BrokerList> {
             child: Icon(
               Icons.search,
               color:
-              false // value.defaultTheme
+                  false // value.defaultTheme
                   ? Colors.black
                   : Colors.white,
             ),

@@ -14,7 +14,8 @@ class ManageBrokersProvider extends ChangeNotifier {
 
   final GlobalKey<NavigatorState> navigatorKey;
 
-  TextEditingController searchBrokerTextEditingController = TextEditingController(text: "");
+  TextEditingController searchBrokerTextEditingController =
+      TextEditingController(text: "");
 
   // List<String> brokerList = [
   //   "Upstox",
@@ -95,7 +96,6 @@ class ManageBrokersProvider extends ChangeNotifier {
     //   isIntegratedIntoSystem: false,
     //   isLoggedIn: false,
     // ),
-
   ];
 
   List<BrokerData> get brokerList => _brokerList;
@@ -123,22 +123,7 @@ class ManageBrokersProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<BrokerDynamicFieldData> _selectedBrokerFields = [
-    BrokerDynamicFieldData(
-      title: "Client Code",
-      hint: "Client Code",
-      fieldType: "text"
-    ),
-    BrokerDynamicFieldData(
-        title: "Key",
-        hint: "Key",
-    ),
-    BrokerDynamicFieldData(
-        title: "Api",
-        hint: "Api",
-        fieldType: "text"
-    )
-  ];
+  List<BrokerDynamicFieldData> _selectedBrokerFields = [];
 
   List<BrokerDynamicFieldData> get selectedBrokerFields =>
       _selectedBrokerFields;
@@ -169,10 +154,10 @@ class ManageBrokersProvider extends ChangeNotifier {
 
   Future<bool> fetchBrokers() async {
     try {
-      BrokersDataResponse? res = await ManageBrokersRestApiService().getBrokers();
+      BrokersDataResponse? res = await ManageBrokersRestApiService()
+          .getBrokers();
 
       if (res.status == true && res.data != null) {
-
         brokerList = res.data ?? brokerList;
 
         notifyListeners();
@@ -185,12 +170,17 @@ class ManageBrokersProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> doBrokerLogin(String apiEndPoint, Map<String, dynamic> request) async {
+  Future<bool> doBrokerLogin(
+    String apiEndPoint,
+    Map<String, dynamic> request,
+  ) async {
     try {
-
       buttonLoading = true;
 
-      bool res = await ManageBrokersRestApiService().doBrokerLogin(apiEndPoint, request);
+      bool res = await ManageBrokersRestApiService().doBrokerLogin(
+        apiEndPoint,
+        request,
+      );
 
       print("after calling angle one login");
 
@@ -214,5 +204,4 @@ class ManageBrokersProvider extends ChangeNotifier {
     }
     // return false;
   }
-
 }
