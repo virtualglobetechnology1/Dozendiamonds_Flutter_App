@@ -103,7 +103,7 @@ dependencies:
   bottom_picker: ^4.1.1
   uuid: ^4.4.2
   file_picker: ^10.3.7
-
+  flutter_markdown_plus: ^1.0.7
 dependency_overrides:
   win32: ^5.5.4
 

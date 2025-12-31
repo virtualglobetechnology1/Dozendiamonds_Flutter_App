@@ -1619,7 +1619,7 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                       padding: 0,
                                       margin: EdgeInsets.zero,
                                       backgroundColor: Colors.transparent,
-                                      height: 40,
+                                      height: 50,
                                       onTap: () {
                                         Navigator.pop(context);
                                         _navigationProvider.selectedIndex = 30;
@@ -1670,7 +1670,6 @@ class _NavDrawerNewState extends State<NavDrawerNew> {
                                               _navigationProvider
                                                       .selectedIndex =
                                                   28;
-                                              // Utility().showReminderDialog(context);
                                             },
                                             child: Row(
                                               children: [

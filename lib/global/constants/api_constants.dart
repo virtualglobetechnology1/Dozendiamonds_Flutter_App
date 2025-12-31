@@ -29,11 +29,12 @@ class ApiConstant {
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; //app.dozendiamonds.com
   // 'https://dh9hsj16-3000.inc1.devtunnels.ms'; // harshal
   // 'https://3mnkf809-3000.inc1.devtunnels.ms'; // sohel
+  // "https://dqwh49qv-3001.inc1.devtunnels.ms"; // saif
   static const api = '/api';
   static const version = '1';
   static const baseUrl_v2 = "$domain/api/v1/user/";
   static const baseUrl_withoutUser = "$domain/api/v1/";
-
+  static const baseurl_version_v2 = "$domain/v2/";
   static const baseUrl = "$domain/user/";
   static const baseUrl1 = "$domain/stocks/";
   static const baseUrl2 = "$domain/ladderRouter/user/";
