@@ -1,8 +1,13 @@
+import 'dart:math';
+
 import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer_new.dart';
+import 'package:dozen_diamond/articles/models/article_model.dart';
+import 'package:dozen_diamond/articles/screen/article_details_screen.dart';
+import 'package:dozen_diamond/articles/stateManagement/article_provider.dart';
 import 'package:dozen_diamond/create_ladder_easy/widgets/custom_container.dart';
 import 'package:dozen_diamond/global/functions/utils.dart';
-import 'package:dozen_diamond/reminders/models/reminder_data.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
@@ -19,6 +24,7 @@ class ArticlesScreen extends StatefulWidget {
 
 class _ArticlesScreenState extends State<ArticlesScreen> {
   late ThemeProvider themeProvider;
+  late ArticleProvider articleProvider;
 
   final GlobalKey<ScaffoldState> _key = GlobalKey();
 
@@ -29,11 +35,15 @@ class _ArticlesScreenState extends State<ArticlesScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<ArticleProvider>().getArticles();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
+    articleProvider = Provider.of<ArticleProvider>(context, listen: true);
 
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Center(
@@ -92,22 +102,26 @@ class _ArticlesScreenState extends State<ArticlesScreen> {
 
                           SizedBox(height: 10),
 
-                          // if (reminderProvider.isGettingReminders)
-                          //   Center(
-                          //     child: CircularProgressIndicator(
-                          //       color: Colors.white,
-                          //     ),
-                          //   ),
-                          // if (!reminderProvider.isGettingReminders)
-                          //   ...(reminderProvider.reminderList.isNotEmpty)
-                          //       ? reminderProvider.reminderList
-                          //             .map(
-                          //               (reminder) =>
-                          //                   reminderCard(reminder, context),
-                          //             )
-                          //             .toList()
-                          //       :
-                          Center(child: Text("No Articles")),
+                          Expanded(
+                            child: articleProvider.isGettingArticles
+                                ? Center(
+                                    child: CircularProgressIndicator(
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : articleProvider.articleList.isEmpty
+                                ? Center(child: Text("No Articles"))
+                                : ListView.builder(
+                                    itemCount:
+                                        articleProvider.articleList.length,
+                                    itemBuilder: (context, index) {
+                                      return articleCard(
+                                        articleProvider.articleList[index],
+                                        context,
+                                      );
+                                    },
+                                  ),
+                          ),
                         ],
                       ),
                     ),
@@ -125,59 +139,78 @@ class _ArticlesScreenState extends State<ArticlesScreen> {
     );
   }
 
-  Widget reminderCard(ReminderData reminder, BuildContext context) {
+  Widget articleCard(ArticleModel article, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 12, right: 12.0, bottom: 0),
-      child: CustomContainer(
-        borderRadius: 15,
-        // backgroundColor: Color(0xff28282a),
-        backgroundColor: (themeProvider.defaultTheme)
-            ? Color(0xffdadde6)
-            : Color(0xff2c2c31),
-        child: Padding(
-          padding: const EdgeInsets.all(15.0),
-          child: Row(
-            children: [
-              Expanded(
-                child: Container(
-                  // width: screenWidthRecognizer(context) * 0.63,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${reminder.message ?? "-"}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.poppins(
-                          color: (themeProvider.defaultTheme)
-                              ? Color(0xff141414)
-                              : Color(0xfff0f0f0),
-                          fontSize: 16,
-
-                          fontWeight: FontWeight.w400,
-                        ),
+      child: InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) {
+                return ArticleDetailsScreen(article: article);
+              },
+            ),
+          );
+        },
+        child: CustomContainer(
+          borderRadius: 15,
+          // backgroundColor: Color(0xff28282a),
+          backgroundColor: (themeProvider.defaultTheme)
+              ? Color(0xffdadde6)
+              : Color(0xff2c2c31),
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Container(
+              // width: screenWidthRecognizer(context) * 0.63,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (article.articleImage != null)
+                    SizedBox(
+                      width: double.infinity,
+                      child: Image.network(
+                        article.articleImage ?? "",
+                        height: 100,
+                        fit: BoxFit.fill,
                       ),
-                      Text(
-                        '${Utility().formatUtcToLocal(reminder.scheduledTime) ?? "-"}',
-                        style: TextStyle(
-                          color: (themeProvider.defaultTheme)
-                              ? Color(0xff141414)
-                              : Color(0xffa2b0bc), //Color(0xff545455),
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                          // Optional: limits the text to 2 lines
-                        ),
-                      ),
-                    ],
+                    ),
+                  SizedBox(height: 10),
+                  Text(
+                    '${article.title}',
+                    style: GoogleFonts.poppins(
+                      color: (themeProvider.defaultTheme)
+                          ? Color(0xff141414)
+                          : Color(0xfff0f0f0),
+                      fontSize: 22,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
+                  SizedBox(height: 10),
+                  Text(
+                    '${Utility().formatUtcToLocal(article.createdAt) ?? "-"}',
+                    style: TextStyle(
+                      color: (themeProvider.defaultTheme)
+                          ? Color(0xff141414)
+                          : Color(0xffa2b0bc), //Color(0xff545455),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400,
+                      // Optional: limits the text to 2 lines
+                    ),
+                  ),
+                  SizedBox(height: 10),
+                  // Markdown(
+                  //   padding: EdgeInsets.zero,
+                  //   shrinkWrap: true,
+                  //   physics: const NeverScrollableScrollPhysics(),
+                  //   data: article.content.substring(
+                  //     0,
+                  //     min(150, article.content.length),
+                  //   ),
+                  // ),
+                ],
               ),
-
-              IconButton(
-                onPressed: () async {},
-                icon: Icon(Icons.delete, color: Colors.red),
-              ),
-            ],
+            ),
           ),
         ),
       ),
