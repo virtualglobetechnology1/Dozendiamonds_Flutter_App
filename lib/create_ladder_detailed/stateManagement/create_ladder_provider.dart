@@ -19,6 +19,7 @@ import '../models/ladder_creation_screen2.dart';
 import '../models/ladder_creation_screen3.dart';
 
 import '../models/ladder_creation_screen_bundle.dart';
+import '../models/stock_holding_response.dart';
 import '../models/stock_recommended_parameters_response.dart';
 
 enum StockValueType {
@@ -46,6 +47,33 @@ class CreateLadderProvider extends ChangeNotifier {
 
   TextEditingController priorBuyStockPriceTextController = TextEditingController(text: "0");
   TextEditingController priorBuyStockQuantityTextController = TextEditingController(text: "0");
+
+  Map<String, bool> _priorBuyAvailable = {};
+
+  Map<String, bool> get priorBuyAvailable => _priorBuyAvailable;
+
+  set priorBuyAvailable(Map<String, bool> value) {
+    _priorBuyAvailable = value;
+    notifyListeners();
+  }
+
+  Map<String, double> _priorBuyStockQuantity = {};
+
+  Map<String, double> get priorBuyStockQuantity => _priorBuyStockQuantity;
+
+  set priorBuyStockQuantity(Map<String, double> value) {
+    _priorBuyStockQuantity = value;
+    notifyListeners();
+  }
+
+  Map<String, double> _priorBuyStockPrice = {};
+
+  Map<String, double> get priorBuyStockPrice => _priorBuyStockPrice;
+
+  set priorBuyStockPrice(Map<String, double> value) {
+    _priorBuyStockPrice = value;
+    notifyListeners();
+  }
 
   bool _showLadderIntroToolTip = false;
 
@@ -2321,6 +2349,46 @@ class CreateLadderProvider extends ChangeNotifier {
             screen3List: [screen3],
           );
           ladderCreationBundleTemp.add(bundle);
+
+          // add prior buy call and api here
+
+          try {
+
+            Map<String, dynamic> request = {
+              // 'data': dataList,
+              'stock_name': value.data!.ladderCreationTickerList![index].ssTicker!,
+              'stock_exchange': value.data!.ladderCreationTickerList![index].ssExchange!,
+            };
+
+            StockHoldingResponse res =
+            await RestApiService().getPriorBuyStockHoldings(request);
+
+            // if(res.message!.toLowerCase() == "success") {
+            if (res.status!) {
+
+              priorBuyAvailable[res.data!.stockName!] = true;
+              priorBuyStockPrice[res.data!.stockName!] = res.data!.averagePrice!.toDouble();
+              priorBuyStockQuantity[res.data!.stockName!] = res.data!.quantity!.toDouble();
+
+              priorBuyStockPriceTextController.text = priorBuyStockPrice[res.data!.stockName!]!.toStringAsFixed(0);
+              priorBuyStockQuantityTextController.text = priorBuyStockQuantity[res.data!.stockName!]!.toStringAsFixed(0);
+              // otpResponse = res;
+
+            } else {
+
+              priorBuyAvailable[res.data!.stockName!] = false;
+              priorBuyStockPrice[res.data!.stockName!] = 0;
+              priorBuyStockQuantity[res.data!.stockName!] = 0;
+
+            }
+
+          } catch (e) {
+
+          }
+
+          // sjfsdjfdsl
+
+
         }
         double sum = 0;
         for (int i = 0; i < cashAllocatedControllerList.length; i++) {

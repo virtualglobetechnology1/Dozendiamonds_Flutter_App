@@ -16,6 +16,16 @@ import '../../Settings/stateManagement/theme_provider.dart';
 import '../../global/functions/utils.dart';
 import '../functions/graphical_view_functions.dart';
 
+import 'dart:math';
+import 'package:flutter/material.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'package:provider/provider.dart';
+
+import 'dart:math';
+import 'package:flutter/material.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'package:provider/provider.dart';
+
 class LineChartSample4 extends StatefulWidget {
   final double currentStockPrice;
   final List<double> ladderLineValuesAboveCp;
@@ -281,26 +291,27 @@ class _LineChartSample4State extends State<LineChartSample4> {
       // final lastLadderValue = _ladderLinesValue.last;
       _ladderLinesValue = ladderStepsForPlot.ladderSteps;
 
-      if (_ladderLinesValue.length > 7) {
-        List<double> reduced = [];
-
-        int total = _ladderLinesValue.length;
-        int step = (total - 1) ~/ 6; // 6 gaps → 7 lines
-
-        // Always add the first
-        reduced.add(_ladderLinesValue.first);
-
-        // Pick evenly spaced middle values
-        for (int i = 1; i < 6; i++) {
-          int index = (i * (total - 1) / 6).round();
-          reduced.add(_ladderLinesValue[index]);
-        }
-
-        // Always add the last
-        reduced.add(_ladderLinesValue.last);
-
-        _ladderLinesValue = reduced.toSet().toList()..sort();
-      }
+      // if (_ladderLinesValue.length > 7) {
+      // // if (false) {
+      //   List<double> reduced = [];
+      //
+      //   int total = _ladderLinesValue.length;
+      //   int step = (total - 1) ~/ 6; // 6 gaps → 7 lines
+      //
+      //   // Always add the first
+      //   reduced.add(_ladderLinesValue.first);
+      //
+      //   // Pick evenly spaced middle values
+      //   for (int i = 1; i < 6; i++) {
+      //     int index = (i * (total - 1) / 6).round();
+      //     reduced.add(_ladderLinesValue[index]);
+      //   }
+      //
+      //   // Always add the last
+      //   reduced.add(_ladderLinesValue.last);
+      //
+      //   _ladderLinesValue = reduced.toSet().toList()..sort();
+      // }
 
       _maxYValue = ladderStepsForPlot.maxYValueForPlot;
       _minYValue = ladderStepsForPlot.minYValueForPlot;
@@ -432,6 +443,12 @@ class _LineChartSample4State extends State<LineChartSample4> {
         if (_ladderLinesValue[i] != widget.currentStockPrice) ...[
           _lineChartBarData(_ladderLinesValue[i]),
         ],
+
+      // for (int i = (_ladderLinesValue.length / 7).floor(); i < _ladderLinesValue.length; i += (_ladderLinesValue.length / 7).floor())
+      //   if (_ladderLinesValue[i] != widget.currentStockPrice) ...[
+      //     _lineChartBarData(_ladderLinesValue[i]),
+      //   ],
+
       _lineChartBarDatashowDots(
         flSpotsCurrentStockPrice,
       ),
@@ -646,7 +663,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
           ),
 
           Text(
-            'Graph will Appear a ${(10 - (_progress * 10)).toStringAsFixed(0)}s',
+            'Graph will Appear in ${(10 - (_progress * 10)).toStringAsFixed(0)}s',
             style: GoogleFonts.poppins(
               fontSize: 12,
               fontWeight: FontWeight.w400,

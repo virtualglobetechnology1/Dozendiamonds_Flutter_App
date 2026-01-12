@@ -26,6 +26,7 @@ import '../models/ladder_creation_stock_list_with_parameters.dart';
 import '../models/ladder_creation_tickers_response.dart';
 import '../models/ladder_details_request.dart';
 import '../models/ladder_details_response.dart';
+import '../models/stock_holding_response.dart';
 import '../models/stock_recommended_parameters_response.dart';
 
 class RestApiService {
@@ -309,6 +310,38 @@ class RestApiService {
       print(response.body);
       if (httpStatusChecker(response)) {
         return StockRecommendedParametersResponse.fromJson(
+            jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<StockHoldingResponse> getPriorBuyStockHoldings(
+      Map<String, dynamic> request) async {
+    try {
+      // var accessToken = await _generateToken;
+
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
+
+      var userId = await getUserID();
+      // var url = Uri.parse("$baseUrl_v2$userId/stock-recommendation/parameters");
+      var url = Uri.parse("${baseUrl_v2}priorBuy/getHoldingsOfAStock");
+      var payload = json.encode(request);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        // ApiConstant.authorizationHeaderKeyName: accessToken
+        // ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
+        ApiConstant.authorizationHeaderKeyName: "$userAccessToken"
+      });
+      print("below is stock holding data");
+      print(url);
+      print(payload);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return StockHoldingResponse.fromJson(
             jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);

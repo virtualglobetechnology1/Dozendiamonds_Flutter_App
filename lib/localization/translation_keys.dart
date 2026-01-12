@@ -160,6 +160,7 @@ class TranslationKeys {
   static const city = "City";
 
   static const subscription = "Subscription";
+  static const nameAsPerBroker = "Name as per Broker";
 
 
 }

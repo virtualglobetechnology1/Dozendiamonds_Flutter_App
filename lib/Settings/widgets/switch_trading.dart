@@ -9,6 +9,7 @@ import '../../global/stateManagement/app_config_provider.dart';
 import '../../global/stateManagement/user_config_provider.dart';
 import '../../manage_brokers/screens/broker_list.dart';
 import '../stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/global/functions/utils.dart';
 
 Widget showConfirmationDialog(
     int indexValue, String message, BuildContext context) {
@@ -290,7 +291,18 @@ void handleRealTrading(context) {
   //   );
   //
   // } else
-    if(userConfigProvider.userConfigData.webinarOtpVerified == null || userConfigProvider.userConfigData.webinarOtpVerified == false) {
+
+  // if(userConfigProvider.userConfigData.aadhaarCardVerified == null || userConfigProvider.userConfigData.aadhaarCardVerified == false) {
+  if(false) {
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return Utility().aadhaarVerifyDialog(context, false);
+      },
+    );
+
+  } else if(userConfigProvider.userConfigData.webinarOtpVerified == null || userConfigProvider.userConfigData.webinarOtpVerified == false) {
 
     showDialog(
       context: context,

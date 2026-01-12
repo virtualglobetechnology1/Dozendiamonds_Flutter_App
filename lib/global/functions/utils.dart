@@ -1192,4 +1192,53 @@ class Utility {
   }
 
 
+  Widget aadhaarVerifyDialog(BuildContext context, bool isSkippable) {
+    ThemeProvider themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    return AlertDialog(
+      backgroundColor: (themeProvider.defaultTheme)?Color(0xfff0f0f0):Color(0xFF15181F),
+      title: Text(
+        "Aadhaar Verification",
+        style: TextStyle(
+          color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
+        ),
+      ),
+      content: Text(
+        "You will need to verify you aadhaar card to enable real trading",
+        // "Enter otp you get from webinar and verify you webinar and then proceed",
+        style: TextStyle(
+          color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
+        ),
+      ),
+      actions: [
+        Consumer<TradeMainProvider>(builder: (context, value, child) {
+          return ElevatedButton(
+            child: Text(
+              "Proceed",
+              style: TextStyle(
+                color: (themeProvider.defaultTheme)?Color(0xFFf0f0f0):Color(0xFFf0f0f0),
+              ),
+            ),
+            onPressed: () {
+              Navigator.pop(context);
+
+
+
+            },
+          );
+        }),
+        ElevatedButton(
+          child: Text(
+            "Cancel",
+            style: TextStyle(
+              color: (themeProvider.defaultTheme)?Color(0xFFf0f0f0):Color(0xFFf0f0f0),
+            ),
+          ),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        )
+      ],
+    );
+  }
+
 }

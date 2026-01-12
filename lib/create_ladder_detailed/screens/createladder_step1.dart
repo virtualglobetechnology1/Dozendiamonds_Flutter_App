@@ -750,7 +750,7 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
 
 
         SizedBox(
-          height: 50,
+          height: 110,
             child: buildPriorBuyStockPrice(context, screenWidth)
         ),
 
@@ -759,7 +759,7 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
         ),
 
         SizedBox(
-          height: 50,
+          height: 110,
             child: buildPriorBuyStockQuantity(context, screenWidth)
         ),
 
@@ -867,147 +867,208 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
   Widget buildPriorBuyStockPrice(BuildContext context, double screenWidth) {
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Column(
         children: [
-
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                "Prior buy stock price",
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w300,
-                  fontSize: 14,
-                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
-                ),
+
+              Row(
+                children: [
+                  Text(
+                    "Prior buy stock price",
+                    style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w300,
+                      fontSize: 14,
+                      color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
+                    ),
+                  ),
+
+                  SizedBox(
+                    width: 3,
+                  ),
+
+                  // InkWell(
+                  //   onTap: () {
+                  //     targetPriceTooltipKey.currentState?.ensureTooltipVisible();
+                  //   },
+                  //   child: Tooltip(
+                  //     key: targetPriceTooltipKey,
+                  //     message: TranslationKeys.targetPriceDescription,
+                  //     margin: EdgeInsets.only(left: 20, right: 20),
+                  //     preferBelow: false,
+                  //     child: Icon(
+                  //       Icons.info_outline,
+                  //       size: 15,
+                  //       color: (themeProvider.defaultTheme)?Color(0xff6e6e6e):Color(0xffa2b0bc),
+                  //     ),
+                  //   ),
+                  // )
+                ],
               ),
+
 
               SizedBox(
-                width: 3,
-              ),
+                height: 30,
+                width: screenWidth * 0.3,
+                child: MyTextField(
+                  controller: _stateProvider!.priorBuyStockPriceTextController,
+                  labelText: "",
+                  isEnabled: true,
+                  maxLength: 14,
+                  elevation: 0,
+                  textInputFormatters: <TextInputFormatter>[
+                    FilteringTextInputFormatter.allow(
+                      RegExp(r'^[0-9,\.]+$'),
+                    ),
+                  ],
+                  keyboardType: TextInputType.number,
+                  textStyle: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                  ),
+                  borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                  isFilled: true,
+                  fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                  margin: EdgeInsets.zero,
+                  contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                  focusedBorderColor: Color(0xff5cbbff),
+                  showLeadingWidget: false  ,
+                  showTrailingWidget: false,
+                  prefixText: '',
+                  // prefixText: 'x',
 
-              // InkWell(
-              //   onTap: () {
-              //     targetPriceTooltipKey.currentState?.ensureTooltipVisible();
-              //   },
-              //   child: Tooltip(
-              //     key: targetPriceTooltipKey,
-              //     message: TranslationKeys.targetPriceDescription,
-              //     margin: EdgeInsets.only(left: 20, right: 20),
-              //     preferBelow: false,
-              //     child: Icon(
-              //       Icons.info_outline,
-              //       size: 15,
-              //       color: (themeProvider.defaultTheme)?Color(0xff6e6e6e):Color(0xffa2b0bc),
-              //     ),
-              //   ),
-              // )
-            ],
-          ),
-
-
-          SizedBox(
-            height: 30,
-            width: screenWidth * 0.3,
-            child: MyTextField(
-              controller: _stateProvider!.priorBuyStockPriceTextController,
-              labelText: "",
-              isEnabled: true,
-              maxLength: 14,
-              elevation: 0,
-              textInputFormatters: <TextInputFormatter>[
-                FilteringTextInputFormatter.allow(
-                  RegExp(r'^[0-9,\.]+$'),
-                ),
-              ],
-              keyboardType: TextInputType.number,
-              textStyle: GoogleFonts.poppins(
-                fontWeight: FontWeight.w400,
-                fontSize: 14,
-                color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-              ),
-              borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-              isFilled: true,
-              fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-              margin: EdgeInsets.zero,
-              contentPadding: EdgeInsets.only(left: 12, bottom: 5),
-              focusedBorderColor: Color(0xff5cbbff),
-              showLeadingWidget: false  ,
-              showTrailingWidget: false,
-              prefixText: '',
-              // prefixText: 'x',
-
-              onTap: () {
-                // List<String> splittedValues = doublValueSplitterBydot(
-                //     _stateProvider!.ladderCreationParametersScreen1
-                //         .clpTargetPrice!.text);
-                // _stateProvider!.updateTargetPrice(
-                //   splittedValues[0],
-                //   splittedValues[1],
-                //   _stateProvider!.ladderCreationParametersScreen1
-                //       .clpTargetPrice!.text.length,
-                // );
-
-                setState((){
-
-                });
-              },
-              counterText: "",
-              borderRadius: 8,
-              hintText: '',
-              onChanged: (onChangeValue) {
-                // List<String> splittedValues =
-                // doublValueSplitterBydot(onChangeValue);
-                // _stateProvider!.updateTargetPrice(
-                //   splittedValues[0],
-                //   splittedValues[1],
-                //   _stateProvider!
-                //       .targetPriceController.selection.baseOffset,
-                // );
-
-                _stateProvider!.calculatePriorBuyStockQuantityAndCapitalMaxRatio(
-                    currentPrice: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
-                    targetPrice: _stateProvider!.targetPrice,
-                    priorStockPrice: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0
-                );
-
-                if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) != null && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) != null) {
-                  if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text)! > 0 && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text)! > 0) {
-
-                    // if(double.tryParse(_stateProvider!.targetPriceController.text) != 0) {
-                    //
-                    // }
-                    final result = _stateProvider!.priorBuyCalculation(
-                      R: double.tryParse(_stateProvider!.ladderCreationScreen3[_stateProvider!.index].clpStepSize!.text) ?? 0, // 1.324,
-                      P1: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0,
-                      P2: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
-                      T: _stateProvider!.targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0,
-                      C: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
-                      S1: double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0,
-                    );
-
-                    print('x (Stocks to buy at P2): ${result['x']}');
-                    print('P (Average Price): ${result['P']}');
-                    print('R (Rate of sell): ${result['R']}');
-                    print('Final Value: ${result['finalValue']}');
-
-                    calculateMinAndMaxStepSizeAndMinK();
-
-
+                  onTap: () {
+                    // List<String> splittedValues = doublValueSplitterBydot(
+                    //     _stateProvider!.ladderCreationParametersScreen1
+                    //         .clpTargetPrice!.text);
+                    // _stateProvider!.updateTargetPrice(
+                    //   splittedValues[0],
+                    //   splittedValues[1],
+                    //   _stateProvider!.ladderCreationParametersScreen1
+                    //       .clpTargetPrice!.text.length,
+                    // );
 
                     setState((){
 
                     });
-                  }
-                }
+                  },
+                  counterText: "",
+                  borderRadius: 8,
+                  hintText: '',
+                  onChanged: (onChangeValue) {
+                    // List<String> splittedValues =
+                    // doublValueSplitterBydot(onChangeValue);
+                    // _stateProvider!.updateTargetPrice(
+                    //   splittedValues[0],
+                    //   splittedValues[1],
+                    //   _stateProvider!
+                    //       .targetPriceController.selection.baseOffset,
+                    // );
 
-              },
-              onFieldSubmitted: (value) {
+                    _stateProvider!.calculatePriorBuyStockQuantityAndCapitalMaxRatio(
+                        currentPrice: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+                        targetPrice: _stateProvider!.targetPrice,
+                        priorStockPrice: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0
+                    );
 
-              },
+                    if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) != null && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) != null) {
+                      if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text)! > 0 && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text)! > 0) {
+
+                        // if(double.tryParse(_stateProvider!.targetPriceController.text) != 0) {
+                        //
+                        // }
+                        final result = _stateProvider!.priorBuyCalculation(
+                          R: double.tryParse(_stateProvider!.ladderCreationScreen3[_stateProvider!.index].clpStepSize!.text) ?? 0, // 1.324,
+                          P1: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0,
+                          P2: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+                          T: _stateProvider!.targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0,
+                          C: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+                          S1: double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0,
+                        );
+
+                        print('x (Stocks to buy at P2): ${result['x']}');
+                        print('P (Average Price): ${result['P']}');
+                        print('R (Rate of sell): ${result['R']}');
+                        print('Final Value: ${result['finalValue']}');
+
+                        calculateMinAndMaxStepSizeAndMinK();
+
+
+
+                        setState((){
+
+                        });
+                      }
+                    }
+
+                  },
+                  onFieldSubmitted: (value) {
+
+                  },
+                ),
+              ),
+
+            ],
+          ),
+
+          SizedBox(
+            height: 10,
+          ),
+
+          Padding(
+            padding: const EdgeInsets.only(left: 0, right: 0.0),
+            child: Row(
+              children: [
+                Text(
+                  "Selected Value: ${_stateProvider!.priorBuyStockPriceTextController.text}",
+                  style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          SizedBox(
+              height: 5
+          ),
+
+          buildPriorBuyStockPriceSlider(context, screenWidth),
+
+          SizedBox(
+            height: 5,
+          ),
+
+          Padding(
+            padding: const EdgeInsets.only(left: 22, right: 22.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "1",
+                  // "1.2",
+                  style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                  ),
+                ),
+
+                Text(
+                  "${_stateProvider!.priorBuyStockPrice[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? 2}",
+                  style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                  ),
+                )
+              ],
             ),
           )
-
         ],
       ),
     );
@@ -1016,141 +1077,202 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
   Widget buildPriorBuyStockQuantity(BuildContext context, double screenWidth) {
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Column(
         children: [
-
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                "Prior buy stock quantity",
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w300,
-                  fontSize: 14,
-                  color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
-                ),
+
+              Row(
+                children: [
+                  Text(
+                    "Prior buy stock quantity",
+                    style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w300,
+                      fontSize: 14,
+                      color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc),
+                    ),
+                  ),
+
+                  SizedBox(
+                    width: 3,
+                  ),
+
+                  InkWell(
+                    onTap: () {
+                      targetPriceTooltipKey.currentState?.ensureTooltipVisible();
+                    },
+                    child: Tooltip(
+                      key: targetPriceTooltipKey,
+                      message: TranslationKeys.targetPriceDescription,
+                      margin: EdgeInsets.only(left: 20, right: 20),
+                      preferBelow: false,
+                      child: Icon(
+                        Icons.info_outline,
+                        size: 15,
+                        color: (themeProvider.defaultTheme)?Color(0xff6e6e6e):Color(0xffa2b0bc),
+                      ),
+                    ),
+                  )
+                ],
               ),
+
 
               SizedBox(
-                width: 3,
-              ),
-
-              InkWell(
-                onTap: () {
-                  targetPriceTooltipKey.currentState?.ensureTooltipVisible();
-                },
-                child: Tooltip(
-                  key: targetPriceTooltipKey,
-                  message: TranslationKeys.targetPriceDescription,
-                  margin: EdgeInsets.only(left: 20, right: 20),
-                  preferBelow: false,
-                  child: Icon(
-                    Icons.info_outline,
-                    size: 15,
-                    color: (themeProvider.defaultTheme)?Color(0xff6e6e6e):Color(0xffa2b0bc),
+                height: 30,
+                width: screenWidth * 0.3,
+                child: MyTextField(
+                  controller: _stateProvider!.priorBuyStockQuantityTextController,
+                  labelText: "",
+                  isEnabled: true,
+                  maxLength: 14,
+                  elevation: 0,
+                  textInputFormatters: <TextInputFormatter>[
+                    FilteringTextInputFormatter.allow(
+                      RegExp(r'^[0-9,\.]+$'),
+                    ),
+                  ],
+                  keyboardType: TextInputType.number,
+                  textStyle: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
                   ),
+                  borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                  isFilled: true,
+                  fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
+                  margin: EdgeInsets.zero,
+                  contentPadding: EdgeInsets.only(left: 12, bottom: 5),
+                  focusedBorderColor: Color(0xff5cbbff),
+                  showLeadingWidget: false  ,
+                  showTrailingWidget: false,
+                  prefixText: '',
+                  // prefixText: 'x',
+
+                  onTap: () {
+                    // List<String> splittedValues = doublValueSplitterBydot(
+                    //     _stateProvider!.ladderCreationParametersScreen1
+                    //         .clpTargetPrice!.text);
+                    // _stateProvider!.updateTargetPrice(
+                    //   splittedValues[0],
+                    //   splittedValues[1],
+                    //   _stateProvider!.ladderCreationParametersScreen1
+                    //       .clpTargetPrice!.text.length,
+                    // );
+
+
+
+                  },
+                  counterText: "",
+                  borderRadius: 8,
+                  hintText: '',
+                  onChanged: (onChangeValue) {
+                    // List<String> splittedValues =
+                    // doublValueSplitterBydot(onChangeValue);
+                    // _stateProvider!.updateTargetPrice(
+                    //   splittedValues[0],
+                    //   splittedValues[1],
+                    //   _stateProvider!
+                    //       .targetPriceController.selection.baseOffset,
+                    // );
+
+                    if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) != null && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) != null) {
+                      if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text)! > 0 && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text)! > 0) {
+
+                        if(double.tryParse(_stateProvider!.targetPriceController.text) != 0) {
+                          final result = _stateProvider!.priorBuyCalculation(
+                            R: double.tryParse(_stateProvider!.ladderCreationScreen3[_stateProvider!.index].clpStepSize!.text) ?? 0,
+                            P1: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0,
+                            P2: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+                            T: _stateProvider!.targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0, // 1400.0,
+                            C: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+                            S1: double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0,
+                          );
+
+                          print('x (Stocks to buy at P2): ${result['x']}');
+                          print('P (Average Price): ${result['P']}');
+                          print('R (Rate of sell): ${result['R']}');
+                          print('Final Value: ${result['finalValue']}');
+
+                          calculateMinAndMaxStepSizeAndMinK();
+                          setState((){
+
+                          });
+                        }
+
+
+
+                      }
+                    }
+                    setState((){
+
+                    });
+                  },
+                  onFieldSubmitted: (value) {
+
+                  },
                 ),
               )
+
             ],
           ),
 
-
           SizedBox(
-            height: 30,
-            width: screenWidth * 0.3,
-            child: MyTextField(
-              controller: _stateProvider!.priorBuyStockQuantityTextController,
-              labelText: "",
-              isEnabled: true,
-              maxLength: 14,
-              elevation: 0,
-              textInputFormatters: <TextInputFormatter>[
-                FilteringTextInputFormatter.allow(
-                  RegExp(r'^[0-9,\.]+$'),
+            height: 10,
+          ),
+
+          Padding(
+            padding: const EdgeInsets.only(left: 0, right: 0.0),
+            child: Row(
+              children: [
+                Text(
+                  "Selected Value: ${_stateProvider!.priorBuyStockQuantityTextController.text}",
+                  style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                  ),
                 ),
               ],
-              keyboardType: TextInputType.number,
-              textStyle: GoogleFonts.poppins(
-                fontWeight: FontWeight.w400,
-                fontSize: 14,
-                color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-              ),
-              borderColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-              isFilled: true,
-              fillColor: (themeProvider.defaultTheme)?Color(0xffDADDE6):Color(0xff2c2c31),
-              margin: EdgeInsets.zero,
-              contentPadding: EdgeInsets.only(left: 12, bottom: 5),
-              focusedBorderColor: Color(0xff5cbbff),
-              showLeadingWidget: false  ,
-              showTrailingWidget: false,
-              prefixText: '',
-              // prefixText: 'x',
+            ),
+          ),
 
-              onTap: () {
-                // List<String> splittedValues = doublValueSplitterBydot(
-                //     _stateProvider!.ladderCreationParametersScreen1
-                //         .clpTargetPrice!.text);
-                // _stateProvider!.updateTargetPrice(
-                //   splittedValues[0],
-                //   splittedValues[1],
-                //   _stateProvider!.ladderCreationParametersScreen1
-                //       .clpTargetPrice!.text.length,
-                // );
+          SizedBox(
+              height: 5
+          ),
 
+          buildPriorBuyStockQuantitySlider(context, screenWidth),
 
+          SizedBox(
+            height: 5,
+          ),
 
-              },
-              counterText: "",
-              borderRadius: 8,
-              hintText: '',
-              onChanged: (onChangeValue) {
-                // List<String> splittedValues =
-                // doublValueSplitterBydot(onChangeValue);
-                // _stateProvider!.updateTargetPrice(
-                //   splittedValues[0],
-                //   splittedValues[1],
-                //   _stateProvider!
-                //       .targetPriceController.selection.baseOffset,
-                // );
+          Padding(
+            padding: const EdgeInsets.only(left: 22, right: 22.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "1",
+                  // "1.2",
+                  style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                  ),
+                ),
 
-                if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) != null && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) != null) {
-                  if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text)! > 0 && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text)! > 0) {
-
-                    if(double.tryParse(_stateProvider!.targetPriceController.text) != 0) {
-                      final result = _stateProvider!.priorBuyCalculation(
-                        R: double.tryParse(_stateProvider!.ladderCreationScreen3[_stateProvider!.index].clpStepSize!.text) ?? 0,
-                        P1: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0,
-                        P2: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
-                        T: _stateProvider!.targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0, // 1400.0,
-                        C: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
-                        S1: double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0,
-                      );
-
-                      print('x (Stocks to buy at P2): ${result['x']}');
-                      print('P (Average Price): ${result['P']}');
-                      print('R (Rate of sell): ${result['R']}');
-                      print('Final Value: ${result['finalValue']}');
-
-                      calculateMinAndMaxStepSizeAndMinK();
-                      setState((){
-
-                      });
-                    }
-
-
-
-                  }
-                }
-                setState((){
-
-                });
-              },
-              onFieldSubmitted: (value) {
-
-              },
+                Text(
+                  "${_stateProvider!.priorBuyStockQuantity[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? 2}",
+                  style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                  ),
+                )
+              ],
             ),
           )
-
         ],
       ),
     );
@@ -1874,6 +1996,36 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
                   print(
                       "here is the value of the following ${_stateProvider!.targetPriceController.text}");
 
+                  if(((double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0) < 1)
+                    || ((double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0) > (_stateProvider!.priorBuyStockPrice[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? 0))) {
+                    showDialog(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (context) {
+                        return warningMessageDialog(
+                            "Invalid Prior buy stock price",
+                            context);
+                      },
+                    );
+
+                    return;
+                  }
+
+                  if(((double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0) < 1)
+                      || ((double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0) > (_stateProvider!.priorBuyStockQuantity[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? 0))) {
+                    showDialog(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (context) {
+                        return warningMessageDialog(
+                            "Invalid Prior buy stock quantity",
+                            context);
+                      },
+                    );
+
+                    return;
+                  }
+
                   double ratio = (double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0) / (double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0);
 
                   print(ratio);
@@ -2069,6 +2221,141 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget buildPriorBuyStockPriceSlider(BuildContext context, double screenWidth) {
+
+    double min = 1;
+    double max = _stateProvider!.priorBuyStockPrice[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? 2;
+
+    return SizedBox(
+      height: 15,
+      child: Slider(
+        padding: EdgeInsets.only(left: 3, right: 3),
+        inactiveColor: Color(0xff2c2c31),
+        activeColor: Color(0xff47b2ff),
+        value: (double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) == null || (double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text)) == 0)
+            ? min // 2
+            : ((double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0) > max) // 50)
+            ? max // 50
+            : ((double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0) < min) // 2)
+            ? min // 2
+            : (double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? min),
+        max: max, //50,
+        divisions: (max - min).toInt(), // 50 - 2,
+        min: min, // 2,
+
+        label: _stateProvider!.priorBuyStockPriceTextController.text,
+        onChanged: (double value) {
+
+          _stateProvider!.priorBuyStockPriceTextController.text = value.toStringAsFixed(2);
+
+          _stateProvider!.calculatePriorBuyStockQuantityAndCapitalMaxRatio(
+              currentPrice: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+              targetPrice: _stateProvider!.targetPrice,
+              priorStockPrice: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0
+          );
+
+          if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) != null && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) != null) {
+            if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text)! > 0 && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text)! > 0) {
+
+              // if(double.tryParse(_stateProvider!.targetPriceController.text) != 0) {
+              //
+              // }
+              final result = _stateProvider!.priorBuyCalculation(
+                R: double.tryParse(_stateProvider!.ladderCreationScreen3[_stateProvider!.index].clpStepSize!.text) ?? 0, // 1.324,
+                P1: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0,
+                P2: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+                T: _stateProvider!.targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0,
+                C: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+                S1: double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0,
+              );
+
+              print('x (Stocks to buy at P2): ${result['x']}');
+              print('P (Average Price): ${result['P']}');
+              print('R (Rate of sell): ${result['R']}');
+              print('Final Value: ${result['finalValue']}');
+
+              calculateMinAndMaxStepSizeAndMinK();
+
+
+
+              setState((){
+
+              });
+            }
+          }
+
+          setState((){
+
+          });
+        },
+      ),
+    );
+  }
+
+  Widget buildPriorBuyStockQuantitySlider(BuildContext context, double screenWidth) {
+
+    double min = 1;
+    double max = _stateProvider!.priorBuyStockQuantity[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? 2;
+
+    return SizedBox(
+      height: 15,
+      child: Slider(
+        padding: EdgeInsets.only(left: 3, right: 3),
+        inactiveColor: Color(0xff2c2c31),
+        activeColor: Color(0xff47b2ff),
+        value: (double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) == null || (double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text)) == 0)
+            ? min // 2
+            : ((double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0) > max) // 50)
+            ? max // 50
+            : ((double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0) < min) // 2)
+            ? min // 2
+            : (double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? min),
+        max: max, //50,
+        divisions: (max - min).toInt(), // 50 - 2,
+        min: min, // 2,
+
+        label: _stateProvider!.priorBuyStockQuantityTextController.text,
+        onChanged: (double value) {
+
+          _stateProvider!.priorBuyStockQuantityTextController.text = value.toStringAsFixed(2);
+
+          if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) != null && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) != null) {
+            if(double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text)! > 0 && double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text)! > 0) {
+
+              if(double.tryParse(_stateProvider!.targetPriceController.text) != 0) {
+                final result = _stateProvider!.priorBuyCalculation(
+                  R: double.tryParse(_stateProvider!.ladderCreationScreen3[_stateProvider!.index].clpStepSize!.text) ?? 0,
+                  P1: double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0,
+                  P2: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.currentPrice ?? "0") ?? 0,
+                  T: _stateProvider!.targetPrice, // double.tryParse(_stateProvider!.targetPriceController.text) ?? 0, // 1400.0,
+                  C: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
+                  S1: double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0,
+                );
+
+                print('x (Stocks to buy at P2): ${result['x']}');
+                print('P (Average Price): ${result['P']}');
+                print('R (Rate of sell): ${result['R']}');
+                print('Final Value: ${result['finalValue']}');
+
+                calculateMinAndMaxStepSizeAndMinK();
+                setState((){
+
+                });
+              }
+
+
+
+            }
+          }
+
+          setState((){
+
+          });
+        },
       ),
     );
   }

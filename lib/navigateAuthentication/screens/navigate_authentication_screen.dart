@@ -20,6 +20,7 @@ import '../../ZM_mpin/screens/mpin_validator_page.dart';
 import '../../ZM_mpin/screens/mpin_validator_page_new.dart';
 import '../../global/screens/no_internet_screen.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
+import '../../kyc/screens/verify_aadhaar_screen.dart';
 import '../../login/screens/enter_new_password_screen_new.dart';
 import '../../login/screens/forgot_password_screen.dart';
 import '../../login/screens/login_page.dart';
@@ -68,7 +69,9 @@ class _NavigateAuthenticationScreenState
         ForgotPasswordVerificationScreen(), // 8
         EnterNewPasswordScreenNew(), // 9
         VerifyOnlyEmailScreenNew(), // 10
-        VerifyOnlyPhoneNumberScreenNew() // 11
+        VerifyOnlyPhoneNumberScreenNew(), // 11
+        VerifyAadhaarScreen() // 12
+
       ];
 
   @override
