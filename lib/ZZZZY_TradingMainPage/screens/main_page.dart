@@ -246,14 +246,10 @@ class _MainPageState extends State<MainPage>
       }
       print("ladder exist in call initialApi 3");
       // await _tradeMainProvider!.fetchTradingStatus();
-      bool ladderLoaded = await _tradeMainProvider!
-          .initialGetLadderData(_currencyConstantsProvider!);
-      print("ladder exist in call initialApi 4");
-      if (ladderLoaded && mounted) {
-        setState(() {
-          ladderDataNotLoaded = false;
-        });
-      }
+      // bool ladderLoaded = await _tradeMainProvider!
+      //     .initialGetLadderData(_currencyConstantsProvider!);
+//    print("ladder exist in call initialApi 4");
+     
     } on HttpApiException catch (err) {
       print(err);
     }
@@ -437,7 +433,6 @@ class _MainPageState extends State<MainPage>
     super.dispose();
   }
 
-  bool ladderDataNotLoaded = true;
 
   Widget activityDownloadCsvDialog(defaultTheme) {
     return TextButton.icon(

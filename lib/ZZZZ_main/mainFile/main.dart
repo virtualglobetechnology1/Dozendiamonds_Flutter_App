@@ -17,6 +17,7 @@ import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/stateManagement/a
 import 'package:dozen_diamond/ZI_Search/stateManagement/search_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/ZZZZ_main/services/push_notification.dart';
+import 'package:dozen_diamond/articles/stateManagement/article_provider.dart';
 import 'package:dozen_diamond/authentication/stateManagement/authenticationProvider.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/manage_brokers/shoonya/stateManagement/shoonya_broker_provider.dart';
@@ -28,6 +29,7 @@ import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:dozen_diamond/ladder_add_or_withdraw_cash/stateManagement/ladder_add_or_withdraw_cash_provider.dart';
 import 'package:dozen_diamond/manage_brokers/IIFL/stateManagement/iifl_broker_provider.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
+import 'package:dozen_diamond/reminders/services/reminder_service.dart';
 import 'package:dozen_diamond/run_revert/stateManagement/runRevertProvider.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -43,7 +45,6 @@ import '../../authentication/stateManagement/authenticationProvider.dart';
 import '../../broker_info/stateManagement/broker_info_provider.dart';
 import '../../create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import '../../depositories_verification/stateManagement/depositories_verification_provider.dart';
-import '../../global/functions/reminder_service.dart';
 import '../../global/services/stock_price_listener.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'dart:io';
@@ -261,6 +262,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => ZerodhaProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: SharekhanProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => ReminderProvider()),
+        ChangeNotifierProvider(create: (_) => ArticleProvider()),
       ],
       child: Consumer<ThemeProvider>(
         builder: (context, value, child) {

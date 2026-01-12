@@ -75,64 +75,72 @@ class _ReminderScreenState extends State<ReminderScreen> {
                           ? Color(0XFFF5F5F5)
                           : Colors.transparent,
                       width: screenWidth,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(height: 20),
-                          Container(
-                            margin: EdgeInsets.symmetric(horizontal: 20),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Reminders",
-                                  style: TextStyle(
-                                    fontSize: 22,
-                                    fontFamily: 'Britanica',
-                                    color: (themeProvider.defaultTheme)
-                                        ? Color(0xff141414)
-                                        : Color(0xFFffffff),
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                                InkWell(
-                                  onTap: () async {
-                                    await Utility().showReminderDialog(context);
-                                    await reminderProvider.getReminders();
-                                  },
-                                  child: Text(
-                                    "Create",
+                      child:  Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(height: 20),
+                            Container(
+                              margin: EdgeInsets.symmetric(horizontal: 20),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    "Reminders",
                                     style: TextStyle(
                                       fontSize: 22,
                                       fontFamily: 'Britanica',
-                                      color: Colors.blue,
+                                      color: (themeProvider.defaultTheme)
+                                          ? Color(0xff141414)
+                                          : Color(0xFFffffff),
                                       fontWeight: FontWeight.w400,
                                     ),
                                   ),
-                                ),
-                              ],
-                            ),
-                          ),
-
-                          SizedBox(height: 10),
-
-                          if (reminderProvider.isGettingReminders)
-                            Center(
-                              child: CircularProgressIndicator(
-                                color: Colors.white,
+                                  InkWell(
+                                    onTap: () async {
+                                      await showReminderDialog(
+                                        context,null,
+                                      );
+                                      await reminderProvider.getReminders();
+                                    },
+                                    child: Text(
+                                      "Create",
+                                      style: TextStyle(
+                                        fontSize: 22,
+                                        fontFamily: 'Britanica',
+                                        color: Colors.blue,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                          if (!reminderProvider.isGettingReminders)
-                            ...(reminderProvider.reminderList.isNotEmpty)
-                                ? reminderProvider.reminderList
-                                      .map(
-                                        (reminder) =>
-                                            reminderCard(reminder, context),
-                                      )
-                                      .toList()
-                                : [Center(child: Text("No Reminders found"))],
-                        ],
+
+                            SizedBox(height: 10),
+                            Expanded(
+                              child: reminderProvider.isGettingReminders
+                                  ? Center(
+                                      child: CircularProgressIndicator(
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : reminderProvider.reminderList.isEmpty
+                                  ? Center(child: Text("No Reminders"))
+                                  : ListView.builder(
+                                      itemCount:
+                                          reminderProvider.reminderList.length,
+                                      itemBuilder: (context, index) {
+                                        return reminderCard(
+                                          reminderProvider.reminderList[index],
+                                          context,
+                                        );
+                                      },
+                                    ),
+                            ),
+                          ],
+                       
                       ),
                     ),
                   ),
@@ -182,7 +190,12 @@ class _ReminderScreenState extends State<ReminderScreen> {
                         ),
                       ),
                       Text(
-                        '${Utility().formatUtcToLocal(reminder.scheduledTime) ?? "-"}',
+                        DateFormat('dd/MM/yyyy hh:mm a').format(
+                          DateTime.tryParse(
+                            reminder.scheduledTime ?? "",
+                          )!.toLocal(),
+                        ),
+
                         style: TextStyle(
                           color: (themeProvider.defaultTheme)
                               ? Color(0xff141414)

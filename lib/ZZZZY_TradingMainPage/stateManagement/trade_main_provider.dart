@@ -19,7 +19,7 @@ enum TradingOptions {
   simulationTradingWithSimulatedPrices,
   simulationTradingWithRealValues,
   tradingWithRealCash,
-  paperCash
+  paperCash,
 }
 
 class TradeMainProvider extends ChangeNotifier {
@@ -71,10 +71,16 @@ class TradeMainProvider extends ChangeNotifier {
 
   List<SimulateTicker> _activeLadderTickers = [];
   List<SimulateTicker> _activeLadderTickersTemp = [];
-  SimulateTicker _selectedTickerForSimulation =
-      SimulateTicker("Select ticker", -1, "");
-  SimulateTicker _selectedTickerForSimulationTemp =
-      SimulateTicker("Select ticker", -1, "");
+  SimulateTicker _selectedTickerForSimulation = SimulateTicker(
+    "Select ticker",
+    -1,
+    "",
+  );
+  SimulateTicker _selectedTickerForSimulationTemp = SimulateTicker(
+    "Select ticker",
+    -1,
+    "",
+  );
   bool simulationVisibility = false;
   bool startTradingVisibility = false;
   bool? tradingStatus;
@@ -184,10 +190,14 @@ class TradeMainProvider extends ChangeNotifier {
   }
 
   Future<bool> initialGetLadderData(
-      CurrencyConstants currencyConstantsProvider) async {
+    CurrencyConstants currencyConstantsProvider,
+  ) async {
     try {
-      GetLadderResponse? res =
-          await LadderRestApiService().getLadder(currencyConstantsProvider);
+      GetLadderResponse? res = await LadderRestApiService().getLadder(
+        null,
+        currencyConstantsProvider,
+        limit: 2
+      );
       if (res!.data!.isNotEmpty) {
         _singleLadderExist = true;
       } else {
@@ -213,19 +223,20 @@ class TradeMainProvider extends ChangeNotifier {
   Future<void> switchingTradeMode(int indexValue) async {
     if (indexValue == 0) {
       await SettingRestApiService().switchingTradeMode(
-          // SwitchingTradingModeRequest(tradingMode: "SIMULATION")); //'Simulation'));
-          SwitchingTradingModeRequest(
-              tradingMode: "SIMULATION-PAPER")); //'Simulation'));
+        // SwitchingTradingModeRequest(tradingMode: "SIMULATION")); //'Simulation'));
+        SwitchingTradingModeRequest(tradingMode: "SIMULATION-PAPER"),
+      ); //'Simulation'));
     } else if (indexValue == 1) {
       await SettingRestApiService().switchingTradeMode(
-          // SwitchingTradingModeRequest(tradingMode: "PRACTICEMARKET")); //'PracticeMarket'));
-          SwitchingTradingModeRequest(
-              tradingMode: "REALTIME-PAPER")); //'PracticeMarket'));
+        // SwitchingTradingModeRequest(tradingMode: "PRACTICEMARKET")); //'PracticeMarket'));
+        SwitchingTradingModeRequest(tradingMode: "REALTIME-PAPER"),
+      ); //'PracticeMarket'));
     } else {
       await SettingRestApiService().switchingTradeMode(
-          // SwitchingTradingModeRequest(tradingMode: "REALMARKET")); //'RealMarket'));
-          SwitchingTradingModeRequest(tradingMode: "REAL")); //'RealMarket'));
-          // SwitchingTradingModeRequest(tradingMode: "REALTIME-PAPER")); //'RealMarket'));
+        // SwitchingTradingModeRequest(tradingMode: "REALMARKET")); //'RealMarket'));
+        SwitchingTradingModeRequest(tradingMode: "REAL"),
+      ); //'RealMarket'));
+      // SwitchingTradingModeRequest(tradingMode: "REALTIME-PAPER")); //'RealMarket'));
     }
     notifyListeners();
   }
@@ -244,8 +255,10 @@ class TradeMainProvider extends ChangeNotifier {
   //   notifyListeners();
   // }
 
-  Future<bool> getActiveLadderTickers(BuildContext ctx,
-      {bool fromSimulationButtonUPAndDown = false}) async {
+  Future<bool> getActiveLadderTickers(
+    BuildContext ctx, {
+    bool fromSimulationButtonUPAndDown = false,
+  }) async {
     try {
       ActiveLadderSimulationTickersResponse? value =
           await TradeMainRestApiService().fetchActiveLaddersimulationTickers();
@@ -253,11 +266,13 @@ class TradeMainProvider extends ChangeNotifier {
       if (value!.status!) {
         List<SimulateTicker> activeLadderSimulationsTickers = [];
         for (int k = 0; k < (value.data ?? []).length; k++) {
-          activeLadderSimulationsTickers.add(SimulateTicker(
+          activeLadderSimulationsTickers.add(
+            SimulateTicker(
               value.data![k].ladTicker ?? "",
               value.data![k].ladTickerId ?? -1,
-              value.data![k].ladExchange ?? ""
-          ));
+              value.data![k].ladExchange ?? "",
+            ),
+          );
         }
         int i = 0;
         _isLoading = false;
@@ -274,8 +289,9 @@ class TradeMainProvider extends ChangeNotifier {
 
         if (fromSimulationButtonUPAndDown == true) {
           print("inside if");
-          i = _activeLadderTickersTemp
-              .indexOf(_selectedTickerForSimulationTemp);
+          i = _activeLadderTickersTemp.indexOf(
+            _selectedTickerForSimulationTemp,
+          );
           _selectedTickerForSimulationTemp =
               _activeLadderTickersTemp[i == -1 ? 0 : i];
         } else {
@@ -289,15 +305,17 @@ class TradeMainProvider extends ChangeNotifier {
         print(i);
         print(value.data);
 
-        if(value.data?.length == 0) {
+        if (value.data?.length == 0) {
           return true;
         }
 
         for (int k = 0; k < (value.data ?? []).length; k++) {
-
-          _firstLadderInitialBuyPrice[value.data![k].ladTickerId.toString()] = value.data![k].ladInitialBuyPrice ?? 0.0;
-          _ladCurrentPrice[value.data![k].ladTickerId.toString()] = value.data![k].ladCurrentPrice ?? 0.0;
-          _ladStepSize[value.data![k].ladTickerId.toString()] = value.data![k].ladStepSize ?? 0.0;
+          _firstLadderInitialBuyPrice[value.data![k].ladTickerId.toString()] =
+              value.data![k].ladInitialBuyPrice ?? 0.0;
+          _ladCurrentPrice[value.data![k].ladTickerId.toString()] =
+              value.data![k].ladCurrentPrice ?? 0.0;
+          _ladStepSize[value.data![k].ladTickerId.toString()] =
+              value.data![k].ladStepSize ?? 0.0;
         }
 
         // _firstLadderInitialBuyPrice =
@@ -307,9 +325,10 @@ class TradeMainProvider extends ChangeNotifier {
 
         if (fromSimulationButtonUPAndDown) {
           if (_activeLadderTickersTemp.length == 2 &&
-              Provider.of<LadderProvider>(ctx, listen: false)
-                      .stockLadders
-                      .length ==
+              Provider.of<LadderProvider>(
+                    ctx,
+                    listen: false,
+                  ).stockLadders.length ==
                   1) {
             if (activeLadderTickersTemp.length >= 2) {
               _selectedTickerForSimulationTemp = activeLadderTickersTemp[1];
@@ -317,9 +336,10 @@ class TradeMainProvider extends ChangeNotifier {
           }
         } else {
           if (_activeLadderTickers.length == 2 &&
-              Provider.of<LadderProvider>(ctx, listen: false)
-                      .stockLadders
-                      .length ==
+              Provider.of<LadderProvider>(
+                    ctx,
+                    listen: false,
+                  ).stockLadders.length ==
                   1) {
             if (activeLadderTickers.length >= 2) {
               _selectedTickerForSimulation = activeLadderTickers[1];
@@ -392,7 +412,8 @@ class TradeMainProvider extends ChangeNotifier {
   Future<void> getTradeMenuButtonsVisibilityStatus() async {
     print("inside getTradeMenuButtonsVisibilityStatus");
     try {
-      GetTradeMenuButtonVisibilityResponse? res = await TradeMainRestApiService().getTradeMenuButtonVisibility();
+      GetTradeMenuButtonVisibilityResponse? res =
+          await TradeMainRestApiService().getTradeMenuButtonVisibility();
       if (res.status == true) {
         updateTradingStatus = res.data?.isStartTradingOn ?? false;
         _singleActiveLadderStatus = res.data?.anyLadderActive ?? false;
@@ -413,8 +434,6 @@ class TradeMainProvider extends ChangeNotifier {
         }
         notifyListeners();
       }
-
-
 
       _savePreferences();
       print("after _savePreferences");

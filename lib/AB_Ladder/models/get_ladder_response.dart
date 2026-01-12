@@ -1,16 +1,38 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
-import 'package:intl/intl.dart';
+
+class PaginationData implements ApiRequestResponse {
+  bool? hasMore;
+  int? nextCursor;
+  PaginationData({this.hasMore, this.nextCursor});
+  @override
+  PaginationData fromJson(Map<String, dynamic> json) {
+    hasMore = json['has_more'];
+    nextCursor = json['next_cursor'] as int? ?? 0;
+
+    return this;
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['has_more'] = this.hasMore;
+    data['next_cursor'] = this.nextCursor;
+    return data;
+  }
+}
 
 class GetLadderResponse implements ApiRequestResponse {
   bool? status;
   String? message;
   List<Data>? data;
-
+  PaginationData? pagination;
   GetLadderResponse({this.status, this.message, this.data});
   @override
   GetLadderResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
+    pagination = PaginationData().fromJson(json['pagination']);
+
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
@@ -25,6 +47,7 @@ class GetLadderResponse implements ApiRequestResponse {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['status'] = this.status;
     data['message'] = this.message;
+    data['pagination'] = this.pagination;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -190,7 +213,7 @@ class LadderData implements ApiRequestResponse {
     ladTargetPrice = double.tryParse(json['lad_target_price'] ?? "0.0") ?? 0.0;
     ladNumOfStepsAbove =
         double.tryParse(json['lad_num_of_steps_above'].toString() ?? "0") ??
-            0.0;
+        0.0;
     ladNumOfStepsBelow = json['lad_num_of_steps_below'];
     ladCashNeeded = double.tryParse(json['lad_cash_needed'] ?? "0.0") ?? 0.0;
     ladInitialBuyPrice =
@@ -212,9 +235,8 @@ class LadderData implements ApiRequestResponse {
         : 0;
     timeToRecoverInvestmentInYears =
         json['time_to_recover_investment_in_years'] != null
-            ? double.parse(
-                json['time_to_recover_investment_in_years'].toString())
-            : 0.0;
+        ? double.parse(json['time_to_recover_investment_in_years'].toString())
+        : 0.0;
 
     noOfTradesPerMonth = json['no_of_trades_per_month'] != null
         ? json['no_of_trades_per_month']

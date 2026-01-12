@@ -8,7 +8,7 @@ import '../services/ladder_rest_api_service.dart';
 
 class LadderProvider extends ChangeNotifier {
   List<LadderListModel> _stockLadders = [];
-  bool _isLoading = true;
+  bool _isLoading = false;
   List<bool> _ladderExpansionControllers = [];
 
   bool get isLoading => _isLoading;
@@ -42,10 +42,7 @@ class LadderProvider extends ChangeNotifier {
     }
   }
 
-  List<String?> productType = [
-    "MARKET",
-    "LIMIT",
-  ];
+  List<String?> productType = ["MARKET", "LIMIT"];
 
   String _selectedProductType = "LIMIT";
 
@@ -184,22 +181,56 @@ class LadderProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> fetchAllLadder(CurrencyConstants currencyConstantsProvider,
-      {int indexOfStockFilterChange = -1,
-      FilterOption filterOption = FilterOption.all}) async {
+  int? nextCursor;
+  bool hasMore = true;
+
+  Future<bool> fetchAllLadder(
+    CurrencyConstants currencyConstantsProvider, {
+    int? nextCursor,
+    int indexOfStockFilterChange = -1,
+    FilterOption filterOption = FilterOption.all,
+    bool isInitialLoading = true,
+  }) async {
+    if (_isLoading || !hasMore) return false;
+    if (isInitialLoading) {
+      _isLoading = true;
+    }
+
     try {
-      GetLadderResponse? res =
-          await LadderRestApiService().getLadder(currencyConstantsProvider);
-      if (res?.status == true && res?.data != null) {
-        initializeExpansionTileControllers = res!.data!.length;
-        _isLoading = false;
-        int iteration = 0;
-        List<LadderListModel> stockLadders = [];
-        for (var i in res.data!) {
-          List<Ladder> ladders = [];
-          if (i.ladderData != null) {
-            for (var j in i.ladderData!) {
-              ladders.add(Ladder(
+      print("fetchAllLadder incoming cursor: $nextCursor");
+
+      GetLadderResponse? res = await LadderRestApiService().getLadder(
+        nextCursor,
+        currencyConstantsProvider,
+        limit: 2,
+      );
+
+      if (res?.status != true || res?.data == null) {
+        print("res?.status ${res?.status}");
+        throw HttpApiException(errorCode: 404);
+      }
+
+      /// Update pagination values
+      this.nextCursor = res!.pagination?.nextCursor;
+      hasMore = res.pagination?.hasMore ?? false;
+
+      print("fetchAllLadder updated cursor: ${this.nextCursor}");
+
+      /// Fresh load
+      if (nextCursor == null) {
+        _stockLadders.clear();
+        _ladderExpansionControllers.clear();
+      }
+
+      List<LadderListModel> newStockLadders = [];
+
+      for (var i in res.data!) {
+        List<Ladder> ladders = [];
+
+        if (i.ladderData != null) {
+          for (var j in i.ladderData!) {
+            ladders.add(
+              Ladder(
                 isVisible: false,
                 ladCashAllocated: j.ladCashAllocated,
                 ladCashGain: j.ladCashGain,
@@ -224,8 +255,8 @@ class LadderProvider extends ChangeNotifier {
                 ladStatus: j.ladStatus!.toUpperCase() == "INACTIVE"
                     ? FilterOption.inactive
                     : j.ladStatus!.toUpperCase() == "ACTIVE"
-                        ? FilterOption.active
-                        : FilterOption.cashEmpty,
+                    ? FilterOption.active
+                    : FilterOption.cashEmpty,
                 ladTargetPrice: j.ladTargetPrice,
                 ladTicker: j.ladTicker ?? "",
                 ladTickerId: j.ladTickerId!,
@@ -239,7 +270,6 @@ class LadderProvider extends ChangeNotifier {
                 noFollowup: j.noFollowup!,
                 ladExecutedOrders: j.ladExecutedOrders,
                 ladOpenOrders: j.ladOpenOrders,
-                // timeToRecoverInMonth: j.timeToRecoverInMonth ?? 0,
                 timeToRecoverLossesInDays: j.timeToRecoverLossesInDays ?? 0,
                 timeToRecoverInvestmentInYears:
                     j.timeToRecoverInvestmentInYears ?? 0.0,
@@ -249,42 +279,33 @@ class LadderProvider extends ChangeNotifier {
                 actualBrokerageCost: j.actualBrokerageCost ?? 0.0,
                 otherBrokerageCharges: j.otherBrokerageCharges ?? 0.0,
                 createdAt: j.createdAt ?? DateTime.now(),
-              ));
-              print("test 1");
-              print(j.createdAt);
-            }
-            if (iteration == indexOfStockFilterChange) {
-              stockLadders.add(LadderListModel(
-                  selectedFilter: filterOption,
-                  ladders: ladders,
-                  stockName: i.stockName,
-                  currentPrice: i.currentPrice));
-            } else {
-              print("heello there ${_stockLadders.length}");
-              if (_stockLadders.length > iteration) {
-                stockLadders.add(LadderListModel(
-                    selectedFilter: _stockLadders[iteration].selectedFilter,
-                    ladders: ladders,
-                    stockName: i.stockName,
-                    currentPrice: i.currentPrice));
-              } else {
-                stockLadders.add(LadderListModel(
-                    ladders: ladders,
-                    stockName: i.stockName,
-                    currentPrice: i.currentPrice));
-              }
-            }
-            iteration++;
+              ),
+            );
           }
+
+          newStockLadders.add(
+            LadderListModel(
+              selectedFilter: filterOption,
+              ladders: ladders,
+              stockName: i.stockName,
+              currentPrice: i.currentPrice,
+            ),
+          );
         }
-        _stockLadders = stockLadders;
-        notifyListeners();
-        return true;
-      } else {
-        throw HttpApiException(errorCode: 404);
       }
+
+      /// Append only newly fetched data
+      _stockLadders.addAll(newStockLadders);
+      // Add this loop to sync the expansion controllers
+      for (var i = 0; i < newStockLadders.length; i++) {
+        _ladderExpansionControllers.add(true);
+      }
+      return true;
     } catch (e) {
-      throw e;
+      rethrow;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
     }
   }
 }

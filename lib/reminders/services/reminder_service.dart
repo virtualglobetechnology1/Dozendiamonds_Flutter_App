@@ -24,7 +24,6 @@ class ReminderService {
   String? _reminderMessage;
 
   void start() async {
-
     await _loadReminderTime();
     _startReminderChecker();
   }
@@ -58,13 +57,14 @@ class ReminderService {
     scheduleReminder(_reminderMessage ?? "", _reminderTime!);
   }
 
-  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+      FlutterLocalNotificationsPlugin();
 
   Future<bool> scheduleReminder(
-      String reminderMessage,
-      DateTime scheduledNotificationDateTime,
-      //  FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin ,
-      ) async {
+    String reminderMessage,
+    DateTime scheduledNotificationDateTime,
+    //  FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin ,
+  ) async {
     try {
       // final androidPlugin = flutterLocalNotificationsPlugin
       //     .resolvePlatformSpecificImplementation<
@@ -102,7 +102,10 @@ class ReminderService {
       //   message: reminderMessage,
       // );
       // Format WITHOUT milliseconds
-      final ist = scheduledNotificationDateTime.toUtc().add(const Duration(hours: 5, minutes: 30)); final formatted =
+      final ist = scheduledNotificationDateTime.toUtc().add(
+        const Duration(hours: 5, minutes: 30),
+      );
+      final formatted =
           "${ist.year.toString().padLeft(4, '0')}-"
           "${ist.month.toString().padLeft(2, '0')}-"
           "${ist.day.toString().padLeft(2, '0')}T"
@@ -111,12 +114,11 @@ class ReminderService {
           "${ist.second.toString().padLeft(2, '0')}";
       final formattedDateTime = formatted + "+05:30";
 
-
       ReminderResponseModel? res = await ReminderRestApiService()
           .setReminderApiService(
-        reminderTime: formattedDateTime,
-        reminderMessage: reminderMessage,
-      );
+            reminderTime: formattedDateTime,
+            reminderMessage: reminderMessage,
+          );
 
       if (res.message!.toLowerCase() == "success") {
         // otpResponse = res;
@@ -136,7 +138,6 @@ class ReminderService {
   }
 
   void _startReminderChecker() {
-
     _reminderTimer?.cancel();
     _reminderTimer = Timer.periodic(Duration(seconds: 20), (timer) {
       if (_reminderTime != null) {
@@ -151,7 +152,7 @@ class ReminderService {
           _showReminderDialog();
 
           // Clear reminder after showing (so it won't repeat)
-          _clearReminder();
+          //  _clearReminder();
         }
       }
     });
@@ -184,99 +185,111 @@ class ReminderService {
   void _showReminderDialog() {
     print("inside _showReminderDialog");
     // if (globalNavigatorKey.currentContext == null) return;
-
-    double screenWidth = screenWidthRecognizer(globalNavigatorKey.currentContext ?? Get.context!);
+    print(_reminderTime);
+    print(_reminderMessage);
+    double screenWidth = screenWidthRecognizer(
+      globalNavigatorKey.currentContext ?? Get.context!,
+    );
 
     showDialog(
-        context: globalNavigatorKey.currentContext ?? Get.context!,
-        builder: (BuildContext context) {
-          return Dialog(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            child: Container(
-              width: screenWidth - 40,
-              padding: const EdgeInsets.only(bottom: 5),
-              // width: double.infinity,
-              decoration: BoxDecoration(
-                color: Color(
-                    0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: Colors.white54,
-                ),
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: screenWidth * 0.7,
-                        margin: const EdgeInsets.symmetric(
-                          vertical: 20,
-                          horizontal: 10,
-                        ),
-                        child: Text(
-                          "Reminder",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
+      barrierDismissible: false,
+      context: globalNavigatorKey.currentContext ?? Get.context!,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Container(
+            width: screenWidth - 40,
+            padding: const EdgeInsets.only(bottom: 5),
+            // width: double.infinity,
+            decoration: BoxDecoration(
+              color: Color(
+                0xFF15181F,
+              ), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: Colors.white54),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: screenWidth * 0.7,
+                      margin: const EdgeInsets.symmetric(
+                        vertical: 20,
+                        horizontal: 10,
+                      ),
+                      child: Text(
+                        "Reminder",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 18,
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
-                    ],
+                    ),
+                  ],
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(
+                    left: 8,
+                    right: 8,
+                    bottom: 8.0,
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 8, right: 8, bottom: 8.0),
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
                       Text(
                         _reminderMessage ?? "-",
                         textAlign: TextAlign.center,
                         style: TextStyle(
+                          color: Colors.white,
                           fontSize: 16,
                           // fontWeight: FontWeight.bold,
                         ),
                       ),
 
-                      SizedBox(
-                        height: 10,
-                      )
-
-                    ]),
+                      SizedBox(height: 10),
+                    ],
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 12.0, right: 12, bottom: 10),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SizedBox(
-                          width: 5,
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(
+                    left: 12.0,
+                    right: 12,
+                    bottom: 10,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(width: 5),
+                      ElevatedButton(
+                        onPressed: () async {
+                          await _clearReminder();
+                          Navigator.pop(context);
+                        },
+                        child: Text(
+                          'OK',
+                          style: TextStyle(fontSize: 16, color: Colors.white),
                         ),
-                        ElevatedButton(
-                          onPressed: () async {
-                            Navigator.pop(context);
-                          },
-                          child: Text(
-                            'OK',
-                            style: TextStyle(fontSize: 16, color: Colors.white),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue,
-                          ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.blue,
                         ),
-                        SizedBox(
-                          width: 5,
-                        ),
-                      ],
-                    ),
-                  )
-                ],
-              ),
+                      ),
+                      SizedBox(width: 5),
+                    ],
+                  ),
+                ),
+              ],
             ),
-          );
-        }
+          ),
+        );
+      },
     );
   }
 }

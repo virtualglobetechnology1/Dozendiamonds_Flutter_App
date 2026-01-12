@@ -18,7 +18,7 @@ class ApiConstant {
       // "http://localhost:3000";
       // 'https://dev.dozendiamonds.com';
       // 'https://temp.dozendiamonds.com';
-  'https://uat.dozendiamonds.com'; //app.dozendiamonds.com
+ 'https://uat.dozendiamonds.com'; //app.dozendiamonds.com
   // "https://3.109.144.93";
   // 'https://temp.dozendiamonds.com'; //app.dozendiamonds.com
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; // chaitanya
@@ -26,15 +26,16 @@ class ApiConstant {
   // 'https://8d22b8b5acc8.ngrok-free.app'; // saif new
   // 'https://dqwh49qv-3000.inc1.devtunnels.ms'; // saif new new
   // 'https://6f5100397c1b.ngrok-free.app'; // saif ngrok
-  // 'https://xtmwvk5p-3000.inc1.devtunnels.ms'; // suraj
+  //  'https://xtmwvk5p-3000.inc1.devtunnels.ms'; // suraj
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; //app.dozendiamonds.com
   // 'https://dh9hsj16-3000.inc1.devtunnels.ms'; // harshal
-  // 'https://3mnkf809-3000.inc1.devtunnels.ms'; // sohel
+ // 'https://3mnkf809-3000.inc1.devtunnels.ms'; // sohel
+  // "https://dqwh49qv-3001.inc1.devtunnels.ms"; // saif
   static const api = '/api';
   static const version = '1';
   static const baseUrl_v2 = "$domain/api/v1/user/";
   static const baseUrl_withoutUser = "$domain/api/v1/";
-
+  static const baseurl_version_v2 = "$domain/v2/";
   static const baseUrl = "$domain/user/";
   static const baseUrl1 = "$domain/stocks/";
   static const baseUrl2 = "$domain/ladderRouter/user/";
