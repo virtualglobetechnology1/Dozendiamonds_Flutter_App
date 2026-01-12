@@ -148,8 +148,7 @@ class ReminderService {
             now.month == _reminderTime!.month &&
             now.day == _reminderTime!.day &&
             now.hour == _reminderTime!.hour &&
-            now.minute == _reminderTime!.minute &&
-            now.second == _reminderTime!.second) {
+            now.minute == _reminderTime!.minute) {
           _showReminderDialog();
 
           // Clear reminder after showing (so it won't repeat)

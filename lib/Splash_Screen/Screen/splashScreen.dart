@@ -288,8 +288,8 @@ class _SplashScreenState extends State<SplashScreen> {
         await _customHomeAppBarProvider!.getAppPackageInfo();
 
         await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
-        await _tradeMainProvider!
-            .initialGetLadderData(_currencyConstantsProvider!);
+        // await _tradeMainProvider!
+        //     .initialGetLadderData(_currencyConstantsProvider!);
         await _ladderProvider!.fetchAllLadder(_currencyConstantsProvider!);
         await _tradeMainProvider!.getActiveLadderTickers(context);
         await _tradesProvider!.fetchTrades(_currencyConstantsProvider!);
