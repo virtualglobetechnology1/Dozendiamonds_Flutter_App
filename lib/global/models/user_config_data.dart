@@ -5,6 +5,7 @@ class UserConfigData {
   bool? isQuestionSolvedInRealTrade;
   int? brokerId;
   bool? webinarOtpVerified;
+  bool? aadhaarCardVerified;
   bool? userSubscriptionVerified;
   String? subscriptionDate;
   bool? brokerExpired;
@@ -21,6 +22,7 @@ class UserConfigData {
         this.isQuestionSolvedInRealTrade,
         this.brokerId,
         this.webinarOtpVerified,
+        this.aadhaarCardVerified,
         this.userSubscriptionVerified,
         this.subscriptionDate,
         this.brokerExpired,
@@ -37,6 +39,7 @@ class UserConfigData {
     isQuestionSolvedInRealTrade = (json['isQuestionSolvedInRealTrade'] == 1 || json['isQuestionSolvedInRealTrade'] == true) ? true : false;
     brokerId = json['broker_id'];
     webinarOtpVerified = (json['webinar_otp_verified'] == 1 || json['webinar_otp_verified'] == true) ? true : false;
+    aadhaarCardVerified = (json['aadhaar_card_verified'] == 1 || json['aadhaar_card_verified'] == true) ? true : false;
     userSubscriptionVerified = (json['user_subscription_verified'] == 1 || json['user_subscription_verified'] == true) ? true : false;
     subscriptionDate = json['subscription_date'];
     brokerExpired = (json['broker_expired'] == 1 || json['broker_expired'] == true) ? true : false;
@@ -55,6 +58,7 @@ class UserConfigData {
     data['isQuestionSolvedInRealTrade'] = this.isQuestionSolvedInRealTrade;
     data['broker_id'] = this.brokerId;
     data['webinar_otp_verified'] = this.webinarOtpVerified;
+    data['aadhaar_card_verified'] = this.aadhaarCardVerified;
     data['user_subscription_verified'] = this.userSubscriptionVerified;
     data['subscription_date'] = this.subscriptionDate;
     data['broker_expired'] = this.brokerExpired;

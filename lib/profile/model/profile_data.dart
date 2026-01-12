@@ -9,6 +9,7 @@ class ProfileData {
   String? regCountry;
   String? broker;
   String? subscription;
+  String? nameAsPerBroker;
   String? regDateTime;
   String? brokerName;
   String? clientCode;
@@ -26,6 +27,7 @@ class ProfileData {
     this.regCountry,
     this.broker,
     this.subscription,
+    this.nameAsPerBroker,
     this.regDateTime,
     this.brokerName,
     this.clientCode,
@@ -43,6 +45,7 @@ class ProfileData {
     regUserState = json['state'];
     regCountry = json['reg_country'];
     subscription = json['subscription'];
+    nameAsPerBroker = json['name_as_per_broker'];
     broker = json['broker'];
     regDateTime = json['reg_datetime'] ?? DateTime.now().toString();
     brokerName = json['broker_name'];
@@ -75,6 +78,7 @@ class ProfileData {
     data['reg_country'] = this.regCountry;
     data['broker'] = this.broker;
     data['subscription'] = this.subscription;
+    data['name_as_per_broker'] = this.nameAsPerBroker;
     data['reg_datetime'] = this.regDateTime;
     data['broker_name'] = this.brokerName;
     data['client_code'] = this.clientCode;
@@ -86,6 +90,6 @@ class ProfileData {
 
   @override
   String toString() {
-    return 'ProfileData(regId: $regId, regEmail: $regEmail, regUsername: $regUsername, regMobile: $regMobile, regUserCity: $regUserCity, regUserState: $regUserState, regCountry: $regCountry, subscription: $subscription, broker: $broker, regDateTime: $regDateTime, brokerName: $brokerName, clientCode: $clientCode, emailVerified: $emailVerified, phoneVerified: $phoneVerified, isMpinGenerated: $isMpinGenerated)';
+    return 'ProfileData(regId: $regId, regEmail: $regEmail, regUsername: $regUsername, regMobile: $regMobile, regUserCity: $regUserCity, regUserState: $regUserState, regCountry: $regCountry, subscription: $subscription, broker: $broker, regDateTime: $regDateTime, brokerName: $brokerName, clientCode: $clientCode, emailVerified: $emailVerified, phoneVerified: $phoneVerified, isMpinGenerated: $isMpinGenerated, nameAsPerBroker: $nameAsPerBroker)';
   }
 }

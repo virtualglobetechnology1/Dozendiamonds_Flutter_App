@@ -485,11 +485,11 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
             ),
           ),
 
-          SizedBox(
+          (createLadderProvider.priorBuyAvailable[createLadderProvider.ladderCreationScreen1[widget.indexOfLadder].clpTicker] == true)?SizedBox(
             height: 12,
-          ),
+          ):Container(),
 
-          CustomContainer(
+          (createLadderProvider.priorBuyAvailable[createLadderProvider.ladderCreationScreen1[widget.indexOfLadder].clpTicker] == true)?CustomContainer(
             backgroundColor: (themeProvider.defaultTheme)?Color(0xffBEDAF0):(selectedMode == 'Prior Buy')
                 ?Color(0xff163a57)
                 :Color(0xff1d1d1f), // Color(0xff163a57),
@@ -601,7 +601,7 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                 ],
               ),
             ),
-          )
+          ):Container()
         ],
       ),
     );

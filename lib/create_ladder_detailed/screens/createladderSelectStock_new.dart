@@ -668,7 +668,7 @@ class _CreateLadderSelectStockNewState extends State<CreateLadderSelectStockNew>
                             ),
                             context,
                             // height: 500,
-                            height: 580
+                            height: (createLadderProvider.priorBuyAvailable[createLadderProvider.ladderCreationScreen1[value.index].clpTicker] == true)?580:500
                         );
 
                       // above is the code that i commented

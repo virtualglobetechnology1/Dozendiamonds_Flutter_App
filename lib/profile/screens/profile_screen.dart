@@ -431,6 +431,11 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill {
         "value": profileProvider.profileData.subscription ?? "-",
         "isEditable": false,
       },
+      {
+        "title": TranslationKeys.nameAsPerBroker,
+        "value": profileProvider.profileData.nameAsPerBroker ?? "-",
+        "isEditable": false,
+      },
     ];
 
     Widget buildEditField(String title) {

@@ -1810,7 +1810,7 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
                                 ),
                                 context,
                                 // height: 500
-                                height: 580
+                                height: (stateProvider.priorBuyAvailable[stateProvider.ladderCreationScreen1[stateProvider.index].clpTicker] == true)?580:500
                             );
                           }
 

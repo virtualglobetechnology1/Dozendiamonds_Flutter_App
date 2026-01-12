@@ -24,6 +24,7 @@ class ApiConstant {
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; // chaitanya
   // 'https://jhthkkgf-3000.inc1.devtunnels.ms'; // saif
   // 'https://8d22b8b5acc8.ngrok-free.app'; // saif new
+  // 'https://dqwh49qv-3000.inc1.devtunnels.ms'; // saif new new
   // 'https://6f5100397c1b.ngrok-free.app'; // saif ngrok
   // 'https://xtmwvk5p-3000.inc1.devtunnels.ms'; // suraj
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; //app.dozendiamonds.com
