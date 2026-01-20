@@ -18,7 +18,7 @@ class ApiConstant {
       // "http://localhost:3000";
       // 'https://dev.dozendiamonds.com';
       // 'https://temp.dozendiamonds.com';
- 'https://uat.dozendiamonds.com'; //app.dozendiamonds.com
+      'https://uat.dozendiamonds.com'; //app.dozendiamonds.com
   // "https://3.109.144.93";
   // 'https://temp.dozendiamonds.com'; //app.dozendiamonds.com
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; // chaitanya
@@ -29,8 +29,8 @@ class ApiConstant {
   //  'https://xtmwvk5p-3000.inc1.devtunnels.ms'; // suraj
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; //app.dozendiamonds.com
   // 'https://dh9hsj16-3000.inc1.devtunnels.ms'; // harshal
- // 'https://3mnkf809-3000.inc1.devtunnels.ms'; // sohel
-  // "https://dqwh49qv-3001.inc1.devtunnels.ms"; // saif
+  //'https://3mnkf809-3000.inc1.devtunnels.ms'; // sohel
+  //"https://dqwh49qv-3001.inc1.devtunnels.ms"; // saif
   static const api = '/api';
   static const version = '1';
   static const baseUrl_v2 = "$domain/api/v1/user/";
@@ -50,5 +50,6 @@ class ApiConstant {
   static const authorizationHeaderKeyName = "Authorization";
   static const Duration timeoutDuration = Duration(seconds: 30);
 
-  static const String clientIdWeb = '486769585980-9pdlherrdr1ihv8tbp8v1qgjip1r070n.apps.googleusercontent.com';
+  static const String clientIdWeb =
+      '486769585980-9pdlherrdr1ihv8tbp8v1qgjip1r070n.apps.googleusercontent.com';
 }

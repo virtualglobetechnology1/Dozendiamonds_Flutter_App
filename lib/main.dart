@@ -17,6 +17,7 @@ import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/stateManagement/a
 import 'package:dozen_diamond/ZI_Search/stateManagement/search_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/ZZZZ_main/services/push_notification.dart';
+import 'package:dozen_diamond/articles/stateManagement/article_provider.dart';
 import 'package:dozen_diamond/authentication/stateManagement/authenticationProvider.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
 // import 'package:dozen_diamond/prior_buy_create_ladder/stateManagement/create_ladder_provider.dart' as prior_buy;
@@ -75,8 +76,6 @@ import '../../watchlist/stateManagement/watchlist_provider.dart';
 import '../../welcome_screens/screens/welcome_screen.dart';
 import '../../welcome_screens/stateManagement/welcome_screens_provider.dart';
 import 'ZZZZ_main/stateManagement/notification_provider.dart';
-import 'articles/stateManagement/article_provider.dart';
-import 'global/stateManagement/one_click_ladder_provider.dart';
 import 'manage_brokers/profitmart/stateManagement/profitmart_provider.dart';
 import 'manage_brokers/sharekhan/stateManagement/sharekhan_provider.dart';
 import 'manage_brokers/shoonya/stateManagement/shoonya_broker_provider.dart';

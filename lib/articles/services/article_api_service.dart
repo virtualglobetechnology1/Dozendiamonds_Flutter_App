@@ -24,7 +24,8 @@ class ArticleRestApiService {
       String userAccessToken =
           (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
-      var url = Uri.parse("${baseurl_version_v2}blog");
+     var url = Uri.parse("${baseurl_version_v2}blog");
+     // var url = Uri.parse('https://dqwh49qv-3001.inc1.devtunnels.ms/v2/blog');
 
       var response = await http.get(url);
 
