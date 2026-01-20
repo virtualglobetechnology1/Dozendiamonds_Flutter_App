@@ -51,6 +51,7 @@ import 'dart:io';
 
 import '../../global/stateManagement/app_config_provider.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
+import '../../global/stateManagement/one_click_ladder_provider.dart';
 import '../../global/stateManagement/progress_provider.dart';
 import '../../global/stateManagement/user_config_provider.dart';
 import '../../kyc/provider/kyc_provider.dart';
@@ -263,6 +264,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: SharekhanProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => ReminderProvider()),
         ChangeNotifierProvider(create: (_) => ArticleProvider()),
+        ChangeNotifierProvider(create: (_) => OneClickLadderProvider()),
       ],
       child: Consumer<ThemeProvider>(
         builder: (context, value, child) {

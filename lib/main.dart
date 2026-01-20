@@ -75,6 +75,8 @@ import '../../watchlist/stateManagement/watchlist_provider.dart';
 import '../../welcome_screens/screens/welcome_screen.dart';
 import '../../welcome_screens/stateManagement/welcome_screens_provider.dart';
 import 'ZZZZ_main/stateManagement/notification_provider.dart';
+import 'articles/stateManagement/article_provider.dart';
+import 'global/stateManagement/one_click_ladder_provider.dart';
 import 'manage_brokers/profitmart/stateManagement/profitmart_provider.dart';
 import 'manage_brokers/sharekhan/stateManagement/sharekhan_provider.dart';
 import 'manage_brokers/shoonya/stateManagement/shoonya_broker_provider.dart';
@@ -277,6 +279,8 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => ZerodhaProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: SharekhanProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => ReminderProvider()),
+        ChangeNotifierProvider(create: (_) => ArticleProvider()),
+        ChangeNotifierProvider(create: (_) => OneClickLadderProvider()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return GetMaterialApp(

@@ -1809,8 +1809,8 @@ class _CreateLadderEasyScreenNewState extends State<CreateLadderEasyScreenNew> {
                                   stateProvider, // Replace with the correct value object
                                 ),
                                 context,
-                                // height: 500
-                                height: (stateProvider.priorBuyAvailable[stateProvider.ladderCreationScreen1[stateProvider.index].clpTicker] == true)?580:500
+                                height: 580 // + 80
+                                // height: (stateProvider.priorBuyAvailable[stateProvider.ladderCreationScreen1[stateProvider.index].clpTicker] == true)?580:500
                             );
                           }
 

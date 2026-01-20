@@ -135,7 +135,7 @@ class TranslationKeys {
   static const responseSubmitted = "Response Submitted";
   static const noQuestionnaireFound = "No Questionnaire Found";
 
-  static const accessRealTimeTrading = "Access real-time trading";
+  static const accessRealTimeTrading = "Access real trading";
   static const weSentYourA6DigitVerificationCodeAt = "We sent you a 6-digit verification code at";
   static const verificationCode = "Verification code";
 

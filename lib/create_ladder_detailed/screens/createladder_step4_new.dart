@@ -2002,8 +2002,8 @@ class _CreateLadder4NewState extends State<CreateLadder4New> {
                                     _stateProvider, // Replace with the correct value object
                                   ),
                                   context,
-                                  // height: 500
-                                  height: (_stateProvider!.priorBuyAvailable[_stateProvider!.ladderCreationScreen1[_stateProvider!.index].clpTicker] == true)?580:500
+                                  height: 580 // + 80
+                                  // height: (_stateProvider!.priorBuyAvailable[_stateProvider!.ladderCreationScreen1[_stateProvider!.index].clpTicker] == true)?580:500
                               );
 
                               _navigationProvider.selectedIndex = 5;

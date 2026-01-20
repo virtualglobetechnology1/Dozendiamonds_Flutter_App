@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
@@ -485,11 +486,14 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
             ),
           ),
 
-          (createLadderProvider.priorBuyAvailable[createLadderProvider.ladderCreationScreen1[widget.indexOfLadder].clpTicker] == true)?SizedBox(
+          // (createLadderProvider.priorBuyAvailable[createLadderProvider.ladderCreationScreen1[widget.indexOfLadder].clpTicker] == true)?
+          SizedBox(
             height: 12,
-          ):Container(),
+          ),
+              // :Container(),
 
-          (createLadderProvider.priorBuyAvailable[createLadderProvider.ladderCreationScreen1[widget.indexOfLadder].clpTicker] == true)?CustomContainer(
+          // (createLadderProvider.priorBuyAvailable[createLadderProvider.ladderCreationScreen1[widget.indexOfLadder].clpTicker] == true)?
+          CustomContainer(
             backgroundColor: (themeProvider.defaultTheme)?Color(0xffBEDAF0):(selectedMode == 'Prior Buy')
                 ?Color(0xff163a57)
                 :Color(0xff1d1d1f), // Color(0xff163a57),
@@ -590,7 +594,8 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                   ),
 
                   Text(
-                    "If you bought the stock priorly",
+                    // "If you bought the stock priorly",
+                    "Stocks you currently Hold in your Demat Account.",
                     // TranslationKeys.noFormulasSimpleAutomation,
                     style: GoogleFonts.poppins(
                         fontSize: 14,
@@ -601,7 +606,102 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                 ],
               ),
             ),
-          ):Container()
+          ),
+              // :Container(),
+
+          // SizedBox(
+          //   height: 12,
+          // ),
+          //
+          // CustomContainer(
+          //   backgroundColor: (themeProvider.defaultTheme)?Color(0xffBEDAF0):(selectedMode == 'One Click')
+          //       ?Color(0xff163a57)
+          //       :Color(0xff1d1d1f), // Color(0xff163a57),
+          //   padding: 0,
+          //   paddingEdge: EdgeInsets.zero,
+          //   margin: EdgeInsets.zero,
+          //   borderRadius: 10,
+          //   onTap: () {
+          //     setState((){
+          //       selectedMode = "One Click";
+          //     });
+          //   },
+          //   child: Padding(
+          //     padding: const EdgeInsets.only(left: 16.0, right: 16, top: 12, bottom: 12),
+          //     child: Column(
+          //
+          //       crossAxisAlignment: CrossAxisAlignment.start,
+          //       children: [
+          //         Row(
+          //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //           children: [
+          //             Row(
+          //               children: [
+          //                 Text(
+          //                   "One Click",
+          //                   style: GoogleFonts.poppins(
+          //                     fontSize: 16,
+          //                     fontWeight: FontWeight.w400,
+          //                     color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+          //                   ),
+          //                 ),
+          //
+          //
+          //               ],
+          //             ),
+          //
+          //             (selectedMode == "One Click")?CustomContainer(
+          //               borderRadius: 50,
+          //               borderColor: Color(0xff1a94f2),
+          //               padding: 0,
+          //               paddingEdge: EdgeInsets.zero,
+          //               margin: EdgeInsets.zero,
+          //               backgroundColor: Colors.transparent,
+          //               borderWidth: 1.5,
+          //               child: Padding(
+          //                 padding: const EdgeInsets.all(5.0),
+          //                 child: Icon(
+          //                   Icons.circle,
+          //                   size: 10,
+          //                   color: Color(0xff1a94f2),
+          //                 ),
+          //               ),
+          //             ):CustomContainer(
+          //               borderRadius: 50,
+          //               borderColor: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0), // Color(0xff1a94f2),
+          //               padding: 0,
+          //               paddingEdge: EdgeInsets.zero,
+          //               margin: EdgeInsets.zero,
+          //               backgroundColor: Colors.transparent,
+          //               borderWidth: 1.5,
+          //               child: Padding(
+          //                 padding: const EdgeInsets.all(5.0),
+          //                 child: Icon(
+          //                   Icons.circle,
+          //                   size: 10,
+          //                   color: Colors.transparent, // Color(0xff1a94f2),
+          //                 ),
+          //               ),
+          //             )
+          //           ],
+          //         ),
+          //
+          //         SizedBox(
+          //           height: 8,
+          //         ),
+          //
+          //         Text(
+          //           "Create a ladder in one click",
+          //           style: GoogleFonts.poppins(
+          //               fontSize: 14,
+          //               fontWeight: FontWeight.w300,
+          //               color: (themeProvider.defaultTheme)?Colors.black:Color(0xffa2b0bc)
+          //           ),
+          //         )
+          //       ],
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );
@@ -743,6 +843,10 @@ class _LadderCreationOptionScreenNewState extends State<LadderCreationOptionScre
                     widget.navigationProvider.selectedIndex;
                 widget.navigationProvider.selectedIndex = 5;
                 Navigator.pop(context); // Close the current screen
+              } else if(selectedMode == "One Click") {
+
+                Fluttertoast.showToast(msg: 'This feature will unlock soon!');
+
               } else {
                 print("inside prior but option");
                 widget.navigationProvider.previousSelectedIndex =

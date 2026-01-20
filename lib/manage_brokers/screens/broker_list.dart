@@ -128,116 +128,98 @@ class _BrokerListState extends State<BrokerList> {
 
   Widget analysisButton(BrokerData broker, BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 8, right: 8.0, bottom: 0),
-      child: CustomContainer(
-        onTap: () {
-          final screenBuilder =
-              broker.isIntegratedIntoSystem ??
-              false; //brokerRoutes[broker.brokerName];
-
-          if (screenBuilder) {
-            manageBrokersProvider.selectedBroker = broker;
-            manageBrokersProvider.selectedBrokerFields = broker.fields ?? [];
-
-            if (broker.brokerName != "Zerodha") {
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => EnterBrokerDetailsScreen()),
-              );
-            } else {
-              Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => EnterZerodhaDetailsScreen()));
-            }
-          } else {
-            Fluttertoast.showToast(msg: 'This broker will unlock soon!');
-          }
-        },
-        backgroundColor: Colors.transparent, //Colors.blue[900],
-        borderColor: Colors.transparent, //Colors.white,
-        borderWidth: 1,
-        borderRadius: 15,
-        child: Padding(
-          padding: const EdgeInsets.only(
-            left: 20,
-            right: 8,
-            top: 8,
-            bottom: 8.0,
+      padding: const EdgeInsets.only(top: 12, left: 8, right: 8.0, bottom: 0),
+      child: Container(
+        foregroundDecoration: BoxDecoration(
+          color: (broker.isIntegratedIntoSystem == true)
+              ?Colors.transparent
+              :Colors.grey.withValues(alpha: 0.3),
+            borderRadius: BorderRadius.circular(8)
+        ),
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(
+              color: Colors.white
+            ),
+            
           ),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Row(
-                    children: [
-                      Image.network(
-                        broker.brokerImage ?? "",
-                        height: 30,
-                        width: 30,
-                        errorBuilder: (context, error, s) {
-                          return Icon(Icons.image, size: 30);
-                        },
-                      ),
+          borderRadius: BorderRadius.circular(8)
+        ),
+        child: InkWell(
 
-                      // Image.asset(
-                      //   broker.brokerImage ?? "-",
-                      // (broker == "Upstox")
-                      //     ?"lib/manage_brokers/assets/upstox.jpeg"
-                      //     :(broker == "ICICI Securities")
-                      //     ?"lib/manage_brokers/assets/icici.png"
-                      //     :(broker == "IIFL")
-                      //     ?"lib/manage_brokers/assets/iifl.png"
-                      //     :(broker == "Angel One")
-                      //     ?"lib/manage_brokers/assets/angel_one.png"
-                      //     :(broker == "Zerodha")
-                      //     ?"lib/manage_brokers/assets/zerodha.jpeg"
-                      //     :"lib/manage_brokers/assets/upstox.jpeg",
-                      //   height: 30,
-                      //   width: 30,
-                      // ),
-                      SizedBox(width: 10),
-                      Text(
-                        broker.brokerName ?? "-",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w500,
-                          fontSize: 18,
-                        ),
-                      ),
-                    ],
+          hoverColor: Colors.transparent,
+          onTap: () {
+            final screenBuilder =
+                broker.isIntegratedIntoSystem ??
+                false; //brokerRoutes[broker.brokerName];
+
+            if (screenBuilder) {
+              manageBrokersProvider.selectedBroker = broker;
+              manageBrokersProvider.selectedBrokerFields = broker.fields ?? [];
+
+              if (broker.brokerName != "Zerodha") {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => EnterBrokerDetailsScreen()),
+                );
+              } else {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => EnterZerodhaDetailsScreen()));
+              }
+            } else {
+              Fluttertoast.showToast(msg: 'This broker will unlock soon!');
+            }
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 20.0),
+            child: Row(
+              children: [
+              ColorFiltered(
+                  colorFilter: ColorFilter.mode(
+                    (broker.isIntegratedIntoSystem == true)
+                        ?Colors.transparent
+                        :Colors.grey, // The color doesn't matter much with BlendMode.saturation
+                    BlendMode.saturation,
                   ),
-                  (broker.isLoggedIn!)
-                      ? GestureDetector(
-                          onTap: () {
-                            Fluttertoast.showToast(msg: 'Logout successfully');
-                          },
-                          child: Text("Logout"),
-                        )
-                      : Icon(
-                          // Icons.check,
-                          Icons.arrow_forward_ios,
-                          color: Colors.blue,
-                          size: 15,
-                        ),
-                ],
-              ),
-              Divider(color: Colors.white),
-            ],
+                  child: Image.network(
+                    broker.brokerImage ?? "",
+                    height: 30,
+                    width: 30,
+                    errorBuilder: (context, error, s) {
+                      return Icon(Icons.image, size: 30);
+                    },
+                  ),
+                ),
+
+                SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    broker.brokerName ?? "-",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                      fontSize: 18,
+                    ),
+                  ),
+                ),
+          
+                (broker.isLoggedIn!)
+                    ? GestureDetector(
+                  onTap: () {
+                    Fluttertoast.showToast(msg: 'Logout successfully');
+                  },
+                  child: Text("Logout"),
+                ) : Icon(
+                  Icons.arrow_forward_ios,
+                  color: (broker.isIntegratedIntoSystem == true)
+                      ?Colors.blue
+                      :Colors.grey,
+                  size: 15,
+                ),
+              ],
+            ),
           ),
         ),
-        // child: ListTile(
-        //     title: Text(
-        //         broker,
-        //       style: TextStyle(
-        //         color: Colors.white
-        //       ),
-        //     ),
-        //   trailing: Icon(
-        //     Icons.arrow_forward_ios,
-        //     color: Colors.white,
-        //   ),
-        // )
       ),
     );
   }

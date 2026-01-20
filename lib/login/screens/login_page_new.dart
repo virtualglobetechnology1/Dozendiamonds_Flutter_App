@@ -734,7 +734,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
             //   width: 16,
             // ),
 
-            // (kIsWeb)?GoogleSigninWeb(context: context, forgotMpin: widget.forgotMpin,) :
+            (kIsWeb)?GoogleSigninWeb(context: context, forgotMpin: widget.forgotMpin,) :
             CustomContainer(
               onTap: () async {
                 if(authProvider.googleLoginButtonClick == false) {

@@ -129,7 +129,7 @@ class _AccessRealTimeTradingOtpScreenState extends State<AccessRealTimeTradingOt
                                     ),
 
                                     Text(
-                                      "Enter 8-Charector OTP that is shared with you in our weekly webinar.",
+                                      "Enter 8-Character OTP that is shared with you in our weekly webinar.",
                                       // "${TranslationKeys.weSentYourA6DigitVerificationCodeAt} your registered email",
                                       style: TextStyle(
                                         fontSize: 16,

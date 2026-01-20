@@ -494,7 +494,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
             ),
             context,
             // height: 500
-            height: 580
+            height: 580 // + 80
         );
 
         _navigationProvider.selectedIndex = 4;

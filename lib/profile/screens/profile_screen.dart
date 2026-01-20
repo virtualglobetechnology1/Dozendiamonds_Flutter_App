@@ -545,6 +545,7 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Expanded(
+                flex: 2,
                 child: Text(
                   profileDataMap[index]['title'].toString(),
                   style: GoogleFonts.poppins(
@@ -559,17 +560,20 @@ class _ProfileScreenState extends State<ProfileScreen> with CodeAutoFill {
               (profileDataMap[index]['isEditable'] &&
                   profileProvider.isEditProfileEnable)
                   ? buildEditField(profileDataMap[index]['title'])
-                  : Text(
-                profileDataMap[index]['value'].toString(),
-                textAlign: TextAlign.end,
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w500,
-                  fontSize: 16,
-                  color: (themeProvider.defaultTheme)
-                      ? Color(0xff141414)
-                      : Color(0xfff0f0f0),
-                ),
-              ),
+                  : Expanded(
+                    flex: 5,
+                    child: Text(
+                                    profileDataMap[index]['value'].toString(),
+                                    textAlign: TextAlign.end,
+                                    style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 16,
+                    color: (themeProvider.defaultTheme)
+                        ? Color(0xff141414)
+                        : Color(0xfff0f0f0),
+                                    ),
+                                  ),
+                  ),
             ],
           ),
         );

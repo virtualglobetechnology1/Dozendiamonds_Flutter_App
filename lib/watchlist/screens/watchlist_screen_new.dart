@@ -20,6 +20,7 @@ import '../../global/constants/currency_constants.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/functions/timeConverter.dart';
 import '../../global/services/num_formatting.dart';
+import '../../global/stateManagement/one_click_ladder_provider.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
@@ -52,6 +53,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew>
   late NavigationProvider _navigationProvider;
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   late CreateLadderProvider createLadderProvider;
+  late OneClickLadderProvider oneClickLadderProvider;
   late Stream<String> _timeStream;
   // late FocusNode searchStockFocusNode;
 
@@ -200,6 +202,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew>
     );
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
+    oneClickLadderProvider = Provider.of<OneClickLadderProvider>(context, listen: true);
 
     return SafeArea(
       child: Center(
@@ -1070,6 +1073,31 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew>
                       color: Colors.white,
                     ),
                   ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 12.0),
+                  child: InkWell(
+                    onTap: () {
+
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return oneClickOptionDialog(
+                              context,
+                              webSocketServiceProvider.ddWatchlistStockList[index].tickerId ?? 0,
+                            webSocketServiceProvider.ddWatchlistStockList[index].ticker ?? "",
+                            double.tryParse(webSocketServiceProvider.ddWatchlistStockList[index].tickerPrice.toString()) ?? 0.0
+                          );
+                        },
+                      );
+
+                    },
+                    child: Image.asset(
+                      "lib/global/assets/icons/ladder_one_click_icon.png",
+                      height: 24,
+                      width: 24,
+                      color: Colors.white,
+                    ),)
                 ),
                 if (watchlistProvider.isEditingStockList) SizedBox(width: 16),
                 if (watchlistProvider.isEditingStockList)
@@ -2023,6 +2051,59 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew>
           ],
         ),
       ),
+    );
+  }
+
+  Widget oneClickOptionDialog(BuildContext context, int tickerId, String ticker, double tickerPrice) {
+    ThemeProvider themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    return AlertDialog(
+      backgroundColor: (themeProvider.defaultTheme)?Color(0xfff0f0f0):Color(0xFF15181F),
+      title: Text(
+        "One Click Ladder Creation",
+        style: TextStyle(
+          color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
+        ),
+      ),
+      content: Text(
+        "By Clicking on create the ladder will create with 5 lakh's allocated cash",
+        // "Enter otp you get from webinar and verify you webinar and then proceed",
+        style: TextStyle(
+          color: (themeProvider.defaultTheme)?Color(0xFF15181F):Color(0xFFf0f0f0),
+        ),
+      ),
+      actions: [
+        ElevatedButton(
+          child: Text(
+            "Create",
+            style: TextStyle(
+              color: (themeProvider.defaultTheme)?Color(0xFFf0f0f0):Color(0xFFf0f0f0),
+            ),
+          ),
+          onPressed: () {
+
+            oneClickLadderProvider.creteOneClickLadder(
+              tickerId,
+              ticker,
+              tickerPrice,
+              context
+            );
+
+            Navigator.pop(context);
+
+          },
+        ),
+        ElevatedButton(
+          child: Text(
+            "Cancel",
+            style: TextStyle(
+              color: (themeProvider.defaultTheme)?Color(0xFFf0f0f0):Color(0xFFf0f0f0),
+            ),
+          ),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        )
+      ],
     );
   }
 }

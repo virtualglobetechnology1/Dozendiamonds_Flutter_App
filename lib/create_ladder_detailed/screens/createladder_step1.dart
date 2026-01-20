@@ -1037,38 +1037,43 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
               height: 5
           ),
 
-          buildPriorBuyStockPriceSlider(context, screenWidth),
+          (_stateProvider!.priorBuyAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] == true)?Column(
+            children: [
+              buildPriorBuyStockPriceSlider(context, screenWidth),
 
-          SizedBox(
-            height: 5,
-          ),
+              SizedBox(
+                height: 5,
+              ),
 
-          Padding(
-            padding: const EdgeInsets.only(left: 22, right: 22.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "1",
-                  // "1.2",
-                  style: GoogleFonts.poppins(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                  ),
+              Padding(
+                padding: const EdgeInsets.only(left: 22, right: 22.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "1",
+                      // "1.2",
+                      style: GoogleFonts.poppins(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                        color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                      ),
+                    ),
+
+                    Text(
+                      "${_stateProvider!.priorBuyStockPrice[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? 2}",
+                      style: GoogleFonts.poppins(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                        color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                      ),
+                    )
+                  ],
                 ),
+              )
+            ],
+          ):Container()
 
-                Text(
-                  "${_stateProvider!.priorBuyStockPrice[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? 2}",
-                  style: GoogleFonts.poppins(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                  ),
-                )
-              ],
-            ),
-          )
         ],
       ),
     );
@@ -1241,38 +1246,44 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
               height: 5
           ),
 
-          buildPriorBuyStockQuantitySlider(context, screenWidth),
+          (_stateProvider!.priorBuyAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] == true)?Column(
+            children: [
+              buildPriorBuyStockQuantitySlider(context, screenWidth),
 
-          SizedBox(
-            height: 5,
-          ),
+              SizedBox(
+                height: 5,
+              ),
 
-          Padding(
-            padding: const EdgeInsets.only(left: 22, right: 22.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "1",
-                  // "1.2",
-                  style: GoogleFonts.poppins(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                  ),
+              Padding(
+                padding: const EdgeInsets.only(left: 22, right: 22.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "1",
+                      // "1.2",
+                      style: GoogleFonts.poppins(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                        color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                      ),
+                    ),
+
+                    Text(
+                      "${_stateProvider!.priorBuyStockQuantity[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? 2}",
+                      style: GoogleFonts.poppins(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                        color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
+                      ),
+                    )
+                  ],
                 ),
+              )
+            ],
+          ):Container()
 
-                Text(
-                  "${_stateProvider!.priorBuyStockQuantity[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? 2}",
-                  style: GoogleFonts.poppins(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    color: (themeProvider.defaultTheme)?Colors.black:Color(0xfff0f0f0),
-                  ),
-                )
-              ],
-            ),
-          )
+
         ],
       ),
     );
@@ -1996,35 +2007,38 @@ class _CreateLadder1NewState extends State<CreateLadder1New> {
                   print(
                       "here is the value of the following ${_stateProvider!.targetPriceController.text}");
 
-                  if(((double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0) < 1)
-                    || ((double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0) > (_stateProvider!.priorBuyStockPrice[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? 0))) {
-                    showDialog(
-                      context: context,
-                      barrierDismissible: false,
-                      builder: (context) {
-                        return warningMessageDialog(
-                            "Invalid Prior buy stock price",
-                            context);
-                      },
-                    );
+                  if(_stateProvider!.priorBuyAvailable[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] == true) {
+                    if(((double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0) < 1)
+                        || ((double.tryParse(_stateProvider!.priorBuyStockPriceTextController.text) ?? 0) > (_stateProvider!.priorBuyStockPrice[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? 0))) {
+                      showDialog(
+                        context: context,
+                        barrierDismissible: false,
+                        builder: (context) {
+                          return warningMessageDialog(
+                              "Invalid Prior buy stock price",
+                              context);
+                        },
+                      );
 
-                    return;
+                      return;
+                    }
+
+                    if(((double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0) < 1)
+                        || ((double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0) > (_stateProvider!.priorBuyStockQuantity[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? 0))) {
+                      showDialog(
+                        context: context,
+                        barrierDismissible: false,
+                        builder: (context) {
+                          return warningMessageDialog(
+                              "Invalid Prior buy stock quantity",
+                              context);
+                        },
+                      );
+
+                      return;
+                    }
                   }
 
-                  if(((double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0) < 1)
-                      || ((double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0) > (_stateProvider!.priorBuyStockQuantity[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""] ?? 0))) {
-                    showDialog(
-                      context: context,
-                      barrierDismissible: false,
-                      builder: (context) {
-                        return warningMessageDialog(
-                            "Invalid Prior buy stock quantity",
-                            context);
-                      },
-                    );
-
-                    return;
-                  }
 
                   double ratio = (double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0) / (double.tryParse(_stateProvider!.priorBuyStockQuantityTextController.text) ?? 0);
 

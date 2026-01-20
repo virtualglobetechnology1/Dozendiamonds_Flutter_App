@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
@@ -227,8 +228,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 value: _stateProvider, // Replace with the correct value object
               ),
               context,
-              // height: 500
-              height: (_stateProvider!.priorBuyAvailable[_stateProvider!.ladderCreationScreen1[_stateProvider!.index].clpTicker] == true)?580:500
+              height: 580 // + 80
+              // height: (_stateProvider!.priorBuyAvailable[_stateProvider!.ladderCreationScreen1[_stateProvider!.index].clpTicker] == true)?580:500
           );
 
           _navigationProvider.selectedIndex = 4;
@@ -246,8 +247,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                 value: _stateProvider, // Replace with the correct value object
               ),
               context,
-              // height: 500
-              height: (_stateProvider!.priorBuyAvailable[_stateProvider!.ladderCreationScreen1[_stateProvider!.index].clpTicker] == true)?580:500
+              height: 580 // + 80
+              // height: (_stateProvider!.priorBuyAvailable[_stateProvider!.ladderCreationScreen1[_stateProvider!.index].clpTicker] == true)?580:500
           );
 
           _navigationProvider.selectedIndex = 4;
@@ -365,8 +366,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                           value: _stateProvider, // Replace with the correct value object
                         ),
                         context,
-                        // height: 500
-                        height: (_stateProvider!.priorBuyAvailable[_stateProvider!.ladderCreationScreen1[_stateProvider!.index].clpTicker] == true)?580:500
+                        height: 580 // + 80
+                        // height: (_stateProvider!.priorBuyAvailable[_stateProvider!.ladderCreationScreen1[_stateProvider!.index].clpTicker] == true)?580:500
                     );
 
                     _navigationProvider.selectedIndex = 4;
@@ -384,8 +385,8 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
                           value: _stateProvider, // Replace with the correct value object
                         ),
                         context,
-                        // height: 500
-                        height: (_stateProvider!.priorBuyAvailable[_stateProvider!.ladderCreationScreen1[_stateProvider!.index].clpTicker] == true)?580:500
+                        height: 580 // + 80
+                        // height: (_stateProvider!.priorBuyAvailable[_stateProvider!.ladderCreationScreen1[_stateProvider!.index].clpTicker] == true)?580:500
                     );
 
                     _navigationProvider.selectedIndex = 4;
@@ -1331,8 +1332,17 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
 
   Widget buildTargetPriceMultiplierSlider(BuildContext context, double screenWidth) {
 
-    double min = _stateProvider!.minK;
+    double min = _stateProvider!.minK.ceilToDouble();
     double max = 20;
+
+    if(min > max) {
+      max = min + 20;
+    }
+
+    log("below is min and max");
+    log(min.toString());
+    log(max.toString());
+    log(_stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text);
 
     return SizedBox(
       height: 15,
@@ -1341,15 +1351,11 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
         activeColor: Color(0xff47b2ff),
         value: (_stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text == "" || _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text == ".")
             ? min // 2
-            : ((double.tryParse(_stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) ?? 0) >
-            max) // 50)
+            : ((double.tryParse(_stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) ?? 0) > max) // 50)
             ? max // 50
-            : ((double.tryParse(_stateProvider!
-            .targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) ?? 0) <
-            min) // 2)
+            : ((double.tryParse(_stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) ?? 0) < min) // 2)
             ? min // 2
-            : double.tryParse(
-            _stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) ?? 2,
+            : double.tryParse(_stateProvider!.targetPriceMultiplierController[_stateProvider!.ladderCreationParametersScreen1.clpTicker ?? ""]!.text) ?? 2,
         max: max, //50,
         divisions: (max - min).toInt(), // 50 - 2,
         min: min, // 2,
@@ -1749,6 +1755,13 @@ class _CreateLadder2NewState extends State<CreateLadder2New> {
     double targetPrice = double.parse(
         _stateProvider!.targetPriceController.text.replaceAll(",", ""));
 
+    if(min > max) {
+      max = min * 2;
+    }
+    log("below are min and max");
+    log(min.toString());
+    log(max.toString());
+    log(targetPrice.toString());
     return SizedBox(
       height: 15,
       child: Slider(

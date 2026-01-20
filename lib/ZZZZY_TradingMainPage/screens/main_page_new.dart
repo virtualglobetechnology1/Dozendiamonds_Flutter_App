@@ -1254,10 +1254,10 @@ class _MainPageNewState extends State<MainPageNew>
       margin: EdgeInsets.zero,
       onTap: () {
         if (_tradeMainProvider?.singleActiveLadderStatus ?? false) {
-          // if(Utility().checkForSubscription(context)) {
-          //   activateAllLadderDialog(context, true);
-          // }
-          activateAllLadderDialog(context, true);
+          if(Utility().checkForSubscription(context)) {
+            activateAllLadderDialog(context, true);
+          }
+          // activateAllLadderDialog(context, true);
         } else {
           activateAllLadderDialog(context, false);
           _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();

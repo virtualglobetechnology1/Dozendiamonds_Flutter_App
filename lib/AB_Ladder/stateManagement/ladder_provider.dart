@@ -202,7 +202,7 @@ class LadderProvider extends ChangeNotifier {
       GetLadderResponse? res = await LadderRestApiService().getLadder(
         nextCursor,
         currencyConstantsProvider,
-        limit: 2,
+        limit: 3,
       );
 
       if (res?.status != true || res?.data == null) {

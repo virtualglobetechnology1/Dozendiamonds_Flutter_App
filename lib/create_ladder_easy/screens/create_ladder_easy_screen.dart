@@ -273,7 +273,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
             ),
             context,
             // height: 500
-            height: 580
+            height: 580 // + 80
         );
 
         navigationProvider.selectedIndex =
@@ -842,7 +842,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                             ),
                             context,
                             // height: 500
-                            height: 580
+                            height: 580 // + 80
                         );
                       }
 

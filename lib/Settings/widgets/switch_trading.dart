@@ -217,7 +217,7 @@ Widget switchTarding() {
                                               context: context,
                                               builder: (context) {
                                                 return showWarningDialog(
-                                                    "Real Time Trading",
+                                                    "Real Trading",
                                                     context);
                                               })
                                         },
@@ -334,7 +334,7 @@ void handleRealTrading(context) {
       context: context,
       builder: (context) {
         return showConfirmationDialog(
-            2, "Real Time Trading", context);
+            2, "Real Trading", context);
       },
     );
   }
