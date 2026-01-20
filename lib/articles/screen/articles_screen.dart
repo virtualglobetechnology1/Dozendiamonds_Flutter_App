@@ -188,12 +188,23 @@ class _ArticlesScreenState extends State<ArticlesScreen> {
                   ),
                   SizedBox(height: 10),
                   Text(
+                    'Author - ${article.author}',
+                    style: GoogleFonts.poppins(
+                      color: (themeProvider.defaultTheme)
+                          ? Color(0xff141414)
+                          : Color(0xfff0f0f0),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                  SizedBox(height: 10),
+                  Text(
                     '${Utility().formatUtcToLocal(article.createdAt) ?? "-"}',
                     style: TextStyle(
                       color: (themeProvider.defaultTheme)
                           ? Color(0xff141414)
                           : Color(0xffa2b0bc), //Color(0xff545455),
-                      fontSize: 16,
+                      fontSize: 14,
                       fontWeight: FontWeight.w400,
                       // Optional: limits the text to 2 lines
                     ),

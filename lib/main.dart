@@ -17,6 +17,7 @@ import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/stateManagement/a
 import 'package:dozen_diamond/ZI_Search/stateManagement/search_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/ZZZZ_main/services/push_notification.dart';
+import 'package:dozen_diamond/articles/stateManagement/article_provider.dart';
 import 'package:dozen_diamond/authentication/stateManagement/authenticationProvider.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
 // import 'package:dozen_diamond/prior_buy_create_ladder/stateManagement/create_ladder_provider.dart' as prior_buy;
@@ -277,6 +278,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (_) => ZerodhaProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: SharekhanProvider(navigatorKey)),
         ChangeNotifierProvider(create: (_) => ReminderProvider()),
+        ChangeNotifierProvider(create: (_) => ArticleProvider()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return GetMaterialApp(
