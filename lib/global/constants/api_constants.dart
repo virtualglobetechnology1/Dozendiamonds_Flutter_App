@@ -28,6 +28,7 @@ class ApiConstant {
   //  'https://xtmwvk5p-3000.inc1.devtunnels.ms'; // suraj
   // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; //app.dozendiamonds.com
   // 'https://dh9hsj16-3000.inc1.devtunnels.ms'; // harshal
+  //  'https://3f5sfrr2-3000.inc1.devtunnels.ms'; // harshal new
   //'https://3mnkf809-3000.inc1.devtunnels.ms'; // sohel
   //"https://dqwh49qv-3001.inc1.devtunnels.ms"; // saif
   static const api = '/api';

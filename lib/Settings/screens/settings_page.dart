@@ -67,7 +67,10 @@ class _SettingPageState extends State<SettingPage> {
     _tradeMainProvider = Provider.of(context, listen: false);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      UserConfigProvider userConfigProvider = Provider.of<UserConfigProvider>(context, listen: false);
+      UserConfigProvider userConfigProvider = Provider.of<UserConfigProvider>(
+        context,
+        listen: false,
+      );
       userConfigProvider.getUserConfigData();
       callInitialApi();
     });
@@ -98,20 +101,16 @@ class _SettingPageState extends State<SettingPage> {
   Future<void> userLadderSetting() async {
     try {
       await SettingRestApiService()
-          .multipleLadderSupport(MultipleLadderSupportRequest(
-        regMultipleLadderSupport: switchOnOff,
-      ))
+          .multipleLadderSupport(
+            MultipleLadderSupportRequest(regMultipleLadderSupport: switchOnOff),
+          )
           .then((res) {
-        if (res?.status == true) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                res?.msg ?? "",
-              ),
-            ),
-          );
-        }
-      });
+            if (res?.status == true) {
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(res?.msg ?? "")));
+            }
+          });
     } on HttpApiException catch (err) {
       print(err.errorTitle);
     }
@@ -126,144 +125,165 @@ class _SettingPageState extends State<SettingPage> {
           Text("Ladder options", style: TextStyle(fontSize: 17)),
           SizedBox(height: 10),
           Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Text("Ladder Creation Type"),
-                Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    crossAxisAlignment: CrossAxisAlignment.end,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Text("Ladder Creation Type"),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Row(
                     children: [
-                      Row(children: [
-                        Text("Easy"),
-                        SizedBox(
-                          width: 30,
-                          height: 30,
-                          child: Checkbox(
-                            tristate: true, // Example with tristate
-                            value:
-                                (settingProvider.selectedLadderCreationType ==
-                                    "beginner"),
-                            activeColor: Colors.blue,
-                            fillColor: MaterialStateColor.resolveWith(
-                                (states) => Colors.blue),
-                            onChanged: (bool? newValue) async {
-                              settingProvider.selectedLadderCreationType =
-                                  "beginner";
-                              await SharedPreferenceManager
-                                  .saveLadderCreationType(settingProvider
-                                      .selectedLadderCreationType);
-                            },
+                      Text("Easy"),
+                      SizedBox(
+                        width: 30,
+                        height: 30,
+                        child: Checkbox(
+                          tristate: true, // Example with tristate
+                          value:
+                              (settingProvider.selectedLadderCreationType ==
+                              "beginner"),
+                          activeColor: Colors.blue,
+                          fillColor: MaterialStateColor.resolveWith(
+                            (states) => Colors.blue,
                           ),
+                          onChanged: (bool? newValue) async {
+                            settingProvider.selectedLadderCreationType =
+                                "beginner";
+                            await SharedPreferenceManager.saveLadderCreationType(
+                              settingProvider.selectedLadderCreationType,
+                            );
+                          },
                         ),
-                      ]),
-                      Row(children: [
-                        Text("Detailed"),
-                        SizedBox(
-                          width: 30,
-                          height: 30,
-                          child: Checkbox(
-                            tristate: true, // Example with tristate
-                            value:
-                                (settingProvider.selectedLadderCreationType ==
-                                    "advance"),
-                            activeColor: Colors.blue,
-                            fillColor: MaterialStateColor.resolveWith(
-                                (states) => Colors.blue),
-                            onChanged: (bool? newValue) async {
-                              settingProvider.selectedLadderCreationType =
-                                  'advance';
-                              await SharedPreferenceManager
-                                  .saveLadderCreationType(settingProvider
-                                      .selectedLadderCreationType);
-                            },
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Text("Detailed"),
+                      SizedBox(
+                        width: 30,
+                        height: 30,
+                        child: Checkbox(
+                          tristate: true, // Example with tristate
+                          value:
+                              (settingProvider.selectedLadderCreationType ==
+                              "advance"),
+                          activeColor: Colors.blue,
+                          fillColor: MaterialStateColor.resolveWith(
+                            (states) => Colors.blue,
                           ),
+                          onChanged: (bool? newValue) async {
+                            settingProvider.selectedLadderCreationType =
+                                'advance';
+                            await SharedPreferenceManager.saveLadderCreationType(
+                              settingProvider.selectedLadderCreationType,
+                            );
+                          },
                         ),
-                      ]),
-                      Row(children: [
-                        Text("Custom"),
-                        SizedBox(
-                          width: 30,
-                          height: 30,
-                          child: Checkbox(
-                            tristate: true, // Example with tristate
-                            value:
-                                (settingProvider.selectedLadderCreationType ==
-                                    "custom"),
-                            activeColor: Colors.blue,
-                            fillColor: MaterialStateColor.resolveWith(
-                                (states) => Colors.blue),
-                            onChanged: (bool? newValue) async {
-                              settingProvider.selectedLadderCreationType =
-                                  'custom';
-                              await SharedPreferenceManager
-                                  .saveLadderCreationType(settingProvider
-                                      .selectedLadderCreationType);
-                            },
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Text("Custom"),
+                      SizedBox(
+                        width: 30,
+                        height: 30,
+                        child: Checkbox(
+                          tristate: true, // Example with tristate
+                          value:
+                              (settingProvider.selectedLadderCreationType ==
+                              "custom"),
+                          activeColor: Colors.blue,
+                          fillColor: MaterialStateColor.resolveWith(
+                            (states) => Colors.blue,
                           ),
+                          onChanged: (bool? newValue) async {
+                            settingProvider.selectedLadderCreationType =
+                                'custom';
+                            await SharedPreferenceManager.saveLadderCreationType(
+                              settingProvider.selectedLadderCreationType,
+                            );
+                          },
                         ),
-                      ])
-                    ])
-              ])
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
         ],
       ),
     );
   }
 
   Widget themeChanger() {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(
-        "Theme",
-        style: TextStyle(fontWeight: FontWeight.bold),
-      ),
-      Padding(
-        padding: const EdgeInsets.only(top: 5.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // header(),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text("Theme", style: TextStyle(fontWeight: FontWeight.bold)),
+        Padding(
+          padding: const EdgeInsets.only(top: 5.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // header(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text("Default", style: checkerFont),
+                  Consumer<ThemeProvider>(
+                    builder: (context, value, child) {
+                      return Radio<ThemeController>(
+                        value: ThemeController.Dark,
+                        groupValue: value.themeController,
+                        onChanged: (value) {
+                          _themeProvider?.themeController = value!;
 
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text("Default", style: checkerFont),
-                Consumer<ThemeProvider>(builder: (context, value, child) {
-                  return Radio<ThemeController>(
-                      value: ThemeController.Dark,
-                      groupValue: value.themeController,
-                      onChanged: (value) {
-                        _themeProvider?.themeController = value!;
+                          _themeProvider?.defaultTheme = false;
+                        },
+                      );
+                    },
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text("Light", style: checkerFont),
+                  Consumer<ThemeProvider>(
+                    builder: (context, value, child) {
+                      return Radio<ThemeController>(
+                        value: ThemeController.Light,
+                        groupValue: value.themeController,
+                        onChanged: (value) {
+                          _themeProvider?.themeController = value!;
 
-                        _themeProvider?.defaultTheme = false;
-                      });
-                }),
-              ],
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text("Light", style: checkerFont),
-                Consumer<ThemeProvider>(builder: (context, value, child) {
-                  return Radio<ThemeController>(
-                      value: ThemeController.Light,
-                      groupValue: value.themeController,
-                      onChanged: (value) {
-                        _themeProvider?.themeController = value!;
-
-                        _themeProvider?.defaultTheme = true;
-                      });
-                }),
-              ],
-            ),
-          ],
+                          _themeProvider?.defaultTheme = true;
+                        },
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
-      ),
-    ]);
+      ],
+    );
   }
 
   Widget buildFontSizeSection() {
     return Padding(
-      padding: const EdgeInsets.only(left: 15.0, right: 15, bottom: 15, top: 10),
+      padding: const EdgeInsets.only(
+        left: 15.0,
+        right: 15,
+        bottom: 15,
+        top: 10,
+      ),
       child: Column(
         children: [
           GestureDetector(
@@ -276,97 +296,91 @@ class _SettingPageState extends State<SettingPage> {
               children: [
                 Row(
                   children: [
-                    Icon(
-                      Icons.font_download,
-                      size: 20,
-                    ),
+                    Icon(Icons.font_download, size: 20),
                     SizedBox(width: 8),
-                    Text(
-                      "Font Size",
-                      style: TextStyle(fontSize: 17),
-                    ),
+                    Text("Font Size", style: TextStyle(fontSize: 17)),
                   ],
                 ),
-                Icon(Icons.arrow_forward_ios,
-                    size: 15,
-                    color: (settingProvider.isThemeExpanded)
-                        ? Colors.blue
-                        : Colors.white)
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 15,
+                  color: (settingProvider.isThemeExpanded)
+                      ? Colors.blue
+                      : Colors.white,
+                ),
               ],
             ),
           ),
-          SizedBox(
-            height: 5,
-          ),
+          SizedBox(height: 5),
           (true)
               ? Row(
-            children: [
-              Row(
-                children: [
-                  Consumer<ThemeProvider>(
-                      builder: (context, value, child) {
-                        return Radio<TextScaleFactorController>(
-                            value: TextScaleFactorController.Small,
-                            groupValue: value.textScaleFactorController,
-                            onChanged: (value) {
-                              _themeProvider?.textScaleFactorController = value!;
-                              _themeProvider?.textScaleFactor = 0.9;
-                              _themeProvider?.saveScaleFactor();
+                  children: [
+                    Row(
+                      children: [
+                        Consumer<ThemeProvider>(
+                          builder: (context, value, child) {
+                            return Radio<TextScaleFactorController>(
+                              value: TextScaleFactorController.Small,
+                              groupValue: value.textScaleFactorController,
+                              onChanged: (value) {
+                                _themeProvider?.textScaleFactorController =
+                                    value!;
+                                _themeProvider?.textScaleFactor = 0.9;
+                                _themeProvider?.saveScaleFactor();
+                              },
+                            );
+                          },
+                        ),
+                        Text("Small", style: checkerFont),
+                      ],
+                    ),
+                    SizedBox(width: 10),
+                    Row(
+                      children: [
+                        Consumer<ThemeProvider>(
+                          builder: (context, value, child) {
+                            return Radio<TextScaleFactorController>(
+                              value: TextScaleFactorController.Medium,
+                              groupValue: value.textScaleFactorController,
+                              onChanged: (value) {
+                                _themeProvider?.textScaleFactorController =
+                                    value!;
 
-                            });
-                      }),
-                  Text("Small", style: checkerFont),
-                ],
-              ),
-              SizedBox(
-                width: 10,
-              ),
-              Row(
-                children: [
-                  Consumer<ThemeProvider>(
-                      builder: (context, value, child) {
-                        return Radio<TextScaleFactorController>(
-                            value: TextScaleFactorController.Medium,
-                            groupValue: value.textScaleFactorController,
-                            onChanged: (value) {
-                              _themeProvider?.textScaleFactorController = value!;
+                                _themeProvider?.textScaleFactor = 1;
+                                _themeProvider?.saveScaleFactor();
+                              },
+                            );
+                          },
+                        ),
+                        Text("Medium", style: checkerFont),
+                      ],
+                    ),
+                    SizedBox(width: 10),
+                    Row(
+                      children: [
+                        Consumer<ThemeProvider>(
+                          builder: (context, value, child) {
+                            return Radio<TextScaleFactorController>(
+                              value: TextScaleFactorController.Large,
+                              groupValue: value.textScaleFactorController,
+                              onChanged: (value) {
+                                _themeProvider?.textScaleFactorController =
+                                    value!;
 
-                              _themeProvider?.textScaleFactor = 1;
-                              _themeProvider?.saveScaleFactor();
-                            });
-                      }),
-                  Text("Medium", style: checkerFont),
-                ],
-              ),
-              SizedBox(
-                width: 10,
-              ),
-              Row(
-                children: [
-                  Consumer<ThemeProvider>(
-                      builder: (context, value, child) {
-                        return Radio<TextScaleFactorController>(
-                            value: TextScaleFactorController.Large,
-                            groupValue: value.textScaleFactorController,
-                            onChanged: (value) {
-                              _themeProvider?.textScaleFactorController = value!;
-
-                              _themeProvider?.textScaleFactor = 1.1;
-                              _themeProvider?.saveScaleFactor();
-                            });
-                      }),
-                  Text("Large", style: checkerFont),
-                ],
-              ),
-            ],
-          )
+                                _themeProvider?.textScaleFactor = 1.1;
+                                _themeProvider?.saveScaleFactor();
+                              },
+                            );
+                          },
+                        ),
+                        Text("Large", style: checkerFont),
+                      ],
+                    ),
+                  ],
+                )
               : Container(),
-          SizedBox(
-            height: 5,
-          ),
-          Divider(
-            height: 10,
-          ),
+          SizedBox(height: 5),
+          Divider(height: 10),
         ],
       ),
     );
@@ -379,14 +393,7 @@ class _SettingPageState extends State<SettingPage> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Flexible(
-              child: Text(
-                title,
-                style: TextStyle(
-                  fontSize: 16,
-                ),
-              ),
-            ),
+            Flexible(child: Text(title, style: TextStyle(fontSize: 16))),
             StatefulBuilder(
               builder: (context, setLocalState) {
                 return Switch(
@@ -403,7 +410,7 @@ class _SettingPageState extends State<SettingPage> {
                   },
                 );
               },
-            )
+            ),
           ],
         ),
       );
@@ -413,25 +420,23 @@ class _SettingPageState extends State<SettingPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          child: const Text("Ladder Creation",
-              style: TextStyle(fontWeight: FontWeight.bold)),
+          child: const Text(
+            "Ladder Creation",
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
         ),
-        const SizedBox(
-          height: 10.0,
-        ),
-        header(
-          "Enable Multiple Ladder Creation",
-        ),
-        const SizedBox(
-          height: 30.0,
-        )
+        const SizedBox(height: 10.0),
+        header("Enable Multiple Ladder Creation"),
+        const SizedBox(height: 30.0),
       ],
     );
   }
 
   Widget displaySettings(Function targetfunction) {
     return Container(
-        padding: EdgeInsets.only(left: 15), child: targetfunction());
+      padding: EdgeInsets.only(left: 15),
+      child: targetfunction(),
+    );
   }
 
   Widget tradingOptions() {
@@ -440,20 +445,17 @@ class _SettingPageState extends State<SettingPage> {
       children: [
         Row(
           children: [
-            Text(
-              "Trading Options",
-              style: TextStyle(fontSize: 17),
-            ),
+            Text("Trading Options", style: TextStyle(fontSize: 17)),
             IconButton(
               onPressed: () {
                 Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => TradingOptionsInfo()));
+                  context,
+                  MaterialPageRoute(builder: (context) => TradingOptionsInfo()),
+                );
               },
               icon: Icon(Icons.info_outline),
               iconSize: 20,
-            )
+            ),
           ],
         ),
         switchTarding(),
@@ -468,18 +470,21 @@ class _SettingPageState extends State<SettingPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text("Country options", style: TextStyle(fontSize: 17)),
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text("Switch to USA"),
-            Switch(
-              value: currencyConstants.isCountryUsa,
-              onChanged: (value) {
-                currencyConstants.isCountryUsa = value;
-              },
-              inactiveTrackColor: Colors.grey,
-              inactiveThumbColor: Colors.white,
-              activeColor: const Color(0xFF0099CC),
-            )
-          ])
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("Switch to USA"),
+              Switch(
+                value: currencyConstants.isCountryUsa,
+                onChanged: (value) {
+                  currencyConstants.isCountryUsa = value;
+                },
+                inactiveTrackColor: Colors.grey,
+                inactiveThumbColor: Colors.white,
+                activeColor: const Color(0xFF0099CC),
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -490,8 +495,10 @@ class _SettingPageState extends State<SettingPage> {
     double screenWidth = screenWidthRecognizer(context);
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
     settingProvider = Provider.of<SettingProvider>(context, listen: true);
-    subscriptionProvider =
-        Provider.of<SubscriptionProvider>(context, listen: true);
+    subscriptionProvider = Provider.of<SubscriptionProvider>(
+      context,
+      listen: true,
+    );
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
     navigateAuthenticationProvider =
@@ -521,21 +528,19 @@ class _SettingPageState extends State<SettingPage> {
                           children: [
                             Container(
                               margin: const EdgeInsets.only(
-                                  left: 15, top: 20, bottom: 20),
+                                left: 15,
+                                top: 20,
+                                bottom: 20,
+                              ),
                               child: Row(
                                 children: [
-                                  Icon(
-                                    Icons.settings,
-                                    size: 25,
+                                  Icon(Icons.settings, size: 25),
+                                  SizedBox(width: 10),
+                                  const Text(
+                                    "Settings",
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(fontSize: 25),
                                   ),
-                                  SizedBox(
-                                    width: 10,
-                                  ),
-                                  const Text("Settings",
-                                      textAlign: TextAlign.left,
-                                      style: TextStyle(
-                                        fontSize: 25,
-                                      ))
                                 ],
                               ),
                             ),
@@ -551,24 +556,28 @@ class _SettingPageState extends State<SettingPage> {
                             ? Container()
                             : DepositoriesVerificationSection(),
 
-                        (false)
-                            ? Container()
-                            : buildFontSizeSection(),
+                        (false) ? Container() : buildFontSizeSection(),
 
                         (appConfigProvider
-                                    .appConfigData.data?.tradingOptionEnable! ==
+                                    .appConfigData
+                                    .data
+                                    ?.tradingOptionEnable! ==
                                 false)
                             ? Container()
                             : tradingOptionNew(),
 
                         (appConfigProvider
-                                    .appConfigData.data?.countryOptionEnable! ==
+                                    .appConfigData
+                                    .data
+                                    ?.countryOptionEnable! ==
                                 false)
                             ? Container()
                             : countryOptionNew(),
 
                         (appConfigProvider
-                                    .appConfigData.data?.ladderOptionEnable! ==
+                                    .appConfigData
+                                    .data
+                                    ?.ladderOptionEnable! ==
                                 false)
                             ? Container()
                             : ladderOptionsNew(),
@@ -588,20 +597,26 @@ class _SettingPageState extends State<SettingPage> {
                         //   height: 30,
                         // ),
                         // ladderOption(),
-
                         (appConfigProvider
-                                    .appConfigData.data?.subscriptionEnable! ==
+                                    .appConfigData
+                                    .data
+                                    ?.subscriptionEnable! ==
                                 false)
                             ? Container()
                             : subscriptionOption(context),
 
                         (appConfigProvider
-                                    .appConfigData.data?.manageBrokersEnable! ==
-                                false)
+                                        .appConfigData
+                                        .data
+                                        ?.manageBrokersEnable! ==
+                                    false ||
+                                currencyConstants.isCountryUsa)
                             ? Container()
                             : manageBrokersOption(context),
 
-                        (appConfigProvider.appConfigData.data
+                        (appConfigProvider
+                                    .appConfigData
+                                    .data
                                     ?.contactCustomerSupportEnable! ==
                                 false)
                             ? Container()
@@ -619,9 +634,7 @@ class _SettingPageState extends State<SettingPage> {
 
                         deleteAccountSectionOption(context),
 
-                        SizedBox(
-                          height: 20,
-                        ),
+                        SizedBox(height: 20),
                         // displaySettings(multipleLadder),
                       ],
                     ),
@@ -635,7 +648,7 @@ class _SettingPageState extends State<SettingPage> {
                   isForPop:
                       true, //these leadingAction button is not working, I have tired making it work, but it isn't.
                 ),
-              )
+              ),
             ],
           ),
         ),
@@ -658,75 +671,67 @@ class _SettingPageState extends State<SettingPage> {
               children: [
                 Row(
                   children: [
-                    Icon(
-                      Icons.contrast,
-                      size: 20,
-                    ),
+                    Icon(Icons.contrast, size: 20),
                     SizedBox(width: 8),
-                    Text(
-                      "Theme",
-                      style: TextStyle(fontSize: 17),
-                    ),
+                    Text("Theme", style: TextStyle(fontSize: 17)),
                   ],
                 ),
-                Icon(Icons.arrow_forward_ios,
-                    size: 15,
-                    color: (settingProvider.isThemeExpanded)
-                        ? Colors.blue
-                        : Colors.white)
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 15,
+                  color: (settingProvider.isThemeExpanded)
+                      ? Colors.blue
+                      : Colors.white,
+                ),
               ],
             ),
           ),
-          SizedBox(
-            height: 5,
-          ),
+          SizedBox(height: 5),
           (settingProvider.isThemeExpanded)
               ? Row(
                   children: [
                     Row(
                       children: [
                         Consumer<ThemeProvider>(
-                            builder: (context, value, child) {
-                          return Radio<ThemeController>(
+                          builder: (context, value, child) {
+                            return Radio<ThemeController>(
                               value: ThemeController.Dark,
                               groupValue: value.themeController,
                               onChanged: (value) {
                                 _themeProvider?.themeController = value!;
 
                                 _themeProvider?.defaultTheme = false;
-                              });
-                        }),
+                              },
+                            );
+                          },
+                        ),
                         Text("Default", style: checkerFont),
                       ],
                     ),
-                    SizedBox(
-                      width: 10,
-                    ),
+                    SizedBox(width: 10),
                     Row(
                       children: [
                         Consumer<ThemeProvider>(
-                            builder: (context, value, child) {
-                          return Radio<ThemeController>(
+                          builder: (context, value, child) {
+                            return Radio<ThemeController>(
                               value: ThemeController.Light,
                               groupValue: value.themeController,
                               onChanged: (value) {
                                 _themeProvider?.themeController = value!;
 
                                 _themeProvider?.defaultTheme = true;
-                              });
-                        }),
+                              },
+                            );
+                          },
+                        ),
                         Text("Light", style: checkerFont),
                       ],
                     ),
                   ],
                 )
               : Container(),
-          SizedBox(
-            height: 5,
-          ),
-          Divider(
-            height: 10,
-          ),
+          SizedBox(height: 5),
+          Divider(height: 10),
         ],
       ),
     );
@@ -749,49 +754,41 @@ class _SettingPageState extends State<SettingPage> {
                   children: [
                     Row(
                       children: [
-                        Icon(
-                          Icons.auto_graph,
-                          size: 20,
-                        ),
+                        Icon(Icons.auto_graph, size: 20),
                         SizedBox(width: 8),
-                        Text(
-                          "Trading Options",
-                          style: TextStyle(fontSize: 17),
-                        ),
+                        Text("Trading Options", style: TextStyle(fontSize: 17)),
                       ],
                     ),
                     IconButton(
                       onPressed: () {
                         Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => TradingOptionsInfo()));
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => TradingOptionsInfo(),
+                          ),
+                        );
                       },
                       icon: Icon(Icons.info_outline),
                       iconSize: 20,
-                    )
+                    ),
                   ],
                 ),
-                Icon(Icons.arrow_forward_ios,
-                    size: 15,
-                    color: (settingProvider.isTradingOptionsExpanded)
-                        ? Colors.blue
-                        : Colors.white)
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 15,
+                  color: (settingProvider.isTradingOptionsExpanded)
+                      ? Colors.blue
+                      : Colors.white,
+                ),
               ],
             ),
           ),
-          SizedBox(
-            height: 5,
-          ),
+          SizedBox(height: 5),
           (settingProvider.isTradingOptionsExpanded)
               ? switchTarding()
               : Container(),
-          SizedBox(
-            height: 5,
-          ),
-          Divider(
-            height: 10,
-          ),
+          SizedBox(height: 5),
+          Divider(height: 10),
         ],
       ),
     );
@@ -812,50 +809,41 @@ class _SettingPageState extends State<SettingPage> {
               children: [
                 Row(
                   children: [
-                    Icon(
-                      Icons.map,
-                      size: 20,
-                    ),
+                    Icon(Icons.map, size: 20),
                     SizedBox(width: 8),
-                    Text(
-                      "Country Options",
-                      style: TextStyle(fontSize: 17),
-                    ),
+                    Text("Country Options", style: TextStyle(fontSize: 17)),
                   ],
                 ),
-                Icon(Icons.arrow_forward_ios,
-                    size: 15,
-                    color: (settingProvider.isCountryOptionsExpanded)
-                        ? Colors.blue
-                        : Colors.white)
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 15,
+                  color: (settingProvider.isCountryOptionsExpanded)
+                      ? Colors.blue
+                      : Colors.white,
+                ),
               ],
             ),
           ),
-          SizedBox(
-            height: 5,
-          ),
+          SizedBox(height: 5),
           (settingProvider.isCountryOptionsExpanded)
               ? Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                      Text("Switch to USA"),
-                      Switch(
-                        value: currencyConstants.isCountryUsa,
-                        onChanged: (value) {
-                          currencyConstants.isCountryUsa = value;
-                        },
-                        inactiveTrackColor: Colors.grey,
-                        inactiveThumbColor: Colors.white,
-                        activeColor: const Color(0xFF0099CC),
-                      )
-                    ])
+                    Text("Switch to USA"),
+                    Switch(
+                      value: currencyConstants.isCountryUsa,
+                      onChanged: (value) {
+                        currencyConstants.isCountryUsa = value;
+                      },
+                      inactiveTrackColor: Colors.grey,
+                      inactiveThumbColor: Colors.white,
+                      activeColor: const Color(0xFF0099CC),
+                    ),
+                  ],
+                )
               : Container(),
-          SizedBox(
-            height: 5,
-          ),
-          Divider(
-            height: 10,
-          ),
+          SizedBox(height: 5),
+          Divider(height: 10),
         ],
       ),
     );
@@ -887,92 +875,92 @@ class _SettingPageState extends State<SettingPage> {
                     //     Icons.stairs_outlined,
                     //     size: 20
                     // ),
-                    SizedBox(
-                      width: 8,
-                    ),
-                    Text(
-                      "Ladder Options",
-                      style: TextStyle(fontSize: 17),
-                    ),
+                    SizedBox(width: 8),
+                    Text("Ladder Options", style: TextStyle(fontSize: 17)),
                   ],
                 ),
-                Icon(Icons.arrow_forward_ios,
-                    size: 15,
-                    color: (settingProvider.isLadderOptionExpanded)
-                        ? Colors.blue
-                        : Colors.white)
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 15,
+                  color: (settingProvider.isLadderOptionExpanded)
+                      ? Colors.blue
+                      : Colors.white,
+                ),
               ],
             ),
           ),
-          SizedBox(
-            height: 5,
-          ),
+          SizedBox(height: 5),
           (settingProvider.isLadderOptionExpanded)
-              ? Column(children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text("Easy", style: TextStyle(fontSize: 16)),
-                      Switch(
-                        value: (settingProvider.selectedLadderCreationType ==
-                            "beginner"),
-                        onChanged: (value1) async {
-                          settingProvider.selectedLadderCreationType =
-                              "beginner";
-                          await SharedPreferenceManager.saveLadderCreationType(
-                              settingProvider.selectedLadderCreationType);
-                        },
-                        inactiveTrackColor: Colors.grey,
-                        inactiveThumbColor: Colors.white,
-                        activeColor: const Color(0xFF0099CC),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text("Detailed", style: TextStyle(fontSize: 16)),
-                      Switch(
-                        value: (settingProvider.selectedLadderCreationType ==
-                            "advance"),
-                        onChanged: (value1) async {
-                          settingProvider.selectedLadderCreationType =
-                              'advance';
-                          await SharedPreferenceManager.saveLadderCreationType(
-                              settingProvider.selectedLadderCreationType);
-                        },
-                        inactiveTrackColor: Colors.grey,
-                        inactiveThumbColor: Colors.white,
-                        activeColor: const Color(0xFF0099CC),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text("Custom", style: TextStyle(fontSize: 16)),
-                      Switch(
-                        value: (settingProvider.selectedLadderCreationType ==
-                            "custom"),
-                        onChanged: (value1) async {
-                          settingProvider.selectedLadderCreationType = 'custom';
-                          await SharedPreferenceManager.saveLadderCreationType(
-                              settingProvider.selectedLadderCreationType);
-                        },
-                        inactiveTrackColor: Colors.grey,
-                        inactiveThumbColor: Colors.white,
-                        activeColor: const Color(0xFF0099CC),
-                      ),
-                    ],
-                  ),
-                ])
+              ? Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text("Easy", style: TextStyle(fontSize: 16)),
+                        Switch(
+                          value:
+                              (settingProvider.selectedLadderCreationType ==
+                              "beginner"),
+                          onChanged: (value1) async {
+                            settingProvider.selectedLadderCreationType =
+                                "beginner";
+                            await SharedPreferenceManager.saveLadderCreationType(
+                              settingProvider.selectedLadderCreationType,
+                            );
+                          },
+                          inactiveTrackColor: Colors.grey,
+                          inactiveThumbColor: Colors.white,
+                          activeColor: const Color(0xFF0099CC),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text("Detailed", style: TextStyle(fontSize: 16)),
+                        Switch(
+                          value:
+                              (settingProvider.selectedLadderCreationType ==
+                              "advance"),
+                          onChanged: (value1) async {
+                            settingProvider.selectedLadderCreationType =
+                                'advance';
+                            await SharedPreferenceManager.saveLadderCreationType(
+                              settingProvider.selectedLadderCreationType,
+                            );
+                          },
+                          inactiveTrackColor: Colors.grey,
+                          inactiveThumbColor: Colors.white,
+                          activeColor: const Color(0xFF0099CC),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text("Custom", style: TextStyle(fontSize: 16)),
+                        Switch(
+                          value:
+                              (settingProvider.selectedLadderCreationType ==
+                              "custom"),
+                          onChanged: (value1) async {
+                            settingProvider.selectedLadderCreationType =
+                                'custom';
+                            await SharedPreferenceManager.saveLadderCreationType(
+                              settingProvider.selectedLadderCreationType,
+                            );
+                          },
+                          inactiveTrackColor: Colors.grey,
+                          inactiveThumbColor: Colors.white,
+                          activeColor: const Color(0xFF0099CC),
+                        ),
+                      ],
+                    ),
+                  ],
+                )
               : Container(),
-          SizedBox(
-            height: 5,
-          ),
-          Divider(
-            height: 10,
-          ),
+          SizedBox(height: 5),
+          Divider(height: 10),
         ],
       ),
     );
@@ -985,7 +973,6 @@ class _SettingPageState extends State<SettingPage> {
         children: [
           InkWell(
             onTap: () {
-
               if (userConfigProvider.userConfigData.userSubscriptionVerified ??
                   false) {
                 subscriptionProvider.getSubscribedDetails(context);
@@ -1005,42 +992,28 @@ class _SettingPageState extends State<SettingPage> {
                 );
               }
 
-
               // Navigator.of(context).push(
               //   MaterialPageRoute(
               //     builder: (context) => SubscribedScreen(),
               //   ),
               // );
-
             },
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(
                   children: [
-                    Icon(
-                      Icons.subscriptions,
-                      size: 20,
-                    ),
-                    SizedBox(
-                      width: 8,
-                    ),
-                    Text(
-                      "Subscriptions",
-                      style: TextStyle(fontSize: 17),
-                    ),
+                    Icon(Icons.subscriptions, size: 20),
+                    SizedBox(width: 8),
+                    Text("Subscriptions", style: TextStyle(fontSize: 17)),
                   ],
                 ),
-                Icon(Icons.arrow_forward_ios, size: 15, color: Colors.blue)
+                Icon(Icons.arrow_forward_ios, size: 15, color: Colors.blue),
               ],
             ),
           ),
-          SizedBox(
-            height: 10,
-          ),
-          Divider(
-            height: 10,
-          ),
+          SizedBox(height: 10),
+          Divider(height: 10),
         ],
       ),
     );
@@ -1053,40 +1026,26 @@ class _SettingPageState extends State<SettingPage> {
         children: [
           InkWell(
             onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (context) => BrokerList(),
-                ),
-              );
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (context) => BrokerList()));
             },
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(
                   children: [
-                    Icon(
-                      Icons.manage_accounts,
-                      size: 20,
-                    ),
-                    SizedBox(
-                      width: 8,
-                    ),
-                    Text(
-                      "Manage Brokers",
-                      style: TextStyle(fontSize: 17),
-                    ),
+                    Icon(Icons.manage_accounts, size: 20),
+                    SizedBox(width: 8),
+                    Text("Manage Brokers", style: TextStyle(fontSize: 17)),
                   ],
                 ),
-                Icon(Icons.arrow_forward_ios, size: 15, color: Colors.blue)
+                Icon(Icons.arrow_forward_ios, size: 15, color: Colors.blue),
               ],
             ),
           ),
-          SizedBox(
-            height: 10,
-          ),
-          Divider(
-            height: 10,
-          ),
+          SizedBox(height: 10),
+          Divider(height: 10),
         ],
       ),
     );
@@ -1112,29 +1071,20 @@ class _SettingPageState extends State<SettingPage> {
               children: [
                 Row(
                   children: [
-                    Icon(
-                      Icons.contact_page,
-                      size: 20,
-                    ),
-                    SizedBox(
-                      width: 8,
-                    ),
+                    Icon(Icons.contact_page, size: 20),
+                    SizedBox(width: 8),
                     Text(
                       "Contact Customer Support",
                       style: TextStyle(fontSize: 17),
                     ),
                   ],
                 ),
-                Icon(Icons.arrow_forward_ios, size: 15, color: Colors.blue)
+                Icon(Icons.arrow_forward_ios, size: 15, color: Colors.blue),
               ],
             ),
           ),
-          SizedBox(
-            height: 10,
-          ),
-          Divider(
-            height: 10,
-          ),
+          SizedBox(height: 10),
+          Divider(height: 10),
         ],
       ),
     );
@@ -1147,40 +1097,26 @@ class _SettingPageState extends State<SettingPage> {
         children: [
           InkWell(
             onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (context) => FormulaScreen(),
-                ),
-              );
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (context) => FormulaScreen()));
             },
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(
                   children: [
-                    Icon(
-                      Icons.equalizer,
-                      size: 20,
-                    ),
-                    SizedBox(
-                      width: 8,
-                    ),
-                    Text(
-                      "Formula",
-                      style: TextStyle(fontSize: 17),
-                    ),
+                    Icon(Icons.equalizer, size: 20),
+                    SizedBox(width: 8),
+                    Text("Formula", style: TextStyle(fontSize: 17)),
                   ],
                 ),
-                Icon(Icons.arrow_forward_ios, size: 15, color: Colors.blue)
+                Icon(Icons.arrow_forward_ios, size: 15, color: Colors.blue),
               ],
             ),
           ),
-          SizedBox(
-            height: 10,
-          ),
-          Divider(
-            height: 10,
-          ),
+          SizedBox(height: 10),
+          Divider(height: 10),
         ],
       ),
     );
@@ -1194,9 +1130,7 @@ class _SettingPageState extends State<SettingPage> {
           InkWell(
             onTap: () {
               Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (context) => VerifyAadhaarScreen(),
-                ),
+                MaterialPageRoute(builder: (context) => VerifyAadhaarScreen()),
               );
             },
             child: Row(
@@ -1204,29 +1138,17 @@ class _SettingPageState extends State<SettingPage> {
               children: [
                 Row(
                   children: [
-                    Icon(
-                      Icons.verified,
-                      size: 20,
-                    ),
-                    SizedBox(
-                      width: 8,
-                    ),
-                    Text(
-                      "Kyc",
-                      style: TextStyle(fontSize: 17),
-                    ),
+                    Icon(Icons.verified, size: 20),
+                    SizedBox(width: 8),
+                    Text("Kyc", style: TextStyle(fontSize: 17)),
                   ],
                 ),
-                Icon(Icons.arrow_forward_ios, size: 15, color: Colors.blue)
+                Icon(Icons.arrow_forward_ios, size: 15, color: Colors.blue),
               ],
             ),
           ),
-          SizedBox(
-            height: 10,
-          ),
-          Divider(
-            height: 10,
-          ),
+          SizedBox(height: 10),
+          Divider(height: 10),
         ],
       ),
     );
@@ -1594,137 +1516,120 @@ class _SettingPageState extends State<SettingPage> {
           InkWell(
             onTap: () {
               showDialog(
-                  barrierDismissible: false,
-                  context: context,
-                  builder: (contextt) {
-                    return AlertDialog(
-                      backgroundColor: Colors.transparent,
-                      content: Container(
-                        padding: const EdgeInsets.only(
-                          top: 20,
-                          bottom: 10,
-                          left: 20,
-                          right: 20,
-                        ),
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          color: Colors.black,
-                          borderRadius: BorderRadius.circular(
-                            20,
-                          ),
-                          border: Border.all(
-                            color: Colors.white,
-                          ),
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              "Are you sure you want to delete your account",
-                              style: const TextStyle(
-                                color: Colors.white,
-                              ),
-                            ),
-                            const SizedBox(
-                              height: 20,
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                Expanded(
-                                  child: TextButton(
-                                    onPressed: () {
-                                      Navigator.of(contextt).pop();
-                                      SharedPreferences.getInstance()
-                                          .then((value) async {
-                                        LoginRestApiService().signOutGoogle();
-                                        LoginRestApiService().deleteAccount(
-                                            {}).then((valuee) async {
-                                          await value.remove("reg_id");
-                                          await value.remove("reg_user");
-                                          print("came here");
-                                          // Navigator.of(context).pop();
-                                          navigateAuthenticationProvider.selectedIndex = 1;
-
-                                          print("came here before navigating");
-                                          // Navigator.push(
-                                          //   context,
-                                          //   MaterialPageRoute(
-                                          //       builder: (context) =>
-                                          //           NavigateAuthenticationScreen()), // this removes all previous routes
-                                          // );
-                                          Navigator.pushAndRemoveUntil(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    NavigateAuthenticationScreen()),
-                                            (Route<dynamic> route) =>
-                                                false, // this removes all previous routes
-                                          );
-
-                                          Fluttertoast.showToast(
-                                              msg:
-                                              "Successfully deleted the account");
-                                        });
-                                      });
-                                    },
-                                    child: const Text(
-                                      "Yes",
-                                      style: TextStyle(
-                                        color: Color(0xFF0099CC),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                Expanded(
-                                  child: TextButton(
-                                    onPressed: () {
-                                      Navigator.of(context).pop();
-                                    },
-                                    child: const Text(
-                                      "No",
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            )
-                          ],
-                        ),
+                barrierDismissible: false,
+                context: context,
+                builder: (contextt) {
+                  return AlertDialog(
+                    backgroundColor: Colors.transparent,
+                    content: Container(
+                      padding: const EdgeInsets.only(
+                        top: 20,
+                        bottom: 10,
+                        left: 20,
+                        right: 20,
                       ),
-                    );
-                  });
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        color: Colors.black,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: Colors.white),
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            "Are you sure you want to delete your account",
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                          const SizedBox(height: 20),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              Expanded(
+                                child: TextButton(
+                                  onPressed: () {
+                                    Navigator.of(contextt).pop();
+                                    SharedPreferences.getInstance().then((
+                                      value,
+                                    ) async {
+                                      LoginRestApiService().signOutGoogle();
+                                      LoginRestApiService().deleteAccount({}).then((
+                                        valuee,
+                                      ) async {
+                                        await value.remove("reg_id");
+                                        await value.remove("reg_user");
+                                        print("came here");
+                                        // Navigator.of(context).pop();
+                                        navigateAuthenticationProvider
+                                                .selectedIndex =
+                                            1;
+
+                                        print("came here before navigating");
+                                        // Navigator.push(
+                                        //   context,
+                                        //   MaterialPageRoute(
+                                        //       builder: (context) =>
+                                        //           NavigateAuthenticationScreen()), // this removes all previous routes
+                                        // );
+                                        Navigator.pushAndRemoveUntil(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                NavigateAuthenticationScreen(),
+                                          ),
+                                          (Route<dynamic> route) =>
+                                              false, // this removes all previous routes
+                                        );
+
+                                        Fluttertoast.showToast(
+                                          msg:
+                                              "Successfully deleted the account",
+                                        );
+                                      });
+                                    });
+                                  },
+                                  child: const Text(
+                                    "Yes",
+                                    style: TextStyle(color: Color(0xFF0099CC)),
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: TextButton(
+                                  onPressed: () {
+                                    Navigator.of(context).pop();
+                                  },
+                                  child: const Text(
+                                    "No",
+                                    style: TextStyle(color: Colors.white),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              );
             },
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(
                   children: [
-                    Icon(
-                      Icons.delete,
-                      size: 20,
-                    ),
-                    SizedBox(
-                      width: 8,
-                    ),
-                    Text(
-                      "Delete Account",
-                      style: TextStyle(fontSize: 17),
-                    ),
+                    Icon(Icons.delete, size: 20),
+                    SizedBox(width: 8),
+                    Text("Delete Account", style: TextStyle(fontSize: 17)),
                   ],
                 ),
-                Icon(Icons.arrow_forward_ios, size: 15, color: Colors.blue)
+                Icon(Icons.arrow_forward_ios, size: 15, color: Colors.blue),
               ],
             ),
           ),
-          SizedBox(
-            height: 10,
-          ),
-          Divider(
-            height: 10,
-          ),
+          SizedBox(height: 10),
+          Divider(height: 10),
         ],
       ),
     );

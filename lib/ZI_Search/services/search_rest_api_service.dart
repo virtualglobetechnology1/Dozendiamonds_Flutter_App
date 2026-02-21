@@ -34,6 +34,7 @@ class SearchRestApiService {
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
   static const simpleBaseUrl = ApiConstant.simpleBaseUrl;
+  static const baseUrl_withoutUser = ApiConstant.baseUrl_withoutUser;
 
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
@@ -170,8 +171,10 @@ class SearchRestApiService {
     try {
       var accessToken = await _generateToken;
 
-      final String urlString =
-          "$simpleBaseUrl${SearchRestApiRoutes.searchTicker}?ticker=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.stockName)}&pageNumber=${getSearchingStocksByNameRequest.pageNumber}&sector=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.sectorName)}&country=${currencyConstants.selectedCountry}";
+      // final String urlString =
+      //     "$simpleBaseUrl${SearchRestApiRoutes.searchTicker}?ticker=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.stockName)}&pageNumber=${getSearchingStocksByNameRequest.pageNumber}&sector=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.sectorName)}&country=${currencyConstants.selectedCountry}";
+      final String urlString = "${baseUrl_withoutUser}watchlist-ticker/search?ticker=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.stockName)}&country=USA";
+      
       var url = Uri.parse(urlString);
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",

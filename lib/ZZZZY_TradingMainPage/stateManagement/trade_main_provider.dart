@@ -196,7 +196,7 @@ class TradeMainProvider extends ChangeNotifier {
       GetLadderResponse? res = await LadderRestApiService().getLadder(
         null,
         currencyConstantsProvider,
-        limit: 2
+        limit: 5
       );
       if (res!.data!.isNotEmpty) {
         _singleLadderExist = true;

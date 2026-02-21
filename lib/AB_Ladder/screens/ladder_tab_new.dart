@@ -191,7 +191,7 @@ class _LadderTabNewState extends State<LadderTabNew> {
       await _tradeMainProvider!.getActiveLadderTickers(context);
       await _ladderProvider!.fetchAllLadder(
         _currencyConstantsProvider!,
-        nextCursor: _nextCursor,
+        nextCursor: null,
         filterOption: filterOption,
         indexOfStockFilterChange: indexOfStockFilterChange,
       );

@@ -127,7 +127,7 @@ class WatchlistRestApiService {
     try {
       var accessToken = await _generateToken;
 
-      var url = Uri.parse("${baseUrl_withoutUser}watchlist-ticker/search?ticker=${stockName}&country=india");
+      var url = Uri.parse("${baseUrl_withoutUser}watchlist-ticker/search?ticker=${stockName}&country=USA");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,

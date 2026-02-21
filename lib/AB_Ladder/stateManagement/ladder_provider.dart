@@ -191,7 +191,7 @@ class LadderProvider extends ChangeNotifier {
     FilterOption filterOption = FilterOption.all,
     bool isInitialLoading = true,
   }) async {
-    if (_isLoading || !hasMore) return false;
+    // if (_isLoading || !hasMore) return false;
     if (isInitialLoading) {
       _isLoading = true;
     }
@@ -202,7 +202,7 @@ class LadderProvider extends ChangeNotifier {
       GetLadderResponse? res = await LadderRestApiService().getLadder(
         nextCursor,
         currencyConstantsProvider,
-        limit: 2,
+        limit: 5,
       );
 
       if (res?.status != true || res?.data == null) {
