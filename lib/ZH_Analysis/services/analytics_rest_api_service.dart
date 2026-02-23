@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'package:dozen_diamond/ZH_Analysis/models/backtracking_data_request.dart';
+import 'package:dozen_diamond/ZH_Analysis/models/backtracking_data_response.dart';
 import 'package:dozen_diamond/ZH_Analysis/models/price_vs_ladder_value_request.dart';
 import 'package:dozen_diamond/ZH_Analysis/models/price_vs_ladder_value_response.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
@@ -364,6 +366,47 @@ class AnalyticsRestApiService {
       }
     } catch (e) {
       throw HttpApiException(errorCode: 404);
+    }
+  }
+
+
+
+  Future<BacktrackingDataResponse?> analyticsBacktrackingGraph(
+      BacktrackingDataRequest stockData) async {
+    try {
+      // var _accessToken = await _generateToken;
+      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
+
+      var userId = await _getUserID;
+      var payload = json.encode(stockData.toJson());
+      Uri url = Uri.parse(
+          "$baseUrl_v2$userId/analytics/price-vs-laddersValue");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        // ApiConstant.authorizationHeaderKeyName: _accessToken
+        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
+      });
+      print("${response.body} here is the response hello $url");
+      if (httpStatusChecker(response)) {
+        var apiResponse = json.decode(response.body);
+        return BacktrackingDataResponse().fromJson(apiResponse);
+      } else {
+        // if (kDebugMode || kIsWeb) {
+        //   return DummyAnalysisProfitVsPriceData()
+        //       .analyticsProfitVsPriceGraphDummy();
+        // } else {
+        //   throw HttpApiException(errorCode: 404);
+        // }
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      // if (kDebugMode || kIsWeb) {
+      //   return DummyAnalysisProfitVsPriceData()
+      //       .analyticsProfitVsPriceGraphDummy();
+      // } else {
+      //   throw e;
+      // }
+      throw e;
     }
   }
 

@@ -40,17 +40,19 @@ class SearchRestApiService {
   Future<int> get _getUserID => authentication.getUserID();
 
   Future<AddStocksToSelectedStockListResponse?> addStockToSelectedStockList(
-      AddStocksToSelectedStockListRequest
-          addStocksToSelectedStockListRequest) async {
+    AddStocksToSelectedStockListRequest addStocksToSelectedStockListRequest,
+  ) async {
     try {
       // var accessToken = await _generateToken;
 
-      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
+      String userAccessToken =
+          (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       var userId = await _getUserID;
       var url = Uri.parse(
-          // "$baseUrl_v2$userId${SearchRestApiRoutes.addStockToSelectedStockList}");
-          "${baseUrl_v2}selected-stock/add");
+        // "$baseUrl_v2$userId${SearchRestApiRoutes.addStockToSelectedStockList}");
+        "${baseUrl_v2}selected-stock/add",
+      );
       var payload = json.encode({
         "tickerId": addStocksToSelectedStockListRequest.tickerId,
       });
@@ -60,7 +62,8 @@ class SearchRestApiService {
         headers: {
           "Content-Type": "application/json",
           // ApiConstant.authorizationHeaderKeyName: accessToken,
-          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
+          ApiConstant.authorizationHeaderKeyName:
+              "${ApiConstant.bearer} $userAccessToken",
         },
       );
       print(response.body);
@@ -93,21 +96,25 @@ class SearchRestApiService {
   }
 
   Future<SelectedStockListResponse?> getSelectedStockList(
-      SelectedStockListRequest selectedStockListRequest) async {
+    SelectedStockListRequest selectedStockListRequest,
+  ) async {
     // var accessToken = await _generateToken;
 
-    String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
+    String userAccessToken =
+        (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
     final userId = await _getUserID;
     var url = Uri.parse(
-        // "$baseUrl_v2$userId${SearchRestApiRoutes.getSelectedStockList}");
-        "${baseUrl_v2}selected-stock/fetch");
+      // "$baseUrl_v2$userId${SearchRestApiRoutes.getSelectedStockList}");
+      "${baseUrl_v2}selected-stock/fetch",
+    );
     var response = await http.get(
       url,
       headers: {
         "Content-Type": "application/json",
         // ApiConstant.authorizationHeaderKeyName: accessToken,
-        ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
+        ApiConstant.authorizationHeaderKeyName:
+            "${ApiConstant.bearer} $userAccessToken",
       },
     );
 
@@ -126,22 +133,24 @@ class SearchRestApiService {
   }
 
   Future<DeleteStockFromSelectedStockListResponse?>
-      deleteStockFromSelectedStockList(
-          DeleteStockFromSelectedStockListRequest
-              deleteUserStocksDraftRequest) async {
+  deleteStockFromSelectedStockList(
+    DeleteStockFromSelectedStockListRequest deleteUserStocksDraftRequest,
+  ) async {
     try {
       // var accessToken = await _generateToken;
 
-      String userAccessToken = (await SharedPreferenceManager.getUserAccessToken()) ?? "";
+      String userAccessToken =
+          (await SharedPreferenceManager.getUserAccessToken()) ?? "";
 
       var userId = await _getUserID;
       var url = Uri.parse(
-          // "$baseUrl_v2$userId${SearchRestApiRoutes.deleteStockFromSelectedStockList}");
-          "${baseUrl_v2}selected-stock/remove");
+        // "$baseUrl_v2$userId${SearchRestApiRoutes.deleteStockFromSelectedStockList}");
+        "${baseUrl_v2}selected-stock/remove",
+      );
       var payload = json.encode({
         // "reg_id": deleteUserStocksDraftRequest.regId,
         "tickerId": deleteUserStocksDraftRequest.ticker,
-        "forceDelete": deleteUserStocksDraftRequest.forceDelete
+        "forceDelete": deleteUserStocksDraftRequest.forceDelete,
       });
       var response = await http.delete(
         url,
@@ -149,7 +158,8 @@ class SearchRestApiService {
         headers: {
           "Content-Type": "application/json",
           // ApiConstant.authorizationHeaderKeyName: accessToken,
-          ApiConstant.authorizationHeaderKeyName: "${ApiConstant.bearer} $userAccessToken"
+          ApiConstant.authorizationHeaderKeyName:
+              "${ApiConstant.bearer} $userAccessToken",
         },
       );
       print(url);
@@ -167,26 +177,32 @@ class SearchRestApiService {
   }
 
   Future<GetSearchingStocksByNameResponse?> getSearchingStocksByName(
-      GetSearchingStocksByNameRequest getSearchingStocksByNameRequest) async {
+    GetSearchingStocksByNameRequest getSearchingStocksByNameRequest,
+  ) async {
     try {
       var accessToken = await _generateToken;
 
-      // final String urlString =
-      //     "$simpleBaseUrl${SearchRestApiRoutes.searchTicker}?ticker=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.stockName)}&pageNumber=${getSearchingStocksByNameRequest.pageNumber}&sector=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.sectorName)}&country=${currencyConstants.selectedCountry}";
-      final String urlString = "${baseUrl_withoutUser}watchlist-ticker/search?ticker=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.stockName)}&country=USA";
-      
+      final String urlString = getSearchingStocksByNameRequest.stockName.isEmpty
+          ? "$simpleBaseUrl${SearchRestApiRoutes.searchTicker}?ticker=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.stockName)}&pageNumber=${getSearchingStocksByNameRequest.pageNumber}&sector=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.sectorName)}&country=${currencyConstants.selectedCountry}"
+          : "${baseUrl_withoutUser}watchlist-ticker/search?ticker=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.stockName)}&country=USA";
+     
+      print(urlString);
       var url = Uri.parse(urlString);
-      var response = await http.get(url, headers: {
-        "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
-      });
+      var response = await http.get(
+        url,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
 
       print(url);
       print(response.body);
 
       if (httpStatusChecker(response)) {
-        return GetSearchingStocksByNameResponse()
-            .fromJson(jsonDecode(response.body));
+        return GetSearchingStocksByNameResponse().fromJson(
+          jsonDecode(response.body),
+        );
       } else {
         throw HttpApiException(errorCode: 404);
       }
@@ -196,7 +212,8 @@ class SearchRestApiService {
   }
 
   Future<List<GetStockNameListResponse>?> getStockNameList(
-      GetStockNameListRequest getStockNameListRequest) async {
+    GetStockNameListRequest getStockNameListRequest,
+  ) async {
     try {
       var accessToken = await _generateToken;
 
@@ -217,16 +234,18 @@ class SearchRestApiService {
         final List<GetStockNameListResponse> sectorList = [];
         List apiResponse = json.decode(response.body);
         for (var i = 0; i < apiResponse.length; i++) {
-          sectorList.add(GetStockNameListResponse(
-            tickerExchange: apiResponse[i]["ticker_exchange"],
-            tickerGroup: apiResponse[i]["ticker_group"],
-            tickerId: apiResponse[i]["ticker_id"],
-            tickerIssuerName: apiResponse[i]["ticker_issuer_name"],
-            tickerSectorName: apiResponse[i]["ticker_sector_name"],
-            ticker: apiResponse[i]["ticker"],
-            tickerSecurityName: apiResponse[i]["ticker_security_name"],
-            tickerSymbol: apiResponse[i]["ticker_symbol"],
-          ));
+          sectorList.add(
+            GetStockNameListResponse(
+              tickerExchange: apiResponse[i]["ticker_exchange"],
+              tickerGroup: apiResponse[i]["ticker_group"],
+              tickerId: apiResponse[i]["ticker_id"],
+              tickerIssuerName: apiResponse[i]["ticker_issuer_name"],
+              tickerSectorName: apiResponse[i]["ticker_sector_name"],
+              ticker: apiResponse[i]["ticker"],
+              tickerSecurityName: apiResponse[i]["ticker_security_name"],
+              tickerSymbol: apiResponse[i]["ticker_symbol"],
+            ),
+          );
         }
         return sectorList;
       } else {
@@ -242,7 +261,8 @@ class SearchRestApiService {
       var accessToken = await _generateToken;
 
       var url = Uri.parse(
-          "$simpleBaseUrl${SearchRestApiRoutes.getSectorWiseStockList}");
+        "$simpleBaseUrl${SearchRestApiRoutes.getSectorWiseStockList}",
+      );
       var response = await http.get(
         url,
         headers: {
@@ -270,10 +290,13 @@ class SearchRestApiService {
 
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl$userId/ladder-creation-all-stock/reset");
-      var response = await http.put(url, headers: {
-        "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
-      });
+      var response = await http.put(
+        url,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
       if (httpStatusChecker(response)) {
         return ResetCreationStockList.fromJson(jsonDecode(response.body));
       } else {
@@ -285,19 +308,25 @@ class SearchRestApiService {
   }
 
   Future<GetSearchingStocksByNameResponse?> getBseStockNameBySector(
-      GetBseStockNameBySectorRequest getBseStockNameBySectorRequest) async {
+    GetBseStockNameBySectorRequest getBseStockNameBySectorRequest,
+  ) async {
     try {
       var accessToken = await _generateToken;
 
       var url = Uri.parse('$baseUrl1/getbsestocksnamebysector');
       var payload = json.encode(getBseStockNameBySectorRequest);
-      var response = await http.post(url, body: payload, headers: {
-        "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
-      });
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
       if (httpStatusChecker(response)) {
-        return GetSearchingStocksByNameResponse()
-            .fromJson(jsonDecode(response.body));
+        return GetSearchingStocksByNameResponse().fromJson(
+          jsonDecode(response.body),
+        );
       } else {
         throw HttpApiException(errorCode: 404);
       }
