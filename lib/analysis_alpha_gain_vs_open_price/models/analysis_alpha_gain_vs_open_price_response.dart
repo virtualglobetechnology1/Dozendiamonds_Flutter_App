@@ -4,13 +4,19 @@ class AnalysisAlphaGainVsOpenPriceResponse {
   Success? success;
   List<Data>? data;
 
-  AnalysisAlphaGainVsOpenPriceResponse({this.status, this.message, this.success, this.data});
+  AnalysisAlphaGainVsOpenPriceResponse({
+    this.status,
+    this.message,
+    this.success,
+    this.data,
+  });
 
   AnalysisAlphaGainVsOpenPriceResponse.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    success =
-    json['success'] != null ? new Success.fromJson(json['success']) : null;
+    success = json['success'] != null
+        ? new Success.fromJson(json['success'])
+        : null;
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
@@ -59,18 +65,19 @@ class Data {
   double? alpha10Gain;
   int? tradeNumber;
 
-  Data(
-      {this.price,
-        this.stockOwn,
-        this.alpha5Gain,
-        this.alpha10Gain,
-        this.tradeNumber});
+  Data({
+    this.price,
+    this.stockOwn,
+    this.alpha5Gain,
+    this.alpha10Gain,
+    this.tradeNumber,
+  });
 
   Data.fromJson(Map<String, dynamic> json) {
     price = json['price'];
     stockOwn = json['stock_own'];
-    alpha5Gain = (json['alpha_5_gain'] == null)?null:json['alpha_5_gain'].toDouble();
-    alpha10Gain = (json['alpha_10_gain'] == null)?null:json['alpha_10_gain'].toDouble();
+    alpha5Gain = (json['alpha5'] ?? 0).toDouble();
+    alpha10Gain = (json['alpha10'] ?? 0).toDouble();
     tradeNumber = json['trade_number'];
   }
 

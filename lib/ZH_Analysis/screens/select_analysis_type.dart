@@ -57,11 +57,11 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   bool showActiveStock = true;
 
   List<AnalysisType> _analysisTypes = [
-    AnalysisType(
-      itemId: 18,
-      itemString: 'Backtesting Data',
-      itemDescription: 'Backtesting Data',
-    ),
+    // AnalysisType(
+    //   itemId: 18,
+    //   itemString: 'Backtesting Data',
+    //   itemDescription: 'Backtesting Data',
+    // ),
     AnalysisType(
       itemId: 1,
       itemString: 'Profit vs Open Order Price (Chart)',
@@ -376,11 +376,11 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                   userSelectedAnalysis: analysisType,
                   userSelectedStock: _selectedStock!,
                 );
-              case 18:
-                return AnalysisBacktestingDataSreen(
-                  userSelectedAnalysis: analysisType,
-                  userSelectedStock: _selectedStock!,
-                );
+              // case 18:
+              //   return AnalysisBacktestingDataSreen(
+              //     userSelectedAnalysis: analysisType,
+              //     userSelectedStock: _selectedStock!,
+              //   );
               default:
                 return AnalysisProfitVsPrice(
                   userSelectedAnalysis: analysisType,
