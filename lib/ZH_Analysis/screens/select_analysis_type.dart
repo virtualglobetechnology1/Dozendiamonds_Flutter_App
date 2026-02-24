@@ -57,11 +57,11 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   bool showActiveStock = true;
 
   List<AnalysisType> _analysisTypes = [
-    // AnalysisType(
-    //   itemId: 18,
-    //   itemString: 'Backtesting Data',
-    //   itemDescription: 'Backtesting Data',
-    // ),
+    AnalysisType(
+      itemId: 18,
+      itemString: 'Backtesting Data',
+      itemDescription: 'Backtesting Data',
+    ),
     AnalysisType(
       itemId: 1,
       itemString: 'Profit vs Open Order Price (Chart)',
@@ -376,11 +376,11 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                   userSelectedAnalysis: analysisType,
                   userSelectedStock: _selectedStock!,
                 );
-              // case 18:
-              //   return AnalysisBacktestingDataSreen(
-              //     userSelectedAnalysis: analysisType,
-              //     userSelectedStock: _selectedStock!,
-              //   );
+              case 18:
+                return AnalysisBacktestingDataSreen(
+                  userSelectedAnalysis: analysisType,
+                  userSelectedStock: _selectedStock!,
+                );
               default:
                 return AnalysisProfitVsPrice(
                   userSelectedAnalysis: analysisType,
@@ -396,8 +396,8 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   Future<void> _selectDate({isStartDate = false}) async {
     DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: isStartDate ? DateTime(2024) : DateTime.now(),
-      firstDate: DateTime(2024),
+      initialDate: isStartDate ? DateTime(2020) : DateTime.now(),
+      firstDate: DateTime(2020),
       lastDate: DateTime.now(),
       builder: (BuildContext context, Widget? child) {
         return Theme(
